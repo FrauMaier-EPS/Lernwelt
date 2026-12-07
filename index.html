@@ -58,6 +58,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <div id="app" hidden>
 <style>
+.deco{position:absolute;top:24px;width:min(23vw,340px);pointer-events:none;z-index:0}
+.deco.l{left:max(1vw,8px)}.deco.r{right:max(1vw,8px)}
+#app{position:relative}#app>.wrap,#app>footer{position:relative;z-index:1}
+@media(max-width:1180px){.deco{display:none}}
+</style>
+<svg class="deco l" viewBox="0 0 320 560" aria-hidden="true" id="decoL"></svg>
+<svg class="deco r" viewBox="0 0 320 560" aria-hidden="true" id="decoR"></svg>
+<style>
 header{text-align:center;padding:30px 0 22px;position:relative}
 header .rose{width:84px;height:84px;display:block;margin:0 auto 4px}
 .kicker{font-family:Kalam,cursive;font-size:21px;color:var(--red)}
@@ -226,6 +234,40 @@ function sceneDe(){
 ['gateRose','headRose'].forEach(id => $('#'+id).innerHTML = rose());
 $('#sceneGeo').innerHTML = sceneGeo();
 $('#sceneDe').innerHTML = sceneDe();
+
+function decoL(){
+  const w=(y,x)=>`<path d="M${x} ${y} q9 -8 18 0 t18 0" fill="none" stroke="#2c6a8a" stroke-width="2.2" opacity=".55"/>`;
+  return `${w(60,30)}${w(80,200)}${w(150,250)}${w(250,20)}${w(330,220)}${w(420,60)}
+  <g transform="translate(70 120)">
+    <path d="M0 60 L170 60 L150 96 Q85 108 20 96Z" fill="#8a5a2e" stroke="#3a2817" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M20 74 H156" stroke="#3a2817" stroke-width="1.6"/>
+    <circle cx="55" cy="82" r="5" fill="#3a2817"/><circle cx="85" cy="84" r="5" fill="#3a2817"/><circle cx="115" cy="82" r="5" fill="#3a2817"/>
+    <path d="M85 60 V-40" stroke="#3a2817" stroke-width="4"/><path d="M130 60 V-10" stroke="#3a2817" stroke-width="3.5"/>
+    <path d="M85 -34 C115 -26 118 10 85 22Z" fill="#fbf3dc" stroke="#3a2817" stroke-width="2.6"/>
+    <path d="M85 -34 C55 -26 52 10 85 22Z" fill="#f1e2bf" stroke="#3a2817" stroke-width="2.6"/>
+    <path d="M130 -6 C152 2 154 30 130 44Z" fill="#fbf3dc" stroke="#3a2817" stroke-width="2.4"/>
+    <path d="M85 -40 L112 -33 L85 -26Z" fill="#b2372a" stroke="#3a2817" stroke-width="1.6"/>
+    <path d="M-10 104 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#2c6a8a" stroke-width="3" opacity=".7"/>
+  </g>
+  <path d="M150 240 C120 300 220 330 170 390 S60 450 120 520" fill="none" stroke="#b2372a" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round" opacity=".8"/>
+  <g transform="translate(30 330)"><path d="M0 40 C10 10 50 0 80 14 C100 24 96 44 70 48 C40 52 10 54 0 40Z" fill="#ead39f" stroke="#3a2817" stroke-width="2.6"/>${mtn(18,40,.7)}${tree(54,42)}</g>
+  <g transform="translate(250 470) rotate(-8)"><rect x="-26" y="-14" width="52" height="28" rx="4" fill="#fbf3dc" stroke="#3a2817" stroke-width="2"/><path d="M-26 -14 C-34 -8 -34 8 -26 14 M26 -14 C34 -8 34 8 26 14" fill="none" stroke="#3a2817" stroke-width="2"/><path d="M-16 -4 H16 M-16 4 H10" stroke="#a58c64" stroke-width="2.5"/></g>`;
+}
+function decoR(){
+  const gull=(x,y,s)=>`<path d="M${x} ${y} q${6*s} ${-6*s} ${12*s} 0 q${6*s} ${-6*s} ${12*s} 0" fill="none" stroke="#3a2817" stroke-width="2"/>`;
+  const w=(y,x)=>`<path d="M${x} ${y} q9 -8 18 0 t18 0" fill="none" stroke="#2c6a8a" stroke-width="2.2" opacity=".55"/>`;
+  return `${gull(70,60,1.2)}${gull(120,40,.9)}${gull(210,80,1)}${w(150,40)}${w(130,240)}${w(300,30)}${w(360,250)}${w(470,120)}
+  <g transform="translate(40 220)">
+    <path d="M0 80 C20 30 90 20 150 30 C210 40 250 60 240 90 C200 110 60 112 0 80Z" fill="#ead39f" stroke="#3a2817" stroke-width="3"/>
+    <path d="M150 34 C152 0 160 -40 176 -70" fill="none" stroke="#7a5530" stroke-width="7" stroke-linecap="round"/>
+    <g fill="#4d7a3a" stroke="#3a2817" stroke-width="2"><path d="M176 -70 C150 -88 120 -80 108 -64 C135 -72 155 -70 176 -70Z"/><path d="M176 -70 C200 -92 232 -88 244 -70 C218 -76 196 -74 176 -70Z"/><path d="M176 -70 C170 -98 186 -118 204 -120 C192 -102 184 -88 176 -70Z"/><path d="M176 -70 C156 -60 146 -40 150 -24 C160 -44 166 -58 176 -70Z"/><path d="M176 -70 C198 -60 210 -42 206 -26 C196 -44 188 -58 176 -70Z"/></g>
+    <g transform="translate(60 42)"><rect x="0" y="10" width="54" height="30" rx="3" fill="#8a5a2e" stroke="#3a2817" stroke-width="2.6"/><path d="M0 12 C0 -6 54 -6 54 12Z" fill="#a06a36" stroke="#3a2817" stroke-width="2.6"/><rect x="22" y="14" width="10" height="12" fill="#c8963a" stroke="#3a2817" stroke-width="1.6"/><path d="M4 26 H50" stroke="#c8963a" stroke-width="3"/></g>
+    <g stroke="#b2372a" stroke-width="6" stroke-linecap="round"><path d="M128 58 L146 76"/><path d="M146 58 L128 76"/></g>
+    <path d="M-10 100 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#2c6a8a" stroke-width="3" opacity=".7"/>
+  </g>
+  <g transform="translate(70 430)"><path d="M0 30 C10 0 70 -8 110 10 C130 20 120 40 100 40 L20 40 C8 40 0 36 0 30Z" fill="#5b7f95" stroke="#3a2817" stroke-width="2.6"/><circle cx="88" cy="18" r="3.5" fill="#3a2817"/><path d="M96 28 q6 4 12 0" fill="none" stroke="#3a2817" stroke-width="2"/><path d="M0 30 C-14 18 -20 8 -14 -2 C-6 8 -2 14 6 18" fill="#5b7f95" stroke="#3a2817" stroke-width="2.4"/><path d="M60 -2 C56 -22 46 -30 38 -34 M60 -2 C62 -22 72 -30 80 -32" fill="none" stroke="#2c6a8a" stroke-width="2.6" stroke-linecap="round"/></g>`;
+}
+$('#decoL').innerHTML = decoL(); $('#decoR').innerHTML = decoR();
 
 // ---------- Logik ----------
 async function sha(t){
