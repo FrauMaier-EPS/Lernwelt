@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsere Erde – Übung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, klar, für 10-Jährige – Lernpfad zur Lernkontrolle
+   IDEA: eine Expedition um den Globus, Station für Station wie Stempel im Reisepass
+   PICTURE: selbst gezeichnete Globen, Kompassrose, Lageskizze, Städteskizze (SVG)
+   COLOUR and TYPE: Ozeanblau dominant, Landgrün als Stütze, Orange als Akzent; Fredoka (rund) + Nunito
+   LAYOUT: Startseite mit Stationenkarte, danach je Station eine ruhige Spalte mit Aufgaben */
+:root{color-scheme:light dark;--bg:light-dark(#f3f8fb,#0f1c24);--card:light-dark(#ffffff,#172a35);--ink:light-dark(#14303f,#e6f1f6);--mute:light-dark(#5b7380,#9db5c1);--sea:light-dark(#1f6f9f,#4aa3d6);--sea2:light-dark(#d9ecf7,#1d3b4d);--land:light-dark(#3f9a4a,#6cc276);--acc:#f08a1c;--ok:light-dark(#1e8a3c,#5fd07d);--bad:light-dark(#c0392b,#ff7a6b);--line:light-dark(#c9dce6,#2b4757)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sea);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
+.top h1{font-size:clamp(30px,6vw,46px)}
+.top p{margin:6px 0 0;opacity:.92;max-width:34em}
+.top .home{position:absolute;right:max(4vw,14px);top:20px;background:rgba(255,255,255,.18);border:0;border-radius:99px;padding:8px 16px;color:#fff;font-weight:700;display:none}
+.top.in .home{display:block}
+</style>
+<header class="top" id="top">
+  <div class="wrap">
+    <h1 id="ttl">Unsere Erde</h1>
+    <p id="sub">Übe für die Lernkontrolle: Himmelsrichtungen, Kontinente, Globus und Gradnetz. Löse die Stationen der Reihe nach.</p>
+  </div>
+  <button class="home" id="homeBtn">Alle Stationen</button>
+</header>
+
+<style>
+.stations{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin:26px 0}
+.st{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;text-align:left;display:flex;gap:14px;align-items:center;min-height:88px}
+.st:hover{border-color:var(--sea)}
+.st .nr{flex:none;width:46px;height:46px;border-radius:50%;background:var(--sea2);color:var(--sea);display:grid;place-items:center;font:600 22px Fredoka,sans-serif}
+.st.done .nr{background:var(--land);color:#fff}
+.st b{display:block;font-size:17px}
+.st small{color:var(--mute);font-size:14px}
+.stars{color:var(--acc);letter-spacing:2px;font-size:15px}
+.total{background:var(--card);border-radius:20px;padding:16px 18px;border:2px dashed var(--line);margin-bottom:30px}
+</style>
+<main class="wrap" id="app"></main>
+
+<style>
+.task{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px clamp(14px,3vw,24px);margin:20px 0}
+.task.solved{border-color:var(--ok)}
+.task h3{font-size:21px;margin-bottom:6px}
+.task .q{margin:0 0 12px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:16px;background:var(--sea2);min-height:58px;margin:12px 0}
+.pool:empty::after{content:"Alle Kärtchen sind verteilt.";color:var(--mute);font-size:14px;align-self:center}
+.chip{border:2px solid var(--sea);background:var(--card);border-radius:12px;padding:6px 12px;min-height:40px;font-weight:700}
+.chip.sel{background:var(--acc);border-color:var(--acc);color:#fff;transform:translateY(-2px)}
+.gap{display:inline-block;min-width:7.5em;min-height:38px;border:0;border-bottom:3px dashed var(--sea);background:var(--sea2);border-radius:10px 10px 0 0;padding:2px 10px;margin:3px 2px;font-weight:800;vertical-align:middle}
+.gap.ok,.slot.ok{background:light-dark(#dff5e4,#18402a);border-color:var(--ok);color:var(--ok)}
+.gap.bad,.slot.bad{background:light-dark(#fde3df,#4a1e1a);border-color:var(--bad);color:var(--bad);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.ftext{line-height:2.4;font-size:18px}
+.fig{position:relative;width:100%;max-width:560px;margin:6px auto}
+.fig svg{display:block;width:100%;height:auto}
+.slot{position:absolute;transform:translate(-50%,-50%);width:28%;min-height:34px;padding:3px 4px;border:2px solid var(--sea);border-radius:10px;background:var(--card);font-weight:800;font-size:clamp(11px,2.7vw,15px);line-height:1.1}
+.slot.sm{width:15%}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{border:0;border-radius:99px;padding:10px 20px;min-height:44px;font-weight:800;background:var(--sea);color:#fff}
+.btn.alt{background:transparent;color:var(--sea);border:2px solid var(--sea)}
+.msg{font-weight:700}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.tip{background:light-dark(#fff4e5,#3a2a14);border-radius:14px;padding:10px 14px;margin-top:10px;display:none}
+.tip.show{display:block}
+.note{font-size:13px;color:var(--mute);margin:4px 0 0}
+</style>
+
+<style>
+.bucks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.buck{border:2px dashed var(--sea);border-radius:16px;background:var(--card);padding:10px;min-height:120px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.buck>b{font-family:Fredoka,sans-serif;font-size:18px}
+.buck .chip{font-size:15px}
+.buck .chip.ok{border-color:var(--ok);color:var(--ok)}.buck .chip.bad{border-color:var(--bad);color:var(--bad)}
+.tf{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.tf button,.mc button{border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:6px 12px;font-weight:700}
+.tf button.on,.mc button.on{border-color:var(--sea);background:var(--sea2)}
+.tf button.ok,.mc button.ok{border-color:var(--ok);background:light-dark(#dff5e4,#18402a)}
+.tf button.bad,.mc button.bad{border-color:var(--bad);background:light-dark(#fde3df,#4a1e1a)}
+.mc{margin:14px 0}
+.mc p{font-weight:700;margin:0 0 8px}
+.mc .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:10px 0 40px;flex-wrap:wrap}
+@media(max-width:600px){.tf{grid-template-columns:1fr 1fr}.tf span{grid-column:1/-1}.ftext{font-size:17px}}
+</style>
+
+<script>
+{
+/* ---------- Zeichnungen (alle selbst gebaut) ---------- */
+const C={sea:'#cfe8f7',seaD:'#2b6c8f',lat:'#f0a020',lon:'#7cc24a',eq:'#e02020',nm:'#1a9a40'};
+function lead(slots){return slots.map(s=>`<line x1="${s.x}" y1="${s.y}" x2="${s.tx}" y2="${s.ty}" stroke="#334" stroke-width="1.6"/><circle cx="${s.tx}" cy="${s.ty}" r="3.2" fill="#334"/>`).join('')}
+
+function compass(){
+  const c=200,pts=[];
+  const ray=(deg,r,w,d,l)=>{const a=deg*Math.PI/180,tx=c+r*Math.sin(a),ty=c-r*Math.cos(a),s1x=c+w*Math.sin(a+Math.PI/2),s1y=c-w*Math.cos(a+Math.PI/2),s2x=c+w*Math.sin(a-Math.PI/2),s2y=c-w*Math.cos(a-Math.PI/2);
+    return `<polygon points="${c},${c} ${tx},${ty} ${s1x},${s1y}" fill="${d}"/><polygon points="${c},${c} ${tx},${ty} ${s2x},${s2y}" fill="${l}"/>`};
+  for(const d of [45,135,225,315])pts.push(ray(d,100,13,'#6b7f8a','#c8d3d9'));
+  for(const d of [0,90,180,270])pts.push(ray(d,150,20,'#24566f','#9cc6dc'));
+  return `<svg viewBox="0 0 400 400" role="img" aria-label="Kompassrose"><circle cx="200" cy="200" r="112" fill="none" stroke="#9cc6dc" stroke-width="3"/>${pts.join('')}<circle cx="200" cy="200" r="7" fill="#fff" stroke="#24566f" stroke-width="3"/></svg>`;
+}
+
+function sketch(){
+  const house=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-10" y="-6" width="20" height="14" fill="#fff" stroke="#333" stroke-width="1.5"/><polygon points="-13,-6 0,-17 13,-6" fill="#d9644a" stroke="#333" stroke-width="1.5"/><rect x="-3" y="1" width="6" height="7" fill="#8b5a2b"/></g>`;
+  const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="4" width="4" height="7" fill="#7a5230"/><polygon points="0,-18 -10,6 10,6" fill="#2f8a3e" stroke="#1d5e28" stroke-width="1"/></g>`;
+  let t='';
+  [[40,45],[78,38],[58,72],[98,70],[36,98],[80,100]].forEach(p=>t+=house(...p));
+  [[275,40],[300,30],[325,42],[350,32],[372,45],[288,68],[315,70],[342,64],[365,75],[300,52],[335,52]].forEach(p=>t+=tree(...p,1.1));
+  [[150,180],[188,170],[232,178],[160,212],[245,210],[130,200]].forEach(p=>t+=house(...p));
+  [[365,282],[380,290],[350,292]].forEach(p=>t+=tree(...p,.9));
+  return `<svg viewBox="0 0 400 310" role="img" aria-label="Lageskizze mit Siedlung, Wald, Autobahn, Stadt, Kirche und See">
+  <rect x="2" y="2" width="396" height="306" rx="10" fill="#f4f1e6" stroke="#333" stroke-width="2"/>
+  <path d="M393 152 C 372 185, 392 205, 362 238 C 340 262, 352 280, 338 306" fill="none" stroke="#5aa9d6" stroke-width="4"/>
+  <rect x="2" y="126" width="396" height="20" fill="#b9b9b9"/><line x1="4" y1="136" x2="396" y2="136" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>
+  ${t}
+  <g transform="translate(196 282)"><rect x="-16" y="-30" width="32" height="34" fill="#fff" stroke="#333" stroke-width="1.6"/><polygon points="-9,-30 0,-78 9,-30" fill="#9aa5ad" stroke="#333" stroke-width="1.6"/><path d="M-5 4 v-12 a5 5 0 0 1 10 0 v12" fill="#8b5a2b"/></g>
+  <ellipse cx="332" cy="250" rx="44" ry="17" fill="#8cc8ea" stroke="#3b88b6" stroke-width="2"/>
+  <g font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="#223">
+   <text x="70" y="121" text-anchor="middle">Siedlung</text><text x="325" y="104" text-anchor="middle">Wald</text>
+   <text x="110" y="162" text-anchor="middle">Autobahn</text><text x="130" y="238" text-anchor="middle">Stadt</text>
+   <text x="236" y="300" text-anchor="middle">Kirche</text><text x="332" y="254" text-anchor="middle">See</text></g>
+  <g transform="translate(205 22)"><polygon points="0,-12 7,10 0,5 -7,10" fill="#24566f"/><text x="0" y="28" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" fill="#24566f">N</text></g>
+  </svg>`;
+}
+
+const GS=[{a:'Erdachse',x:335,y:24,tx:256,ty:37},{a:'Nordpol',x:72,y:40,tx:246,ty:60},{a:'Nordhalbkugel',x:340,y:100,tx:282,ty:112},{a:'Äquator',x:345,y:262,tx:305,ty:211},{a:'Südhalbkugel',x:60,y:236,tx:138,ty:222},{a:'Südpol',x:62,y:296,tx:154,ty:270}];
+function globeStand(){
+  return `<svg viewBox="0 0 400 340" role="img" aria-label="Globus mit Erdachse"><defs><radialGradient id="gg" cx=".38" cy=".33" r=".75"><stop offset="0" stop-color="#e9f6fd"/><stop offset="1" stop-color="#8cc4e4"/></radialGradient></defs>
+  <path d="M250.7 48.5 A127 127 0 0 0 149.3 281.5" fill="none" stroke="#8a7a62" stroke-width="10" stroke-linecap="round"/>
+  <line x1="150" y1="284" x2="150" y2="314" stroke="#6d6250" stroke-width="10"/><ellipse cx="150" cy="320" rx="62" ry="11" fill="#6d6250"/>
+  <circle cx="200" cy="165" r="115" fill="url(#gg)" stroke="${C.seaD}" stroke-width="3"/>
+  <ellipse cx="200" cy="165" rx="115" ry="32" transform="rotate(23.5 200 165)" fill="none" stroke="${C.eq}" stroke-width="3"/>
+  <line x1="140.2" y1="302.6" x2="259.8" y2="27.5" stroke="#334" stroke-width="2.5" stroke-dasharray="8 6"/>
+  ${lead(GS)}</svg>`;
+}
+
+const NS=[{a:'Nullmeridian',x:200,y:16,tx:200,ty:40},{a:'Längenkreise',x:62,y:62,tx:130,ty:88},{a:'Nordhalbkugel',x:340,y:62,tx:238,ty:104},{a:'Äquator',x:350,y:155,tx:316,ty:155},{a:'Breitenkreise',x:62,y:250,tx:118,ty:232},{a:'Südhalbkugel',x:340,y:250,tx:238,ty:206}];
+function gradnetz(withLead=true){
+  const c=155,R=115;let p='',m='';
+  for(let i=-5;i<=5;i++){if(!i)continue;const y=c+R*i/6,h=Math.sqrt(1-(i/6)**2)*R;p+=`<line x1="${200-h}" y1="${y}" x2="${200+h}" y2="${y}" stroke="${C.lat}" stroke-width="2.4"/>`}
+  for(const k of [.25,.5,.75])m+=`<ellipse cx="200" cy="${c}" rx="${R*k}" ry="${R}" fill="none" stroke="${C.lon}" stroke-width="2.4"/>`;
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="Gradnetz der Erde"><circle cx="200" cy="${c}" r="${R}" fill="#eef7ff" stroke="${C.seaD}" stroke-width="4"/>${m}${p}
+  <line x1="${200-R}" y1="${c}" x2="${200+R}" y2="${c}" stroke="${C.eq}" stroke-width="4.5"/><line x1="200" y1="${c-R}" x2="200" y2="${c+R}" stroke="${C.nm}" stroke-width="4.5"/>${withLead?lead(NS):''}</svg>`;
+}
+
+const CITY=[['Lissabon',38.7,-9.1,1],['Madrid',40.4,-3.7,1],['London',51.5,-.1,0],['Paris',48.9,2.35,1],['Rom',41.9,12.5,1],['Berlin',52.5,13.4,1],['Kopenhagen',55.7,12.6,1],['Prag',50.1,14.4,0],['Wien',48.2,16.4,1],['Warschau',52.2,21,1],['Stockholm',59.3,18.1,1],['Bukarest',44.4,26.1,0],['Athen',38,23.7,0],['Istanbul',41,29,0]];
+const LAND=[
+ [[-9,37],[-9.5,38.7],[-8.8,40.5],[-8.9,42.5],[-9.3,43],[-8,43.7],[-5,43.5],[-1.8,43.4],[-1.4,44.5],[-1.2,46],[-2.2,47.1],[-4.5,47.8],[-4.7,48.5],[-3,48.8],[-1.6,48.7],[-1.3,49.7],[.2,49.5],[1.6,50.2],[2.5,51.1],[3.6,51.4],[4,51.9],[4.6,52.5],[4.8,53],[5.6,53.4],[6.9,53.4],[8,53.6],[8.6,53.9],[8.6,55],[8.1,56.5],[8.6,57.1],[10,57.6],[10.5,57],[10.3,56.3],[10,55.7],[9.6,55.2],[9.9,54.8],[10.9,54.3],[11.5,54.1],[12.5,54.4],[13.8,54.2],[14.2,53.9],[16,54.3],[17.5,54.8],[18.6,54.7],[19.5,54.4],[20,54.9],[21.1,55.3],[21.1,56],[21,56.8],[21.6,57.5],[22.6,57.7],[23.3,57],[24.1,57],[24.4,57.9],[23.6,58.4],[23.5,59.2],[24.5,59.5],[26,59.6],[28,59.5],[30,59.9],[29,60.3],[27,60.5],[25,60.2],[23,59.9],[21.5,60.5],[21.3,61.5],[21.4,63],[34,63],[34,46.2],[31.5,46.6],[30.2,46],[29.7,45.2],[28.7,44.2],[28,43.2],[27.9,42.3],[28,42],[28.9,41.3],[29.06,41.2],[29.04,41],[28,40.95],[27,40.9],[26.6,40.6],[26.2,40.1],[26,40.7],[25,40.9],[23.8,40.7],[22.9,40.6],[22.6,40],[23.3,39.2],[22.8,38.9],[23.5,38.5],[24.1,38.2],[24.05,37.65],[23.7,37.85],[23.4,37.95],[23.1,37.9],[23.2,37.3],[22.8,36.5],[22.5,36.4],[21.7,36.8],[21.1,37.8],[21.6,38.3],[21,38.8],[20.2,39.6],[19.4,40.5],[19.5,41.8],[18.6,42.4],[17,43.4],[15.9,43.7],[15.2,44.3],[14.4,45.3],[13.7,45.6],[12.3,45.4],[12.4,44.4],[13.6,43.6],[14.2,42.5],[16,41.9],[17.1,41.1],[18.5,40.1],[17.3,40.5],[16.6,39.9],[17.1,39],[16.1,38],[15.7,38.3],[15.8,39.5],[15,40.2],[14.3,40.8],[13,41.3],[12,41.9],[11.1,42.4],[10.5,43],[10.2,43.9],[8.8,44.4],[7.5,43.8],[6,43.1],[4.8,43.4],[3.1,43.1],[3.2,42],[2.2,41.4],[.8,40.8],[-.3,39.5],[.2,38.8],[-.7,37.6],[-2.1,36.7],[-4.4,36.7],[-5.6,36],[-6.3,36.5],[-7.4,37.2]],
+ [[5,63],[17.6,63],[17.4,61.5],[17.2,60.7],[18.6,60.2],[18.9,59.6],[18.4,59],[17,58.4],[16.6,57.7],[16.4,56.6],[15.9,56.1],[14.3,55.6],[13,55.4],[12.9,55.9],[12.6,56.2],[11.9,57.7],[11.2,58.9],[10.6,59.4],[10,59],[8,58.1],[7,58],[5.5,58.7],[5,60],[5,61]],
+ [[11,55.4],[11.2,56],[12,56.1],[12.6,56.05],[12.75,55.7],[12.3,55.2],[11.9,55],[11.2,55.2]],
+ [[18.2,57],[18.8,57.6],[18.9,57.9],[18.4,57.6]],
+ [[-5.7,50.1],[-4.2,50.4],[-3,50.7],[-1.3,50.8],[.3,50.8],[1.4,51.2],[.9,51.6],[1.7,52.6],[1.6,52.9],[.3,53],[.1,53.6],[-.5,54.5],[-1.4,55],[-1.6,55.6],[-2.1,56],[-2.5,56.6],[-1.8,57.5],[-3,57.7],[-4,57.6],[-3,58.6],[-5,58.6],[-5.7,57.5],[-5.6,56.5],[-5,55.8],[-4.8,55],[-3.4,54.5],[-3,53.8],[-3.1,53.3],[-4.6,53.3],[-4.1,52.8],[-4.1,52.3],[-5.1,51.8],[-4.2,51.6],[-3.1,51.4],[-4.2,51.2]],
+ [[-6,52.2],[-6.2,53.4],[-5.9,54.6],[-6.2,55.2],[-7.3,55.3],[-8.4,55.1],[-8.6,54.3],[-10,54.2],[-9.9,53.4],[-9.3,53.2],[-9.9,52.2],[-10.2,51.8],[-9.6,51.5],[-8.5,51.6],[-7,52.1]],
+ [[8.6,41.6],[8.6,42.4],[9.4,43],[9.5,42],[9.2,41.4]],
+ [[8.4,39],[8.4,40.6],[9.2,41.2],[9.8,40.5],[9.6,39.2],[9,38.9]],
+ [[12.4,37.8],[13.3,38.2],[15.6,38.3],[15.1,37],[14.3,37],[12.6,37.6]],
+ [[23.5,35.5],[24.5,35.4],[26.3,35.3],[25.5,35],[24,35.2]],
+ [[-13,34],[-6.2,34],[-5.9,35.8],[-5.3,35.9],[-2,35.1],[1,36.5],[3,36.8],[6.5,37],[9.8,37.3],[11,37],[10.6,35.8],[11.1,35.2],[11,34]],
+ [[26.5,40.2],[27.5,40.4],[29,40.4],[29.4,40.8],[29.1,41],[29.15,41.2],[31.5,41.2],[34,42],[34,36],[30.5,36.6],[29,36.6],[27.4,37],[27.2,38.3],[26.6,38.8],[26.8,39.5],[26.2,39.6]]];
+function europe(){
+  const X=l=>20+(l+12)*8.18,Y=b=>18+(62-b)*12.4;let g='';
+  for(let l=-10;l<=30;l+=10)g+=`<line x1="${X(l)}" y1="${Y(62)}" x2="${X(l)}" y2="${Y(35)}" stroke="#7cc24a" stroke-width="1.2"/><text x="${X(l)}" y="${Y(35)+16}" text-anchor="middle" font-size="11" fill="#567">${Math.abs(l)}° ${l<0?'w. L.':l>0?'ö. L.':''}</text>`;
+  for(let b=40;b<=60;b+=5)g+=`<line x1="${X(-12)}" y1="${Y(b)}" x2="${X(32)}" y2="${Y(b)}" stroke="#f0a020" stroke-width="1.2"/><text x="${X(-12)-4}" y="${Y(b)+4}" text-anchor="end" font-size="11" fill="#567">${b}°</text>`;
+  const d=CITY.map(([n,b,l,r])=>`<circle cx="${X(l)}" cy="${Y(b)}" r="5" fill="#c0392b" stroke="#fff" stroke-width="1.5"/><text x="${X(l)+(r?8:-8)}" y="${Y(b)+4}" text-anchor="${r?'start':'end'}" font-size="13" font-weight="800" fill="#223">${n}</text>`).join('');
+  const fr=`x="${X(-12)}" y="${Y(62)}" width="${X(32)-X(-12)}" height="${Y(35)-Y(62)}"`;
+  const lp=LAND.map(poly=>`<polygon points="${poly.map(([l,b])=>X(l).toFixed(1)+','+Y(b).toFixed(1)).join(' ')}"/>`).join('');
+  return `<svg viewBox="-20 0 420 370" role="img" aria-label="Vereinfachte Europakarte mit Hauptstädten im Gradnetz"><defs><clipPath id="eu"><rect ${fr} rx="6"/></clipPath></defs><rect ${fr} fill="#e3f1fa" rx="6"/><g clip-path="url(#eu)" fill="#ece5cc" stroke="#c4b78f" stroke-width="1" stroke-linejoin="round">${lp}</g>${g}${d}
+  <g transform="translate(372 40)"><polygon points="0,-14 8,12 0,6 -8,12" fill="#24566f"/><text x="0" y="30" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" fill="#24566f">N</text></g></svg>`;
+}
+
+/* ---------- Inhalte (aus der PowerPoint) ---------- */
+const ST=[
+ {t:'Himmelsrichtungen',s:'Merkspruch und Kompassrose',tasks:[
+  {k:'fill',h:'Der Merkspruch',q:'Ergänze den Merkspruch. Tippe zuerst auf ein Kärtchen, dann auf die Lücke.',text:'Im {Osten} geht die Sonne auf, im {Süden} nimmt sie ihren Lauf, im {Westen} wird sie untergehen, im {Norden} ist sie nie zu sehen.',extra:[],tip:'Der zweite Merkspruch hilft dir auch: <b>N</b>icht <b>o</b>hne <b>S</b>eife <b>w</b>aschen. Er nennt N, O, S, W im Uhrzeigersinn.'},
+  {k:'label',h:'Die Kompassrose',q:'Ergänze die fehlenden Himmelsrichtungen.',svg:compass,vb:[400,400],small:true,slots:[{a:'N',x:200,y:26},{a:'NO',x:330,y:70},{a:'O',x:374,y:200},{a:'SO',x:330,y:330},{a:'S',x:200,y:374},{a:'SW',x:70,y:330},{a:'W',x:26,y:200},{a:'NW',x:70,y:70}],extra:[],tip:'Oben ist Norden. Zwischen Norden und Osten liegt Nordosten (NO). Im Uhrzeigersinn: N, NO, O, SO, S, SW, W, NW.'}]},
+ {t:'Lagebeziehungen',s:'Wo liegt was?',tasks:[
+  {k:'fill',h:'Die Lageskizze',q:'Schau dir die Skizze genau an. Ergänze dann den Lückentext. Der Pfeil zeigt nach Norden.',pic:sketch,text:'Der Wald befindet sich {nordöstlich} von der Siedlung. Der See liegt {östlich} von der Stadt. Die Autobahn verläuft von {Westen|Osten} nach {Osten|Westen}. Die Kirche befindet sich im {Süden} der Stadt in {westlicher} Richtung vom See.',extra:['nördlich','Norden'],tip:'Lege in Gedanken eine Kompassrose auf die Skizze: oben Norden, rechts Osten, unten Süden, links Westen.'}]},
+ {t:'Land und Meer',s:'Ozeane und Kontinente',tasks:[
+  {k:'fill',h:'Unsere Erde',q:'Ergänze die Sätze.',text:'Land und Meer sind nicht {gleichmäßig} verteilt. Der größte Teil der Erde ist mit {Wasser} bedeckt. Diese Flächen heißen {Ozeane}. Den kleineren Teil bilden die Festlandsflächen, die {Kontinente}. Auf der {Nordhalbkugel} gibt es mehr Land, auf der {Südhalbkugel} mehr Wasser.',extra:['Land','Inseln'],tip:'Denke an den Globus: Er ist vor allem blau.'}]},
+ {t:'Die Kontinente',s:'Nord, Süd oder beides?',tasks:[
+  {k:'sort',h:'Kontinente sortieren',q:'Auf welcher Halbkugel liegt der Kontinent? Tippe auf einen Kontinent und dann auf das passende Feld.',b:[['Nordhalbkugel',['Nordamerika','Europa','Asien']],['Südhalbkugel',['Australien','Antarktis']],['auf beiden Halbkugeln',['Südamerika','Afrika']]],tip:'Zwei Kontinente werden vom Äquator durchschnitten.'}]},
+ {t:'Der Globus',s:'Achse, Pole, Halbkugeln',tasks:[
+  {k:'label',h:'Beschrifte den Globus',q:'Tippe auf ein Kärtchen und dann auf das passende Feld.',svg:globeStand,vb:[400,340],slots:GS,extra:[],tip:'Die Erdachse ist eine gedachte Linie durch Nordpol und Südpol. Der Äquator teilt die Erde in zwei Hälften.'}]},
+ {t:'Das Gradnetz',s:'Ein gedachtes Netz aus Linien',tasks:[
+  {k:'fill',h:'Was ist das Gradnetz?',q:'Ergänze.',text:'Das Gradnetz ist ein {gedachtes} Netz aus Linien. Seine Maßeinheit ist {Grad} (°). Es dient der {Orientierung} und der {Lagebestimmung} von Orten.',extra:['echtes','Meter'],tip:'Die Linien kann man nicht in der Natur sehen, nur auf dem Globus und auf Karten.'},
+  {k:'label',h:'Beschrifte das Gradnetz',q:'Tippe auf ein Kärtchen und dann auf das passende Feld.',svg:gradnetz,vb:[400,300],slots:NS,extra:[],tip:'Orange = Breitenkreise, Hellgrün = Längenkreise, Rot = Äquator, Dunkelgrün = Nullmeridian.'}]},
+ {t:'Breiten- und Längenkreise',s:'Unterschiede erkennen',tasks:[
+  {k:'sort',h:'Was passt wozu?',q:'Sortiere die Aussagen.',b:[['Breitenkreise',['verlaufen parallel zum Äquator','sind unterschiedlich lang','Der Äquator ist der längste.','An den Polen sind sie nur noch Punkte.','Ihr Abstand beträgt immer 111 km.']],['Längenkreise',['verlaufen über beide Pole','sind alle gleich lang','Ein halber heißt Meridian.','Ihr Abstand wird zu den Polen hin kleiner.']]],tip:'Breitenkreise liegen wie Gürtel um die Erde. Längenkreise gehen von Pol zu Pol.'},
+  {k:'mc',h:'Quiz',q:'Wähle jeweils die richtige Antwort.',items:[
+   ['Wie lang ist der Äquator ungefähr?',['etwa 40 000 km','etwa 4 000 km','etwa 111 km','etwa 400 000 km']],
+   ['Durch welchen Ort verläuft der Nullmeridian?',['Greenwich (London)','Berlin','Paris','den Äquator']],
+   ['Was bedeutet das Wort „Meridian“?',['Mittagslinie','Mitternachtslinie','Mittellinie','Morgenlinie']],
+   ['Wie viele Breitenkreise gibt es vom Äquator nach Norden?',['90','180','360','111']],
+   ['Wie viele Meridiane verlaufen vom Nullmeridian nach Osten?',['180','90','360','40']],
+   ['Was bedeutet die Abkürzung „ö. L.“?',['östliche Länge','örtliche Linie','östlicher Längenkreis-Pol','öffentliche Lage']]],tip:'Schau noch einmal auf die Buchseiten in der Präsentation zu Breitenkreisen und Längenkreisen.'}]},
+ {t:'Städte in Europa',s:'Himmelsrichtungen anwenden',tasks:[
+  {k:'tf',h:'Richtig oder falsch?',q:'Nutze die Karte. Oben ist Norden.',pic:europe,note:'Vereinfachte, selbst gezeichnete Karte. Die Städte liegen an der richtigen Stelle im Gradnetz.',items:[['Madrid liegt nördlich von Rom.',false],['Prag liegt östlich von Warschau.',false],['Berlin liegt westlich von Stockholm.',true],['Wien liegt südlich von Kopenhagen.',true]],tip:'Weiter oben = weiter nördlich. Weiter rechts = weiter östlich.'},
+  {k:'fill',h:'Ergänze die Himmelsrichtung',q:'Benutze wieder die Karte.',pic:europe,text:'Istanbul liegt {östlich} von Lissabon. Paris liegt {südlich} von London. Bukarest liegt {nördlich} von Athen.',extra:['westlich'],tip:'Suche zuerst die zweite Stadt. Von dort aus schaust du, in welcher Richtung die erste liegt.'}]}
+];
+
+/* ---------- Spiel-Logik ---------- */
+const KEY='unsereErde5_v1';let SAVE={};
+try{SAVE=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const app=document.getElementById('app'),hdr=document.getElementById('top');
+
+function frame(t,inner){return `<h3>${esc(t.h)}</h3><p class="q">${esc(t.q)}</p>${t.pic?`<div class="fig">${t.pic()}</div>`:''}${t.note?`<p class="note">${esc(t.note)}</p>`:''}${inner}<div class="bar"><button class="btn" data-a="check">Prüfen</button><button class="btn alt" data-a="tip">Tipp</button><button class="btn alt" data-a="show" hidden>Lösung zeigen</button><span class="msg"></span></div><div class="tip">${t.tip}</div>`}
+
+function makeTask(t,done){
+  const el=document.createElement('section');el.className='task';
+  let tries=0,sel=null,solved=false;
+  const msg=()=>el.querySelector('.msg');
+  const finish=(ok,n,tot)=>{tries++;const m=msg();
+    if(ok){solved=true;el.classList.add('solved');m.className='msg ok';m.textContent=tries===1?'Super, alles richtig!':'Geschafft, jetzt stimmt alles!';done(tries)}
+    else{m.className='msg bad';m.textContent=`${n} von ${tot} richtig. Verbessere die roten Felder.`;if(tries>=2)el.querySelector('[data-a=show]').hidden=false}};
+
+  if(t.k==='fill'||t.k==='label'){
+    const ans=[];let html='';
+    if(t.k==='fill'){html=`<div class="ftext">${esc(t.text).replace(/\{([^}]+)\}/g,(_,a)=>{ans.push(a.split('|'));return `<button class="gap" data-s="${ans.length-1}">&nbsp;</button>`})}</div>`}
+    else{t.slots.forEach(s=>ans.push([s.a]));html=`<div class="fig">${t.svg()}${t.slots.map((s,i)=>`<button class="slot${t.small?' sm':''}" style="left:${s.x/t.vb[0]*100}%;top:${s.y/t.vb[1]*100}%" data-s="${i}">&nbsp;</button>`).join('')}</div>`}
+    const chips=shuf([...ans.map(a=>a[0]),...t.extra]).map((x,i)=>({i,x}));
+    const place={};
+    el.innerHTML=frame(t,`<div class="pool"></div>`);
+    (el.querySelector('.note')||el.querySelector('.fig')||el.querySelector('.q')).insertAdjacentHTML('afterend',html);
+    const pool=el.querySelector('.pool');
+    const draw=()=>{pool.innerHTML=chips.filter(c=>!Object.values(place).includes(c.i)).map(c=>`<button class="chip${sel===c.i?' sel':''}" data-c="${c.i}">${esc(c.x)}</button>`).join('');
+      el.querySelectorAll('[data-s]').forEach(b=>{const c=place[b.dataset.s];b.innerHTML=c==null?'&nbsp;':esc(chips[c].x)})};
+    el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||solved&&!b.dataset.a)return;
+      if(b.dataset.c!=null){sel=sel===+b.dataset.c?null:+b.dataset.c;draw();return}
+      if(b.dataset.s!=null){b.classList.remove('ok','bad');const s=b.dataset.s;
+        if(sel!=null){place[s]=sel;sel=null}else if(place[s]!=null){delete place[s]}draw();return}
+      act(b.dataset.a)});
+    var check=()=>{let n=0;el.querySelectorAll('[data-s]').forEach(b=>{const c=place[b.dataset.s],ok=c!=null&&ans[b.dataset.s].includes(chips[c].x);if(ok)n++;b.classList.toggle('ok',ok);b.classList.toggle('bad',!ok)});
+      if(t.k==='fill'){const vals=Object.values(place).map(c=>chips[c].x);if(new Set(vals).size!==vals.length)n=Math.min(n,ans.length-1)}
+      finish(n===ans.length,n,ans.length)};
+    var show=()=>{Object.keys(place).forEach(k=>delete place[k]);const free=new Set(chips.map(c=>c.i));ans.forEach((a,s)=>{const c=chips.find(c=>free.has(c.i)&&a.includes(c.x));if(c){place[s]=c.i;free.delete(c.i)}});draw();check()};
+    draw();
+  }
+
+  if(t.k==='sort'){
+    const items=[];t.b.forEach((b,bi)=>b[1].forEach(x=>items.push({x,b:bi})));const chips=shuf(items).map((c,i)=>({...c,i}));const pos={};
+    el.innerHTML=frame(t,`<div class="pool"></div><div class="bucks">${t.b.map((b,i)=>`<button class="buck" data-b="${i}"><b>${esc(b[0])}</b><span></span></button>`).join('')}</div>`);
+    const pool=el.querySelector('.pool');
+    const chip=c=>`<span class="chip${sel===c.i?' sel':''}" role="button" tabindex="0" data-c="${c.i}">${esc(c.x)}</span>`;
+    const draw=()=>{pool.innerHTML=chips.filter(c=>pos[c.i]==null).map(chip).join('');el.querySelectorAll('.buck').forEach(b=>b.querySelector('span').innerHTML=chips.filter(c=>pos[c.i]==+b.dataset.b).map(chip).join(''))};
+    el.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c&&!solved){sel=sel===+c.dataset.c?null:+c.dataset.c;draw();e.stopPropagation();return}
+      const b=e.target.closest('[data-b]');if(b&&!solved){if(sel!=null){pos[sel]=+b.dataset.b;sel=null;draw()}return}
+      const a=e.target.closest('[data-a]');if(a)act(a.dataset.a)});
+    var check=()=>{let n=0;draw();el.querySelectorAll('.buck .chip').forEach(s=>{const c=chips[s.dataset.c],ok=pos[c.i]===c.b;if(ok)n++;s.classList.add(ok?'ok':'bad')});finish(n===chips.length,n,chips.length)};
+    var show=()=>{chips.forEach(c=>pos[c.i]=c.b);check()};
+    draw();
+  }
+
+  if(t.k==='tf'){
+    const pick={};
+    el.innerHTML=frame(t,t.items.map((it,i)=>`<div class="tf"><span>${esc(it[0])}</span><button data-r="${i}" data-v="1">richtig</button><button data-r="${i}" data-v="0">falsch</button></div>`).join(''));
+    el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.r!=null&&!solved){pick[b.dataset.r]=b.dataset.v==='1';el.querySelectorAll(`[data-r="${b.dataset.r}"]`).forEach(x=>{x.classList.remove('ok','bad');x.classList.toggle('on',x===b)});return}
+      if(b.dataset.a)act(b.dataset.a)});
+    var check=()=>{let n=0;t.items.forEach((it,i)=>{const ok=pick[i]===it[1];if(ok)n++;el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>{x.classList.remove('ok','bad');if(x.classList.contains('on'))x.classList.add(ok?'ok':'bad')})});finish(n===t.items.length,n,t.items.length)};
+    var show=()=>{t.items.forEach((it,i)=>{pick[i]=it[1];el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>x.classList.toggle('on',(x.dataset.v==='1')===it[1]))});check()};
+  }
+
+  if(t.k==='mc'){
+    const pick={},opts=t.items.map(it=>shuf(it[1]));
+    el.innerHTML=frame(t,t.items.map((it,i)=>`<div class="mc"><p>${i+1}. ${esc(it[0])}</p><div class="opts">${opts[i].map(o=>`<button data-r="${i}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`).join(''));
+    el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.r!=null&&!solved){pick[b.dataset.r]=b.dataset.o;el.querySelectorAll(`[data-r="${b.dataset.r}"]`).forEach(x=>{x.classList.remove('ok','bad');x.classList.toggle('on',x===b)});return}
+      if(b.dataset.a)act(b.dataset.a)});
+    var check=()=>{let n=0;t.items.forEach((it,i)=>{const ok=pick[i]===it[1][0];if(ok)n++;el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>{x.classList.remove('ok','bad');if(x.classList.contains('on'))x.classList.add(ok?'ok':'bad')})});finish(n===t.items.length,n,t.items.length)};
+    var show=()=>{t.items.forEach((it,i)=>{pick[i]=it[1][0];el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>x.classList.toggle('on',x.dataset.o===it[1][0]))});check()};
+  }
+
+  function act(a){if(a==='tip')el.querySelector('.tip').classList.toggle('show');if(a==='check'&&!solved)check();if(a==='show'&&!solved){tries=Math.max(tries,3);show()}}
+  return el;
+}
+
+function home(){
+  hdr.classList.remove('in');document.getElementById('ttl').textContent='Unsere Erde';
+  document.getElementById('sub').textContent='Übe für die Lernkontrolle: Himmelsrichtungen, Kontinente, Globus und Gradnetz. Löse die Stationen der Reihe nach.';
+  const got=ST.reduce((s,_,i)=>s+(SAVE[i]||0),0),fin=ST.filter((_,i)=>SAVE[i]).length;
+  app.innerHTML=`<div class="stations">${ST.map((s,i)=>`<button class="st${SAVE[i]?' done':''}" data-go="${i}"><span class="nr">${i+1}</span><span><b>${esc(s.t)}</b><small>${esc(s.s)}</small><br><span class="stars">${SAVE[i]?starTxt(SAVE[i]):''}</span></span></button>`).join('')}</div>
+  <div class="total"><b>${fin} von ${ST.length} Stationen geschafft</b> · ${got} von ${ST.length*3} Sternen${fin===ST.length?'<br>Toll! Du bist gut vorbereitet für die Lernkontrolle.':''}</div>`;
+}
+
+function station(i){
+  const s=ST[i];hdr.classList.add('in');document.getElementById('ttl').textContent=`${i+1}. ${s.t}`;document.getElementById('sub').textContent=s.s;
+  app.innerHTML='';const res=[];
+  s.tasks.forEach((t,k)=>app.appendChild(makeTask(t,tr=>{res[k]=tr;if(s.tasks.every((_,j)=>res[j])){const avg=res.reduce((a,b)=>a+b,0)/res.length,st=avg<=1?3:avg<=2?2:1;SAVE[i]=Math.max(SAVE[i]||0,st);store();nav.querySelector('.msg').textContent=`Station geschafft: ${starTxt(st)}`}})));
+  const nav=document.createElement('div');nav.className='nav';
+  nav.innerHTML=`<button class="btn alt" data-go="h">Alle Stationen</button><span class="msg ok"></span>${i<ST.length-1?`<button class="btn" data-go="${i+1}">Weiter zu Station ${i+2}</button>`:`<button class="btn" data-go="h">Fertig</button>`}`;
+  app.appendChild(nav);scrollTo(0,0);
+}
+
+function route(){const m=location.hash.match(/^#station-(\d+)$/);const i=m?+m[1]-1:-1;i>=0&&i<ST.length?station(i):home()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;location.hash=g.dataset.go==='h'?'start':'station-'+(+g.dataset.go+1)});
+document.getElementById('homeBtn').onclick=()=>location.hash='start';
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

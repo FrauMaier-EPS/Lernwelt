@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsere Lernwelt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: abenteuerlich, nachtblau, neon – wie ein Spiele-Menü für Schüler
+   IDEA: eine nächtliche Lernstadt mit zwei leuchtenden Räumen: Bibliothek (Deutsch) und Kartenraum (Geografie)
+   PICTURE: zwei große gezeichnete Szenen als Banner, Titel und Knopf darauf
+   COLOUR and TYPE: Nachtviolett, Neon-Pink für Deutsch, Neon-Türkis für Geografie, Gold für Escape Rooms; Fredoka + Nunito
+   LAYOUT: eine Spalte, Banner volle Breite, darunter Klassen-Pillen und Karten */
+:root{color-scheme:dark;--bg:#0c0a22;--bg2:#15123a;--ink:#f4f2ff;--mute:#b8b3e0;--de:#ff5fa8;--geo:#35e0d0;--gold:#ffb83d;--vio:#8b5cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2a1f6b 0,transparent 60%),var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 max(4vw,16px)}
+[hidden]{display:none!important}
+.neon{border:2px solid var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 70%,transparent),inset 0 0 10px color-mix(in srgb,var(--c) 35%,transparent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gate{min-height:100vh;display:grid;place-items:center;padding:24px}
+.gbox{--c:var(--vio);background:rgb(21 18 58/.85);border-radius:26px;padding:34px 26px;width:min(400px,100%);text-align:center}
+.gbox svg{width:90px;height:90px;margin-bottom:8px;filter:drop-shadow(0 0 12px var(--gold))}
+.gbox h1{font-size:34px;margin-bottom:6px}
+.gbox p{color:var(--mute);margin:0 0 18px}
+.gbox input{width:100%;font-size:18px;padding:13px;border-radius:14px;border:2px solid #3b3480;background:#0c0a22;color:var(--ink);text-align:center}
+.gbox button{--c:var(--geo);margin-top:14px;width:100%;min-height:52px;border-radius:999px;background:#0c0a22;font-weight:800;font-size:19px}
+.err{color:var(--de);font-weight:800;min-height:1.5em;margin-top:10px}
+</style>
+<section id="gate">
+  <form class="gbox neon" id="gform">
+    <svg viewBox="0 0 84 84" aria-hidden="true"><rect x="16" y="36" width="52" height="40" rx="9" fill="none" stroke="var(--gold)" stroke-width="5"/><path d="M27 36V26a15 15 0 0 1 30 0v10" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="54" r="5" fill="var(--gold)"/><rect x="39.5" y="56" width="5" height="10" rx="2.5" fill="var(--gold)"/></svg>
+    <h1>Unsere Lernwelt</h1>
+    <p>Gib das Passwort ein, das du von deiner Lehrerin bekommen hast.</p>
+    <input id="pw" type="password" aria-label="Passwort" autocomplete="current-password" placeholder="Passwort">
+    <button type="submit" class="neon">Eintreten →</button>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+</section>
+
+<div id="app" hidden>
+<style>
+header{text-align:center;padding:34px 0 26px}
+.kicker{font-family:Fredoka;font-weight:600;color:var(--gold);letter-spacing:.06em;font-size:18px}
+header h1{font-size:clamp(44px,11vw,76px);font-weight:700;text-shadow:0 0 18px var(--vio),0 0 40px rgb(139 92 255/.6)}
+header p{font-size:clamp(18px,4.4vw,24px);margin:6px 0 0;font-weight:700}
+.back{--c:var(--vio);display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:transparent;font-weight:800;margin-bottom:18px}
+.banner{position:relative;display:block;width:100%;border:0;padding:0;background:none;text-align:center;overflow:hidden;margin:0 0 4px}
+.banner svg{display:block;width:100%;height:clamp(300px,52vw,440px)}
+.banner .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;background:radial-gradient(closest-side,rgb(12 10 34/.55),transparent)}
+.banner .bt{display:block;font-family:Fredoka,sans-serif;line-height:1.05;font-size:clamp(42px,10vw,70px);font-weight:700;text-shadow:0 0 16px var(--c),0 2px 0 #000}
+.banner .sub{font-size:clamp(17px,4.2vw,23px);font-weight:800;text-shadow:0 2px 8px #000}
+.go{display:inline-block;margin-top:10px;padding:14px 30px;border-radius:999px;background:rgb(12 10 34/.88);font-family:Fredoka;font-weight:600;font-size:clamp(20px,5vw,28px)}
+.banner:hover .go{background:color-mix(in srgb,var(--c) 22%,#0c0a22)}
+.b-de{--c:var(--de)}.b-geo{--c:var(--geo)}
+</style>
+<div class="wrap">
+  <header>
+    <div id="backWrap" hidden><button class="back neon" id="homeBtn">← Startseite</button></div>
+    <div class="kicker" id="kicker">Willkommen in der</div>
+    <h1 id="title">Lernwelt</h1>
+    <p id="sub">Wähle dein Fach – und los geht's.</p>
+  </header>
+</div>
+
+<section id="start">
+  <button class="banner b-de" data-go="deutsch" aria-label="Deutsch öffnen">
+    <svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="sceneDe"></svg>
+    <span class="over"><span class="bt">Deutsch</span><span class="sub">Lesen · Schreiben · Sprache entdecken</span><span class="go neon">Zur Bibliothek →</span></span>
+  </button>
+  <button class="banner b-geo" data-go="geografie" aria-label="Geografie öffnen">
+    <svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="sceneGeo"></svg>
+    <span class="over"><span class="bt">Geografie</span><span class="sub">Karten lesen · Länder entdecken · Welt verstehen</span><span class="go neon">Zum Kartenraum →</span></span>
+  </button>
+</section>
+
+<style>
+.classes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 34px}
+.cls{--c:#4a4390;min-height:50px;padding:0 24px;border-radius:999px;background:transparent;font-weight:800;font-size:18px}
+.cls[aria-pressed=true]{--c:var(--fc);background:color-mix(in srgb,var(--fc) 22%,transparent)}
+.topic{margin:0 0 38px}
+.topic h3{font-size:clamp(26px,6vw,34px);margin-bottom:16px;color:var(--fc);text-shadow:0 0 12px color-mix(in srgb,var(--fc) 60%,transparent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{--c:color-mix(in srgb,var(--fc) 55%,#2b2560);background:linear-gradient(160deg,var(--bg2),#0e0c2a);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card.esc{--c:var(--gold)}
+.card h4{font-size:22px;font-weight:600}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.tag{align-self:flex-start;font-size:14px;font-weight:800;padding:2px 12px;border-radius:999px;color:#1a1400;background:var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.btns a{--c:var(--fc);flex:1 1 auto;text-align:center;min-height:48px;display:flex;align-items:center;justify-content:center;padding:0 16px;border-radius:999px;font-weight:800;text-decoration:none;background:#0c0a22}
+.card.esc .btns a{--c:var(--gold)}
+.btns a:hover{background:color-mix(in srgb,var(--c) 22%,#0c0a22)}
+.empty{color:var(--mute);border:2px dashed #3b3480;border-radius:20px;padding:22px;text-align:center}
+footer{color:var(--mute);font-size:15px;text-align:center;padding:40px 16px 50px}
+</style>
+<div class="wrap">
+  <section id="subject" hidden>
+    <div class="classes" id="classes" role="group" aria-label="Klasse wählen"></div>
+    <div id="topics"></div>
+  </section>
+</div>
+<footer>Nichtkommerzielle Lernseite für meine Schülerinnen und Schüler · Viel Spaß beim Üben!</footer>
+</div>
+
+<script>
+{
+// ===== INHALT: hier neue Übungen eintragen =====
+// Jede Übung liegt in einem eigenen Ordner, z. B. geografie/mittelgebirge/
+// Einfache Übung: {n:'Name', d:'kurze Beschreibung', url:'ordner/name/'}
+// Escape Room (goldene Karte): zusätzlich esc:true
+// Mit Niveaustufen: {n:'Name', d:'…', levels:[{l:'Stufe 1', url:'…'}, {l:'Stufe 2', url:'…'}]}
+const DATA = {
+  deutsch: {name:'Deutsch', kicker:'Die Bibliothek', sub:'Wähle deine Klasse.', color:'--de', classes:[
+    {k:'Klasse 7', topics:[
+      {t:'Wortarten', items:[
+        {n:'Übung Wortarten', d:'Wortarten erkennen und üben.', url:'deutsch/wortarten-uebung/'},
+        {n:'Wortarten-Tabelle', d:'Wortarten in die Tabelle einordnen.', url:'deutsch/wortarten-tabelle/'},
+        {n:'Escape Room Wortarten', d:'Löse die Rätsel und knacke den Code!', esc:true, levels:[
+          {l:'RS', url:'deutsch/escape-room-rs/'}, {l:'HS', url:'deutsch/escape-room-hs/'}]}
+      ]}
+    ]}
+  ]},
+  geografie: {name:'Geografie', kicker:'Der Kartenraum', sub:'Wähle deine Klasse.', color:'--geo', classes:[
+    {k:'Klasse 5', topics:[
+      {t:'Unsere Erde', items:[
+        {n:'Unsere Erde – Übung', d:'Grundwissen zur Erde.', url:'geografie/unsere-erde/'}
+      ]}
+    ]},
+    {k:'Klasse 6', topics:[
+      {t:'Mittelgebirge', items:[
+        {n:'Mittelgebirge Deutschlands', d:'Zuordnungsspiel zu den Mittelgebirgen.', url:'geografie/mittelgebirge/'},
+        {n:'Flusslauf-Quest', d:'Vom Oberlauf bis zur Mündung.', url:'geografie/flusslauf-quest/'}
+      ]},
+      {t:'Alpen', items:[
+        {n:'Alpen-Expedition', d:'Entdecke die Alpen.', url:'https://claude.ai/artifact/HQMe4oXHADNGknYPfX6FJV'}
+      ]}
+    ]},
+    {k:'Klasse 7', topics:[
+      {t:'Einführung Afrika', items:[
+        {n:'Topographie Afrikas', d:'Zuordnungsspiel zu Afrika.', url:'geografie/topographie-afrika/'}
+      ]},
+      {t:'Klima Afrikas', items:[
+        {n:'Klima in Afrika', d:'Übungspfad zu den Klimazonen.', url:'geografie/klima-afrika/'}
+      ]}
+    ]},
+    {k:'Klasse 8', topics:[
+      {t:'Gradnetz und Zeitzonen', items:[
+        {n:'Gradnetz-Trainer', d:'Netz verstehen, Koordinaten lesen, Orte finden.', url:'geografie/gradnetz-trainer/'},
+        {n:'Zeitzonen-Reise', d:'Reise durch die Zeitzonen der Welt.', url:'geografie/zeitzonen-reise/'}
+      ]}
+    ]},
+    {k:'Klasse 9', topics:[
+      {t:'USA', items:[
+        {n:'USA-Städte', d:'Lernpfad mit Erklärungen, Übungen und Abschluss-Quiz.', url:'geografie/usa-staedte/'},
+        {n:'USA-Wirtschaft', d:'Lernpfad mit Karte, Quiz und Wörterbuch.', url:'geografie/usa-wirtschaft/'}
+      ]}
+    ]}
+  ]}
+};
+const HASH = '6953b81fc981ab2828522c51614efe318dd3a56c0c78524388569656ab9b7791';
+// ===============================================
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}, set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const chosen = {};
+
+// ---------- Szenen ----------
+const defs = (id,a,b) => `<defs><linearGradient id="${id}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><filter id="${id}glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+const stars = n => Array.from({length:n},(_,i)=>`<circle cx="${(i*137)%800}" cy="${(i*53)%140+8}" r="${i%3?1:1.8}" fill="#fff" opacity="${.3+(i%4)*.15}"/>`).join('');
+function sceneDe(){
+  const spines=['#ff5fa8','#8b5cff','#ffb83d','#35e0d0','#ff7d5f','#5f8bff'];
+  const shelf=(x,y,n)=>Array.from({length:n},(_,i)=>{const h=46+(i*17)%22,w=14+(i%3)*4;return `<rect x="${x+i*22}" y="${y-h}" width="${w}" height="${h}" rx="2" fill="${spines[(i+x)%6]}" opacity=".85"/>`}).join('')+`<rect x="${x-8}" y="${y}" width="${n*22+12}" height="8" rx="2" fill="#3a2a6e"/>`;
+  const letters=['A','b','ä','?','Ü','!','g','ß'].map((t,i)=>`<text x="${250+i*45}" y="${110+((i*37)%60)}" font-family="Fredoka" font-size="${26+(i%3)*8}" fill="${spines[i%6]}" opacity=".9" filter="url(#dglow)">${t}</text>`).join('');
+  return defs('d','#2b1360','#120a30')+`<rect width="800" height="440" fill="url(#dsky)"/>${stars(30)}
+  <rect x="0" y="0" width="170" height="440" fill="#1a1045"/><rect x="630" y="0" width="170" height="440" fill="#1a1045"/>
+  ${shelf(14,120,7)}${shelf(14,220,7)}${shelf(14,320,7)}${shelf(650,120,6)}${shelf(650,220,6)}${shelf(650,320,6)}
+  <path d="M0 440 L800 440 L800 380 Q400 350 0 380Z" fill="#1d1350"/>
+  <ellipse cx="400" cy="400" rx="240" ry="26" fill="#ff5fa8" opacity=".18" filter="url(#dglow)"/>
+  <g transform="translate(400 372)"><path d="M0 -6 C-40 -26 -110 -26 -150 -12 V18 C-110 6 -40 6 0 22Z" fill="#fff4fb"/><path d="M0 -6 C40 -26 110 -26 150 -12 V18 C110 6 40 6 0 22Z" fill="#ffe7f3"/><path d="M0 -6 V22" stroke="#c9a" stroke-width="2"/></g>
+  <path d="M560 370 L600 250 L612 254 L574 374Z" fill="#ffb83d" filter="url(#dglow)"/>
+  <circle cx="120" cy="60" r="24" fill="#ffb83d" opacity=".9" filter="url(#dglow)"/><path d="M120 36 V8" stroke="#ffb83d" stroke-width="3"/>
+  ${letters}`;
+}
+function sceneGeo(){
+  const mts=(x,h,c)=>`<path d="M${x} 400 L${x+h*.9} ${400-h} L${x+h*1.8} 400Z" fill="${c}"/><path d="M${x+h*.9} ${400-h} L${x+h*.72} ${400-h*.8} L${x+h*1.08} ${400-h*.8}Z" fill="#e8fffb"/>`;
+  return defs('g','#062a3d','#0c0a22')+`<rect width="800" height="440" fill="url(#gsky)"/>${stars(40)}
+  ${mts(-40,170,'#0f4b5c')}${mts(80,120,'#136070')}${mts(560,190,'#0f4b5c')}${mts(660,130,'#136070')}
+  <rect x="0" y="396" width="800" height="44" fill="#0a2f3a"/>
+  <g transform="translate(400 210)" filter="url(#gglow)"><circle r="120" fill="#0b3f57" stroke="#35e0d0" stroke-width="4"/>
+  <path d="M-60 -80c30-14 58 0 54 22s-36 14-44 36 18 36 4 52c-26-10-48-48-14-110zM26 -96c34 8 60 34 56 60-22 8-30-14-52-4s-18 40-44 32c8-26-14-40 4-62zM20 30c30-4 50 16 40 44-14 14-36 6-44-12s-10-28 4-32z" fill="#35e0d0" opacity=".85"/>
+  <g fill="none" stroke="#8ff5ea" stroke-width="1.4" opacity=".5"><ellipse rx="120" ry="40"/><ellipse rx="120" ry="84"/><ellipse rx="44" ry="120"/><ellipse rx="88" ry="120"/><path d="M-120 0H120M0 -120V120"/></g></g>
+  <g transform="translate(110 110)"><circle r="40" fill="#0c0a22" stroke="#ffb83d" stroke-width="4"/><path d="M0 -30 L8 0 L0 30 L-8 0Z" fill="#ffb83d"/><path d="M0 -30 L8 0 L-8 0Z" fill="#ff5fa8"/></g>
+  <g transform="translate(640 80) rotate(8)"><rect width="120" height="80" rx="4" fill="#f3e7c4"/><path d="M10 60 Q40 20 70 44 T112 20" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="6 5"/><circle cx="112" cy="20" r="5" fill="#c0392b"/></g>`;
+}
+$('#sceneDe').innerHTML = sceneDe();
+$('#sceneGeo').innerHTML = sceneGeo();
+
+// ---------- Logik ----------
+async function sha(t){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+}
+function unlock(){ $('#gate').hidden = true; $('#app').hidden = false; route(); }
+$('#gform').addEventListener('submit', async e => {
+  e.preventDefault();
+  try{
+    if(await sha($('#pw').value.trim()) === HASH){ store.set('ok','1'); unlock(); }
+    else { $('#err').textContent = 'Das Passwort stimmt nicht. Versuch es noch einmal.'; $('#pw').select(); }
+  }catch(err){ $('#err').textContent = 'Das hat nicht geklappt. Bitte lade die Seite neu.'; }
+});
+
+function card(it){
+  const tag = it.tag ? `<span class="tag">${esc(it.tag)}</span>` : '';
+  const btns = it.levels
+    ? it.levels.map(l => `<a class="neon" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.l)}</a>`).join('')
+    : `<a class="neon" href="${esc(it.url)}" target="_blank" rel="noopener">${it.esc?'Code knacken →':'Starten →'}</a>`;
+  return `<article class="card neon${it.esc?' esc':''}">${tag}<h4>${esc(it.n)}</h4><p>${esc(it.d||'')}</p><div class="btns">${btns}</div></article>`;
+}
+function showSubject(key){
+  const s = DATA[key];
+  document.documentElement.style.setProperty('--fc', `var(${s.color})`);
+  $('#kicker').textContent = s.kicker; $('#title').textContent = s.name; $('#sub').textContent = s.sub;
+  $('#start').hidden = true; $('#subject').hidden = false; $('#backWrap').hidden = false;
+  const idx = Math.min(chosen[key] ?? 0, s.classes.length - 1);
+  $('#classes').innerHTML = s.classes.map((c,i) => `<button class="cls neon" data-i="${i}" aria-pressed="${i===idx}">${esc(c.k)}</button>`).join('');
+  const c = s.classes[idx];
+  $('#topics').innerHTML = c.topics.length
+    ? c.topics.map(t => `<section class="topic"><h3>${esc(t.t)}</h3><div class="cards">${t.items.map(card).join('')}</div></section>`).join('')
+    : `<p class="empty">Hier kommen bald Übungen für ${esc(c.k)} dazu.</p>`;
+  $('#classes').onclick = e => { const b = e.target.closest('.cls'); if(!b) return; chosen[key] = +b.dataset.i; showSubject(key); };
+}
+function showStart(){
+  $('#kicker').textContent = 'Willkommen in der'; $('#title').textContent = 'Lernwelt'; $('#sub').textContent = "Wähle dein Fach – und los geht's.";
+  $('#start').hidden = false; $('#subject').hidden = true; $('#backWrap').hidden = true;
+}
+function route(){ const h = location.hash.slice(1); if(DATA[h]) showSubject(h); else showStart(); window.scrollTo(0,0); }
+
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.go; }));
+$('#homeBtn').addEventListener('click', () => { if(location.hash) location.hash = ''; else route(); });
+window.addEventListener('hashchange', () => { if(!$('#app').hidden) route(); });
+
+if(store.get('ok') === '1') unlock(); else $('#pw').focus();
+}
+</script>
+</body>
+</html>

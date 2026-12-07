@@ -1,0 +1,268 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Gradnetz-Trainer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#F4F7FB;--card:#fff;--fg:#1B2433;--mut:#5C6677;--navy:#1F3556;--red:#C8102E;--blue:#2E86C1;--green:#2E8B57;--amber:#E8A317;--line:#D5DCE6;--okbg:#E3F4EA;--badbg:#FBE5E8;--hi:#FFF3D1;--chip:#EAF1F8;--btn:#1F3556;--btnfg:#fff;--sea:#CFE5F5;--land:#E6EFC8;--coast:#6E9A5C;--grid:#7B8794}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161F;--card:#1A2331;--fg:#E8EDF4;--mut:#9AA6B8;--navy:#A9C4EA;--line:#33425A;--okbg:#17382A;--badbg:#44202A;--hi:#43391A;--chip:#223149;--btn:#A9C4EA;--btnfg:#10161F;--sea:#1B3550;--land:#3A4A33;--coast:#7FA06A;--grid:#9AA6B8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161F;--card:#1A2331;--fg:#E8EDF4;--mut:#9AA6B8;--navy:#A9C4EA;--line:#33425A;--okbg:#17382A;--badbg:#44202A;--hi:#43391A;--chip:#223149;--btn:#A9C4EA;--btnfg:#10161F;--sea:#1B3550;--land:#3A4A33;--coast:#7FA06A;--grid:#9AA6B8;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:12px 40px}
+main{max-width:980px;margin:0 auto}
+h1{font-size:1.9rem;line-height:1.15;color:var(--navy);margin:.2em 0}
+h2{font-size:1.3rem;color:var(--navy);margin:.2em 0 .5em;text-wrap:balance}
+p{margin:.5em 0}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:44px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 20px;background:var(--btn);color:var(--btnfg);cursor:pointer;min-height:44px}
+.btn.sec{background:var(--chip);color:var(--navy)}
+.btn.red{background:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.st{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;text-align:left;cursor:pointer;font:inherit;color:var(--fg);display:flex;flex-direction:column;gap:4px}
+.st:hover{border-color:var(--blue)}
+.st .n{font-size:.8rem;font-weight:800;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+.st b{font-size:1.15rem;color:var(--navy)}
+.st small{color:var(--mut)}
+.stars{font-size:1.2rem;letter-spacing:2px;color:var(--amber)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.tag{display:inline-block;font-size:.8rem;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff;letter-spacing:.05em;text-transform:uppercase}
+.key{background:var(--hi);border-left:5px solid var(--amber);padding:10px 14px;border-radius:8px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{font:inherit;border:2px solid var(--line);background:var(--chip);color:var(--fg);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.chip.sel{border-color:var(--blue);background:var(--blue);color:#fff}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--fg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.ok{background:var(--okbg);border-color:var(--green)}
+.opt.bad{background:var(--badbg);border-color:var(--red)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;font-weight:600}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:inherit}
+.mapbox{overflow-x:auto;border-radius:12px;border:2px solid var(--line);background:var(--sea);-webkit-overflow-scrolling:touch}
+.mapbox svg{min-width:900px;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.big{font-size:3rem;text-align:center}
+.step{display:flex;gap:12px;margin:8px 0;align-items:flex-start}
+.step .b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+.sub{color:var(--mut)}
+.coord{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.coord input,.coord select{font:inherit;font-size:1.1rem;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--fg);min-height:44px}
+.coord input{width:5.2em}
+.lvl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.big2{font-size:1.5rem;font-weight:800;color:var(--navy)}
+</style>
+<main id="app"></main>
+<script>
+const LAND=[
+// Nordamerika
+[[-168,66],[-162,70],[-156,71.3],[-141,69.7],[-128,70],[-115,68.5],[-108,68],[-95,71.5],[-90,69],[-82,69.5],[-85,66],[-87,64],[-93,61],[-94,58.7],[-92,57],[-85,55.5],[-82,52.8],[-79.5,51.5],[-78.5,54],[-77,57],[-78,59.5],[-77.5,62.3],[-73,62],[-69.5,59],[-65,60.2],[-61.5,56.5],[-57,53.5],[-56,52],[-60,50.3],[-66,50.2],[-70,47.5],[-64.5,48.8],[-65,47],[-61,45.8],[-66,44.5],[-70,43.7],[-70,41.7],[-74,40.5],[-75.5,38],[-76,35],[-81,31.5],[-80.2,27],[-80.3,25.2],[-81.5,25.5],[-82.8,28],[-84,30],[-87.5,30.3],[-90,29.2],[-93.5,29.7],[-97.2,27.8],[-97.5,25],[-97.7,22],[-96,19],[-94.5,18.2],[-91,18.7],[-90.5,21],[-87,21.5],[-87.5,18.5],[-88.5,16],[-83.5,15],[-83.5,11],[-81,8.8],[-77.5,8.6],[-78.5,7.2],[-80.5,7.2],[-83,8.3],[-85.7,10],[-87.5,13],[-91.4,14],[-94.5,16],[-97,15.8],[-101,17.3],[-105.5,20],[-105.7,23],[-109,25.5],[-112.5,29.5],[-114.7,31.7],[-114.8,30],[-112.5,27],[-110,23],[-112,24.8],[-115,28],[-116.7,31.5],[-117.2,32.7],[-120.6,34.5],[-122.5,37.5],[-124.3,40.3],[-124,44],[-124,47],[-123,48.4],[-125,50],[-128,52],[-131,54.5],[-134,57],[-137,58.5],[-141,60],[-146,60.7],[-150,59.3],[-152,58],[-156,57],[-160,55.5],[-163,54.8],[-160,58.5],[-162,60],[-165.5,62.5],[-161,64.5],[-166,65]],
+// Grönland
+[[-73,78],[-67,80.5],[-40,83.5],[-22,82.5],[-18,77],[-20,70],[-22,68],[-32,67],[-40,65],[-43,60],[-48,61],[-52,64.5],[-54,67],[-52,70],[-55,72],[-60,76]],
+// Baffin, Ellesmere, Victoria
+[[-90,72.5],[-80,73.7],[-70,70.5],[-62,67],[-65,63],[-72,63.5],[-78,64.5],[-74,67],[-85,70]],
+[[-80,83],[-62,82],[-75,79],[-90,77],[-90,81]],
+[[-118,72],[-105,73],[-100,70],[-110,68.5],[-117,69.5]],
+// Kuba, Hispaniola
+[[-85,22],[-80,23.2],[-74.2,20.2],[-77.5,19.9],[-82,22.5]],[[-74.4,19.8],[-71,19.9],[-68.4,18.6],[-71.5,17.8],[-74.4,18.4]],
+// Südamerika
+[[-77.3,8.6],[-75.5,10.8],[-72,12],[-71,11],[-68,10.6],[-64,10.6],[-61,10.5],[-60,8.5],[-57,6],[-52,5],[-51,3.5],[-50,1.5],[-48.5,-1],[-44,-2.5],[-40,-3],[-35.2,-5.5],[-35,-8.5],[-37,-12],[-39,-14],[-39,-18],[-40.5,-21],[-42,-23],[-45,-23.8],[-48.5,-26],[-48.8,-28.5],[-51,-31],[-53.5,-34],[-56,-34.9],[-58.5,-34.3],[-57,-37],[-57.5,-38.3],[-62,-39],[-62.2,-41],[-65,-41.3],[-64.5,-43],[-65.5,-45],[-67.5,-46.3],[-66,-48],[-68.5,-50.5],[-69,-52.5],[-68.5,-54],[-65.5,-55],[-71,-55],[-74,-52],[-75.5,-48],[-73.7,-43.5],[-73.5,-39],[-72.5,-35],[-71.5,-30],[-71.3,-25],[-70.2,-18.5],[-75,-15.5],[-77.5,-12],[-79.5,-7.5],[-81.3,-5],[-80,-3],[-80.8,-1],[-80,1],[-78.8,1.7],[-77.5,4],[-77.5,7]],
+// Afrika
+[[-5.9,35.8],[-2,35.1],[3,36.8],[10,37.3],[11,35],[10.2,33.8],[11.5,33],[15,32.3],[19,30.3],[20,32],[23,32.7],[29,31],[32.3,31.2],[32.5,30],[33,28],[35,24],[37.2,21],[38.5,18],[39.5,15.5],[43,12.7],[43.3,11.5],[47,11.2],[51.2,11.8],[51,10],[49,6],[46,2],[42,-1],[40,-3],[39.2,-6],[39.5,-9],[40.5,-11],[40.5,-15],[37,-17.8],[35,-20],[35.5,-24],[33,-25.8],[32.8,-28.5],[30.5,-31],[27,-33.5],[22,-34.2],[18.5,-34.2],[18,-31],[15,-27],[14.5,-22.5],[11.8,-17.5],[13.5,-12],[13,-9],[12.2,-6],[9.5,-1.5],[9.3,3.5],[6,4.3],[4,6.3],[1,6],[-2,4.7],[-4.5,5.2],[-7.5,4.4],[-11,6.8],[-13.2,8.6],[-15,11],[-16.7,12.5],[-17.5,14.7],[-16.5,19],[-16,22],[-14.5,26],[-12.5,28],[-10,29.5],[-9.5,32],[-8,34]],
+// Madagaskar
+[[49.3,-12],[50.5,-15.5],[49.5,-17.5],[47.5,-24.5],[45,-25.3],[43.5,-21],[44.3,-16.5],[47.5,-14.5]],
+// Eurasien
+[[-9,43.2],[-8.8,41],[-9.5,38.7],[-8.8,37],[-6.5,36.8],[-5.5,36],[-2,36.7],[0,38.7],[0.2,40.5],[3.2,42],[3.2,43.3],[6,43.1],[8.7,44.3],[10.2,43.9],[12.5,41.7],[15.7,40],[15.7,38],[16.5,39],[17.3,39],[16.3,40.3],[18.5,40.2],[16,41.5],[14,42.5],[12.3,44.5],[12.5,45.5],[13.7,45.6],[15,44.3],[19.3,41.5],[19.5,40],[21,38.5],[22.5,36.5],[23.5,38],[24,40],[26.3,40.8],[26.5,38.5],[28,36.7],[30.5,36.5],[33,36.2],[36,36.6],[36,34.5],[35,32.5],[34.3,31.3],[32.5,31.1],[32.5,30],[34.9,29.5],[35,28],[37,25],[39,21.5],[42.5,16],[43.2,13],[45,12.8],[48.5,14],[52,16],[55,17.2],[57.5,19],[59.8,22.5],[58.5,23.6],[56.5,26],[56.3,26.3],[55,25],[51.5,24.5],[51.2,26],[50,26.5],[48.5,29.5],[48,30],[50,30],[51.5,27.8],[54.5,26.5],[57,25.8],[61.5,25],[66.5,25.4],[67,24.8],[70,22.5],[72.5,21.2],[72.8,19],[73.5,16],[74.8,13],[76.2,9.5],[77.5,8],[79.2,10],[80.3,13.2],[80.2,15.8],[82.5,17],[85,19.5],[87,21.5],[89,22],[91,22.5],[92.5,20.5],[94.5,17],[94.5,16],[97.5,16.5],[98,14],[98.5,10],[99.3,7.5],[100.3,6],[101,3.5],[103.5,1.3],[104,1.5],[103.5,4],[102.5,6],[100.8,7],[99.8,9.5],[99.2,11],[100,13.3],[100.8,13.5],[102.5,12],[104,10.4],[105,8.7],[106.7,10.3],[109.3,11.5],[109.2,13.5],[108.8,15.5],[106.5,17.5],[105.7,19],[106.5,20.2],[108,21.5],[110,20.8],[110.3,21.3],[112,21.8],[113.8,22.3],[116.5,23],[118.2,24.5],[120,26.5],[121.7,28.3],[121.8,30.5],[121.3,31.5],[120.8,32.5],[120.2,34.2],[119,35.2],[120.5,36.2],[122.5,37],[121,37.7],[118.5,37.5],[117.7,38.5],[119,39.2],[121.2,40.9],[122.2,40.5],[121.3,39.2],[123.5,39.8],[125,39.7],[125.2,38],[126.5,37.6],[126.3,35],[127.5,34.6],[129.4,35.2],[129.3,37],[128.3,38.5],[127.5,39.5],[129.7,40.8],[131,42.3],[132.5,43],[135,43.8],[138,46],[140.5,48.8],[141.5,52],[140.5,54],[138.5,54.8],[137,54],[135,54.7],[138,56],[142,59],[145,59.3],[150,59.5],[152,59],[155,59.3],[156,57.5],[155.8,55],[156.7,51],[158.7,52.5],[160.3,54.7],[162,56.3],[163.3,58],[164,59.7],[166,60.3],[163,62],[166,62.5],[170,60],[173,61.5],[177,62.5],[179.9,62.5],[179.9,65.2],[178,64.5],[179.9,68.5],[176,69.5],[170,69.8],[165,69.5],[160,69.5],[154,71],[150.5,71.5],[142,72.7],[139,72.2],[131,71],[129,72.5],[127,73.5],[120,73],[113,73.5],[108,76.5],[106,77.7],[98,76.2],[88,75.5],[80,73.5],[80,72.5],[75,72],[72.5,68.5],[68.5,69],[66.5,67.8],[60,69.5],[53,68.5],[44,68.3],[41,67.2],[35,66.5],[33,69],[30.5,70.2],[25.5,71],[19,70],[14,68],[12,65.5],[8,63.4],[5,61.5],[5.3,59],[7,58],[8.5,58.2],[10.5,59.5],[11.5,58],[12.5,56],[13,55.4],[15.5,56.2],[16.5,57.5],[17,59],[18.5,60],[17,61.5],[17.5,62.5],[21.5,65.5],[25,65.2],[21.3,61],[22.5,60],[25,60.2],[28,60.5],[30,60],[28,59.5],[24,59.4],[23.5,58],[24.4,57.2],[21,57],[21,56],[19.7,54.5],[17,54.8],[14,54],[12,54.3],[10.5,54],[10,55.5],[10.5,57],[10.6,57.7],[8.2,57],[8.1,55.5],[8.7,54.2],[7,53.5],[4.6,52.9],[4,51.5],[2.6,51],[1.5,50.9],[1.5,50],[-1.5,49.7],[-1.4,48.7],[-4.7,48.5],[-4.5,47.8],[-2,47],[-1.2,46],[-1.5,44.5],[-1.8,43.3]],
+// Großbritannien, Irland, Island, Spitzbergen
+[[-5.7,50],[-3,50.6],[1.3,51.2],[1.7,52.7],[0,53.5],[-1.5,55],[-2,56],[-3,57.7],[-5,58.6],[-6.2,57.5],[-5.5,56],[-5,55],[-3,54.8],[-3.2,53.4],[-4.5,53.3],[-4.2,52.2],[-5.2,51.7],[-3,51.3],[-4.2,51]],
+[[-10,51.8],[-6,52],[-6,54],[-7.5,55.2],[-9,54.2],[-10,53.5]],
+[[-24,65.5],[-22,66.4],[-16,66.5],[-13.5,65],[-18,63.4],[-22,63.8]],
+[[11,78.5],[13,79.8],[17,80],[22,80.5],[27,80],[20,78],[16,76.7],[15,77.5],[12,78]],
+[[52,71],[55,73],[60,76],[68,77],[58,74.5],[56,71.5]],
+// Japan, Taiwan, Sri Lanka, Philippinen
+[[130.9,34],[132.5,35.5],[136,36],[137,37.3],[139.5,38],[140,40.5],[141.5,41],[142,39.5],[141,38],[140.8,36],[139.8,35],[137,34.6],[135.5,33.5],[133,34],[131,33.9]],
+[[140,42],[141.5,45.5],[145.5,43.5],[143,42]],[[130,31.5],[131.5,33],[129.7,33.2]],
+[[142,46],[143,49],[143.5,54],[142,54],[142,50]],
+[[120.2,23],[121.8,25],[121.5,22]],[[80,9.8],[81.8,7.5],[80.6,6],[79.8,8]],
+[[120,18.5],[122,18.4],[121.5,14],[124,13],[121,13.8]],[[122,7],[126,9.5],[125.5,6],[124,6.5]],
+// Indonesien
+[[95.3,5.5],[98,4],[100.5,2],[104,-1.5],[106,-3],[105.8,-5.8],[102,-4],[98.5,0],[96,3]],
+[[105.2,-6.8],[108,-6.2],[112.5,-6.8],[114.5,-7.7],[110,-8.2],[106,-7.4]],
+[[109,1.5],[111,2],[113,3.2],[116,6.9],[118.5,5.5],[117.8,1],[118.5,0.5],[116.5,-3.5],[114.5,-4],[110.2,-3],[109,-0.5]],
+[[119.5,0.5],[124.5,1.6],[120.5,-1],[123,-4],[121.5,-5],[120.3,-5.5],[119.5,-3]],
+[[131,-1],[134,-0.8],[138,-1.6],[141,-2.6],[145,-4.5],[147.5,-6],[147.8,-8],[150,-10.5],[146,-8.5],[143.5,-9],[141,-9.2],[138,-8.2],[137.8,-5],[135,-4],[132.5,-3.5]],
+// Australien, Tasmanien, Neuseeland
+[[113.5,-22],[114,-26],[115,-34],[118,-35],[123.5,-34],[126,-32.3],[131,-31.5],[134,-32.8],[136,-35],[137.8,-33],[138.5,-35.5],[140,-37.7],[143.5,-38.8],[146.5,-39],[148,-37.8],[150,-37],[151,-34],[153,-31],[153.5,-28],[153,-25.5],[150,-22.5],[148.7,-20],[146,-18.3],[145.4,-15],[143.5,-14],[142.5,-10.7],[141.5,-13],[141,-16.5],[139.5,-17.5],[136.5,-15.5],[135.5,-12.3],[132.5,-11.5],[130.8,-12.4],[129.5,-14.8],[127,-14],[125,-15],[122.3,-17.5],[121,-19.5],[116.5,-20.7]],
+[[144.6,-40.7],[148.3,-41],[147.5,-43.5],[146,-43.5]],
+[[172.7,-34.5],[175.5,-37],[178.5,-37.7],[177,-39.5],[175.2,-41.5],[174.8,-39.5],[173.8,-39.2]],
+[[172.7,-40.5],[174,-41.7],[173,-43.5],[171,-44.5],[169,-46.5],[166.5,-46],[168,-44],[170.5,-43]],
+// Antarktis
+[[-180,-90],[180,-90],[180,-78],[160,-78],[150,-70],[120,-67],[90,-66],[60,-67],[30,-70],[0,-70],[-30,-72],[-60,-74],[-57,-63],[-65,-67],[-80,-73],[-110,-74],[-135,-76],[-160,-78],[-180,-78]]
+];
+const WATER=[
+[[28,41.2],[31.5,41.2],[35,42],[38,41],[41.5,41.5],[41.5,42.5],[39.5,43.5],[37.5,44.8],[38,46.2],[35,45.2],[33.5,44.5],[32.5,45.4],[33.5,46],[31,46.5],[30.5,45.5],[28.5,44],[28,42.5]],
+[[47,45],[49.5,46.5],[53,46.8],[53,45],[51,44.5],[50.5,42],[52.5,41],[53,38],[54,37],[51.5,36.7],[49,38.5],[48.5,41],[47.5,43]]
+];
+
+const $=s=>document.querySelector(s);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let SAVE={};try{SAVE=JSON.parse(localStorage.getItem('gradnetz')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('gradnetz',JSON.stringify(SAVE))}catch(e){}};
+let LV=SAVE.lv||1;
+const LVS={1:{n:'Leicht',tol:5,grid:10,t:'Linien alle 10°'},2:{n:'Mittel',tol:4,grid:20,t:'Linien alle 20°'},3:{n:'Schwer',tol:3,grid:30,t:'Linien alle 30°'}};
+/* ---------- Karte ---------- */
+const K=2.8,ML=14,MT=22,MW=1008,MH=504,VW=ML+MW+12,VH=MT+MH+34;
+const X=l=>ML+(l+180)*K,Y=a=>MT+(90-a)*K;
+const PTS=a=>a.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+let BASE=null;
+function base(){if(BASE)return BASE;
+ let s=`<rect x="${ML}" y="${MT}" width="${MW}" height="${MH}" fill="var(--sea)"/>`;
+ for(const a of LAND)s+=`<polygon points="${PTS(a)}" fill="none" stroke="var(--coast)" stroke-width="3" stroke-linejoin="round"/>`;
+ for(const a of LAND)s+=`<polygon points="${PTS(a)}" fill="var(--land)"/>`;
+ for(const a of WATER)s+=`<polygon points="${PTS(a)}" fill="var(--sea)" stroke="var(--coast)" stroke-width="1.5"/>`;
+ return BASE=s}
+const fl=a=>a===0?'0°':Math.abs(a)+'° '+(a>0?'n.Br.':'s.Br.');
+const fo=a=>a===0?'0°':Math.abs(a)+'° '+(a>0?'ö.L.':'w.L.');
+const fc=c=>fl(c[0])+' / '+fo(c[1]);
+function mapSVG(o){o=o||{};const g=o.grid||10;let s=`<svg id="map" viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Weltkarte mit Gradnetz" style="touch-action:manipulation">`+base();
+ for(let l=-180;l<=180;l+=g){const x=X(l);const z=l===0;s+=`<line x1="${x}" y1="${MT}" x2="${x}" y2="${MT+MH}" stroke="${z?'#1E8449':'var(--grid)'}" stroke-width="${z?3.2:1}" opacity="${z?1:.55}"/>`;
+  if(l%(g<20?20:g)===0)s+=`<text x="${x}" y="${MT+MH+19}" text-anchor="middle" font-size="14" fill="var(--fg)">${Math.abs(l)}°${l>0?' ö':l<0?' w':''}</text>`}
+ for(let a=-90;a<=90;a+=g){const y=Y(a);const z=a===0;s+=`<line x1="${ML}" y1="${y}" x2="${ML+MW}" y2="${y}" stroke="${z?'#C0392B':'var(--grid)'}" stroke-width="${z?3.2:1}" opacity="${z?1:.55}"/>`;
+  if(a>-90&&a<90)for(const c of [-180,-90,0,90,180]){const lab=Math.abs(a)+'°'+(a>0?' n':a<0?' s':'');s+=`<text x="${X(c)+(c===180?-4:4)}" y="${y-3}" text-anchor="${c===180?'end':'start'}" font-size="13" font-weight="700" fill="var(--fg)" stroke="var(--card)" stroke-width="4" paint-order="stroke">${lab}</text>`}}
+ for(const h of (o.hl||[])){if(h.t==='lat')s+=`<line x1="${ML}" y1="${Y(h.v)}" x2="${ML+MW}" y2="${Y(h.v)}" stroke="${h.c||'#C0392B'}" stroke-width="4.5"/>`;else s+=`<line x1="${X(h.v)}" y1="${MT}" x2="${X(h.v)}" y2="${MT+MH}" stroke="${h.c||'#1E8449'}" stroke-width="4.5"/>`}
+ for(const m of (o.marks||[])){const x=X(m.lon),y=Y(m.lat);
+  if(m.lines){s+=`<line x1="${ML}" y1="${y}" x2="${x}" y2="${y}" stroke="#2E86C1" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="${x}" y1="${y}" x2="${x}" y2="${MT+MH}" stroke="#E8A317" stroke-width="2.5" stroke-dasharray="6 4"/>`}
+  s+=`<circle cx="${x}" cy="${y}" r="8" fill="${m.c||'#C8102E'}" stroke="#fff" stroke-width="3"/>`;
+  if(m.label)s+=`<text x="${x+12}" y="${y-8}" font-size="20" font-weight="800" fill="#1B2433" stroke="#fff" stroke-width="4" paint-order="stroke">${m.label}</text>`}
+ return s+`</svg>`}
+function scrollTo(lon){const mb=$('#mb');if(!mb)return;const sv=mb.querySelector('svg');mb.scrollLeft=sv.clientWidth*X(lon)/VW-mb.clientWidth/2}
+function pick(ev){const svg=$('#map');const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+ return [Math.max(-90,Math.min(90,Math.round(90-(p.y-MT)/K))),Math.max(-180,Math.min(180,Math.round((p.x-ML)/K-180)))]}
+const CITIES=[['Paris',49,2],['Canberra',-35,149],['New York',41,-74],['Mexiko-Stadt',19,-99],['Moskau',56,38],['Rio de Janeiro',-23,-43],['Vancouver',49,-122],['Darwin',-12,130],['Peking',40,116],['Kapstadt',-34,18],['New Orleans',30,-90],['Berlin',52,13],['Mt. Everest',28,87],['Sydney',-34,151],['La Paz',-16,-68],['Kilimandscharo',-3,37],['Spitzbergen',78,16]];
+const PTS5=[['A',0,30],['B',66,50],['C',23,-70],['D',-60,170],['E',-50,-70]];
+
+/* ---------- Stationen ---------- */
+const MC=(q,opts,ok,why)=>({type:'mc',q,opts,ok,why});
+const ST=[
+{id:'netz',nr:'Station 1',title:'Das Netz verstehen',sub:'Breitenkreise, Längenkreise, Halbkugeln',steps:[
+ {type:'card',title:'Das Gradnetz der Erde',html:`<p>Das Gradnetz ist ein <b>gedachtes Netz aus Linien</b>. Mit ihm kann man jeden Ort auf der Erde genau beschreiben.</p><div class="two"><div class="key" style="border-color:#C0392B"><b>Breitenkreise</b><br>verlaufen von West nach Ost, parallel zum Äquator. Sie sind unterschiedlich lang. Der <b>Äquator (0°)</b> teilt die Erde in Nord- und Südhalbkugel. Auf jeder Halbkugel gibt es 90 Breitenkreise. Abstand: immer 111 km.</div><div class="key" style="border-color:#1E8449"><b>Längenkreise (Meridiane)</b><br>verlaufen von Pol zu Pol und sind alle gleich lang. Der <b>Nullmeridian (0°)</b> geht durch Greenwich bei London. Es gibt 180 Meridiane nach Osten und 180 nach Westen.</div></div><p class="sub">Auf der Karte siehst du den Äquator rot und den Nullmeridian grün.</p>`,map:{grid:30}},
+ {type:'tap',q:'Tippe auf den Äquator.',check:(a,o)=>Math.abs(a)<=4,why:'Der Äquator liegt bei 0° Breite (rote Linie).',show:[{t:'lat',v:0}]},
+ {type:'tap',q:'Tippe auf den Nullmeridian.',check:(a,o)=>Math.abs(o)<=4,why:'Der Nullmeridian liegt bei 0° Länge (grüne Linie).',show:[{t:'lon',v:0}]},
+ {type:'tap',q:'Tippe auf einen Punkt auf der Südhalbkugel.',check:(a,o)=>a<-3,why:'Die Südhalbkugel liegt südlich (unterhalb) des Äquators.',show:[{t:'lat',v:0}]},
+ {type:'tap',q:'Tippe auf einen Punkt auf der Osthalbkugel (östlich von Greenwich).',check:(a,o)=>o>3,why:'Ö.L. heißt: östlich des Nullmeridians (rechts der grünen Linie).',show:[{t:'lon',v:0}]},
+ {type:'tap',q:'Tippe auf einen Punkt, der auf der Nordhalbkugel und auf der Westhalbkugel liegt.',check:(a,o)=>a>3&&o<-3,why:'Nördlich vom Äquator (oben) und westlich von Greenwich (links der grünen Linie).',show:[{t:'lat',v:0},{t:'lon',v:0}]},
+ MC('Welche Aussage über Breitenkreise stimmt?',['Sie sind alle gleich lang','Sie verlaufen parallel zum Äquator','Sie laufen durch beide Pole','Der Nullmeridian ist ein Breitenkreis'],1,'Breitenkreise verlaufen parallel zum Äquator und sind unterschiedlich lang.'),
+ MC('Welche Aussage über Meridiane (Längenkreise) stimmt?',['Sie verlaufen über beide Pole und sind alle gleich lang','Sie verlaufen von West nach Ost','Sie werden zu den Polen immer länger','Der Äquator ist ein Meridian'],0,'Meridiane laufen von Pol zu Pol und sind alle gleich lang.'),
+ MC('Wie viele Breitenkreise gibt es auf jeder Halbkugel?',['45','90','180','360'],1,'Auf der Nord- und der Südhalbkugel gibt es jeweils 90 Breitenkreise (insgesamt 180).')
+]},
+{id:'koord',nr:'Station 2',title:'Koordinaten verstehen',sub:'Wie schreibt man Koordinaten?',steps:[
+ {type:'card',title:'So gibst du Koordinaten an',html:`<p>Koordinaten bestehen aus zwei Angaben: Breite und Länge.</p>
+ <div class="step"><div class="b">1</div><div><b>Erst die Breite</b> (hoch oder runter): <b>n.Br.</b> = nördliche Breite, <b>s.Br.</b> = südliche Breite. Möglich sind 0° bis 90°.</div></div>
+ <div class="step"><div class="b">2</div><div><b>Dann die Länge</b> (links oder rechts): <b>ö.L.</b> = östliche Länge, <b>w.L.</b> = westliche Länge. Möglich sind 0° bis 180°.</div></div>
+ <div class="key"><b>Beispiel:</b> Berlin liegt bei 52° n.Br. / 13° ö.L. Das heißt: 52 Grad nördlich vom Äquator und 13 Grad östlich vom Nullmeridian.</div>
+ <div class="key"><b>Merkhilfe:</b> Erst die Breite (Breitenkreise sind waagerecht), dann die Länge. Der Äquator hat 0°, deshalb schreibt man bei ihm kein n. oder s.</div>`},
+ MC('Was bedeutet „23° s.Br. / 70° w.L.“?',['Nördlich des Äquators und östlich von Greenwich','Südlich des Äquators und westlich von Greenwich','Südlich des Äquators und östlich von Greenwich','Nördlich des Äquators und westlich von Greenwich'],1,'s.Br. = südlich des Äquators, w.L. = westlich vom Nullmeridian.'),
+ MC('Ein Ort liegt auf der Nordhalbkugel und östlich von Greenwich. Welche Koordinaten passen?',['40° s.Br. / 20° ö.L.','40° n.Br. / 20° w.L.','40° n.Br. / 20° ö.L.','40° s.Br. / 20° w.L.'],2,'Nordhalbkugel = n.Br., östlich = ö.L.'),
+ MC('Welche Koordinaten kann es nicht geben?',['10° n.Br. / 1° w.L.','45° n.Br. / 182° w.L.','60° s.Br. / 120° ö.L.','0° / 0°'],1,'Die Länge geht nur bis 180°. 182° gibt es nicht.'),
+ MC('Welche Koordinaten kann es nicht geben?',['92° n.Br. / 179° ö.L.','89° s.Br. / 179° w.L.','0° / 180°','30° n.Br. / 30° ö.L.'],0,'Die Breite geht nur bis 90° (Pol). 92° gibt es nicht.'),
+ MC('Was ist zuerst anzugeben?',['Die Länge','Die Breite','Egal','Der Ort'],1,'Zuerst die Breite, dann die Länge.')
+]},
+{id:'lesen',nr:'Station 3',title:'Koordinaten lesen',sub:'Punkte in der Karte bestimmen',steps:[
+ {type:'card',title:'So liest du Koordinaten ab',html:`<p>Du bekommst einen Punkt auf der Karte und sollst seine Koordinaten bestimmen.</p>
+ <div class="step"><div class="b">1</div><div><b>Breite:</b> Liegt der Punkt nördlich oder südlich vom roten Äquator? Gehe waagerecht nach links an den Rand. Dort liest du die Gradzahl ab (blaue Hilfslinie).</div></div>
+ <div class="step"><div class="b">2</div><div><b>Länge:</b> Liegt der Punkt östlich oder westlich vom grünen Nullmeridian? Gehe senkrecht nach unten an den Rand und lies die Gradzahl ab (orange Hilfslinie).</div></div>
+ <div class="key">Bei den ersten Aufgaben helfen dir Hilfslinien. Später musst du alleine ablesen. Eine kleine Abweichung ist erlaubt.</div>`},
+ {type:'read',guided:true,pts:[['A',0,30],['C',23,-70]]},
+ {type:'read',guided:false,pts:[['B',66,50],['D',-60,170],['E',-50,-70]]}
+]},
+{id:'finden',nr:'Station 4',title:'Orte finden',sub:'Mit Koordinaten einen Ort in der Karte suchen',steps:[
+ {type:'card',title:'Vom Wert zum Ort',html:`<p>Jetzt ist es umgekehrt: Du bekommst Koordinaten und tippst die Stelle auf der Karte an.</p><div class="key"><b>Vorgehen:</b> Suche zuerst die Breite am linken Rand und gehe nach rechts. Suche dann die Länge am unteren Rand und gehe nach oben. Dort, wo sich beide Linien treffen, liegt der Ort.</div><p class="sub">Nach jeder Antwort erfährst du, welcher Ort es ist.</p>`},
+ {type:'locate',n:6}
+]},
+{id:'atlas',nr:'Station 5',title:'Atlas-Profi',sub:'Koordinaten von Städten bestimmen',steps:[
+ {type:'card',title:'Wie im Atlas',html:`<p>Im Atlas gehst du genauso vor: Du suchst die Stadt in der Karte und liest dann Breite und Länge an den Rändern ab.</p><div class="key"><b>Tipp:</b> Schaue zuerst, ob der Ort auf der Nord- oder Südhalbkugel liegt und ob er östlich oder westlich von Greenwich ist. Dann zählst du die Grade.</div>`},
+ {type:'read',guided:false,city:6}
+]}
+];
+const FINAL=[
+ ['Wie nennt man den Nullmeridian auch?',['Greenwich-Meridian','Äquator','Wendekreis','Polarkreis'],0,'Der Nullmeridian läuft durch Greenwich bei London.'],
+ ['Der Abstand zwischen zwei Breitenkreisen beträgt immer …',['111 km','11 km','1000 km','40 000 km'],0,'Zwischen zwei Breitenkreisen liegen immer 111 km.'],
+ ['Wozu braucht man das Gradnetz?',['Um die Lage eines Ortes genau zu bestimmen','Um Karten von der Erde herzustellen','Um die Größe der Kontinente zu messen','Um die Zeit zu messen'],0,'Mit Koordinaten kann man jeden Ort genau angeben.'],
+ ['Wie lang ist der längste Breitenkreis ungefähr?',['111 km','10 000 km','40 000 km','0 km'],2,'Der Äquator ist mit rund 40 000 km der längste Breitenkreis.'],
+ ['Welche Breitenkreise sind nur Punkte?',['Die Wendekreise','Nord- und Südpol','Der Äquator','Der 60. Breitenkreis'],1,'Die Pole sind die kürzesten Breitenkreise, sie bilden Punkte.'],
+ ['Berlin liegt bei 52° n.Br. / 13° ö.L. Auf welcher Halbkugel liegt Berlin?',['Nord- und Osthalbkugel','Süd- und Osthalbkugel','Nord- und Westhalbkugel','Süd- und Westhalbkugel'],0,'n.Br. = Nord, ö.L. = Ost.'],
+ ['Wo liegt Sydney (34° s.Br. / 151° ö.L.)?',['Nordhalbkugel, westlich von Greenwich','Südhalbkugel, östlich von Greenwich','Südhalbkugel, westlich von Greenwich','Nordhalbkugel, östlich von Greenwich'],1,'s.Br. = Süd, ö.L. = Ost.'],
+ ['Welche Koordinaten gibt es nicht?',['0° / 180° ö.L.','95° n.Br. / 10° ö.L.','90° s.Br. / 0°','12° s.Br. / 130° ö.L.'],1,'Breite höchstens 90°.'],
+ ['Wie viele Meridiane zählt man nach Osten?',['90','180','360','111'],1,'180 nach Osten und 180 nach Westen, zusammen 360.'],
+ ['Der Abstand zwischen zwei Längenkreisen …',['bleibt überall gleich','wird vom Äquator zu den Polen kleiner','wird zu den Polen größer','beträgt immer 111 km'],1,'Zu den Polen laufen die Meridiane zusammen.']
+].map(x=>MC(x[0],x[1],x[2],x[3]));
+
+/* ---------- App ---------- */
+const app=$('#app');let cur=null,idx=0,mist=0,STEP=null;
+const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+function home(){cur=null;
+ const total=ST.reduce((a,s)=>a+(SAVE[s.id]||0),0);
+ app.innerHTML=`<div class="top"><span class="tag">Geografie · Gradnetz</span><span class="stars">${total} / ${ST.length*3} ★</span></div>
+ <h1>Gradnetz-Trainer</h1>
+ <p class="sub">Von den Linien bis zu den Koordinaten im Atlas. Du kannst jede Station beliebig oft wiederholen.</p>
+ <div class="card"><b>Schwierigkeit</b><div class="lvl">${[1,2,3].map(k=>`<button class="chip ${LV===k?'sel':''}" data-lv="${k}">${LVS[k].n}: ${LVS[k].t}, ±${LVS[k].tol}° erlaubt</button>`).join('')}</div></div>
+ <div class="grid">${ST.map((s,i)=>`<button class="st" data-i="${i}"><span class="n">${s.nr}</span><b>${s.title}</b><small>${s.sub}</small><span class="stars">${stars(SAVE[s.id]||0)}</span></button>`).join('')}
+ <button class="st" data-i="final" style="border-color:var(--red)"><span class="n">Abschluss</span><b>Quiz</b><small>10 Fragen zum Gradnetz</small><span class="stars">${stars(SAVE.final||0)}</span></button></div>`;
+ app.querySelectorAll('.st').forEach(b=>b.onclick=()=>start(b.dataset.i));
+ app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{LV=+b.dataset.lv;SAVE.lv=LV;save();home()});}
+function start(i){cur=i==='final'?{id:'final',title:'Quiz',steps:sh(FINAL).slice(0,10)}:expand(ST[i]);idx=0;mist=0;draw()}
+function expand(st){ // Zufallsaufgaben je Durchgang erzeugen
+ const steps=[];for(const s of st.steps){
+  if(s.type==='locate')sh(CITIES).slice(0,s.n).forEach(c=>steps.push({type:'locate',c}));
+  else if(s.type==='read'&&s.city)sh(CITIES).slice(0,s.city).forEach(c=>steps.push({type:'read',guided:false,pts:[c]}));
+  else steps.push(s)}
+ return Object.assign({},st,{steps})}
+function frame(inner,canNext,label){const n=cur.steps.length;
+ return `<div class="top"><button class="btn sec" id="back">← Übersicht</button><span class="sub">${cur.title}</span></div><div class="bar"><i style="width:${idx/n*100}%"></i></div>${inner}<div class="row"><button class="btn" id="next" ${canNext?'':'disabled'}>${label||'Weiter'}</button></div>`}
+function bind(){$('#back').onclick=home;$('#next').onclick=()=>{idx++;draw()}}
+function draw(){if(idx>=cur.steps.length)return done();STEP=cur.steps[idx];({card:rCard,mc:rMC,tap:rTap,locate:rLocate,read:rRead})[STEP.type]()}
+function done(){
+ const n=cur.steps.filter(s=>s.type!=='card').length;
+ if(cur.id==='final'){const ok=Math.max(0,n-mist),st=ok>=9?3:ok>=7?2:ok>=5?1:0;SAVE.final=Math.max(SAVE.final||0,st);save();
+  app.innerHTML=`<div class="top"><span class="tag">Abschluss</span></div><div class="card"><div class="big">${st>=2?'🏆':'📚'}</div><h2 style="text-align:center">${ok} von ${n} Fragen richtig</h2><p style="text-align:center" class="stars">${stars(st)}</p><p style="text-align:center">${st===3?'Spitze! Du hast das Gradnetz verstanden.':st===2?'Gut gemacht! Wiederhole noch die Stationen mit Fehlern.':'Das wird noch! Gehe die Stationen noch einmal durch.'}</p></div><div class="row"><button class="btn" id="again">Nochmal versuchen</button><button class="btn sec" id="h">Zur Übersicht</button></div>`;$('#again').onclick=()=>start('final');$('#h').onclick=home;return}
+ const s=mist===0?3:mist<=2?2:1;SAVE[cur.id]=Math.max(SAVE[cur.id]||0,s);save();
+ app.innerHTML=`<div class="top"><span class="tag">${cur.nr}</span></div><div class="card"><div class="big">${s===3?'🌟':'👍'}</div><h2 style="text-align:center">Station geschafft!</h2><p style="text-align:center" class="stars">${stars(s)}</p><p style="text-align:center">${mist===0?'Fehlerfrei!':mist+' Fehler. Wiederhole die Station für mehr Sterne.'}</p></div><div class="row"><button class="btn" id="h">Zur Übersicht</button><button class="btn sec" id="again">Station wiederholen</button></div>`;
+ $('#h').onclick=home;$('#again').onclick=()=>{cur=expand(ST.find(x=>x.id===cur.id));idx=0;mist=0;draw()}}
+function rCard(){app.innerHTML=frame(`<div class="card"><h2>${STEP.title}</h2>${STEP.html}${STEP.map?`<div class="mapbox">${mapSVG({grid:STEP.map.grid,hl:[{t:'lat',v:0},{t:'lon',v:0}]})}</div>`:''}</div>`,true);bind()}
+function rMC(){const ids=sh(STEP.opts.map((_,k)=>k));let dn=false;
+ app.innerHTML=frame(`<h2>${STEP.q}</h2><div id="mc">${ids.map(k=>`<button class="opt" data-k="${k}">${STEP.opts[k]}</button>`).join('')}</div><div id="fb"></div>`,false);bind();
+ $('#mc').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(dn)return;dn=true;const k=+b.dataset.k,ok=k===STEP.ok;if(!ok){mist++;b.classList.add('bad')}
+  $('#mc').querySelectorAll('.opt').forEach(o=>{if(+o.dataset.k===STEP.ok)o.classList.add('ok');o.disabled=true});
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Richtig! ':'Nicht ganz. '}${STEP.why}</div>`;$('#next').disabled=false})}
+function rTap(){let dn=false;
+ app.innerHTML=frame(`<h2>${STEP.q}</h2><p class="sub">Tippe in die Karte. Die Karte kannst du seitlich verschieben.</p><div class="mapbox" id="mb">${mapSVG({grid:LVS[LV].grid})}</div><div id="fb"></div>`,false);bind();
+ $('#map').onclick=ev=>{if(dn)return;dn=true;const [a,o]=pick(ev);const ok=STEP.check(a,o);if(!ok)mist++;
+  $('#mb').innerHTML=mapSVG({grid:LVS[LV].grid,hl:STEP.show,marks:[{lat:a,lon:o,c:ok?'#2E8B57':'#C8102E'}]});scrollTo(o);
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Richtig! ':'Nicht ganz. Du hast '+fc([a,o])+' getippt. '}${STEP.why}</div>`;$('#next').disabled=false}}
+function rLocate(){const c=STEP.c,tol=LVS[LV].tol;let dn=false;
+ app.innerHTML=frame(`<h2>Wo liegt dieser Ort?</h2><div class="big2">${fc([c[1],c[2]])}</div><p class="sub">Tippe die Stelle in der Karte an. Erlaubt sind ±${tol}°.</p><div class="mapbox" id="mb">${mapSVG({grid:LVS[LV].grid})}</div><div id="fb"></div>`,false);bind();
+ $('#map').onclick=ev=>{if(dn)return;dn=true;const [a,o]=pick(ev);const ok=Math.abs(a-c[1])<=tol&&Math.abs(o-c[2])<=tol;if(!ok)mist++;
+  $('#mb').innerHTML=mapSVG({grid:LVS[LV].grid,marks:[{lat:c[1],lon:c[2],c:'#2E8B57',label:c[0],lines:true},...(ok?[]:[{lat:a,lon:o,c:'#C8102E'}])]});scrollTo(c[2]);
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Richtig! ':'Knapp daneben. Du hast '+fc([a,o])+' getippt. '}Das ist <b>${c[0]}</b> (${fc([c[1],c[2]])}). Die gestrichelten Linien zeigen, wie man den Punkt findet.</div>`;$('#next').disabled=false}}
+function rRead(){const pts=STEP.pts,guided=STEP.guided,tol=LVS[LV].tol;let i=0,wrong=0;
+ const run=()=>{if(i>=pts.length){if(wrong)mist++;$('#next').disabled=false;$('#rd').innerHTML=`<div class="fb ${wrong?'bad':'ok'}">${pts.length-wrong} von ${pts.length} richtig.</div>`;return}
+  const p=pts[i],isCity=typeof p[0]==='string'&&p[0].length>1,lab=p[0];
+  const g=guided?10:LVS[LV].grid;
+  const showMap=(res)=>mapSVG({grid:g,marks:[{lat:p[1],lon:p[2],c:'#C8102E',label:lab,lines:guided||res}]});
+  $('#rd').innerHTML=`<p class="sub">Aufgabe ${i+1} von ${pts.length}${guided?' (mit Hilfslinien: blau = Breite, orange = Länge)':''}. Erlaubt sind ±${tol}°.</p><h2>Bestimme die Koordinaten von ${isCity?lab:'Punkt '+lab}</h2><div class="mapbox" id="mb">${showMap(false)}</div>
+  <div class="coord"><select id="ns"><option value="1">n.Br.</option><option value="-1">s.Br.</option></select><input id="la" type="number" min="0" max="90" inputmode="numeric" placeholder="Grad"><span>°&nbsp;/</span><select id="ew"><option value="1">ö.L.</option><option value="-1">w.L.</option></select><input id="lo" type="number" min="0" max="180" inputmode="numeric" placeholder="Grad"><span>°</span></div>
+  <div class="row"><button class="btn red" id="chk">Prüfen</button></div><div id="fb"></div>`;
+  scrollTo(p[2]);
+  $('#chk').onclick=()=>{const la=$('#la').value,lo=$('#lo').value;if(la===''||lo==='')return;
+   const ul=+$('#ns').value*+la,uo=+$('#ew').value*+lo;const okLa=Math.abs(ul-p[1])<=tol,okLo=Math.abs(uo-p[2])<=tol,ok=okLa&&okLo;if(!ok)wrong++;
+   const sl=$('#mb').scrollLeft;$('#mb').innerHTML=showMap(true);$('#mb').scrollLeft=sl;$('#chk').disabled=true;
+   const msg=ok?'Richtig! ':`Nicht ganz. ${!okLa?'Die Breite stimmt nicht. ':''}${!okLo?'Die Länge stimmt nicht. ':''}`;
+   $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${msg}Richtig ist: ${fc([p[1],p[2]])}</div><div class="row"><button class="btn" id="nx">${i+1<pts.length?'Nächste Aufgabe':'Abschließen'}</button></div>`;$('#nx').onclick=()=>{i++;run()}}};
+ app.innerHTML=frame(`<div id="rd"></div>`,false);bind();run()}
+home();
+
+</script>
+
+</body></html>

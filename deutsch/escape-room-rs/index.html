@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape Room Wortarten RS</title>
+<style>
+  :root{--ink:#2a1d12;--muted:#6b5a48;--paper:#fbf4e6;--card:#fffaf0;--line:#d9c7a6;--gold:#c8922a;--red:#7d1f2a;--ok:#2f7d4a;--okbg:#e4f3e8;--bad:#b23a2e;--badbg:#fbe6e1;--tip:#fff3cf;--tipline:#d7a52f}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Comic Sans MS","Comic Neue","Chalkboard SE",Verdana,sans-serif;color:var(--ink);background:#21150c;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:1200px;margin:0 auto;padding:10px 10px 40px}
+  .top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+  .pill{font-size:15px;padding:6px 12px;border-radius:999px;background:#4a3020;color:#f3e3c3;border:1px solid #6b4a30}
+  .pill.cur{background:var(--gold);color:#2b1b10;font-weight:bold}
+  .pill.done{background:#3e5f3a;color:#e9f5e4}
+  .stage{position:relative;border-radius:12px;overflow:hidden;border:3px solid var(--gold);background:#000;user-select:none}
+  .stage img{display:block;width:100%;height:auto;pointer-events:none}
+  .hs{position:absolute;border:none;background:transparent;cursor:pointer;border-radius:14px;padding:0}
+  .hs:focus-visible{outline:3px solid #fff}
+  .hs.found::after{content:"✓";position:absolute;right:4px;top:4px;width:30px;height:30px;border-radius:50%;background:var(--ok);color:#fff;font:bold 18px/30px Verdana,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+  .hs.open::after{content:"?";background:var(--gold);color:#2b1b10}
+  .stage.hint .hs:not(.found):not(.door){box-shadow:0 0 0 4px rgba(255,230,140,.95),0 0 24px 8px rgba(255,210,90,.8);animation:glow 1s ease-in-out infinite alternate}
+  @keyframes glow{from{opacity:.55}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.stage.hint .hs{animation:none}}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(#4a3020,#33200f);border:2px solid var(--gold);border-radius:12px;padding:10px 12px;margin-top:8px;color:#f3e3c3}
+  .slots{display:flex;gap:6px;align-items:center}
+  .slot{width:44px;height:52px;border-radius:8px;background:#1f130b;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;color:var(--gold)}
+  .info{font-size:17px}
+  .btn{font:inherit;font-size:18px;min-height:50px;padding:8px 18px;border-radius:12px;border:none;cursor:pointer}
+  .primary{background:var(--red);color:#fff}
+  .gold{background:var(--gold);color:#2b1b10;font-weight:bold}
+  .secondary{background:#e9dcc2;color:var(--ink)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .overlay{position:fixed;inset:0;background:rgba(20,10,4,.65);display:none;align-items:center;justify-content:center;padding:12px;z-index:10}
+  .overlay.show{display:flex}
+  #ov2{z-index:20}
+  .dialog{background:var(--card);border-radius:16px;padding:18px;max-width:820px;width:100%;max-height:94vh;overflow:auto;border:3px solid var(--gold)}
+  .dialog h2{margin:0 0 6px;color:var(--red);font-size:22px}
+  .lead{font-size:17px;color:var(--muted);margin:0 0 12px}
+  .story{font-size:18px;line-height:1.5}
+  .q{font-size:19px;margin:0 0 12px;line-height:1.45}
+  .sentence{font-size:21px;line-height:2.4;margin-bottom:6px}
+  .mark{font:inherit;font-size:21px;display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;padding:2px 10px;margin:0 2px;border:2px solid var(--gold);border-radius:10px;background:#fff;cursor:pointer;color:var(--ink);line-height:1.2;min-height:56px;justify-content:center}
+  .mark small{font-size:13px;color:var(--muted);min-height:16px}
+  .mark.set{background:#f6ead0} .mark.set small{color:var(--red);font-weight:bold}
+  .mark.ok{border-color:var(--ok);background:var(--okbg)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+  .opt{font:inherit;font-size:19px;text-align:left;min-height:56px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  .opt.sel{border-color:var(--red);background:#f6ead0} .opt.ok{border-color:var(--ok);background:var(--okbg)}
+  .fields{display:grid;gap:10px}
+  .field label{display:block;font-size:16px;color:var(--muted);margin-bottom:4px}
+  input.in{font:inherit;font-size:20px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;width:100%;max-width:420px;min-height:52px}
+  input.in:focus{outline:none;border-color:var(--red)}
+  input.in.ok{border-color:var(--ok);background:var(--okbg)}
+  .taptext{font-size:21px;line-height:2.3}
+  .tw{font:inherit;font-size:21px;padding:3px 8px;margin:2px 0;border:2px solid transparent;border-radius:8px;background:#f1e6d0;cursor:pointer;color:var(--ink)}
+  .tw.on{background:#ffe9a8;border-color:var(--gold);text-decoration:underline}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .fb{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:17px;line-height:1.45}
+  .fb.tip{background:var(--tip);border-left:5px solid var(--tipline)}
+  .fb.win{background:var(--okbg);border-left:5px solid var(--ok)}
+  .digit{display:inline-block;font-size:28px;font-weight:bold;background:var(--gold);color:#2b1b10;border-radius:8px;padding:0 10px;margin:0 4px}
+  .wheels{display:flex;gap:10px;justify-content:center;margin:12px 0}
+  .wheel{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .wheel button{font:inherit;font-size:22px;width:60px;height:48px;border-radius:10px;border:2px solid var(--gold);background:#3d2616;color:var(--gold);cursor:pointer}
+  .wheel .num{width:60px;height:70px;border-radius:10px;background:#1f130b;border:3px solid var(--gold);color:#ffe3a0;font-size:38px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+  .wheel .lbl{font-size:13px;color:var(--muted)}
+  .letters{display:flex;gap:8px;justify-content:center;margin:10px 0}
+  .letters span{width:48px;height:56px;border-radius:8px;border:2px solid var(--gold);background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;color:var(--red)}
+  .choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .choice{font:inherit;text-align:left;min-height:64px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  .choice b{display:block;font-size:20px}.choice span{font-size:15px;color:var(--muted)}
+  .choice.cur{border-color:var(--red);background:#f6ead0}
+  .chosen{font-size:28px;font-weight:bold;color:var(--red)}
+  .center{text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage"><img id="bg" alt=""></div>
+  <div class="bar" id="bar"></div>
+</div>
+
+<div class="overlay" id="ov"><div class="dialog" role="dialog" aria-modal="true" id="dlg"></div></div>
+<div class="overlay" id="ov2">
+  <div class="dialog" role="dialog" aria-modal="true">
+    <p class="q">Welche Wortart ist <span class="chosen" id="chosen"></span>?</p>
+    <div class="choices" id="choices"></div>
+    <div class="row"><button class="btn secondary" id="cancel2">Abbrechen</button></div>
+  </div>
+</div>
+
+<script>
+{
+const CATS = [["Artikel","Geschlechtswort"],["Nomen","Hauptwort"],["Verb","Tätigkeitswort"],["Adjektiv","Eigenschaftswort"],["Pronomen","Fürwort"],["Präposition","Verhältniswort"],["Adverb","Umstandswort"],["Interjektion","Ausrufewort"],["Numerale","Zahlwort"],["Konjunktion","Bindewort"]];
+
+/* Räume: Bild, Klickflächen (x, y, Breite, Höhe in %), Code, Buchstabe für das Finale */
+const ROOMS = [
+ { name:"Raum 1", title:"Das Arbeitszimmer", img:"raum1.jpg", code:"38152", letter:"L", door:[58,6,15,50],
+   intro:"Im Arbeitszimmer des Bibliothekars sind die Wortarten durcheinandergeraten. Sucht die 5 Gegenstände, hinter denen eine Aufgabe versteckt ist!",
+   items:[["die Lupe",[59,68,14,11]],["den Kompass",[76,73,13,16]],["den Globus",[42,30,8,20]],["die Laterne",[22,47,9,27]],["die Feder",[75,47,8,22]]],
+   tasks:[
+    {type:"wa", words:[["Der",null],["müde",null],["Zauberer","Nomen","„Zauberer“ ist ein Nomen: der Zauberer. Man schreibt es groß."],["liest","Verb","„liest“ ist ein Verb: Was tut der Zauberer? Grundform: lesen."],["ein",null],["dickes","Adjektiv","„dickes“ ist ein Adjektiv: Wie ist das Buch? – dick. Steigern: dick – dicker – am dicksten."],["Buch.",null]],
+     tip:"Frage dich: Wer? (Nomen) – Was tut er? (Verb) – Wie ist etwas? (Adjektiv)"},
+    {type:"wa", words:[["Nachts","Adverb","„Nachts“ ist ein Adverb: Wann schleicht die Katze? – nachts. Groß nur am Satzanfang."],["schleicht",null],["eine","Artikel","„eine“ ist ein unbestimmter Artikel vor dem Nomen „Katze“."],["Katze",null],["unter","Präposition","„unter“ ist eine Präposition: Wohin schleicht sie? – unter das Regal."],["das",null],["Regal.",null]],
+     tip:"Frage bei Adverbien: Wann? Wo? Wie? Eine Präposition steht vor einem Nomen und zeigt einen Ort an."},
+    {type:"wa", words:[["„Pst!“,","Interjektion","„Pst!“ ist eine Interjektion (Ausrufewort). Man ruft es, wenn jemand leise sein soll."],["flüstert",null],["Anna,",null],["weil","Konjunktion","„weil“ ist eine Konjunktion: Sie verbindet zwei Sätze und leitet einen Nebensatz ein (Komma davor)."],["sie","Pronomen","„sie“ ist ein Personalpronomen. Es steht für Anna."],["ein",null],["Märchen",null],["lesen",null],["will.",null]],
+     tip:"Ein Ausruf mit Ausrufezeichen ist eine Interjektion. Ein Wort, das zwei Sätze verbindet, ist eine Konjunktion."},
+    {type:"wa", words:[["Der",null],["Junge,",null],["der","Pronomen","Hier ist „der“ kein Artikel, denn danach kommt kein Nomen. Es ist ein Relativpronomen. Probe: „welcher“ einsetzen: der Junge, welcher neben mir sitzt."],["neben","Präposition","„neben“ ist eine Präposition: Wo sitzt er? – neben mir."],["mir",null],["sitzt,",null],["heißt","Verb","„heißt“ ist ein Verb. Grundform: heißen."],["Paul.",null]],
+     tip:"Achtung beim zweiten „der“: Kommt danach ein Nomen? Wenn nicht, ist es kein Artikel."},
+    {type:"wa", words:[["Wir",null],["entdecken","Verb","„entdecken“ ist ein Verb: Was tun wir? Grundform: entdecken."],["sieben","Numerale","„sieben“ ist ein Numerale (Zahlwort)."],["Schlüssel",null],["in",null],["unserer","Pronomen","„unserer“ ist ein Possessivpronomen: Es zeigt, wem die Tasche gehört (unsere Tasche)."],["Tasche.",null]],
+     tip:"Zahlen sind Numeralia. Wörter wie mein, dein, unser zeigen, wem etwas gehört – sie sind Pronomen."}
+   ]},
+ { name:"Raum 2", title:"Das Kräuterzimmer", img:"raum2.jpg", code:"74906", letter:"E", door:[49,6,16,52],
+   intro:"Im Kräuterzimmer wachsen Wörter aus einem gemeinsamen Stamm – wie Pflanzen aus einer Wurzel. Findet die 5 Gegenstände mit den Wortfamilien-Aufgaben!",
+   items:[["die Glasglocke",[16,33,12,28]],["den Mörser",[66,61,16,19]],["den Lavendel",[57,80,20,17]],["die Kräutergläser",[82,61,17,27]],["den Vogelkäfig",[15,8,8,28]]],
+   tasks:[
+    {type:"mc", q:"Welches Wort ist das <b>Nomen</b> zu „mutig“?", opts:["mutlos","der Mut","ermutigen","mutig"], ans:1,
+     tip:"Ein Nomen kann man mit Artikel schreiben (der, die, das).", why:"„der Mut“ ist das Nomen: Es hat einen Artikel und wird großgeschrieben. „mutlos“ ist ein Adjektiv, „ermutigen“ ein Verb."},
+    {type:"mc", q:"Welches Wort ist das <b>Verb</b> zur Angst?", opts:["ängstlich","der Angsthase","sich ängstigen","angstvoll"], ans:2,
+     tip:"Ein Verb sagt, was jemand tut. Man kann es konjugieren: ich …, du …", why:"„sich ängstigen“ ist das Verb (ich ängstige mich). „ängstlich“ und „angstvoll“ sind Adjektive, „der Angsthase“ ist ein Nomen."},
+    {type:"type", q:"Schreibe das <b>Adjektiv</b> zu „der Glanz“.", fields:[{label:"Adjektiv:", acc:["glänzend","glanzvoll"]}],
+     tip:"Wie ist etwas, das Glanz hat? Denke an das Verb „glänzen“. Adjektive schreibt man klein.", why:"Das Adjektiv heißt „glänzend“ (auch „glanzvoll“ ist richtig): die glänzende Krone."},
+    {type:"mc", q:"Welches Wort gehört <b>nicht</b> zur Wortfamilie „trinken“?", opts:["das Getränk","trinkbar","der Trick","der Trinker"], ans:2,
+     tip:"Zur Wortfamilie gehören Wörter mit demselben Wortstamm: trink / trank.", why:"„der Trick“ klingt ähnlich, hat aber einen anderen Wortstamm. Getränk, trinkbar und Trinker kommen alle von „trinken“."},
+    {type:"type", q:"Zum Nomen „der Zauber“: Schreibe das <b>Verb</b> und das <b>Adjektiv</b>.", fields:[{label:"Verb:", acc:["zaubern"]},{label:"Adjektiv:", acc:["zauberhaft"]}],
+     tip:"Verb: Was macht ein Zauberer? Adjektiv: Wie ist etwas Schönes, Magisches? (Endung -haft)", why:"der Zauber – zaubern – zauberhaft. Verb und Adjektiv schreibt man klein."}
+   ]},
+ { name:"Raum 3", title:"Das Kaminzimmer", img:"raum3.jpg", code:"52817", letter:"S", door:[55,6,18,50],
+   intro:"Am Kamin wird es immer wärmer – und die Adjektive werden immer stärker. Sucht die 5 versteckten Steigerungs-Aufgaben!",
+   items:[["den Sessel",[23,42,24,40]],["die Sanduhr",[18,22,6,12]],["die Leiter",[86,8,11,50]],["die Teetasse",[40,47,6,7]],["die Laterne",[81,51,11,31]]],
+   tasks:[
+    {type:"mc", q:"Wie heißt der <b>Komparativ</b> von „lang“?", opts:["langer","am längsten","länger","langsamer"], ans:2,
+     tip:"Der Komparativ ist die erste Steigerungsstufe. Man braucht ihn zum Vergleichen: Der Schal ist … als die Mütze.", why:"lang – länger – am längsten. Aus a wird ä."},
+    {type:"type", q:"Schreibe den <b>Superlativ</b> von „stark“.", fields:[{label:"Superlativ:", acc:["am stärksten"]}],
+     tip:"Den Superlativ bildest du mit „am“ und der Endung -sten. Achte auf den Umlaut.", why:"stark – stärker – am stärksten."},
+    {type:"mc", q:"Welche Reihe ist <b>richtig</b> gesteigert?", opts:["jung – junger – am jungsten","jung – jünger – am jüngsten","jung – jünger – am jüngesten","jung – jüngerer – am jüngst"], ans:1,
+     tip:"Bei „jung“ wird aus u ein ü.", why:"jung – jünger – am jüngsten."},
+    {type:"mc", q:"Ergänze: „Die Eule ist ______ als die Maus.“", opts:["schlau","am schlausten","schlauer","schlauest"], ans:2,
+     tip:"Nach „als“ steht bei einem Vergleich der Komparativ.", why:"Bei Vergleichen mit „als“ benutzt man den Komparativ: schlauer als."},
+    {type:"type", q:"Steigere „laut“: Schreibe den <b>Komparativ</b> und den <b>Superlativ</b>.", fields:[{label:"Komparativ:", acc:["lauter"]},{label:"Superlativ:", acc:["am lautesten"]}],
+     tip:"Komparativ: Endung -er. Superlativ: am … -esten (nach t braucht man ein e).", why:"laut – lauter – am lautesten."}
+   ]},
+ { name:"Raum 4", title:"Das Katzenzimmer", img:"raum4.jpg", code:"69340", letter:"E", door:[56,5,17,50],
+   intro:"Die Bibliothekskatze hat alle Nomen kleingeschrieben! Findet die 5 Verstecke und schreibt die Nomen wieder groß.",
+   items:[["die Katze",[38,67,11,12]],["die Sanduhr",[6,16,5,17]],["den Globus",[91,29,9,25]],["das Kissen",[33,47,9,9]],["die Kerze",[93,61,7,19]]],
+   tasks:[
+    {type:"tap", text:"In der bibliothek steht ein riesiges regal voller bücher.", nouns:["bibliothek","regal","bücher"],
+     tip:"Kann man einen Artikel davorsetzen (der, die, das)? Dann ist es ein Nomen.", why:"Die Nomen sind: die Bibliothek, das Regal, die Bücher."},
+    {type:"mc", q:"Wie schreibt man es richtig? „Beim ______ vergisst Max die Zeit.“", opts:["lesen","Lesen"], ans:1,
+     tip:"Achte auf das Wort davor: „beim“ ist ein Signalwort.", why:"„beim“ (= bei dem) macht das Verb zum Nomen: beim Lesen. Darum schreibt man es groß."},
+    {type:"tap", text:"Der wächter hat einen schlüssel und eine laterne.", nouns:["wächter","schlüssel","laterne"],
+     tip:"Suche die Wörter, vor die du der, die oder das setzen kannst.", why:"Die Nomen sind: der Wächter, der Schlüssel, die Laterne."},
+    {type:"mc", q:"In welchem Satz ist „schreiben“ ein <b>Nomen</b>?", opts:["Ich will jetzt schreiben.","Das Schreiben macht mir Spaß.","Wir schreiben einen Brief.","Sie schreiben jeden Tag."], ans:1,
+     tip:"Ein Verb wird zum Nomen, wenn ein Artikel davorsteht.", why:"„Das Schreiben“: Der Artikel „das“ macht das Verb zum Nomen. Darum schreibt man es groß."},
+    {type:"tap", text:"Zum glück findet max im keller eine geheime karte.", nouns:["glück","max","keller","karte"],
+     tip:"Es sind vier Nomen. Auch Namen sind Nomen! Und „zum“ ist ein Signalwort.", why:"Die Nomen sind: zum Glück, Max (ein Name), der Keller, die Karte."}
+   ]},
+ { name:"Raum 5", title:"Der Spiegelsaal", img:"raum5.jpg", code:"21583", letter:"N", door:[46,5,19,58],
+   intro:"Im Spiegelsaal stehen Wörter für andere Wörter – wie Spiegelbilder. Sucht die 5 Pronomen-Aufgaben!",
+   items:[["die Sanduhr",[7,39,8,22]],["die Kristallkugel",[17,59,9,20]],["die kleine Truhe",[29,59,10,15]],["die Lilien",[22,33,8,17]],["den Himmelsglobus",[81,42,12,19]]],
+   tasks:[
+    {type:"type", q:"„Paul hat eine Taube. ______ füttert sie jeden Tag.“ Welches Pronomen ersetzt „Paul“?", fields:[{label:"Pronomen:", acc:["er"], ci:true}],
+     tip:"Paul ist ein Junge. Welches Pronomen passt: er, sie oder es?", why:"Paul → er. „Er füttert sie jeden Tag.“"},
+    {type:"mc", q:"„Anna und ich suchen ______ Buch.“", opts:["unser","unsere","uns","wir"], ans:0,
+     tip:"Das Buch gehört Anna und mir. Und es heißt „das Buch“.", why:"Das Buch gehört uns beiden → unser Buch (das Buch → unser)."},
+    {type:"type", q:"„Die Zwillinge bekommen einen Brief. Der Brief ist von ______ Onkel.“ Schreibe das passende Possessivpronomen.", fields:[{label:"Pronomen:", acc:["ihrem"], ci:true}],
+     tip:"Es ist der Onkel der Zwillinge – also „ihr Onkel“. Achte auf die Endung nach „von“.", why:"Der Onkel der Zwillinge = ihr Onkel → von ihrem Onkel."},
+    {type:"mc", q:"„Der Zauberer, ______ im Turm wohnt, ist nett.“ Welches Relativpronomen passt?", opts:["den","der","dem","wer"], ans:1,
+     tip:"Probe: Setze „welcher“ ein. Wer wohnt im Turm?", why:"„der Zauberer, der im Turm wohnt“ – „der“ ist hier ein Relativpronomen (Probe: welcher)."},
+    {type:"mc", q:"„Max wäscht sich.“ Was für ein Pronomen ist „sich“?", opts:["Personalpronomen","Reflexivpronomen","Possessivpronomen","Relativpronomen"], ans:1,
+     tip:"„sich“ zeigt zurück auf Max selbst.", why:"„sich“ ist ein Reflexivpronomen: Es bezieht sich auf das Subjekt zurück (Max wäscht Max)."}
+   ]}
+];
+const FINAL = "LESEN";
+ROOMS.forEach(R => R.tasks.forEach(T => { if (T.type === "wa") T.why = T.words.filter(w => w[1]).map(w => w[2]).join(" "); }));
+
+/* ---------- Zustand ---------- */
+const KEY = "escape-wortarten-klick-v1";
+const fresh = () => ({screen:"start", room:0, found:{}, solved:{}, ans:{}, fails:{}, opened:{}, start:null, end:null});
+let st = fresh();
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.solved) st = Object.assign(st, x); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+const $ = id => document.getElementById(id);
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+const html = (t, c, h) => { const e = el(t, c); e.innerHTML = h; return e; };
+const K = (r, t) => r + "_" + t;
+const norm = s => (s || "").trim().replace(/\s+/g, " ");
+const clean = w => w.replace(/[„“!.,?]/g, "");
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+let openTask = null, justSolved = null;
+
+/* ---------- Kopfzeile ---------- */
+function renderTop(){
+  const t = $("top"); t.innerHTML = "";
+  ROOMS.forEach((r, i) => {
+    let c = "pill"; if (st.opened[i]) c += " done"; if (st.screen === "room" && st.room === i) c += " cur";
+    t.appendChild(el("span", c, (st.opened[i] ? "✓ " : (i > 0 && !st.opened[i - 1] ? "🔒 " : "")) + r.name));
+  });
+  t.appendChild(el("span", "pill" + (st.screen === "final" ? " cur" : ""), "🗝️ Schatzkammer"));
+}
+
+/* ---------- Bühne ---------- */
+function hotspot(box, label, cls, fn){
+  const b = el("button", "hs" + (cls ? " " + cls : ""));
+  const [x, y, w, h] = box;
+  Object.assign(b.style, {left: x + "%", top: y + "%", width: w + "%", height: h + "%"});
+  b.setAttribute("aria-label", label); b.onclick = fn; return b;
+}
+function renderStage(){
+  const s = $("stage"); [...s.querySelectorAll(".hs")].forEach(n => n.remove()); s.classList.remove("hint");
+  const bar = $("bar"); bar.innerHTML = "";
+  if (st.screen === "start") {
+    $("bg").src = "eingang.jpg";
+    s.appendChild(hotspot([53, 10, 21, 55], "Tür", "", () => showIntro()));
+    bar.appendChild(el("span", "info", "Tippe auf die Tür, um das Abenteuer zu beginnen."));
+    const b = el("button", "btn gold", st.start ? "Weiterspielen" : "Abenteuer starten"); b.onclick = showIntro; bar.appendChild(b);
+    return;
+  }
+  if (st.screen === "final") return renderFinalStage();
+  const ri = st.room, R = ROOMS[ri];
+  $("bg").src = R.img;
+  R.items.forEach(([name, box], ti) => {
+    const k = K(ri, ti), cls = st.solved[k] ? "found" : st.found[k] ? "found open" : "";
+    s.appendChild(hotspot(box, cap(name), cls, () => { st.found[k] = true; save(); renderStage(); openTaskDlg(ri, ti, true); }));
+  });
+  s.appendChild(hotspot(R.door, "Tür", "door", () => openLock(ri)));
+  // Leiste
+  const found = R.items.filter((_, ti) => st.found[K(ri, ti)]).length;
+  const left = el("div", "info"); left.innerHTML = "<b>" + R.title + "</b> · Gefunden: " + found + " von 5";
+  const slots = el("div", "slots");
+  [...R.code].forEach((d, i) => slots.appendChild(el("div", "slot", st.solved[K(ri, i)] ? d : "")));
+  const right = el("div", "row"); right.style.marginTop = "0";
+  const hint = el("button", "btn secondary", "🔍 Hilfe beim Suchen");
+  hint.onclick = () => { s.classList.add("hint"); setTimeout(() => s.classList.remove("hint"), 2500); };
+  const info = el("button", "btn secondary", "📜 Auftrag"); info.onclick = () => showRoomIntro(ri);
+  right.append(info, hint);
+  bar.append(left, slots, right);
+}
+
+/* ---------- Dialoge ---------- */
+function dlg(build){ const d = $("dlg"); d.innerHTML = ""; build(d); $("ov").classList.add("show"); d.scrollTop = 0; }
+function closeDlg(){ $("ov").classList.remove("show"); openTask = null; renderAll(); }
+$("ov").onclick = e => { if (e.target.id === "ov") closeDlg(); };
+
+function showIntro(){
+  dlg(d => {
+    d.appendChild(el("h2", null, "Die Bibliothek der verlorenen Wörter"));
+    d.appendChild(html("div", "story",
+      "Ihr seid nach Schulschluss in der alten Bibliothek eingeschlafen. Jetzt ist es Nacht – und alle Türen sind verschlossen! " +
+      "Ein Zauber hat die Wortarten durcheinandergebracht.<br><br><b>So geht's:</b><br>" +
+      "🔎 In jedem Raum sind <b>5 Gegenstände</b> versteckt. Tippt sie an – dahinter steckt eine Aufgabe.<br>" +
+      "🔢 Jede gelöste Aufgabe verrät eine <b>Ziffer</b> für das Zahlenschloss.<br>" +
+      "🚪 Habt ihr alle 5 Ziffern, tippt auf die <b>Tür</b> und stellt den Code ein.<br>" +
+      "💡 Findet ihr nichts? Dann hilft der Knopf „Hilfe beim Suchen“."));
+    const row = el("div", "row");
+    const b = el("button", "btn gold", st.start ? "Weiterspielen" : "Los geht's!");
+    b.onclick = () => { const first = !st.start; if (first) st.start = Date.now(); st.screen = st.screen === "start" ? (Object.keys(st.opened).length >= ROOMS.length ? "final" : "room") : st.screen; save(); closeDlg(); if (first) showRoomIntro(st.room); };
+    row.appendChild(b);
+    if (st.start) { const r = el("button", "btn secondary", "Ganz von vorne beginnen"); r.onclick = () => armReset(r); row.appendChild(r); }
+    d.appendChild(row);
+  });
+}
+function showRoomIntro(ri){
+  const R = ROOMS[ri];
+  dlg(d => { d.appendChild(el("h2", null, R.name + ": " + R.title)); d.appendChild(el("div", "story", R.intro));
+    const b = el("button", "btn gold", "Suchen!"); b.onclick = closeDlg; const row = el("div", "row"); row.appendChild(b); d.appendChild(row); });
+}
+
+/* ---------- Aufgabe ---------- */
+function openTaskDlg(ri, ti, fresh){
+  openTask = [ri, ti];
+  const R = ROOMS[ri], T = R.tasks[ti], k = K(ri, ti), solved = !!st.solved[k];
+  const a = st.ans[k] = st.ans[k] || {};
+  const d = $("dlg"); const y = d.scrollTop;
+  dlg(d => {
+    d.appendChild(el("h2", null, "Ihr habt " + R.items[ti][0] + " gefunden!"));
+    d.appendChild(el("p", "lead", solved ? (k === justSolved ? "Super, die Aufgabe ist gelöst!" : "Diese Aufgabe habt ihr schon gelöst.") : "Darunter liegt ein Zettel mit einer Aufgabe. Löst sie, dann verrät der Zettel eine Ziffer."));
+    if (T.type === "wa") {
+      d.appendChild(el("p", "q", "Bestimme die Wortarten der markierten Wörter."));
+      const s = el("div", "sentence");
+      T.words.forEach(([w, sol], wi) => {
+        if (!sol) { s.appendChild(document.createTextNode(w + " ")); return; }
+        const v = a[wi], b = el("button", "mark" + (solved ? " ok" : v ? " set" : ""));
+        b.append(el("u", null, w), el("small", null, v || "?"));
+        b.disabled = solved; b.onclick = () => pickCat(k, wi, clean(w));
+        s.appendChild(b); s.appendChild(document.createTextNode(" "));
+      });
+      d.appendChild(s);
+    }
+    if (T.type === "mc") {
+      d.appendChild(html("p", "q", T.q));
+      const o = el("div", "opts");
+      T.opts.forEach((t, oi) => { const b = el("button", "opt" + (solved && oi === T.ans ? " ok" : a.sel === oi ? " sel" : ""), t);
+        b.disabled = solved; b.onclick = () => { a.sel = oi; save(); openTaskDlg(ri, ti); }; o.appendChild(b); });
+      d.appendChild(o);
+    }
+    if (T.type === "type") {
+      d.appendChild(html("p", "q", T.q));
+      const f = el("div", "fields");
+      T.fields.forEach((fd, fi) => {
+        const w = el("div", "field"); w.appendChild(el("label", null, fd.label));
+        const i = el("input", "in" + (solved ? " ok" : "")); i.value = a[fi] || ""; i.disabled = solved;
+        i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocorrect", "off"); i.setAttribute("autocapitalize", "off");
+        i.oninput = () => { a[fi] = i.value; save(); };
+        i.onkeydown = e => { if (e.key === "Enter") checkTask(ri, ti); };
+        w.appendChild(i); f.appendChild(w);
+      });
+      d.appendChild(f);
+    }
+    if (T.type === "tap") {
+      d.appendChild(el("p", "q", "Tippe alle Nomen an. Sie werden dann großgeschrieben."));
+      const box = el("div", "taptext"); a.on = a.on || {};
+      T.text.split(" ").forEach((w, wi) => {
+        const core = clean(w), tail = w.slice(w.indexOf(core) + core.length);
+        if (core.charAt(0) !== core.charAt(0).toLowerCase()) { box.appendChild(document.createTextNode(w + " ")); return; }
+        const on = !!a.on[wi];
+        const b = el("button", "tw" + (on ? " on" : ""), on ? cap(core) : core);
+        b.disabled = solved; b.onclick = () => { on ? delete a.on[wi] : a.on[wi] = 1; save(); openTaskDlg(ri, ti); };
+        box.appendChild(b); box.appendChild(document.createTextNode(tail + " "));
+      });
+      d.appendChild(box);
+    }
+    if (solved) d.appendChild(html("div", "fb win", "<b>Richtig!</b> Auf dem Zettel steht: <b>Ziffer " + (ti + 1) + " =</b><span class='digit'>" + R.code[ti] + "</span><br>" + (T.why || "")));
+    else if (a.msg) d.appendChild(html("div", "fb tip", a.msg));
+    const row = el("div", "row");
+    if (!solved) { const c = el("button", "btn primary", "Prüfen"); c.onclick = () => checkTask(ri, ti); row.appendChild(c); }
+    const x = el("button", "btn secondary", solved ? "Weitersuchen" : "Schließen"); x.onclick = closeDlg; row.appendChild(x);
+    d.appendChild(row);
+  });
+  if (!fresh) d.scrollTop = y;
+}
+
+function checkTask(ri, ti){
+  const T = ROOMS[ri].tasks[ti], k = K(ri, ti), a = st.ans[k] = st.ans[k] || {};
+  let ok = false, extra = "";
+  const need = m => { a.msg = m; save(); openTaskDlg(ri, ti); };
+  if (T.type === "wa") {
+    const marked = T.words.map((w, i) => [w, i]).filter(([w]) => w[1]);
+    if (marked.some(([, i]) => !a[i])) return need("Bestimme zuerst alle markierten Wörter.");
+    const wrong = marked.filter(([w, i]) => a[i] !== w[1]);
+    ok = !wrong.length;
+    if (!ok) { const f = (st.fails[k] || 0) + 1;
+      extra = (wrong.length === 1 ? "Ein Wort ist noch falsch." : wrong.length + " Wörter sind noch falsch.") +
+        (f >= 2 ? "<br>" + wrong.map(([w]) => "<b>„" + clean(w[0]) + "“:</b> " + w[2]).join("<br>") : "<br><b>Tipp:</b> " + T.tip); }
+  }
+  if (T.type === "mc") { if (a.sel == null) return need("Tippe zuerst eine Antwort an."); ok = a.sel === T.ans; }
+  if (T.type === "type") {
+    if (T.fields.some((_, i) => !norm(a[i]))) return need("Fülle zuerst alle Felder aus.");
+    ok = T.fields.every((fd, i) => fd.acc.some(x => fd.ci ? norm(a[i]).toLowerCase() === x.toLowerCase() : norm(a[i]) === x));
+  }
+  if (T.type === "tap") {
+    const words = T.text.split(" ").map(clean), chosen = Object.keys(a.on || {}).map(i => words[+i]);
+    ok = chosen.length === T.nouns.length && T.nouns.every(n => chosen.includes(n));
+    if (!ok) { const m = T.nouns.filter(n => !chosen.includes(n)).length, w = chosen.filter(c => !T.nouns.includes(c)).length;
+      extra = (m ? (m === 1 ? "1 Nomen fehlt noch. " : m + " Nomen fehlen noch. ") : "") + (w ? (w === 1 ? "1 markiertes Wort ist kein Nomen." : w + " markierte Wörter sind keine Nomen.") : ""); }
+  }
+  if (ok) { st.solved[k] = true; a.msg = ""; justSolved = k; }
+  else {
+    const f = st.fails[k] = (st.fails[k] || 0) + 1;
+    a.msg = "<b>Noch nicht richtig.</b> " + extra + (T.type === "wa" ? "" : (f >= 2 ? "<br><b>Erklärung:</b> " + T.why + " Probiert es noch einmal!" : "<br><b>Tipp:</b> " + T.tip));
+  }
+  save(); renderStage(); openTaskDlg(ri, ti);
+}
+
+/* ---------- Wortarten-Auswahl ---------- */
+let cur = null;
+function pickCat(k, wi, w){ cur = [k, wi]; $("chosen").textContent = "„" + w + "“"; const v = st.ans[k][wi];
+  [...$("choices").children].forEach(c => c.classList.toggle("cur", c.dataset.n === v)); $("ov2").classList.add("show"); }
+CATS.forEach(([n, d]) => { const c = el("button", "choice"); c.dataset.n = n; c.append(el("b", null, n), el("span", null, d));
+  c.onclick = () => { const [k, wi] = cur; st.ans[k][wi] = n; save(); $("ov2").classList.remove("show"); openTaskDlg(openTask[0], openTask[1]); }; $("choices").appendChild(c); });
+$("cancel2").onclick = () => $("ov2").classList.remove("show");
+$("ov2").onclick = e => { if (e.target.id === "ov2") $("ov2").classList.remove("show"); };
+
+/* ---------- Zahlenschloss ---------- */
+function openLock(ri){
+  const R = ROOMS[ri], n = R.tasks.filter((_, i) => st.solved[K(ri, i)]).length;
+  st.lock = st.lock || {}; const v = st.lock[ri] = st.lock[ri] || [0, 0, 0, 0, 0];
+  dlg(d => {
+    d.appendChild(el("h2", null, "🔒 Das Zahlenschloss"));
+    d.appendChild(el("p", "lead", n < 5 ? "Ihr habt erst " + n + " von 5 Ziffern. Sucht weiter – oder probiert es trotzdem!" : "Ihr habt alle 5 Ziffern. Stellt den Code ein: Ziffer 1 bis 5 von links nach rechts."));
+    const wh = el("div", "wheels");
+    v.forEach((val, i) => {
+      const w = el("div", "wheel");
+      const up = el("button", null, "▲"), num = el("div", "num", String(val)), dn = el("button", null, "▼");
+      up.setAttribute("aria-label", "Ziffer " + (i + 1) + " hoch"); dn.setAttribute("aria-label", "Ziffer " + (i + 1) + " runter");
+      up.onclick = () => { v[i] = (v[i] + 1) % 10; num.textContent = v[i]; save(); };
+      dn.onclick = () => { v[i] = (v[i] + 9) % 10; num.textContent = v[i]; save(); };
+      w.append(up, num, dn, el("span", "lbl", "Ziffer " + (i + 1))); wh.appendChild(w);
+    });
+    d.appendChild(wh);
+    const msg = el("div"); const row = el("div", "row"); row.style.justifyContent = "center";
+    const go = el("button", "btn gold", "Schloss öffnen");
+    go.onclick = () => {
+      if (v.join("") === R.code) {
+        st.opened[ri] = true; save();
+        dlg(d2 => {
+          d2.appendChild(el("h2", null, "🔓 Die Tür springt auf!"));
+          d2.appendChild(html("div", "story", "Hinter der Tür liegt ein goldener Buchstabe auf dem Boden: <span class='digit'>" + R.letter + "</span><br>Merkt ihn euch gut – ihr braucht ihn am Ende für die Schatzkammer!"));
+          const b = el("button", "btn gold", ri < ROOMS.length - 1 ? "Weiter zu " + ROOMS[ri + 1].name : "Zur Schatzkammer");
+          b.onclick = () => { if (ri < ROOMS.length - 1) { st.room = ri + 1; save(); closeDlg(); showRoomIntro(st.room); } else { st.screen = "final"; save(); closeDlg(); showFinalIntro(); } };
+          const r = el("div", "row"); r.appendChild(b); d2.appendChild(r);
+        });
+      } else { msg.className = "fb tip"; msg.innerHTML = "Das Schloss bleibt zu." + (n < 5 ? " Ihr braucht noch alle Ziffern – sucht weiter!" : " Schaut noch einmal auf eure Ziffern unten in der Leiste."); }
+    };
+    const x = el("button", "btn secondary", "Schließen"); x.onclick = closeDlg;
+    row.append(go, x); d.append(row, msg);
+    if (st.opened[ri]) { const nx = el("button", "btn gold", ri < ROOMS.length - 1 ? "Weiter zu " + ROOMS[ri + 1].name : "Zur Schatzkammer");
+      nx.onclick = () => { if (ri < ROOMS.length - 1) { st.room = ri + 1; } else st.screen = "final"; save(); closeDlg(); }; const r2 = el("div", "row"); r2.style.justifyContent = "center"; r2.appendChild(nx); d.appendChild(r2); }
+  });
+}
+
+/* ---------- Schatzkammer ---------- */
+function renderFinalStage(){
+  const s = $("stage"); $("bg").src = "finale.jpg";
+  s.appendChild(hotspot([12, 45, 25, 36], "Zauberbuch", "", showFinalIntro));
+  s.appendChild(hotspot([77, 31, 19, 32], "Schatztruhe", "", () => dlg(d => { d.appendChild(el("h2", null, "Die Schatztruhe")); d.appendChild(el("div", "story", st.end ? "Die Truhe ist offen – darin lag der Schlüssel für das große Tor." : "Die Truhe ist leer. Der Schlüssel muss woanders sein … Vielleicht hilft das große Tor?")); const r = el("div", "row"); const b = el("button", "btn secondary", "Schließen"); b.onclick = closeDlg; r.appendChild(b); d.appendChild(r); })));
+  s.appendChild(hotspot([43, 3, 27, 62], "Großes Tor", "", openFinalLock));
+  const bar = $("bar"); bar.innerHTML = "";
+  bar.appendChild(html("div", "info", "<b>Die Schatzkammer</b> · Eure Buchstaben: " + ROOMS.map(r => "<b>" + r.letter + "</b>").join(" ")));
+  const b = el("button", "btn secondary", "📜 Auftrag"); b.onclick = showFinalIntro; bar.appendChild(b);
+}
+function showFinalIntro(){
+  dlg(d => { d.appendChild(el("h2", null, "Die Schatzkammer")); d.appendChild(html("div", "story", "Ihr habt alle fünf Türen geöffnet! Vor euch liegt das große Tor nach draußen. Auf dem Zauberbuch steht:<br><i>„Legt die fünf goldenen Buchstaben in der Reihenfolge der Räume – dann öffnet sich das Tor.“</i><br><br>Tippt auf das große Tor.")); const r = el("div", "row"); const b = el("button", "btn gold", "Verstanden"); b.onclick = closeDlg; r.appendChild(b); d.appendChild(r); });
+}
+function openFinalLock(){
+  dlg(d => {
+    if (st.end) return finishScreen(d);
+    d.appendChild(el("h2", null, "🗝️ Das große Tor"));
+    d.appendChild(el("p", "lead", "Eure goldenen Buchstaben aus Raum 1 bis 5:"));
+    const L = el("div", "letters"); ROOMS.forEach(r => L.appendChild(el("span", null, r.letter))); d.appendChild(L);
+    d.appendChild(el("p", "lead", "Welches Wort ergeben sie? (Tipp: Was macht man in einer Bibliothek?)"));
+    const i = el("input", "in"); i.style.textAlign = "center"; i.style.letterSpacing = "4px"; i.maxLength = 10;
+    i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocorrect", "off");
+    const msg = el("div"); const row = el("div", "row");
+    const go = () => { if (norm(i.value).toUpperCase() === FINAL) { st.end = Date.now(); save(); dlg(finishScreen); } else { msg.className = "fb tip"; msg.textContent = "Das Tor bleibt zu. Lest die Buchstaben noch einmal von links nach rechts."; } };
+    const b = el("button", "btn gold", "Tor öffnen"); b.onclick = go; i.onkeydown = e => { if (e.key === "Enter") go(); };
+    const x = el("button", "btn secondary", "Schließen"); x.onclick = closeDlg;
+    row.append(i, b, x); d.append(row, msg);
+  });
+}
+function finishScreen(d){
+  const min = Math.max(1, Math.round((st.end - st.start) / 60000));
+  d.appendChild(el("h2", null, "🎉 Geschafft! Ihr seid entkommen!"));
+  d.appendChild(html("div", "story center", "Das große Tor schwingt auf, und draußen geht gerade die Sonne auf.<br><i>„Wer die Wortarten kennt, findet immer den Weg nach draußen.“</i><br><br>Eure Zeit: <b>" + min + (min === 1 ? " Minute" : " Minuten") + "</b>"));
+  const r = el("div", "row"); r.style.justifyContent = "center";
+  const again = el("button", "btn secondary", "Noch einmal spielen"); again.onclick = () => armReset(again);
+  const x = el("button", "btn gold", "Schließen"); x.onclick = closeDlg; r.append(x, again); d.appendChild(r);
+}
+
+/* ---------- Neustart ---------- */
+function armReset(btn){
+  if (btn.dataset.armed) { st = fresh(); save(); closeDlg(); return; }
+  btn.dataset.armed = 1; btn.textContent = "Wirklich alles löschen? Nochmal tippen";
+  setTimeout(() => { delete btn.dataset.armed; btn.textContent = "Ganz von vorne beginnen"; }, 4000);
+}
+
+function renderAll(){ renderTop(); renderStage(); }
+renderAll();
+if (st.screen === "start") showIntro();
+}
+</script>
+</body>
+</html>

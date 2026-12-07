@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wortarten – Übung Tabelle</title>
+<style>
+  :root{--ink:#1d2433;--muted:#5b6475;--line:#d6dbe4;--bg:#f6f7f9;--card:#fff;--accent:#2f5fd0;--ok:#1f8a4c;--okbg:#e3f4ea;--bad:#c0392b;--badbg:#fbe6e3}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Verdana,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-tap-highlight-color:transparent}
+  header{padding:18px 20px 6px;max-width:1200px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 6px}
+  .task{font-size:19px;margin:0 0 4px}
+  .hint{font-size:16px;color:var(--muted);margin:0}
+  main{max-width:1200px;margin:0 auto;padding:10px 20px 40px}
+  h2{font-size:18px;margin:18px 0 10px;color:var(--muted);font-weight:normal}
+  .pool{display:flex;flex-wrap:wrap;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:70px}
+  .word{font:inherit;font-size:20px;min-height:54px;min-width:70px;padding:10px 16px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  .word:active{transform:scale(.97)}
+  .word.ok{border-color:var(--ok);background:var(--okbg)}
+  .word.bad{border-color:var(--bad);background:var(--badbg)}
+  .done{font-size:18px;color:var(--ok);padding:10px}
+  .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .cat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:110px}
+  .cat h3{margin:0;font-size:19px}
+  .cat .de{font-size:15px;color:var(--muted);margin:2px 0 10px}
+  .cat .list{display:flex;flex-wrap:wrap;gap:8px}
+  .cat .word{font-size:18px;min-height:48px;padding:8px 12px}
+  .bar{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+  .btn{font:inherit;font-size:20px;min-height:58px;padding:12px 24px;border-radius:12px;border:none;cursor:pointer}
+  .primary{background:var(--accent);color:#fff}
+  .secondary{background:#e7eaf0;color:var(--ink)}
+  .result{font-size:20px;font-weight:bold}
+  /* Auswahlfenster */
+  .overlay{position:fixed;inset:0;background:rgba(20,25,35,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+  .overlay.show{display:flex}
+  .dialog{background:#fff;border-radius:16px;padding:20px;max-width:760px;width:100%;max-height:95vh;overflow:auto}
+  .dialog p{font-size:19px;margin:0 0 14px}
+  .dialog .chosen{font-size:28px;font-weight:bold;color:var(--accent)}
+  .choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .choice{font:inherit;text-align:left;min-height:72px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:#fafbfc;cursor:pointer}
+  .choice b{display:block;font-size:20px}
+  .choice span{font-size:15px;color:var(--muted)}
+  .choice:active{background:#eef2fb;border-color:var(--accent)}
+  .row2{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <h1>Deutsch-Test: Wortarten</h1>
+  <p class="task">Ordne die Wörter der richtigen Wortart zu!</p>
+  <p class="hint">Tippe auf ein Wort. Tippe dann auf die passende Wortart.</p>
+</header>
+<main>
+  <h2>Diese Wörter musst du noch zuordnen:</h2>
+  <div class="pool" id="pool"></div>
+
+  <h2>Wortarten:</h2>
+  <div class="cats" id="cats"></div>
+
+  <div class="bar">
+    <button class="btn primary" id="check">Prüfen</button>
+    <button class="btn secondary" id="reset">Neu anfangen</button>
+    <span class="result" id="result"></span>
+  </div>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="dialog" role="dialog" aria-modal="true">
+    <p>Welche Wortart ist <span class="chosen" id="chosen"></span>?</p>
+    <div class="choices" id="choices"></div>
+    <div class="row2">
+      <button class="btn secondary" id="back" style="display:none">Zurück in die Wortliste</button>
+      <button class="btn secondary" id="cancel">Abbrechen</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATS = [
+  ["art","Artikel","Geschlechtswort"],
+  ["nom","Nomen","Hauptwort"],
+  ["verb","Verb","Tätigkeitswort"],
+  ["adj","Adjektiv","Eigenschaftswort"],
+  ["pron","Pronomen","Fürwort"],
+  ["prae","Präposition","Verhältniswort"],
+  ["adv","Adverb","Umstandswort"],
+  ["inter","Interjektion","Ausrufewort"],
+  ["num","Numerale","Zahlwort"],
+  ["konj","Konjunktion","Bindewort"]
+];
+// Wörter in der Reihenfolge des Arbeitsblatts, mit Lösung („etwas“: Adverb oder Pronomen)
+const WORDS = [
+  ["etwas",["adv","pron"]],["auf","prae"],["Traum","nom"],["ekelhaft","adj"],["schwer","adj"],["fürchten","verb"],
+  ["Quietsch!","inter"],["Zeugnisse","nom"],["einem","art"],["dass","konj"],["orange","adj"],["tausend","num"],
+  ["gelernt","verb"],["sie","pron"],["Gäste","nom"],["links","adv"],["war","verb"],["grün","adj"],
+  ["köstlich","adj"],["mittags","adv"],["Staaten","nom"],["enthielt","verb"],["Feier","nom"],["unsere","pron"],
+  ["eins","num"],["meine","pron"],["süß","adj"],["vor","prae"],["wenn","konj"],["kaum","adv"],
+  ["unter","prae"],["zahm","adj"],["Ruhm","nom"],["schaffen","verb"],["euch","pron"],["Sicht","nom"],
+  ["laut","adj"],["mich","pron"],["offen","adj"],["dreißig","num"],["Oh!","inter"],["hundertste","num"],
+  ["Meister","nom"],["schlendern","verb"],["handeln","verb"],["selten","adv"],["das","art"],["gefangen","verb"],
+  ["hinter","prae"],["aber","konj"],["Puh!","inter"]
+];
+const KEY = "wortarten-uebung-v1";
+let place = {};      // index -> Kategorie-ID
+let checked = false;
+let current = null;
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === "object") place = s; } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(place)); } catch(e) {} }
+
+const $ = id => document.getElementById(id);
+const isRight = i => [].concat(WORDS[i][1]).includes(place[i]);
+function wordBtn(i){
+  const b = document.createElement("button");
+  b.className = "word"; b.textContent = WORDS[i][0];
+  if (checked && place[i]) b.classList.add(isRight(i) ? "ok" : "bad");
+  b.onclick = () => openDialog(i);
+  return b;
+}
+function render(){
+  const pool = $("pool"); pool.innerHTML = "";
+  let open = 0;
+  WORDS.forEach((w,i) => { if (!place[i]) { pool.appendChild(wordBtn(i)); open++; } });
+  if (!open) pool.innerHTML = '<div class="done">Alle Wörter sind zugeordnet. Tippe auf „Prüfen“.</div>';
+  const cats = $("cats"); cats.innerHTML = "";
+  CATS.forEach(([id,name,de]) => {
+    const box = document.createElement("div"); box.className = "cat";
+    box.innerHTML = `<h3>${name}</h3><div class="de">${de}</div>`;
+    const list = document.createElement("div"); list.className = "list";
+    WORDS.forEach((w,i) => { if (place[i] === id) list.appendChild(wordBtn(i)); });
+    box.appendChild(list); cats.appendChild(box);
+  });
+}
+function openDialog(i){
+  current = i;
+  $("chosen").textContent = "„" + WORDS[i][0] + "“";
+  $("back").style.display = place[i] ? "" : "none";
+  $("overlay").classList.add("show");
+}
+function closeDialog(){ $("overlay").classList.remove("show"); current = null; }
+CATS.forEach(([id,name,de]) => {
+  const c = document.createElement("button"); c.className = "choice";
+  c.innerHTML = `<b>${name}</b><span>${de}</span>`;
+  c.onclick = () => { place[current] = id; checked = false; $("result").textContent = ""; save(); closeDialog(); render(); };
+  $("choices").appendChild(c);
+});
+$("back").onclick = () => { delete place[current]; checked = false; $("result").textContent = ""; save(); closeDialog(); render(); };
+$("cancel").onclick = closeDialog;
+$("overlay").onclick = e => { if (e.target.id === "overlay") closeDialog(); };
+$("check").onclick = () => {
+  checked = true;
+  const right = WORDS.filter((w,i) => isRight(i)).length;
+  const missing = WORDS.filter((w,i) => !place[i]).length;
+  $("result").textContent = `${right} von ${WORDS.length} richtig` + (missing ? ` (${missing} noch nicht zugeordnet)` : "") + ". Rote Wörter kannst du antippen und ändern.";
+  render();
+};
+$("reset").onclick = () => {
+  if (!Object.keys(place).length) return;
+  $("reset").textContent === "Wirklich neu anfangen?"
+    ? (place = {}, checked = false, save(), $("result").textContent = "", $("reset").textContent = "Neu anfangen", render())
+    : ($("reset").textContent = "Wirklich neu anfangen?", setTimeout(() => $("reset").textContent = "Neu anfangen", 4000));
+};
+render();
+</script>
+</body>
+</html>

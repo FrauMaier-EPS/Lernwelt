@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übung Wortarten</title>
+<style>
+  :root{--ink:#1d2433;--muted:#5b6475;--line:#cfd5df;--bg:#f6f7f9;--card:#fff;--accent:#2f5fd0;--accbg:#e8eefc;--ok:#1f8a4c;--okbg:#e3f4ea;--bad:#c0392b;--badbg:#fbe6e3;--tip:#fff7dc;--tipline:#e0b84a;--mark:#fff1b8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Comic Sans MS","Comic Neue","Chalkboard SE",Verdana,sans-serif;color:var(--ink);background:var(--bg);-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:1000px;margin:0 auto;padding:18px 18px 60px}
+  h1{font-size:26px;margin:4px 0 14px}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .tab{font:inherit;font-size:19px;min-height:54px;padding:10px 18px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  .tab.on{border-color:var(--accent);background:var(--accent);color:#fff}
+  .tab:disabled{opacity:.5;cursor:not-allowed}
+  .tab .done{color:var(--ok);font-weight:bold}
+  .tab.on .done{color:#fff}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+  .task{font-weight:bold;font-size:19px;margin:0 0 6px}
+  .help{font-size:16px;color:var(--muted);margin:0 0 12px}
+  .sent{margin:0 0 16px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+  .sent:last-child{border-bottom:none;margin-bottom:0}
+  .words{display:flex;flex-wrap:wrap;gap:8px}
+  .w{font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;min-height:72px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;color:var(--ink)}
+  .w .t{font-size:20px}
+  .w .c{font-size:14px;color:var(--muted);min-height:18px}
+  .w.set{border-color:var(--accent);background:var(--accbg)}
+  .w.set .c{color:var(--accent);font-weight:bold}
+  .w.ok{border-color:var(--ok);background:var(--okbg)}
+  .w.ok .c{color:var(--ok)}
+  .w.bad{border-color:var(--bad);background:var(--badbg)}
+  .w.bad .c{color:var(--bad);text-decoration:line-through}
+  .why{margin-top:10px;background:var(--tip);border-left:5px solid var(--tipline);border-radius:8px;padding:10px 12px;font-size:17px;line-height:1.45}
+  .why + .why{margin-top:8px}
+  table{border-collapse:collapse;width:100%}
+  th,td{border:1px solid #9aa3b2;padding:6px;text-align:center;font-size:18px}
+  th{background:#eceef2}
+  td.ex{color:var(--muted);font-style:italic}
+  input.in{font:inherit;font-size:19px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;min-height:48px;width:100%}
+  input.in:focus{outline:none;border-color:var(--accent)}
+  input.in.ok{border-color:var(--ok);background:var(--okbg)}
+  input.in.bad{border-color:var(--bad);background:var(--badbg)}
+  .text4{font-size:21px;line-height:2.3}
+  .t4{font:inherit;font-size:21px;padding:4px 8px;margin:2px 0;border:2px solid transparent;border-radius:8px;background:#f1f3f6;cursor:pointer;color:var(--ink)}
+  .t4.on{background:var(--mark);border-color:#d4a200;text-decoration:underline}
+  .t4.ok{background:var(--okbg);border-color:var(--ok)}
+  .t4.bad{background:var(--badbg);border-color:var(--bad)}
+  .t4.miss{border:2px dashed var(--bad)}
+  .text5{font-size:21px;line-height:2.6}
+  .text5 .orig{text-decoration:underline;font-weight:bold}
+  .text5 input.in{display:inline-block;width:130px;min-height:42px;padding:4px 8px;margin:0 4px}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{font:inherit;font-size:20px;min-height:58px;padding:12px 24px;border-radius:12px;border:none;cursor:pointer}
+  .primary{background:var(--accent);color:#fff}
+  .secondary{background:#e4e7ee;color:var(--ink)}
+  .go{background:var(--ok);color:#fff}
+  .result{font-size:19px;font-weight:bold;margin-top:14px}
+  .reflect{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.5}
+  .reflect:empty{display:none}
+  .overlay{position:fixed;inset:0;background:rgba(20,25,35,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:10}
+  .overlay.show{display:flex}
+  .dialog{background:#fff;border-radius:16px;padding:20px;max-width:760px;width:100%;max-height:94vh;overflow:auto}
+  .dialog p{font-size:19px;margin:0 0 14px}
+  .chosen{font-size:28px;font-weight:bold;color:var(--accent)}
+  .choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .choice{font:inherit;text-align:left;min-height:70px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:#fafbfc;cursor:pointer;color:var(--ink)}
+  .choice b{display:block;font-size:20px}.choice span{font-size:15px;color:var(--muted)}
+  .choice.cur{border-color:var(--accent);background:var(--accbg)}
+  .row2{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Übung: Wortarten</h1>
+  <div class="tabs" id="tabs"></div>
+  <div id="main"></div>
+  <div class="bar">
+    <button class="btn primary" id="check">Prüfen</button>
+    <button class="btn go" id="next" style="display:none"></button>
+    <button class="btn secondary" id="reset">Neu anfangen</button>
+  </div>
+  <div class="result" id="result"></div>
+  <div class="reflect" id="reflect"></div>
+</div>
+
+<div class="overlay" id="ov1">
+  <div class="dialog" role="dialog" aria-modal="true">
+    <p>Welche Wortart ist <span class="chosen" id="chosen"></span>?</p>
+    <div class="choices" id="choices"></div>
+    <div class="row2">
+      <button class="btn secondary" id="clear1">Auswahl löschen</button>
+      <button class="btn secondary" id="cancel1">Abbrechen</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const CATS = [["Artikel","Geschlechtswort"],["Nomen","Hauptwort"],["Verb","Tätigkeitswort"],["Adjektiv","Eigenschaftswort"],["Pronomen","Fürwort"],["Präposition","Verhältniswort"],["Adverb","Umstandswort"],["Interjektion","Ausrufewort"],["Numerale","Zahlwort"],["Konjunktion","Bindewort"]];
+const A="Artikel",N="Nomen",V="Verb",ADJ="Adjektiv",P="Pronomen",PR="Präposition",ADV="Adverb",I="Interjektion",NU="Numerale",K="Konjunktion";
+const PASS = 0.8;
+
+const RULE = {
+  [A]: "„{w}“ ist ein Artikel (Begleiter). Er steht vor einem Nomen und zeigt sein Geschlecht: der, die, das, ein, eine.",
+  [N]: "„{w}“ ist ein Nomen. Man schreibt es groß und kann einen Artikel davorsetzen (der, die, das). Auch Namen sind Nomen.",
+  [V]: "„{w}“ ist ein Verb. Es sagt, was jemand tut oder was passiert.",
+  [ADJ]: "„{w}“ ist ein Adjektiv. Es sagt, wie jemand oder etwas ist. Probe: Man kann es steigern.",
+  [P]: "„{w}“ ist ein Pronomen (Fürwort). Es steht für ein Nomen oder begleitet es.",
+  [PR]: "„{w}“ ist eine Präposition. Sie zeigt ein Verhältnis an (wo? wohin? wann? mit wem?) und steht vor einem Nomen oder Pronomen.",
+  [ADV]: "„{w}“ ist ein Adverb. Es sagt, wann, wo oder wie etwas passiert. Man kann es nicht beugen und nicht steigern.",
+  [I]: "„{w}“ ist eine Interjektion (Ausrufewort). Es drückt ein Gefühl aus und steht oft mit Ausrufezeichen.",
+  [NU]: "„{w}“ ist ein Numerale (Zahlwort). Es sagt, wie viele es sind.",
+  [K]: "„{w}“ ist eine Konjunktion (Bindewort). Es verbindet Wörter oder Sätze."
+};
+
+/* ---------- Inhalte ---------- */
+const LEVELS = [
+ { name:"Übung 1", type:"words", sents:[
+  [["Gestern",ADV,"Frage: Wann fuhr Tom? – Gestern."],["fuhr",V,"Grundform: fahren."],["Tom",N,"Tom ist ein Name."],["mit",PR,"mit seiner Schwester"],["seiner",P,"Possessivpronomen: Es zeigt, wem die Schwester „gehört“: Toms Schwester = seine Schwester."],["kleinen",ADJ,"Wie ist die Schwester? – klein. Steigern: klein – kleiner – am kleinsten."],["Schwester",N,"die Schwester"]],
+  [["Lina",N,"Lina ist ein Name."],["zu",PR,"zu einem Bauernhof (wohin?)"],["einem",A,"Unbestimmter Artikel vor „Bauernhof“ (ein Bauernhof)."],["großen",ADJ,"Wie ist der Bauernhof? – groß. Steigern: groß – größer – am größten."],["Bauernhof.",N,"der Bauernhof"]],
+  [["Dort",ADV,"Frage: Wo sahen sie die Tiere? – Dort."],["sahen",V,"Grundform: sehen."],["sie",P,"Personalpronomen: „sie“ steht für Tom und Lina."],["zwei",NU,""],["Pferde",N,"das Pferd"],["und",K,"„und“ verbindet zwei Pferde und fünf Hühner."],["fünf",NU,""],["braune",ADJ,"Wie sind die Hühner? – braun."],["Hühner.",N,"das Huhn"]],
+  [["„Igitt!“",I,"„Igitt!“ drückt Ekel aus."],["rief",V,"Grundform: rufen."],["Lina,",N,"Lina ist ein Name."],["weil",K,"„weil“ verbindet zwei Sätze und leitet einen Nebensatz ein (Komma davor)."],["sie",P,"Personalpronomen: „sie“ steht für Lina."],["in",PR,"in den Matsch (wohin?)"],["den",A,"Bestimmter Artikel vor „Matsch“ (der Matsch)."],["Matsch",N,"der Matsch"],["trat.",V,"Grundform: treten."]],
+  [["Der",A,"Bestimmter Artikel vor „Bauer“."],["Bauer,",N,"der Bauer"],["der",P,"Hier ist „der“ kein Artikel, denn danach kommt kein Nomen. Es ist ein Relativpronomen: Es leitet einen Nebensatz ein. Probe: Man kann „welcher“ einsetzen: der Bauer, welcher sehr freundlich war."],["sehr",ADV,"„sehr“ verstärkt das Adjektiv „freundlich“. Man kann es nicht beugen."],["freundlich",ADJ,"Wie war der Bauer? – freundlich."],["war,",V,"Grundform: sein."],["zeigte",V,"Grundform: zeigen."],["ihnen",P,"Personalpronomen: „ihnen“ steht für die Kinder. Frage: Wem zeigte er den Stall? – ihnen."]],
+  [["danach",ADV,"Frage: Wann zeigte er den Stall? – danach."],["den",A,"Bestimmter Artikel vor „Stall“ (der Stall)."],["Stall,",N,"der Stall"],["obwohl",K,"„obwohl“ verbindet zwei Sätze und leitet einen Nebensatz ein (Komma davor)."],["es",P,"Personalpronomen (es)."],["draußen",ADV,"Frage: Wo war es kalt? – draußen. Man kann nicht sagen: „der draußene Stall“, also kein Adjektiv."],["kalt",ADJ,"Wie war es? – kalt. Steigern: kalt – kälter – am kältesten."],["war.",V,"Grundform: sein."]],
+  [["Abends",ADV,"Frage: Wann freuten sie sich? – abends. Groß nur, weil es am Satzanfang steht."],["freuten",V,"Grundform: sich freuen."],["sich",P,"Reflexivpronomen: Es zeigt zurück auf die Kinder (die Kinder freuen sich)."],["die",A,"Bestimmter Artikel vor „Kinder“."],["Kinder",N,"das Kind, die Kinder"],["über",PR,"über drei Eier"],["drei",NU,""],["frische",ADJ,"Wie sind die Eier? – frisch."],["Eier.",N,"das Ei, die Eier"]]
+ ]},
+ { name:"Übung 2", type:"words", sents:[
+  [["Morgens",ADV,"Frage: Wann wartete Mia? – morgens. Groß nur, weil es am Satzanfang steht."],["wartete",V,"Grundform: warten."],["Mia",N,"Mia ist ein Name."],["mit",PR,"mit ihrem Freund"],["ihrem",P,"Possessivpronomen: Mias Freund = ihr Freund."],["Freund",N,"der Freund"],["Ben",N,"Ben ist ein Name."]],
+  [["an",PR,"an der Bushaltestelle (wo?)"],["der",A,"Bestimmter Artikel vor „Bushaltestelle“ (die Bushaltestelle → an der Bushaltestelle)."],["kalten",ADJ,"Wie ist die Bushaltestelle? – kalt."],["Bushaltestelle.",N,"die Bushaltestelle"]],
+  [["Dann",ADV,"Frage: Wann kam der Bus? – dann."],["kam",V,"Grundform: kommen."],["ein",A,"Unbestimmter Artikel vor „Bus“ (ein Bus)."],["roter",ADJ,"Wie ist der Bus? – rot."],["Bus",N,"der Bus"],["um",PR,"um die Ecke (wohin?)"],["die",A,"Bestimmter Artikel vor „Ecke“."],["Ecke",N,"die Ecke"],["und",K,"„und“ verbindet zwei Sätze: Der Bus kam … und hielt."],["hielt.",V,"Grundform: halten."]],
+  [["„Juhu!“",I,"„Juhu!“ drückt Freude aus."],["rief",V,"Grundform: rufen."],["Ben,",N,"Ben ist ein Name."],["denn",K,"„denn“ verbindet zwei Sätze und nennt einen Grund."],["er",P,"Personalpronomen: „er“ steht für Ben."],["hatte",V,"Grundform: haben."],["kalte",ADJ,"Wie sind die Füße? – kalt."],["Füße.",N,"der Fuß, die Füße"]],
+  [["In",PR,"in dem Bus (wo?)"],["dem",A,"Bestimmter Artikel vor „Bus“ (der Bus → in dem Bus)."],["vollen",ADJ,"Wie ist der Bus? – voll."],["Bus",N,"der Bus"],["saßen",V,"Grundform: sitzen."],["sie",P,"Personalpronomen: „sie“ steht für Mia und Ben."],["hinten",ADV,"Frage: Wo saßen sie? – hinten."]],
+  [["neben",PR,"neben einem Mädchen (wo?)"],["einem",A,"Unbestimmter Artikel vor „Mädchen“ (ein Mädchen)."],["Mädchen,",N,"das Mädchen"],["das",P,"Hier ist „das“ kein Artikel, denn danach kommt kein Nomen. Es ist ein Relativpronomen: Es leitet einen Nebensatz ein. Probe: Man kann „welches“ einsetzen: ein Mädchen, welches sie kannten."],["sie",P,"Personalpronomen: „sie“ steht für Mia und Ben."],["kannten.",V,"Grundform: kennen."]],
+  [["Nach",PR,"nach acht Minuten (wann?)"],["acht",NU,""],["Minuten",N,"die Minute, die Minuten"],["erreichten",V,"Grundform: erreichen."],["sie",P,"Personalpronomen: „sie“ steht für Mia und Ben."],["ihre",P,"Possessivpronomen: Es ist die Schule von Mia und Ben = ihre Schule."],["Schule.",N,"die Schule"]]
+ ]},
+ { name:"Übung 3", type:"words", sents:[
+  [["Heute",ADV,"Frage: Wann backt Papa? – heute."],["backt",V,"Grundform: backen."],["Papa",N,"der Papa"],["mit",PR,"mit uns"],["uns",P,"Personalpronomen: „uns“ steht für „wir“ (mit wem? – mit uns)."],["einen",A,"Unbestimmter Artikel vor „Kuchen“ (ein Kuchen)."],["leckeren",ADJ,"Wie ist der Kuchen? – lecker."],["Kuchen",N,"der Kuchen"]],
+  [["für",PR,"für den Geburtstag"],["den",A,"Bestimmter Artikel vor „Geburtstag“ (der Geburtstag)."],["Geburtstag",N,"der Geburtstag"],["von",PR,"von Oma"],["Oma.",N,"die Oma"]],
+  [["Zuerst",ADV,"Frage: Wann holen wir die Zutaten? – zuerst."],["holen",V,"Grundform: holen."],["wir",P,"Personalpronomen (wir)."],["vier",NU,""],["Eier,",N,"das Ei, die Eier"],["Mehl",N,"das Mehl"],["und",K,"„und“ verbindet Mehl und Zucker."],["Zucker.",N,"der Zucker"]],
+  [["„Hoppla!“",I,"„Hoppla!“ ist ein Ausruf, wenn etwas schiefgeht."],["ruft",V,"Grundform: rufen."],["mein",P,"Possessivpronomen: Es zeigt, wem der Bruder „gehört“: mein Bruder."],["Bruder,",N,"der Bruder"],["als",K,"„als“ verbindet zwei Sätze und leitet einen Nebensatz ein (Komma davor)."],["das",A,"Hier ist „das“ ein Artikel, denn danach kommt ein Nomen: das Ei."],["Ei",N,"das Ei"]],
+  [["auf",PR,"auf den Boden (wohin?)"],["den",A,"Bestimmter Artikel vor „Boden“ (der Boden)."],["Boden",N,"der Boden"],["fällt.",V,"Grundform: fallen."]],
+  [["Wir",P,"Personalpronomen (wir)."],["lachen",V,"Grundform: lachen. Hier ist es ein Verb, weil es sagt, was wir tun."],["und",K,"„und“ verbindet zwei Sätze."],["nehmen",V,"Grundform: nehmen."],["dann",ADV,"Frage: Wann nehmen wir neue Eier? – dann."],["zwei",NU,""],["neue",ADJ,"Wie sind die Eier? – neu."],["Eier.",N,"das Ei, die Eier"]],
+  [["Der",A,"Bestimmter Artikel vor „Kuchen“."],["Kuchen,",N,"der Kuchen"],["den",P,"Hier ist „den“ kein Artikel, denn danach kommt kein Nomen. Es ist ein Relativpronomen: Es leitet einen Nebensatz ein. Probe: Man kann „welchen“ einsetzen: der Kuchen, welchen wir backen."],["wir",P,"Personalpronomen (wir)."],["backen,",V,"Grundform: backen."],["schmeckt",V,"Grundform: schmecken."],["sehr",ADV,"„sehr“ verstärkt das Adjektiv „süß“. Man kann es nicht beugen."],["süß.",ADJ,"Wie schmeckt der Kuchen? – süß. Steigern: süß – süßer – am süßesten."]]
+ ]},
+ { name:"Übung 4", type:"parts", parts:[
+  { kind:"table", title:"a) Ein Wort – drei Wortarten: Ergänze die fehlenden Wörter. Schreibe die Nomen mit Artikel.",
+    head:["Nomen","Verb","Adjektiv"], modes:["noun","exact","exact"],
+    example:["der Regen","regnen","regnerisch"],
+    rows:[
+      {cells:["die Sonne",["sonnen","sich sonnen"],["sonnig"]], tip:"die Sonne – sich sonnen – sonnig (Wie ist das Wetter? sonnig)."},
+      {cells:[["die Hilfe","der Helfer","die Helferin"],"helfen",["hilfreich","hilfsbereit","hilflos"]], tip:"die Hilfe – helfen – hilfreich / hilfsbereit."},
+      {cells:[["der Schmutz"],["beschmutzen","verschmutzen","schmutzen"],"schmutzig"], tip:"der Schmutz – beschmutzen – schmutzig."},
+      {cells:[["die Farbe"],"färben",["farbig","farblos","farblich"]], tip:"die Farbe – färben – farbig."},
+      {cells:["die Krankheit",["erkranken","kranken"],["krank","kränklich"]], tip:"die Krankheit – erkranken – krank."}
+    ]},
+  { kind:"steig", title:"b) Steigere die Adjektive.",
+    rows:[
+      ["alt",["älter"],["am ältesten"],"alt – älter – am ältesten: Aus a wird ä."],
+      ["kurz",["kürzer"],["am kürzesten"],"kurz – kürzer – am kürzesten: Aus u wird ü."],
+      ["dunkel",["dunkler"],["am dunkelsten"],"dunkel – dunkler – am dunkelsten: Im Komparativ fällt das e weg."],
+      ["hart",["härter"],["am härtesten"],"hart – härter – am härtesten: Aus a wird ä."],
+      ["klug",["klüger"],["am klügsten"],"klug – klüger – am klügsten: Aus u wird ü."]
+    ]}
+ ]},
+ { name:"Übung 5", type:"parts", parts:[
+  { kind:"tap", title:"a) Nomen erkennen: In diesem Text sind die Nomen kleingeschrieben.",
+    help:"Tippe auf alle Nomen. Sie werden dann großgeschrieben. Tippst du noch einmal, wird das Wort wieder klein.",
+    text:"Im sommer fährt unsere familie ans meer. Mein bruder baut am strand eine große burg aus sand. Beim tauchen findet meine schwester eine muschel. Abends essen wir eis mit erdbeeren.",
+    notes:{ sommer:[1,"der Sommer"], familie:[1,"die Familie"], meer:[1,"das Meer"], bruder:[1,"der Bruder"], strand:[1,"der Strand"], burg:[1,"die Burg"], sand:[1,"der Sand"],
+      tauchen:[1,"„Beim“ (= bei dem) macht das Verb zum Nomen: beim Tauchen."], schwester:[1,"die Schwester"], muschel:[1,"die Muschel"], eis:[1,"das Eis"], erdbeeren:[1,"die Erdbeere, die Erdbeeren"],
+      "fährt":[0,"Verb: Was macht die Familie? – Sie fährt."], unsere:[0,"Pronomen: Es begleitet das Nomen „Familie“."], ans:[0,"Präposition mit Artikel: an das Meer."],
+      baut:[0,"Verb: Was macht der Bruder? – Er baut."], am:[0,"Präposition mit Artikel: an dem Strand."], eine:[0,"Artikel: eine Burg, eine Muschel."],
+      "große":[0,"Adjektiv: Wie ist die Burg? – groß."], aus:[0,"Präposition: aus Sand."], findet:[0,"Verb: Was macht die Schwester? – Sie findet."],
+      meine:[0,"Pronomen: Es begleitet das Nomen „Schwester“."], essen:[0,"Hier ein Verb: Was tun wir? – Wir essen. Es steht kein Artikel oder „beim“ davor."],
+      wir:[0,"Pronomen."], mit:[0,"Präposition: mit Erdbeeren."] } },
+  { kind:"fill", title:"b) Pronomen: Ersetze die unterstrichenen Wörter durch passende Pronomen.",
+    help:"Schreibe das passende Pronomen in das Feld hinter dem unterstrichenen Wort.",
+    segs:["Opa hat einen Hund. ",["Opa",["er"],"Opa ist männlich → er."]," geht jeden Morgen mit ",["Opas",["seinem"],"Opas Hund = sein Hund → mit seinem Hund."]," Hund spazieren. Der Hund heißt Bello. ",
+          ["Bello",["er"],"Bello ist der Hund (der Hund → er)."]," liebt Opa sehr. Lena fragt Opa: „Darf ",["Lena",["ich"],"Lena spricht von sich selbst → ich."]," heute mit ",
+          ["Opas",["deinem"],"Lena spricht mit Opa. Sein Hund ist für sie „dein Hund“ → mit deinem Hund."]," Hund gehen?“"] }
+ ]}
+];
+
+/* ---------- Zustand ---------- */
+const KEY = "wortarten-uebung-v4";
+const NL = LEVELS.length;
+let st = {lvl:0, ans:{}, checked:{}, score:{}, passed:{}, done:{}};
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.ans) st = Object.assign(st, x); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const clean = w => w.replace(/[„“!.,?]/g, "");
+const ANS = () => (st.ans[st.lvl] = st.ans[st.lvl] || {});
+const unlocked = i => true;
+const norm = s => (s || "").trim().replace(/\s+/g, " ");
+function match(v, acc, mode){
+  v = norm(v); if (!v) return null;
+  return acc.some(a => mode === "ci" ? v.toLowerCase() === a.toLowerCase()
+    : mode === "noun" ? (v.charAt(0).toLowerCase() + v.slice(1)) === a
+    : v === a);
+}
+function why(head, body){
+  const d = el("div", "why"); const h = el("div"); h.innerHTML = head; d.append(h, el("div", null, body)); return d;
+}
+const dot = t => /[.!?]$/.test(t) ? t : t + ".";
+const B = t => { const b = el("b", null, t); return b.outerHTML; };
+function mkInput(k, extra){
+  const i = el("input", "in" + (extra ? " " + extra : ""));
+  i.value = ANS()[k] || ""; i.autocomplete = "off"; i.spellcheck = false;
+  i.setAttribute("autocorrect", "off"); i.setAttribute("autocapitalize", "off");
+  i.oninput = () => { ANS()[k] = i.value; i.classList.remove("ok","bad"); if (st.checked[st.lvl]) { st.checked[st.lvl] = false; clearResult(); } save(); };
+  return i;
+}
+
+/* ---------- Anzeige ---------- */
+function renderTabs(){
+  const t = $("tabs"); t.innerHTML = "";
+  LEVELS.forEach((lv, i) => {
+    const b = el("button", "tab" + (i === st.lvl ? " on" : ""), (unlocked(i) ? "" : "🔒 ") + lv.name);
+    if (st.done[i]) b.appendChild(el("span", "done", " ✓"));
+    b.disabled = !unlocked(i);
+    b.onclick = () => { st.lvl = i; save(); renderAll(); window.scrollTo(0, 0); };
+    t.appendChild(b);
+  });
+}
+
+function renderWords(main, lv, checked){
+  const sec = el("section");
+  sec.append(el("p", "task", "Bestimme in den folgenden Sätzen die Wortarten."),
+             el("p", "help", "Tippe auf ein Wort. Tippe dann auf die passende Wortart. Wenn du fertig bist, tippe auf „Prüfen“. Bei roten Wörtern erklärt dir ein gelber Kasten, was richtig ist."));
+  lv.sents.forEach((words, si) => {
+    const sent = el("div", "sent"), row = el("div", "words"), tips = [];
+    words.forEach(([w, sol, tip], wi) => {
+      const k = si + "_" + wi, v = ANS()[k];
+      const b = el("button", "w" + (v ? (checked ? (v === sol ? " ok" : " bad") : " set") : ""));
+      b.append(el("span", "t", w), el("span", "c", v || ""));
+      b.onclick = () => open1(k, clean(w)); row.appendChild(b);
+      if (checked && v && v !== sol) tips.push([clean(w), v, sol, tip]);
+    });
+    sent.appendChild(row);
+    tips.forEach(([w, v, sol, tip]) => sent.appendChild(why(`${B("„" + w + "“:")} Du hast ${B(v)} gewählt. Richtig ist ${B(sol)}.`, RULE[sol].replace("{w}", w) + (tip ? " " + dot(tip) : ""))));
+    sec.appendChild(sent);
+  });
+  main.appendChild(sec);
+}
+
+function renderParts(main, lv, checked){
+  lv.parts.forEach((p, pi) => {
+    const sec = el("section"); sec.appendChild(el("p", "task", p.title));
+    if (p.help) sec.appendChild(el("p", "help", p.help));
+    const tips = [];
+    if (p.kind === "table") {
+      const t = el("table"); const hr = el("tr"); p.head.forEach(h => hr.appendChild(el("th", null, h))); t.appendChild(hr);
+      const er = el("tr"); p.example.forEach((x, ci) => er.appendChild(el("td", "ex", x + (ci === 0 ? " (Beispiel)" : "")))); t.appendChild(er);
+      p.rows.forEach((r, ri) => {
+        const tr = el("tr");
+        r.cells.forEach((c, ci) => {
+          const td = el("td");
+          if (typeof c === "string") td.textContent = c;
+          else {
+            const k = pi + "_" + ri + "_" + ci, m = checked ? match(ANS()[k], c, p.modes[ci]) : null;
+            td.appendChild(mkInput(k, m === true ? "ok" : m === false ? "bad" : ""));
+            if (m === false) tips.push(why(`${B(p.head[ci] + ":")} Du hast ${B("„" + norm(ANS()[k]) + "“")} geschrieben. Richtig ist ${B(c.join(" oder "))}.`,
+              r.tip + (ci === 0 ? " Nomen schreibt man groß und mit Artikel." : " Verben und Adjektive schreibt man klein.")));
+          }
+          tr.appendChild(td);
+        });
+        t.appendChild(tr);
+      });
+      sec.appendChild(t);
+    }
+    if (p.kind === "steig") {
+      const t = el("table"); const hr = el("tr"); ["Grundform","Komparativ","Superlativ"].forEach(h => hr.appendChild(el("th", null, h))); t.appendChild(hr);
+      p.rows.forEach(([g, komp, sup, tip], ri) => {
+        const tr = el("tr"); tr.appendChild(el("td", null, g));
+        [komp, sup].forEach((acc, j) => {
+          const k = pi + "_" + ri + "_" + j, m = checked ? match(ANS()[k], acc, "exact") : null, td = el("td");
+          td.appendChild(mkInput(k, m === true ? "ok" : m === false ? "bad" : "")); tr.appendChild(td);
+          if (m === false) tips.push(why(`${B(g + ":")} Du hast ${B("„" + norm(ANS()[k]) + "“")} geschrieben. Richtig ist ${B(acc[0])}.`, tip + (j === 1 ? " Den Superlativ bildest du mit „am“." : "")));
+        });
+        t.appendChild(tr);
+      });
+      sec.appendChild(t);
+    }
+    if (p.kind === "tap") {
+      const box = el("div", "text4");
+      p.text.split(" ").forEach((w, i) => {
+        const core = clean(w), tail = w.slice(core.length), k = pi + "_" + i, note = p.notes[core];
+        if (!note) { box.appendChild(el("span", null, w)); box.appendChild(document.createTextNode(" ")); return; }
+        const on = !!ANS()[k], isN = note[0] === 1;
+        let cls = "t4" + (on ? " on" : "");
+        if (checked) { if (on && isN) cls = "t4 ok"; else if (on && !isN) cls = "t4 bad"; else if (!on && isN) cls = "t4 miss"; }
+        const b = el("button", cls, on ? core.charAt(0).toUpperCase() + core.slice(1) : core);
+        b.onclick = () => { on ? delete ANS()[k] : ANS()[k] = 1; st.checked[st.lvl] = false; clearResult(); save(); renderMain(); };
+        box.appendChild(b); if (tail) box.appendChild(document.createTextNode(tail)); box.appendChild(document.createTextNode(" "));
+        if (checked && isN && !on) tips.push(why(`${B("„" + core + "“")} ist ein Nomen – du hast es nicht markiert.`, dot(note[1]) + " Nomen schreibt man groß."));
+        if (checked && !isN && on) tips.push(why(`${B("„" + core + "“")} ist kein Nomen.`, dot(note[1]) + " Darum bleibt es klein."));
+      });
+      sec.appendChild(box);
+    }
+    if (p.kind === "fill") {
+      const box = el("div", "text5"); let n = 0;
+      p.segs.forEach(s => {
+        if (typeof s === "string") { box.appendChild(document.createTextNode(s)); return; }
+        const [orig, acc, tip] = s, k = pi + "_" + (n++), m = checked ? match(ANS()[k], acc, "ci") : null;
+        box.appendChild(el("span", "orig", orig));
+        const i = mkInput(k, m === true ? "ok" : m === false ? "bad" : ""); i.setAttribute("aria-label", "Pronomen für " + orig); box.appendChild(i);
+        if (m === false) tips.push(why(`${B("„" + orig + "“:")} Du hast ${B("„" + norm(ANS()[k]) + "“")} geschrieben. Richtig ist ${B(acc[0])}.`, tip));
+      });
+      sec.appendChild(box);
+    }
+    tips.forEach(t => sec.appendChild(t));
+    main.appendChild(sec);
+  });
+}
+
+function renderMain(){
+  const main = $("main"); main.innerHTML = "";
+  const lv = LEVELS[st.lvl], checked = !!st.checked[st.lvl];
+  if (lv.type === "words") renderWords(main, lv, checked); else renderParts(main, lv, checked);
+}
+
+/* ---------- Auswertung ---------- */
+function evaluate(){
+  const lv = LEVELS[st.lvl], ans = ANS(); let right = 0, total = 0, open = 0; const wrong = {};
+  const bump = k => wrong[k] = (wrong[k] || 0) + 1;
+  if (lv.type === "words") {
+    lv.sents.forEach((ws, si) => ws.forEach(([w, sol], wi) => { total++; const v = ans[si + "_" + wi]; if (!v) open++; else if (v === sol) right++; else bump(sol); }));
+  } else lv.parts.forEach((p, pi) => {
+    if (p.kind === "table") p.rows.forEach((r, ri) => r.cells.forEach((c, ci) => { if (typeof c === "string") return; total++; const m = match(ans[pi + "_" + ri + "_" + ci], c, p.modes[ci]); if (m === null) open++; else if (m) right++; else bump("Wortfamilie"); }));
+    if (p.kind === "steig") p.rows.forEach((r, ri) => [1, 2].forEach(j => { total++; const m = match(ans[pi + "_" + ri + "_" + (j - 1)], r[j], "exact"); if (m === null) open++; else if (m) right++; else bump("Steigerung"); }));
+    if (p.kind === "tap") {
+      let found = 0, falsePos = 0, nouns = 0;
+      p.text.split(" ").forEach((w, i) => { const note = p.notes[clean(w)]; if (!note) return; const on = !!ans[pi + "_" + i];
+        if (note[0] === 1) { nouns++; if (on) found++; else bump("Nomen erkennen"); } else if (on) { falsePos++; bump("Nomen erkennen"); } });
+      total += nouns; right += Math.max(0, found - falsePos);
+    }
+    if (p.kind === "fill") { let n = 0; p.segs.forEach(s => { if (typeof s === "string") return; total++; const m = match(ans[pi + "_" + (n++)], s[1], "ci"); if (m === null) open++; else if (m) right++; else bump("Pronomen"); }); }
+  });
+  return {right, total, open, wrong};
+}
+
+function clearResult(){ $("result").textContent = ""; $("reflect").innerHTML = ""; $("next").style.display = "none"; }
+
+function check(fromRender){
+  const i = st.lvl, {right, total, open, wrong} = evaluate(), pct = Math.round(right / total * 100);
+  st.checked[i] = true;
+  if (!fromRender && open === 0 && st.score[i] == null) {          // erster vollständiger Versuch zählt
+    st.score[i] = pct; if (pct >= PASS * 100) st.passed[i] = true;
+  }
+  if (open === 0 && right === total) st.done[i] = true;
+  save();
+  $("result").textContent = `${right} von ${total} richtig (${pct} %).` + (open ? ` ${open} Lücken fehlen noch.` : "");
+  const r = $("reflect"); r.innerHTML = "";
+  const add = (html, txt) => { const d = el("div"); if (html) d.innerHTML = html; else d.textContent = txt; r.appendChild(d); return d; };
+  const list = Object.entries(wrong).sort((a, b) => b[1] - a[1]);
+  if (list.length) { add("<b>Hier hattest du Schwierigkeiten:</b>"); add(null, list.map(([c, n]) => `${c} (${n}×)`).join(", ")); }
+  if (open) add(null, "Es fehlen noch Antworten. Fülle alles aus und prüfe noch einmal.");
+  else add(null, right === total ? "Super, alles richtig!" + (i < NL - 1 ? " Du kannst mit der nächsten Übung weitermachen." : "") : "Lies die gelben Kästen und verbessere die roten Stellen. Dann tippe wieder auf „Prüfen“.");
+  const n = $("next");
+  if (i < NL - 1) { n.style.display = ""; n.textContent = "Weiter zu " + LEVELS[i + 1].name; } else n.style.display = "none";
+  renderTabs(); renderMain();
+}
+
+function renderAll(){
+  if (!unlocked(st.lvl)) st.lvl = 0;
+  renderTabs(); renderMain(); clearResult();
+  if (st.checked[st.lvl]) check(true);
+}
+
+/* ---------- Wortarten-Auswahl ---------- */
+let cur = null;
+function open1(k, w){
+  cur = k; $("chosen").textContent = "„" + w + "“";
+  [...$("choices").children].forEach(c => c.classList.toggle("cur", c.dataset.n === ANS()[k]));
+  $("ov1").classList.add("show");
+}
+const close1 = () => { $("ov1").classList.remove("show"); cur = null; };
+const changed = () => { st.checked[st.lvl] = false; save(); close1(); clearResult(); renderMain(); };
+CATS.forEach(([n, d]) => {
+  const c = el("button", "choice"); c.dataset.n = n; c.append(el("b", null, n), el("span", null, d));
+  c.onclick = () => { ANS()[cur] = n; changed(); };
+  $("choices").appendChild(c);
+});
+$("clear1").onclick = () => { delete ANS()[cur]; changed(); };
+$("cancel1").onclick = close1;
+$("ov1").onclick = e => { if (e.target.id === "ov1") close1(); };
+
+$("check").onclick = () => check(false);
+$("next").onclick = () => { st.lvl++; save(); renderAll(); window.scrollTo(0, 0); };
+$("reset").onclick = () => {
+  const b = $("reset");
+  if (b.dataset.confirm) {
+    const i = st.lvl; st.ans[i] = {}; st.checked[i] = false; st.done[i] = false; delete st.score[i];
+    save(); b.textContent = "Neu anfangen"; delete b.dataset.confirm; renderAll();
+  } else { b.dataset.confirm = 1; b.textContent = "Diese Übung wirklich neu anfangen?"; setTimeout(() => { b.textContent = "Neu anfangen"; delete b.dataset.confirm; }, 4000); }
+};
+renderAll();
+}
+</script>
+</body>
+</html>

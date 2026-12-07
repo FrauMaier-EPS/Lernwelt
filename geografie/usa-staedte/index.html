@@ -1,0 +1,271 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>USA-Städte Lernpfad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#F4F7FB;--card:#fff;--fg:#1B2433;--mut:#5C6677;--navy:#1F3556;--red:#C8102E;--blue:#2E86C1;--green:#2E8B57;--amber:#E8A317;--line:#D5DCE6;--okbg:#E3F4EA;--badbg:#FBE5E8;--hi:#FFF3D1;--chip:#EAF1F8;--btn:#1F3556;--btnfg:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161F;--card:#1A2331;--fg:#E8EDF4;--mut:#9AA6B8;--navy:#A9C4EA;--line:#33425A;--okbg:#17382A;--badbg:#44202A;--hi:#43391A;--chip:#223149;--btn:#A9C4EA;--btnfg:#10161F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161F;--card:#1A2331;--fg:#E8EDF4;--mut:#9AA6B8;--navy:#A9C4EA;--line:#33425A;--okbg:#17382A;--badbg:#44202A;--hi:#43391A;--chip:#223149;--btn:#A9C4EA;--btnfg:#10161F;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:12px 40px}
+main{max-width:860px;margin:0 auto}
+h1{font-size:1.9rem;line-height:1.15;color:var(--navy);margin:.2em 0}
+h2{font-size:1.35rem;color:var(--navy);margin:.2em 0 .5em;text-wrap:balance}
+p{margin:.5em 0}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:44px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 20px;background:var(--btn);color:var(--btnfg);cursor:pointer;min-height:44px}
+.btn.sec{background:var(--chip);color:var(--navy)}
+.btn.red{background:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.st{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;text-align:left;cursor:pointer;font:inherit;color:var(--fg);display:flex;flex-direction:column;gap:4px}
+.st:hover{border-color:var(--blue)}
+.st .n{font-size:.8rem;font-weight:800;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+.st b{font-size:1.15rem;color:var(--navy)}
+.st small{color:var(--mut)}
+.stars{font-size:1.2rem;letter-spacing:2px;color:var(--amber)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.tag{display:inline-block;font-size:.8rem;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff;letter-spacing:.05em;text-transform:uppercase}
+.key{background:var(--hi);border-left:5px solid var(--amber);padding:10px 14px;border-radius:8px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{font:inherit;border:2px solid var(--line);background:var(--chip);color:var(--fg);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.chip.sel{border-color:var(--blue);background:var(--blue);color:#fff}
+.chip.used{opacity:.35}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--fg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.ok{background:var(--okbg);border-color:var(--green)}
+.opt.bad{background:var(--badbg);border-color:var(--red)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;font-weight:600}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.slot{display:flex;gap:10px;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;min-height:48px}
+.slot.ok{border-style:solid;border-color:var(--green);background:var(--okbg)}.slot.bad{border-style:solid;border-color:var(--red);background:var(--badbg)}
+.slot .no{font-weight:800;color:var(--red);min-width:1.4em}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:inherit}
+.hot{cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.big{font-size:3rem;text-align:center}
+.step{display:flex;gap:12px;margin:8px 0;align-items:flex-start}
+.step .b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+.sub{color:var(--mut)}
+</style>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let SAVE={};try{SAVE=JSON.parse(localStorage.getItem('usaStaedte')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('usaStaedte',JSON.stringify(SAVE))}catch(e){}};
+
+/* ---------- Stadtmodell-Grafik ---------- */
+const Z={
+1:{n:'CBD / Downtown',t:'Das Geschäftszentrum (Central Business District). Hochhäuser, Banken, Büros und Hotels. Tagsüber ist hier viel los, abends ist es fast leer, weil kaum jemand dort wohnt.'},
+2:{n:'Zone in Transition',t:'Die Übergangszone um das Zentrum. Alte, verfallene Häuser, Abrissflächen, Lagerhallen und kleine Betriebe. Wer es sich leisten kann, zieht weg.'},
+3:{n:'Suburb',t:'Der Vorort mit Einfamilienhäusern und Gärten. Hier wohnt vor allem die Mittelschicht. Ohne Auto geht fast nichts.'},
+4:{n:'Edge City',t:'Eine „Stadt am Stadtrand“ an einem Autobahnkreuz: große Einkaufszentren (Malls), Büroparks und Industrie. Sie ersetzt für viele die Innenstadt.'},
+5:{n:'Umland',t:'Der ländliche Raum außerhalb der Stadt mit Feldern und kleinen Orten. Viele Menschen pendeln von dort in die Stadt.'},
+6:{n:'Gated Community',t:'Eine bewachte Wohnsiedlung mit Zaun, Tor und Wachdienst. Hier wohnen meist wohlhabende Menschen, die unter sich bleiben wollen.'},
+7:{n:'Slum',t:'Ein Elendsviertel mit verfallenen Häusern. Die Bewohner haben wenig Geld, Arbeitslosigkeit und Kriminalität sind hoch.'}};
+const POS={1:[320,240],2:[320,150],3:[500,335],4:[470,140],5:[90,90],6:[165,340],7:[243,180]};
+function modellSVG(mode,state){ // mode: 'explore'|'label'
+ let s=`<svg viewBox="0 0 640 480" role="img" aria-label="Schema der nordamerikanischen Stadt">
+ <rect width="640" height="480" rx="14" fill="#CFE8B8"/>
+ <g stroke="#9BBF86" stroke-width="2"><path d="M20 440h90M50 420h60M520 450h100M560 420h50"/></g>
+ <circle cx="320" cy="240" r="205" fill="#F6EBB0"/>
+ <circle cx="320" cy="240" r="125" fill="#E8B88A"/>
+ <circle cx="320" cy="240" r="58" fill="#8EA3BF"/>
+ <circle cx="320" cy="240" r="172" fill="none" stroke="#7B8794" stroke-width="7" stroke-dasharray="14 8"/>
+ <g fill="#4A5D7A"><rect x="296" y="214" width="14" height="40"/><rect x="314" y="200" width="16" height="54"/><rect x="334" y="222" width="14" height="32"/><rect x="304" y="256" width="12" height="18"/><rect x="324" y="258" width="14" height="14"/></g>
+ <g fill="#9A6C48"><rect x="215" y="255" width="22" height="14"/><rect x="395" y="215" width="20" height="14"/><rect x="345" y="105" width="22" height="14" transform="translate(0 55)"/><rect x="270" y="320" width="22" height="14" transform="translate(0 -35)"/></g>
+ <g stroke="#7B8794" stroke-width="5"><line x1="320" y1="35" x2="320" y2="182"/><line x1="320" y1="298" x2="320" y2="445"/><line x1="115" y1="240" x2="262" y2="240"/><line x1="378" y1="240" x2="525" y2="240"/></g>
+ <rect x="425" y="118" width="90" height="46" rx="8" fill="#E8A8A8" stroke="#B05454" stroke-width="2"/>
+ <text x="470" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#7A2A2A">Mall</text>
+ <g fill="#C26B5A"><rect x="135" y="315" width="64" height="52" rx="4" fill="#B9D8A0" stroke="#2F6F4F" stroke-width="3" stroke-dasharray="6 4"/></g>
+ <g fill="#A8573C"><rect x="146" y="338" width="14" height="10"/><rect x="166" y="338" width="14" height="10"/><rect x="186" y="338" width="10" height="10"/><rect x="150" y="353" width="14" height="10"/><rect x="170" y="353" width="14" height="10"/></g>
+ <g fill="#8B6A4A" opacity=".85"><rect x="217" y="162" width="16" height="12" transform="rotate(-8 225 168)"/><rect x="240" y="168" width="14" height="10" transform="rotate(10 247 173)"/><rect x="225" y="190" width="14" height="10"/><rect x="250" y="192" width="12" height="10" transform="rotate(-12 256 197)"/></g>
+ <g fill="#A8573C"><rect x="470" y="300" width="18" height="12"/><rect x="495" y="305" width="18" height="12"/><rect x="520" y="310" width="16" height="12"/><rect x="480" y="360" width="18" height="12"/><rect x="505" y="365" width="18" height="12"/></g>`;
+ for(const k in POS){
+  const [x,y]=POS[k];let txt=k,fill='#C8102E',st='#fff';
+  if(mode==='label'){const a=state.ans[k];if(a){fill=state.res?(a===Z[k].n?'#2E8B57':'#C8102E'):'#2E86C1'}else fill=state.pick?'#E8A317':'#7B8794'}
+  if(mode==='explore'&&state.open==k){fill='#E8A317'}
+  s+=`<g class="hot" data-k="${k}"><circle cx="${x}" cy="${y}" r="19" fill="${fill}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${txt}</text></g>`;
+ }
+ return s+'</svg>';
+}
+
+/* ---------- Stationen ---------- */
+const MC=(q,opts,ok,why)=>({type:'mc',q,opts,ok,why});
+const ST=[
+{id:'modell',nr:'Station 1',title:'Das Modell der US-Stadt',sub:'Zonen kennenlernen und zuordnen',steps:[
+ {type:'card',title:'So ist eine US-Stadt aufgebaut',html:`<p>Amerikanische Städte wachsen von der Mitte nach außen, ähnlich wie die Ringe eines Baumes. Jeder Ring hat eine eigene Aufgabe und eigene Bewohner.</p><div class="key"><b>Merke:</b> Das Modell zeigt eine <b>typische</b> Stadt. Es ist ein Schema, keine echte Stadt. In der Mitte arbeiten die Menschen, am Rand wohnen sie.</div><p>Im nächsten Schritt kannst du alle Zonen antippen und nachlesen.</p>`},
+ {type:'explore'},
+ {type:'label'},
+ MC('Wo steht in einer US-Stadt typischerweise ein Hochhaus-Viertel mit Banken und Büros?',['Suburb','CBD / Downtown','Umland','Edge City'],1,'Im CBD (Downtown) im Zentrum stehen die Hochhäuser.'),
+ MC('Welche Zone liegt direkt um das Zentrum und ist von Verfall und Abrissflächen geprägt?',['Zone in Transition','Gated Community','Suburb','Edge City'],0,'Die Zone in Transition (Übergangszone) liegt direkt um das Zentrum.'),
+ MC('Was ist eine Edge City?',['Ein Slum am Stadtrand','Ein Stadtteil mit Malls, Büro- und Gewerbeparks am Autobahnkreuz','Ein bewachtes Wohngebiet','Ein Dorf im Umland'],1,'Edge Cities entstehen an Autobahnkreuzen am Stadtrand mit Malls, Büros und Industrie.')
+]},
+{id:'entw',nr:'Station 2',title:'Stadtentwicklung',sub:'Warum zieht es die Menschen an den Rand?',steps:[
+ {type:'card',title:'Von der Innenstadt an den Stadtrand',html:`<p>Die Städte haben sich in vier Schritten verändert:</p>
+ <div class="step"><div class="b">1</div><div><b>Suburbanisierung:</b> Die Mittel- und Oberschicht zieht aus der Innenstadt an den Stadtrand („Stadtflucht“).</div></div>
+ <div class="step"><div class="b">2</div><div><b>Malls und Shoppingcenter:</b> Der Handel folgt den Kunden an den Stadtrand.</div></div>
+ <div class="step"><div class="b">3</div><div><b>Edge Cities:</b> Büros, Banken und Industrie folgen nach. Am Stadtrand entsteht eine neue „Stadt“.</div></div>
+ <div class="step"><div class="b">4</div><div><b>Reurbanisierung:</b> Verfallene Viertel in der Innenstadt werden saniert. Wohlhabendere Menschen kehren zurück.</div></div>`},
+ {type:'card',title:'Push und Pull',html:`<p>Warum ziehen Menschen um? Es gibt zwei Arten von Gründen:</p><div class="two"><div class="key" style="border-color:var(--red)"><b>Push-Faktoren</b><br>drücken weg vom alten Ort (zum Beispiel Lärm, Enge, Kriminalität)</div><div class="key" style="border-color:var(--green)"><b>Pull-Faktoren</b><br>ziehen zum neuen Ort (zum Beispiel Platz, Garten, Ruhe)</div></div><div class="key"><b>Eselsbrücke:</b> Push = wegschieben. Pull = hinziehen.</div>`},
+ {type:'order',q:'Bringe die Stadtentwicklung in die richtige Reihenfolge.',items:['Suburbanisierung','Malls und Shoppingcenter','Edge Cities','Reurbanisierung'],why:'Erst ziehen die Menschen an den Rand, dann folgen Handel und Arbeit. Später kehren manche in die sanierte Innenstadt zurück.'},
+ {type:'sort',q:'Ist das ein Push- oder ein Pull-Faktor für den Umzug an den Stadtrand?',buckets:['Push','Pull'],items:[
+  ['Lärm und Enge in der Innenstadt',0,'Das ist ein Grund, die Innenstadt zu verlassen (wegschieben).'],
+  ['Einfamilienhaus mit Garten',1,'Das lockt zum Stadtrand (hinziehen).'],
+  ['Hohe Kriminalität im Zentrum',0,'Das ist ein Grund, wegzuziehen (wegschieben).'],
+  ['Günstige Grundstücke am Stadtrand',1,'Das lockt zum Stadtrand (hinziehen).'],
+  ['Luftverschmutzung in der Innenstadt',0,'Das drückt die Menschen aus der Innenstadt weg.'],
+  ['Viel Platz für Auto und Parkplatz',1,'Das lockt zum Stadtrand (hinziehen).']]},
+ MC('Was bedeutet Reurbanisierung?',['Menschen ziehen ins Umland','Die Innenstadt wird saniert und Menschen kehren zurück','Eine Stadt schrumpft','Eine Mall wird gebaut'],1,'Reurbanisierung heißt: zurück in die (sanierte) Stadt.')
+]},
+{id:'sozial',nr:'Station 3',title:'Soziale Gegensätze',sub:'Gated Community, Slum und Segregation',steps:[
+ {type:'card',title:'Arm und Reich leben getrennt',html:`<p>In US-Städten leben reiche und arme Menschen oft in verschiedenen Vierteln. Das nennt man <b>Segregation</b> (räumliche Trennung).</p>
+ <div class="two"><div class="key" style="border-color:var(--green)"><b>Gated Community</b><br>bewachte Siedlung mit Zaun und Tor. Wohlhabende Bewohner, Sicherheit, Schwimmbad und Spielplatz.</div><div class="key" style="border-color:var(--red)"><b>Slum</b><br>verfallene Häuser, arme Bewohner, Arbeitslosigkeit, Kriminalität.</div></div>
+ <div class="key"><b>Gentrifizierung:</b> Ein altes Viertel wird saniert. Dadurch steigen die Mieten, und ärmere Bewohner müssen wegziehen.</div>`},
+ {type:'sort',q:'Gehört das zu einer Gated Community oder zu einem Slum?',buckets:['Gated Community','Slum'],items:[
+  ['Zaun, Tor und Wachdienst',0,'Das sind die typischen Merkmale einer Gated Community.'],
+  ['Verfallene, leerstehende Häuser',1,'Verfall ist typisch für einen Slum.'],
+  ['Mittel- und Oberschicht als Bewohner',0,'Gated Communities sind für Wohlhabende gedacht.'],
+  ['Hohe Arbeitslosigkeit und wenig Einkommen',1,'Das trifft auf Slums zu.'],
+  ['Gemeinsames Schwimmbad und Spielplatz',0,'Das gibt es in vielen Gated Communities.'],
+  ['Hohe Kriminalität',1,'In Slums ist die Kriminalität oft hoch.']]},
+ MC('Wie nennt man die räumliche Trennung der Bevölkerung nach Einkommen oder Herkunft?',['Segregation','Reurbanisierung','Pendeln','Suburbanisierung'],0,'Das Wort ist Segregation.'),
+ MC('Was ist ein Nachteil von Gated Communities für die Stadt?',['Sie verringern die Steuereinnahmen auf null','Sie verstärken die soziale Trennung','Sie machen die Stadt größer','Es gibt dort keine Häuser'],1,'Wer sich einzäunt, hat weniger Kontakt zu anderen Gruppen. Die Stadt spaltet sich.'),
+ MC('Was bedeutet Gentrifizierung?',['Ein Viertel wird saniert, ärmere Bewohner werden verdrängt','Eine Stadt wird kleiner','Ein neuer Vorort entsteht','Ein Slum wird eingezäunt'],0,'Gentrifizierung: Aufwertung eines Viertels, die ärmere Bewohner verdrängt.')
+]},
+{id:'cleve',nr:'Station 4',title:'Schrumpfende Stadt: Cleveland',sub:'Der Teufelskreis',steps:[
+ {type:'card',title:'Warum schrumpft Cleveland?',html:`<p>Cleveland im „Rust Belt“ war einst eine reiche Industriestadt mit Autoindustrie und Stahl. Ab etwa 1970 brach die Wirtschaft ein. Seitdem hat die Stadt viele Einwohner verloren.</p><div class="key"><b>Teufelskreis:</b> Eine Ursache löst die nächste aus, und am Ende verstärkt das Ergebnis wieder die erste Ursache. So kommt die Stadt nur schwer heraus.</div>`},
+ {type:'order',q:'Bringe den Teufelskreis in die richtige Reihenfolge. Beginne mit dem Einbruch der Wirtschaft.',items:['Einbruch der Wirtschaft (ca. 1970)','Fehlende Arbeits- und Ausbildungsplätze','Steigende Arbeitslosigkeit','Sinkende Kaufkraft','Wegzug von Jungen und Qualifizierten','Leerstand, Überalterung und Verfall','Sinkendes Image der Stadt','Weniger Investitionen von Firmen'],why:'Und von da aus geht es wieder von vorn los: weniger Firmen bedeuten noch weniger Arbeitsplätze. Das ist der Kreis.'},
+ MC('Warum nennt man das einen Teufelskreis?',['Weil es nur im Winter passiert','Weil sich die Folgen gegenseitig verstärken und wieder zum Anfang führen','Weil nur Kinder wegziehen','Weil die Stadt wächst'],1,'Die Folgen verstärken die Ursache: Die Probleme wiederholen sich.'),
+ MC('Welche Folge hat der Wegzug junger, gut ausgebildeter Menschen?',['Die Stadt wird jünger','Es bleiben mehr ältere Menschen zurück (Überalterung)','Die Arbeitslosigkeit sinkt sofort','Es entstehen mehr Hochhäuser'],1,'Zurück bleiben Ältere. Die Stadt überaltert.')
+]},
+{id:'begr',nr:'Station 5',title:'Fachbegriffe-Training',sub:'Welcher Begriff passt?',steps:[
+ {type:'card',title:'Los geht es',html:`<p>Hier trainierst du die wichtigsten Begriffe für die Leistungskontrolle. Lies jede Frage genau.</p>`},
+ MC('„Stadtflucht“ der Mittel- und Oberschicht an den Stadtrand heißt …',['Reurbanisierung','Suburbanisierung','Segregation','Gentrifizierung'],1,'Suburbanisierung.'),
+ MC('Ein Stadtteil am Stadtrand mit Malls, Büros und Industrie heißt …',['CBD','Gated Community','Edge City','Slum'],2,'Edge City.'),
+ MC('Das Geschäftszentrum mit Hochhäusern heißt …',['CBD / Downtown','Umland','Zone in Transition','Suburb'],0,'CBD (Central Business District).'),
+ MC('Die Rückkehr der Menschen in die sanierte Innenstadt heißt …',['Suburbanisierung','Segregation','Reurbanisierung','Schrumpfung'],2,'Reurbanisierung.'),
+ MC('Eine bewachte, eingezäunte Wohnsiedlung heißt …',['Slum','Gated Community','Edge City','Umland'],1,'Gated Community.'),
+ MC('Die Region mit alten Industriestädten wie Cleveland heißt …',['Sun Belt','Rust Belt','Corn Belt','Silicon Valley'],1,'Rust Belt (Rostgürtel).'),
+ MC('Ein Push-Faktor für den Wegzug aus der Innenstadt ist …',['ein Garten am Haus','günstiges Bauland','Lärm und Kriminalität','viel Platz'],2,'Lärm und Kriminalität drücken die Menschen weg.')
+]}
+];
+const FINAL=[
+ ['Zentrum mit Hochhäusern, Banken und Hotels',['Suburb','CBD / Downtown','Umland','Slum'],1,'Das ist der CBD.'],
+ ['Wo liegen die Slums häufig?',['Im Umland','In der Zone in Transition','In der Edge City','In der Gated Community'],1,'In der Übergangszone um das Zentrum.'],
+ ['Was zieht Menschen an den Stadtrand (Pull-Faktor)?',['Lärm','Kriminalität','Eigenheim mit Garten','Enge'],2,'Ein Eigenheim mit Garten.'],
+ ['Was ist die richtige Reihenfolge?',['Reurbanisierung, Suburbanisierung, Edge City','Suburbanisierung, Malls, Edge Cities, Reurbanisierung','Edge Cities, Suburbanisierung, Malls','Malls, Reurbanisierung, Suburbanisierung'],1,'Erst Wohnen, dann Handel, dann Arbeit am Rand, später die Rückkehr.'],
+ ['Wie heißt die Trennung von Arm und Reich im Stadtraum?',['Segregation','Pendeln','Reurbanisierung','Industrialisierung'],0,'Segregation.'],
+ ['Womit beginnt der Teufelskreis in Cleveland?',['Mit dem Wegzug','Mit dem Einbruch der Wirtschaft','Mit dem Imageverlust','Mit Leerstand'],1,'Mit dem Einbruch der Wirtschaft (ca. 1970).'],
+ ['Was bedeutet Gentrifizierung?',['Ärmere Bewohner werden aus einem aufgewerteten Viertel verdrängt','Eine Stadt wächst','Menschen ziehen aufs Land','Ein Slum entsteht'],0,'Aufwertung mit Verdrängung.'],
+ ['Welche Aussage über Gated Communities stimmt?',['Sie sind offen für alle','Sie sind bewachte Siedlungen und fördern die Trennung','Sie liegen im CBD','Dort wohnen nur Studenten'],1,'Bewacht, eingezäunt, soziale Trennung.'],
+ ['Was passiert bei Überalterung?',['Es leben immer mehr ältere Menschen in der Stadt','Alle Häuser sind neu','Die Stadt wächst schnell','Es ziehen viele junge Familien zu'],0,'Junge ziehen weg, Ältere bleiben.'],
+ ['Wo entsteht eine Edge City typischerweise?',['Mitten im Slum','An einem Autobahnkreuz am Stadtrand','Im Zentrum','Auf dem Land ohne Straßen'],1,'An einem Verkehrsknotenpunkt am Stadtrand.']
+].map(x=>MC(x[0],x[1],x[2],x[3]));
+
+/* ---------- App ---------- */
+const app=$('#app');let cur=null,idx=0,mist=0,STEP=null;
+function stars(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
+function home(){
+ cur=null;
+ const total=ST.reduce((a,s)=>a+(SAVE[s.id]||0),0);
+ app.innerHTML=`<div class="top"><span class="tag">USA · Städte</span><span class="stars" title="Sterne">${total} / ${ST.length*3} ★</span></div>
+ <h1>USA-Städte: Dein Lernpfad</h1>
+ <p class="sub">Fünf Stationen mit Erklärung und Übungen. Danach das große Abschluss-Quiz. Du kannst jede Station beliebig oft wiederholen.</p>
+ <div class="grid">${ST.map((s,i)=>`<button class="st" data-i="${i}"><span class="n">${s.nr}</span><b>${s.title}</b><small>${s.sub}</small><span class="stars">${stars(SAVE[s.id]||0)}</span></button>`).join('')}
+ <button class="st" data-i="final" style="border-color:var(--red)"><span class="n">Abschluss</span><b>Test-Quiz</b><small>10 gemischte Fragen wie in der Leistungskontrolle</small><span class="stars">${stars(SAVE.final||0)}</span></button></div>`;
+ app.querySelectorAll('.st').forEach(b=>b.onclick=()=>start(b.dataset.i));
+}
+function start(i){
+ if(i==='final'){cur={id:'final',title:'Test-Quiz',steps:sh(FINAL).slice(0,10)}}else cur=ST[i];
+ idx=0;mist=0;draw();
+}
+function frame(inner,canNext,nextLabel){
+ const n=cur.steps.length;
+ return `<div class="top"><button class="btn sec" id="back">← Übersicht</button><span class="sub">${cur.title}</span></div>
+ <div class="bar"><i style="width:${idx/n*100}%"></i></div>${inner}
+ <div class="row"><button class="btn" id="next" ${canNext?'':'disabled'}>${nextLabel||'Weiter'}</button></div>`;
+}
+function bind(){$('#back').onclick=home;$('#next').onclick=()=>{idx++;draw()}}
+function draw(){
+ if(idx>=cur.steps.length)return done();
+ STEP=cur.steps[idx];const t=STEP.type;
+ ({card:rCard,explore:rExplore,label:rLabel,order:rOrder,sort:rSort,mc:rMC})[t]();
+}
+function done(){
+ const n=cur.steps.filter(s=>s.type!=='card'&&s.type!=='explore').length;
+ const s=mist===0?3:mist<=2?2:1;
+ if(cur.id==='final'){
+  const ok=Math.max(0,n-mist);const st=ok>=9?3:ok>=7?2:ok>=5?1:0;SAVE.final=Math.max(SAVE.final||0,st);save();
+  app.innerHTML=`<div class="top"><span class="tag">Abschluss</span></div><div class="card"><div class="big">${st>=2?'🏆':'📚'}</div><h2 style="text-align:center">${ok} von ${n} Fragen richtig</h2><p style="text-align:center" class="stars">${stars(st)}</p><p style="text-align:center">${st===3?'Spitze! Du bist bereit für die Leistungskontrolle.':st===2?'Gut gemacht! Wiederhole noch die Stationen mit Fehlern.':'Das wird noch! Gehe die Stationen noch einmal durch und versuche das Quiz dann erneut.'}</p></div><div class="row"><button class="btn" id="again">Nochmal versuchen</button><button class="btn sec" id="h">Zur Übersicht</button></div>`;
+  $('#again').onclick=()=>start('final');$('#h').onclick=home;return;
+ }
+ SAVE[cur.id]=Math.max(SAVE[cur.id]||0,s);save();
+ app.innerHTML=`<div class="top"><span class="tag">${cur.nr}</span></div><div class="card"><div class="big">${s===3?'🌟':'👍'}</div><h2 style="text-align:center">Station geschafft!</h2><p style="text-align:center" class="stars">${stars(s)}</p><p style="text-align:center">${mist===0?'Fehlerfrei!':mist+' Fehler. Probiere es noch einmal, um mehr Sterne zu bekommen.'}</p></div><div class="row"><button class="btn" id="h">Zur Übersicht</button><button class="btn sec" id="again">Station wiederholen</button></div>`;
+ $('#h').onclick=home;$('#again').onclick=()=>{idx=0;mist=0;draw()};
+}
+function rCard(){app.innerHTML=frame(`<div class="card"><h2>${STEP.title}</h2>${STEP.html}</div>`,true);bind()}
+function rExplore(){
+ const state={open:null};
+ const paint=()=>{const z=state.open?Z[state.open]:null;
+  $('#ex').innerHTML=modellSVG('explore',state)+`<div class="card" style="margin-top:10px">${z?`<h2>${state.open}. ${z.n}</h2><p>${z.t}</p>`:'<p class="sub">Tippe auf eine Zahl im Bild, um die Zone zu lesen. Lies alle sieben.</p>'}</div>`;
+  $('#ex').querySelectorAll('.hot').forEach(g=>g.onclick=()=>{state.open=g.dataset.k;state.seen.add(g.dataset.k);paint()});
+  $('#next').disabled=state.seen.size<7;$('#cnt').textContent=state.seen.size};
+ state.seen=new Set();
+ app.innerHTML=frame(`<h2>Entdecke das Stadtmodell</h2><p class="sub">Gelesen: <b id="cnt">0</b> von 7</p><div id="ex"></div>`,false);bind();paint();
+}
+function rLabel(){
+ const terms=sh(Object.values(Z).map(z=>z.n));
+ const state={ans:{},pick:null,res:false};
+ const paint=()=>{
+  $('#lb').innerHTML=modellSVG('label',state)+`<div class="chips">${terms.map(t=>`<button class="chip ${state.pick===t?'sel':''} ${Object.values(state.ans).includes(t)?'used':''}" data-t="${t}">${t}</button>`).join('')}</div>
+  <div class="row"><button class="btn red" id="chk" ${Object.keys(state.ans).length<7||state.res?'disabled':''}>Prüfen</button><button class="btn sec" id="rst">Zurücksetzen</button></div><div id="fb"></div>`;
+  $('#lb').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(state.res)return;state.pick=state.pick===c.dataset.t?null:c.dataset.t;paint()});
+  $('#lb').querySelectorAll('.hot').forEach(g=>g.onclick=()=>{if(state.res)return;const k=g.dataset.k;
+   if(state.pick){for(const q in state.ans)if(state.ans[q]===state.pick)delete state.ans[q];state.ans[k]=state.pick;state.pick=null}else delete state.ans[k];paint()});
+  $('#rst').onclick=()=>{state.ans={};state.pick=null;state.res=false;paint();$('#next').disabled=true};
+  $('#chk').onclick=()=>{state.res=true;let bad=0;for(let k=1;k<=7;k++)if(state.ans[k]!==Z[k].n)bad++;mist+=bad?1:0;paint();
+   $('#fb').innerHTML=bad?`<div class="fb bad">${7-bad} von 7 richtig. Richtig wäre: ${[1,2,3,4,5,6,7].map(k=>k+' = '+Z[k].n).join(' · ')}</div>`:'<div class="fb ok">Alles richtig!</div>';$('#next').disabled=false;$('#chk').disabled=true};
+ };
+ app.innerHTML=frame(`<h2>Beschrifte das Stadtmodell</h2><p class="sub">Tippe erst einen Begriff an, dann die passende Zahl im Bild. Tippe auf eine Zahl mit Begriff, um ihn zu entfernen.</p><div id="lb"></div>`,false);bind();paint();
+}
+function rOrder(){
+ const items=STEP.items;let pool=sh(items),got=[],res=false;
+ if(pool.join()===items.join())pool=sh(items);
+ const paint=()=>{
+  $('#od').innerHTML=`${items.map((_,i)=>`<div class="slot ${res?(got[i]===items[i]?'ok':'bad'):''}"><span class="no">${i+1}</span><span>${got[i]||''}</span></div>`).join('')}
+  <div class="chips">${pool.map(t=>`<button class="chip ${got.includes(t)?'used':''}" data-t="${t}" ${got.includes(t)||res?'disabled':''}>${t}</button>`).join('')}</div>
+  <div class="row"><button class="btn red" id="chk" ${got.length<items.length||res?'disabled':''}>Prüfen</button><button class="btn sec" id="undo" ${!got.length||res?'disabled':''}>Letzten entfernen</button></div><div id="fb"></div>`;
+  $('#od').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{got.push(c.dataset.t);paint()});
+  $('#undo').onclick=()=>{got.pop();paint()};
+  $('#chk').onclick=()=>{res=true;const ok=got.join('|')===items.join('|');if(!ok)mist++;paint();
+   $('#fb').innerHTML=ok?`<div class="fb ok">Richtig! ${STEP.why}</div>`:`<div class="fb bad">Noch nicht ganz. Richtige Reihenfolge: ${items.map((t,i)=>(i+1)+'. '+t).join(' → ')}<br>${STEP.why}</div>`;$('#next').disabled=false}};
+ app.innerHTML=frame(`<h2>${STEP.q}</h2><p class="sub">Tippe die Begriffe nacheinander in der richtigen Reihenfolge an.</p><div id="od"></div>`,false);bind();paint();
+}
+function rSort(){
+ const its=sh(STEP.items);let i=0,wrong=0,locked=false;
+ const paint=()=>{
+  if(i>=its.length){$('#so').innerHTML=`<div class="fb ${wrong?'bad':'ok'}">${its.length-wrong} von ${its.length} richtig.</div>`;$('#next').disabled=false;if(wrong)mist++;return}
+  const it=its[i];locked=false;
+  $('#so').innerHTML=`<p class="sub">Karte ${i+1} von ${its.length}</p><div class="card" style="font-size:1.2rem;font-weight:700;text-align:center">${it[0]}</div><div class="two" style="margin-top:12px">${STEP.buckets.map((b,k)=>`<button class="btn ${k?'sec':''}" data-k="${k}">${b}</button>`).join('')}</div><div id="fb"></div>`;
+  $('#so').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(locked)return;locked=true;const ok=+b.dataset.k===it[1];if(!ok)wrong++;
+   $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Richtig! ':'Leider falsch. Richtig ist: '+STEP.buckets[it[1]]+'. '}${it[2]}</div><div class="row"><button class="btn" id="nx">${i+1<its.length?'Nächste Karte':'Fertig'}</button></div>`;$('#nx').onclick=()=>{i++;paint()}});
+ };
+ app.innerHTML=frame(`<h2>${STEP.q}</h2><div id="so"></div>`,false);bind();paint();
+}
+function rMC(){
+ const idxs=sh(STEP.opts.map((_,k)=>k));let done=false;
+ app.innerHTML=frame(`<h2>${STEP.q}</h2><div id="mc">${idxs.map(k=>`<button class="opt" data-k="${k}">${STEP.opts[k]}</button>`).join('')}</div><div id="fb"></div>`,false);bind();
+ $('#mc').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const k=+b.dataset.k,ok=k===STEP.ok;if(!ok){mist++;b.classList.add('bad')}
+  $('#mc').querySelectorAll('.opt').forEach(o=>{if(+o.dataset.k===STEP.ok)o.classList.add('ok');o.disabled=true});
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Richtig! ':'Nicht ganz. '}${STEP.why}</div>`;$('#next').disabled=false});
+}
+home();
+</script>
+
+</body></html>

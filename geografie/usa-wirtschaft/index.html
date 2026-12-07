@@ -1,0 +1,250 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>USA-Wirtschaft Lernpfad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#F4F7FB;--card:#fff;--fg:#1B2433;--mut:#5C6677;--navy:#1F3556;--red:#C8102E;--blue:#2E86C1;--green:#2E8B57;--amber:#E8A317;--line:#D5DCE6;--okbg:#E3F4EA;--badbg:#FBE5E8;--hi:#FFF3D1;--chip:#EAF1F8;--btn:#1F3556;--btnfg:#fff;--sea:#CFE5F5;--land:#E6EFC8;--coast:#6E9A5C;--grid:#7B8794}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161F;--card:#1A2331;--fg:#E8EDF4;--mut:#9AA6B8;--navy:#A9C4EA;--line:#33425A;--okbg:#17382A;--badbg:#44202A;--hi:#43391A;--chip:#223149;--btn:#A9C4EA;--btnfg:#10161F;--sea:#1B3550;--land:#3A4A33;--coast:#7FA06A;--grid:#9AA6B8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161F;--card:#1A2331;--fg:#E8EDF4;--mut:#9AA6B8;--navy:#A9C4EA;--line:#33425A;--okbg:#17382A;--badbg:#44202A;--hi:#43391A;--chip:#223149;--btn:#A9C4EA;--btnfg:#10161F;--sea:#1B3550;--land:#3A4A33;--coast:#7FA06A;--grid:#9AA6B8;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:12px 40px}
+main{max-width:980px;margin:0 auto}
+h1{font-size:1.9rem;line-height:1.15;color:var(--navy);margin:.2em 0}
+h2{font-size:1.3rem;color:var(--navy);margin:.2em 0 .5em;text-wrap:balance}
+p{margin:.5em 0}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:44px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 20px;background:var(--btn);color:var(--btnfg);cursor:pointer;min-height:44px}
+.btn.sec{background:var(--chip);color:var(--navy)}
+.btn.red{background:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.st{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;text-align:left;cursor:pointer;font:inherit;color:var(--fg);display:flex;flex-direction:column;gap:4px}
+.st:hover{border-color:var(--blue)}
+.st .n{font-size:.8rem;font-weight:800;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+.st b{font-size:1.15rem;color:var(--navy)}
+.st small{color:var(--mut)}
+.stars{font-size:1.2rem;letter-spacing:2px;color:var(--amber)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.tag{display:inline-block;font-size:.8rem;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff;letter-spacing:.05em;text-transform:uppercase}
+.key{background:var(--hi);border-left:5px solid var(--amber);padding:10px 14px;border-radius:8px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{font:inherit;border:2px solid var(--line);background:var(--chip);color:var(--fg);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.chip.sel{border-color:var(--blue);background:var(--blue);color:#fff}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--fg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.ok{background:var(--okbg);border-color:var(--green)}
+.opt.bad{background:var(--badbg);border-color:var(--red)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;font-weight:600}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:inherit}
+.mapbox{overflow-x:auto;border-radius:12px;border:2px solid var(--line);background:var(--sea);-webkit-overflow-scrolling:touch}
+.mapbox svg{min-width:900px;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.big{font-size:3rem;text-align:center}
+.step{display:flex;gap:12px;margin:8px 0;align-items:flex-start}
+.step .b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+.sub{color:var(--mut)}
+.coord{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.coord input,.coord select{font:inherit;font-size:1.1rem;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--fg);min-height:44px}
+.coord input{width:5.2em}
+.lvl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.big2{font-size:1.5rem;font-weight:800;color:var(--navy)}
+.mapbox svg.us{min-width:0}.bars div.r{display:flex;align-items:center;gap:8px;margin:6px 0}.bars .l{width:6.5em;font-weight:600}.bars .t{height:22px;background:var(--blue);border-radius:4px;min-width:3px}.bars .v{color:var(--mut);font-size:.9rem}.glos dt{font-weight:800;color:var(--navy);margin-top:12px}.glos dd{margin:2px 0 0}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:560px){.three{grid-template-columns:1fr}}.four{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:420px){.four{grid-template-columns:1fr}}</style>
+<main id="app"></main>
+<script>
+const LAND=[
+// Nordamerika
+[[-168,66],[-162,70],[-156,71.3],[-141,69.7],[-128,70],[-115,68.5],[-108,68],[-95,71.5],[-90,69],[-82,69.5],[-85,66],[-87,64],[-93,61],[-94,58.7],[-92,57],[-85,55.5],[-82,52.8],[-79.5,51.5],[-78.5,54],[-77,57],[-78,59.5],[-77.5,62.3],[-73,62],[-69.5,59],[-65,60.2],[-61.5,56.5],[-57,53.5],[-56,52],[-60,50.3],[-66,50.2],[-70,47.5],[-64.5,48.8],[-65,47],[-61,45.8],[-66,44.5],[-70,43.7],[-70,41.7],[-74,40.5],[-75.5,38],[-76,35],[-81,31.5],[-80.2,27],[-80.3,25.2],[-81.5,25.5],[-82.8,28],[-84,30],[-87.5,30.3],[-90,29.2],[-93.5,29.7],[-97.2,27.8],[-97.5,25],[-97.7,22],[-96,19],[-94.5,18.2],[-91,18.7],[-90.5,21],[-87,21.5],[-87.5,18.5],[-88.5,16],[-83.5,15],[-83.5,11],[-81,8.8],[-77.5,8.6],[-78.5,7.2],[-80.5,7.2],[-83,8.3],[-85.7,10],[-87.5,13],[-91.4,14],[-94.5,16],[-97,15.8],[-101,17.3],[-105.5,20],[-105.7,23],[-109,25.5],[-112.5,29.5],[-114.7,31.7],[-114.8,30],[-112.5,27],[-110,23],[-112,24.8],[-115,28],[-116.7,31.5],[-117.2,32.7],[-120.6,34.5],[-122.5,37.5],[-124.3,40.3],[-124,44],[-124,47],[-123,48.4],[-125,50],[-128,52],[-131,54.5],[-134,57],[-137,58.5],[-141,60],[-146,60.7],[-150,59.3],[-152,58],[-156,57],[-160,55.5],[-163,54.8],[-160,58.5],[-162,60],[-165.5,62.5],[-161,64.5],[-166,65]],
+// Grönland
+[[-73,78],[-67,80.5],[-40,83.5],[-22,82.5],[-18,77],[-20,70],[-22,68],[-32,67],[-40,65],[-43,60],[-48,61],[-52,64.5],[-54,67],[-52,70],[-55,72],[-60,76]],
+// Baffin, Ellesmere, Victoria
+[[-90,72.5],[-80,73.7],[-70,70.5],[-62,67],[-65,63],[-72,63.5],[-78,64.5],[-74,67],[-85,70]],
+[[-80,83],[-62,82],[-75,79],[-90,77],[-90,81]],
+[[-118,72],[-105,73],[-100,70],[-110,68.5],[-117,69.5]],
+// Kuba, Hispaniola
+[[-85,22],[-80,23.2],[-74.2,20.2],[-77.5,19.9],[-82,22.5]],[[-74.4,19.8],[-71,19.9],[-68.4,18.6],[-71.5,17.8],[-74.4,18.4]],
+// Südamerika
+[[-77.3,8.6],[-75.5,10.8],[-72,12],[-71,11],[-68,10.6],[-64,10.6],[-61,10.5],[-60,8.5],[-57,6],[-52,5],[-51,3.5],[-50,1.5],[-48.5,-1],[-44,-2.5],[-40,-3],[-35.2,-5.5],[-35,-8.5],[-37,-12],[-39,-14],[-39,-18],[-40.5,-21],[-42,-23],[-45,-23.8],[-48.5,-26],[-48.8,-28.5],[-51,-31],[-53.5,-34],[-56,-34.9],[-58.5,-34.3],[-57,-37],[-57.5,-38.3],[-62,-39],[-62.2,-41],[-65,-41.3],[-64.5,-43],[-65.5,-45],[-67.5,-46.3],[-66,-48],[-68.5,-50.5],[-69,-52.5],[-68.5,-54],[-65.5,-55],[-71,-55],[-74,-52],[-75.5,-48],[-73.7,-43.5],[-73.5,-39],[-72.5,-35],[-71.5,-30],[-71.3,-25],[-70.2,-18.5],[-75,-15.5],[-77.5,-12],[-79.5,-7.5],[-81.3,-5],[-80,-3],[-80.8,-1],[-80,1],[-78.8,1.7],[-77.5,4],[-77.5,7]],
+// Afrika
+[[-5.9,35.8],[-2,35.1],[3,36.8],[10,37.3],[11,35],[10.2,33.8],[11.5,33],[15,32.3],[19,30.3],[20,32],[23,32.7],[29,31],[32.3,31.2],[32.5,30],[33,28],[35,24],[37.2,21],[38.5,18],[39.5,15.5],[43,12.7],[43.3,11.5],[47,11.2],[51.2,11.8],[51,10],[49,6],[46,2],[42,-1],[40,-3],[39.2,-6],[39.5,-9],[40.5,-11],[40.5,-15],[37,-17.8],[35,-20],[35.5,-24],[33,-25.8],[32.8,-28.5],[30.5,-31],[27,-33.5],[22,-34.2],[18.5,-34.2],[18,-31],[15,-27],[14.5,-22.5],[11.8,-17.5],[13.5,-12],[13,-9],[12.2,-6],[9.5,-1.5],[9.3,3.5],[6,4.3],[4,6.3],[1,6],[-2,4.7],[-4.5,5.2],[-7.5,4.4],[-11,6.8],[-13.2,8.6],[-15,11],[-16.7,12.5],[-17.5,14.7],[-16.5,19],[-16,22],[-14.5,26],[-12.5,28],[-10,29.5],[-9.5,32],[-8,34]],
+// Madagaskar
+[[49.3,-12],[50.5,-15.5],[49.5,-17.5],[47.5,-24.5],[45,-25.3],[43.5,-21],[44.3,-16.5],[47.5,-14.5]],
+// Eurasien
+[[-9,43.2],[-8.8,41],[-9.5,38.7],[-8.8,37],[-6.5,36.8],[-5.5,36],[-2,36.7],[0,38.7],[0.2,40.5],[3.2,42],[3.2,43.3],[6,43.1],[8.7,44.3],[10.2,43.9],[12.5,41.7],[15.7,40],[15.7,38],[16.5,39],[17.3,39],[16.3,40.3],[18.5,40.2],[16,41.5],[14,42.5],[12.3,44.5],[12.5,45.5],[13.7,45.6],[15,44.3],[19.3,41.5],[19.5,40],[21,38.5],[22.5,36.5],[23.5,38],[24,40],[26.3,40.8],[26.5,38.5],[28,36.7],[30.5,36.5],[33,36.2],[36,36.6],[36,34.5],[35,32.5],[34.3,31.3],[32.5,31.1],[32.5,30],[34.9,29.5],[35,28],[37,25],[39,21.5],[42.5,16],[43.2,13],[45,12.8],[48.5,14],[52,16],[55,17.2],[57.5,19],[59.8,22.5],[58.5,23.6],[56.5,26],[56.3,26.3],[55,25],[51.5,24.5],[51.2,26],[50,26.5],[48.5,29.5],[48,30],[50,30],[51.5,27.8],[54.5,26.5],[57,25.8],[61.5,25],[66.5,25.4],[67,24.8],[70,22.5],[72.5,21.2],[72.8,19],[73.5,16],[74.8,13],[76.2,9.5],[77.5,8],[79.2,10],[80.3,13.2],[80.2,15.8],[82.5,17],[85,19.5],[87,21.5],[89,22],[91,22.5],[92.5,20.5],[94.5,17],[94.5,16],[97.5,16.5],[98,14],[98.5,10],[99.3,7.5],[100.3,6],[101,3.5],[103.5,1.3],[104,1.5],[103.5,4],[102.5,6],[100.8,7],[99.8,9.5],[99.2,11],[100,13.3],[100.8,13.5],[102.5,12],[104,10.4],[105,8.7],[106.7,10.3],[109.3,11.5],[109.2,13.5],[108.8,15.5],[106.5,17.5],[105.7,19],[106.5,20.2],[108,21.5],[110,20.8],[110.3,21.3],[112,21.8],[113.8,22.3],[116.5,23],[118.2,24.5],[120,26.5],[121.7,28.3],[121.8,30.5],[121.3,31.5],[120.8,32.5],[120.2,34.2],[119,35.2],[120.5,36.2],[122.5,37],[121,37.7],[118.5,37.5],[117.7,38.5],[119,39.2],[121.2,40.9],[122.2,40.5],[121.3,39.2],[123.5,39.8],[125,39.7],[125.2,38],[126.5,37.6],[126.3,35],[127.5,34.6],[129.4,35.2],[129.3,37],[128.3,38.5],[127.5,39.5],[129.7,40.8],[131,42.3],[132.5,43],[135,43.8],[138,46],[140.5,48.8],[141.5,52],[140.5,54],[138.5,54.8],[137,54],[135,54.7],[138,56],[142,59],[145,59.3],[150,59.5],[152,59],[155,59.3],[156,57.5],[155.8,55],[156.7,51],[158.7,52.5],[160.3,54.7],[162,56.3],[163.3,58],[164,59.7],[166,60.3],[163,62],[166,62.5],[170,60],[173,61.5],[177,62.5],[179.9,62.5],[179.9,65.2],[178,64.5],[179.9,68.5],[176,69.5],[170,69.8],[165,69.5],[160,69.5],[154,71],[150.5,71.5],[142,72.7],[139,72.2],[131,71],[129,72.5],[127,73.5],[120,73],[113,73.5],[108,76.5],[106,77.7],[98,76.2],[88,75.5],[80,73.5],[80,72.5],[75,72],[72.5,68.5],[68.5,69],[66.5,67.8],[60,69.5],[53,68.5],[44,68.3],[41,67.2],[35,66.5],[33,69],[30.5,70.2],[25.5,71],[19,70],[14,68],[12,65.5],[8,63.4],[5,61.5],[5.3,59],[7,58],[8.5,58.2],[10.5,59.5],[11.5,58],[12.5,56],[13,55.4],[15.5,56.2],[16.5,57.5],[17,59],[18.5,60],[17,61.5],[17.5,62.5],[21.5,65.5],[25,65.2],[21.3,61],[22.5,60],[25,60.2],[28,60.5],[30,60],[28,59.5],[24,59.4],[23.5,58],[24.4,57.2],[21,57],[21,56],[19.7,54.5],[17,54.8],[14,54],[12,54.3],[10.5,54],[10,55.5],[10.5,57],[10.6,57.7],[8.2,57],[8.1,55.5],[8.7,54.2],[7,53.5],[4.6,52.9],[4,51.5],[2.6,51],[1.5,50.9],[1.5,50],[-1.5,49.7],[-1.4,48.7],[-4.7,48.5],[-4.5,47.8],[-2,47],[-1.2,46],[-1.5,44.5],[-1.8,43.3]],
+// Großbritannien, Irland, Island, Spitzbergen
+[[-5.7,50],[-3,50.6],[1.3,51.2],[1.7,52.7],[0,53.5],[-1.5,55],[-2,56],[-3,57.7],[-5,58.6],[-6.2,57.5],[-5.5,56],[-5,55],[-3,54.8],[-3.2,53.4],[-4.5,53.3],[-4.2,52.2],[-5.2,51.7],[-3,51.3],[-4.2,51]],
+[[-10,51.8],[-6,52],[-6,54],[-7.5,55.2],[-9,54.2],[-10,53.5]],
+[[-24,65.5],[-22,66.4],[-16,66.5],[-13.5,65],[-18,63.4],[-22,63.8]],
+[[11,78.5],[13,79.8],[17,80],[22,80.5],[27,80],[20,78],[16,76.7],[15,77.5],[12,78]],
+[[52,71],[55,73],[60,76],[68,77],[58,74.5],[56,71.5]],
+// Japan, Taiwan, Sri Lanka, Philippinen
+[[130.9,34],[132.5,35.5],[136,36],[137,37.3],[139.5,38],[140,40.5],[141.5,41],[142,39.5],[141,38],[140.8,36],[139.8,35],[137,34.6],[135.5,33.5],[133,34],[131,33.9]],
+[[140,42],[141.5,45.5],[145.5,43.5],[143,42]],[[130,31.5],[131.5,33],[129.7,33.2]],
+[[142,46],[143,49],[143.5,54],[142,54],[142,50]],
+[[120.2,23],[121.8,25],[121.5,22]],[[80,9.8],[81.8,7.5],[80.6,6],[79.8,8]],
+[[120,18.5],[122,18.4],[121.5,14],[124,13],[121,13.8]],[[122,7],[126,9.5],[125.5,6],[124,6.5]],
+// Indonesien
+[[95.3,5.5],[98,4],[100.5,2],[104,-1.5],[106,-3],[105.8,-5.8],[102,-4],[98.5,0],[96,3]],
+[[105.2,-6.8],[108,-6.2],[112.5,-6.8],[114.5,-7.7],[110,-8.2],[106,-7.4]],
+[[109,1.5],[111,2],[113,3.2],[116,6.9],[118.5,5.5],[117.8,1],[118.5,0.5],[116.5,-3.5],[114.5,-4],[110.2,-3],[109,-0.5]],
+[[119.5,0.5],[124.5,1.6],[120.5,-1],[123,-4],[121.5,-5],[120.3,-5.5],[119.5,-3]],
+[[131,-1],[134,-0.8],[138,-1.6],[141,-2.6],[145,-4.5],[147.5,-6],[147.8,-8],[150,-10.5],[146,-8.5],[143.5,-9],[141,-9.2],[138,-8.2],[137.8,-5],[135,-4],[132.5,-3.5]],
+// Australien, Tasmanien, Neuseeland
+[[113.5,-22],[114,-26],[115,-34],[118,-35],[123.5,-34],[126,-32.3],[131,-31.5],[134,-32.8],[136,-35],[137.8,-33],[138.5,-35.5],[140,-37.7],[143.5,-38.8],[146.5,-39],[148,-37.8],[150,-37],[151,-34],[153,-31],[153.5,-28],[153,-25.5],[150,-22.5],[148.7,-20],[146,-18.3],[145.4,-15],[143.5,-14],[142.5,-10.7],[141.5,-13],[141,-16.5],[139.5,-17.5],[136.5,-15.5],[135.5,-12.3],[132.5,-11.5],[130.8,-12.4],[129.5,-14.8],[127,-14],[125,-15],[122.3,-17.5],[121,-19.5],[116.5,-20.7]],
+[[144.6,-40.7],[148.3,-41],[147.5,-43.5],[146,-43.5]],
+[[172.7,-34.5],[175.5,-37],[178.5,-37.7],[177,-39.5],[175.2,-41.5],[174.8,-39.5],[173.8,-39.2]],
+[[172.7,-40.5],[174,-41.7],[173,-43.5],[171,-44.5],[169,-46.5],[166.5,-46],[168,-44],[170.5,-43]],
+// Antarktis
+[[-180,-90],[180,-90],[180,-78],[160,-78],[150,-70],[120,-67],[90,-66],[60,-67],[30,-70],[0,-70],[-30,-72],[-60,-74],[-57,-63],[-65,-67],[-80,-73],[-110,-74],[-135,-76],[-160,-78],[-180,-78]]
+];
+const WATER=[
+[[28,41.2],[31.5,41.2],[35,42],[38,41],[41.5,41.5],[41.5,42.5],[39.5,43.5],[37.5,44.8],[38,46.2],[35,45.2],[33.5,44.5],[32.5,45.4],[33.5,46],[31,46.5],[30.5,45.5],[28.5,44],[28,42.5]],
+[[47,45],[49.5,46.5],[53,46.8],[53,45],[51,44.5],[50.5,42],[52.5,41],[53,38],[54,37],[51.5,36.7],[49,38.5],[48.5,41],[47.5,43]]
+];
+
+const $=s=>document.querySelector(s);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let SAVE={};try{SAVE=JSON.parse(localStorage.getItem('usaWirtschaft')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('usaWirtschaft',JSON.stringify(SAVE))}catch(e){}};
+/* ---------- USA-Karte ---------- */
+const K=15,CX=Math.cos(38*Math.PI/180),L0=-127,A0=51.5,VW=Math.round(62*K*CX)+20,VH=Math.round(30.5*K)+10;
+const X=l=>10+(l-L0)*K*CX,Y=a=>5+(A0-a)*K;
+const P=a=>a.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+const US=[[-124.7,48.4],[-123.2,48.2],[-122.8,49],[-95.2,49],[-94.6,48.7],[-89.6,48],[-84.8,46.8],[-83,46],[-82.5,45.3],[-82.4,43],[-83.1,42.2],[-83.5,41.7],[-79,42.8],[-79,43.3],[-76.5,43.6],[-75,45],[-71.5,45],[-70.2,46.3],[-69,47.4],[-67.8,47.1],[-67.5,45.6],[-67,44.8],[-70,43.7],[-70.7,42.7],[-70,41.7],[-71.5,41.4],[-74,40.5],[-75.5,38],[-76,35],[-81,31.5],[-80.2,27],[-80.3,25.2],[-81.5,25.5],[-82.8,28],[-84,30],[-87.5,30.3],[-90,29.2],[-93.5,29.7],[-97.2,27.8],[-97.2,25.9],[-99.1,26.4],[-100.5,28.7],[-102.5,29.8],[-104.5,29.6],[-106.5,31.8],[-108.2,31.8],[-108.2,31.3],[-111,31.3],[-114.8,32.5],[-117.1,32.5],[-118.5,34],[-120.6,34.5],[-121.9,36.6],[-122.5,37.5],[-123.8,39.5],[-124.3,40.3],[-124.2,42],[-124.5,43],[-124,44],[-124,46.2]];
+const LAKES=[[[-92,46.8],[-89,48],[-85,47.5],[-84.5,46.5],[-87,46.5],[-90,46.6]],[[-87.8,42],[-87.5,45],[-86,45.8],[-85,45.5],[-86.5,43],[-86.6,41.8]],[[-84.5,46],[-82,45.5],[-80,44.8],[-81.5,43.2],[-83,44],[-83.5,45.5]],[[-83.4,41.7],[-82.5,42.2],[-79,42.8],[-80,42.1],[-81.7,41.5]],[[-79.8,43.3],[-76.3,43.6],[-76.2,44.2],[-78,43.9]]];
+const REG={
+ mb:{n:'Manufacturing Belt',c:'#E67E22',poly:[[-92,40],[-92,43.5],[-86,44],[-82,43.5],[-76,43.8],[-71,43],[-70,41.5],[-74,39.8],[-79,38.8],[-84,38.8],[-88,39.5]]},
+ sb:{n:'Sun Belt',c:'#F1C40F',poly:[[-122.5,37.5],[-118,36.8],[-110,36.5],[-95,36.5],[-84,36],[-76,36],[-75,35],[-80,31],[-80,25],[-84,25.5],[-90,29],[-98,25.5],[-106,31.5],[-114.8,32.5],[-117.2,32.5],[-120.6,34.5]]},
+ ca:{n:'Cascadia',c:'#16A085',poly:[[-125,49],[-117,49],[-117,44],[-124,42]]}
+};
+const PL={sv:['Silicon Valley',37.4,-122.1],la:['Los Angeles',34,-118.2],mead:['Lake Mead',36,-114.7],cle:['Cleveland',41.5,-81.7],det:['Detroit',42.3,-83],pit:['Pittsburgh',40.4,-80],chi:['Chicago',41.9,-87.6],car:['Carlsbad',33.2,-117.3],aku:['Akron',41.1,-81.5]};
+function inPoly(pt,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>pt[1])!==(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi))c=!c}return c}
+function usSVG(o){o=o||{};let s=`<svg class="us" id="map" viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Karte der USA" style="touch-action:manipulation"><rect width="${VW}" height="${VH}" fill="var(--sea)"/><defs><clipPath id="cl"><polygon points="${P(US)}"/></clipPath></defs>`;
+ for(const a of LAND)s+=`<polygon points="${P(a)}" fill="var(--land)" opacity=".55" stroke="var(--coast)" stroke-width="1" stroke-opacity=".6"/>`;
+ s+=`<polygon points="${P(US)}" fill="var(--land)" stroke="var(--coast)" stroke-width="2.5"/>`;
+ s+=`<g clip-path="url(#cl)">`;for(const k in REG){if(o.reg==='all'||(o.reg||[]).includes(k)||(o.show||[]).includes(k))s+=`<polygon points="${P(REG[k].poly)}" fill="${REG[k].c}" opacity="${(o.show||[]).includes(k)||o.reg==='all'?.6:.35}" stroke="${REG[k].c}" stroke-width="2"/>`}s+=`</g>`;
+ for(const l of LAKES)s+=`<polygon points="${P(l)}" fill="var(--sea)" stroke="var(--coast)" stroke-width="1.5"/>`;
+ if(o.reg==='all'||o.labels){for(const k in REG){if(o.reg==='all'||(o.labels||[]).includes(k)){const c=REG[k].poly.reduce((a,p)=>[a[0]+p[0]/REG[k].poly.length,a[1]+p[1]/REG[k].poly.length],[0,0]);s+=`<text x="${X(c[0])}" y="${Y(c[1])}" text-anchor="middle" font-size="15" font-weight="800" fill="#1B2433" stroke="#fff" stroke-width="4" paint-order="stroke">${REG[k].n}</text>`}}}
+ for(const id of (o.pl||[])){const p=PL[id];const x=X(p[2]),y=Y(p[1]);s+=`<circle cx="${x}" cy="${y}" r="6" fill="#C8102E" stroke="#fff" stroke-width="2.5"/><text x="${x+9}" y="${y-6}" font-size="14" font-weight="700" fill="#1B2433" stroke="#fff" stroke-width="3.5" paint-order="stroke">${p[0]}</text>`}
+ for(const m of (o.marks||[]))s+=`<circle cx="${X(m[1])}" cy="${Y(m[0])}" r="7" fill="${m[2]}" stroke="#fff" stroke-width="3"/>`;
+ return s+'</svg>'}
+function pick(ev){const svg=$('#map');const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());return [(p.x-10)/(K*CX)+L0,A0-(p.y-5)/K]}
+const mapBox=(o)=>`<div class="mapbox" id="mb" style="background:var(--sea)">${usSVG(o)}</div>`;
+/* ---------- Inhalt ---------- */
+const MC=(q,opts,ok,why)=>({type:'mc',q,opts,ok,why});
+const SORT=(q,b,items)=>({type:'sort',q,buckets:b,items});
+const ST=[
+{id:'macht',nr:'Station 1',title:'Wirtschaftsmacht USA',sub:'BIP, Wirtschaftssektoren, Standortvorteile',steps:[
+ {type:'card',title:'Was bedeutet „Wirtschaft“ eines Landes?',html:`<p>Die Wirtschaft eines Landes sind alle Arbeit, Produktion und Dienstleistungen, mit denen Menschen Geld verdienen. Um Länder zu vergleichen, nutzt man Kennzahlen.</p>
+ <div class="two"><div class="key"><b>BIP (Bruttoinlandsprodukt)</b><br>Der Wert aller Waren und Dienstleistungen, die in einem Jahr <b>im Land</b> hergestellt werden. Beispiel: alle Autos, Brötchen und Friseurbesuche in einem Jahr.</div><div class="key"><b>BNE (Bruttonationaleinkommen)</b><br>Die Einkommen aller Bürger eines Landes in einem Jahr, egal ob sie <b>im In- oder Ausland</b> verdient wurden.</div></div>
+ <div class="key"><b>Merke:</b> Je höher das BIP, desto größer ist die Wirtschaftskraft eines Landes. Die USA erwirtschaften fast ein Viertel der weltweiten Wirtschaftsleistung.</div>`},
+ {type:'card',title:'BIP im Vergleich (2021)',html:`<div class="bars">${[['USA',23300],['China',17700],['Japan',4900],['Deutschland',4300],['Indien',3200],['Mali',19]].map(x=>`<div class="r"><span class="l">${x[0]}</span><span class="t" style="width:${Math.max(3,x[1]/23300*55)}%"></span><span class="v">${x[1].toLocaleString('de-DE')}</span></div>`).join('')}</div><p class="sub">BIP in Milliarden US-Dollar (Lehrbuch S. 37). Die USA sind die größte Volkswirtschaft der Welt.</p>`},
+ MC('Welches Land hatte 2021 das größte BIP in dieser Reihe?',['China','Deutschland','USA','Indien'],2,'Die USA mit rund 23 300 Mrd. US-Dollar.'),
+ MC('Was ist das BIP?',['Die Einwohnerzahl eines Landes','Der Wert aller Waren und Dienstleistungen, die in einem Jahr im Land hergestellt werden','Die Summe aller Schulden','Das Einkommen aller Bürger im Ausland'],1,'BIP = Bruttoinlandsprodukt: alles, was in einem Jahr im Land produziert wird.'),
+ {type:'card',title:'Die drei Wirtschaftssektoren',html:`<p>Man teilt die Wirtschaft in drei Bereiche ein:</p><div class="step"><div class="b">1</div><div><b>Primärer Sektor:</b> Rohstoffe aus der Natur gewinnen (Landwirtschaft, Forstwirtschaft, Bergbau, Fischerei).</div></div><div class="step"><div class="b">2</div><div><b>Sekundärer Sektor:</b> Rohstoffe verarbeiten (Industrie, Handwerk, Bau).</div></div><div class="step"><div class="b">3</div><div><b>Tertiärer Sektor:</b> Dienstleistungen (Handel, Banken, Schulen, Gesundheit, Tourismus).</div></div><div class="key">In den USA arbeiten heute etwa <b>drei Viertel</b> der Beschäftigten im Dienstleistungssektor.</div>`},
+ SORT('Zu welchem Wirtschaftssektor gehört das?',['Primär','Sekundär','Tertiär'],[['Landwirt baut Mais an',0,'Rohstoffe gewinnen: primär.'],['Kohlebergwerk',0,'Rohstoffe aus der Erde: primär.'],['Autofabrik',1,'Verarbeiten und herstellen: sekundär.'],['Stahlwerk',1,'Industrie: sekundär.'],['Bank',2,'Dienstleistung: tertiär.'],['Friseursalon',2,'Dienstleistung: tertiär.'],['Software-Firma',2,'Dienstleistung: tertiär.'],['Bäckerei (backt selbst)',1,'Handwerk, verarbeitet Mehl: sekundär.']]),
+ {type:'card',title:'Warum sind die USA so stark? Standortvorteile',html:`<p>Ein <b>Standortvorteil</b> ist ein Vorteil, der ein Land für Unternehmen attraktiv macht. Die USA haben Vorteile in vier Bereichen: Natur, Menschen, Staat und Wirtschaft.</p><div class="key">Beispiele: viele Bodenschätze (Natur), viele qualifizierte Arbeitskräfte (Menschen), günstige Steuern (Staat), riesiger Binnenmarkt (Wirtschaft).</div>`},
+ SORT('Welcher Bereich ist es?',['Natur','Menschen','Staat','Wirtschaft'],[['Lage zwischen zwei Ozeanen',0,'Das ist eine natürliche Lage.'],['Vorhandensein wichtiger Bodenschätze',0,'Rohstoffe in der Natur.'],['große Flächen mit fruchtbarem Boden',0,'Natürliche Voraussetzung.'],['qualifizierte Arbeitskräfte',1,'Das betrifft die Menschen.'],['mobile und flexible Arbeitskräfte',1,'Das betrifft die Menschen.'],['viele Einwanderer',1,'Das betrifft die Menschen.'],['günstige Steuergesetzgebung',2,'Das entscheidet der Staat.'],['günstige Gesetze für Wirtschaft und Forschung',2,'Das entscheidet der Staat.'],['staatliche Aufträge für Rüstung und Raumfahrt',2,'Der Staat vergibt die Aufträge.'],['keine Kriege auf eigenem Territorium',2,'Frieden im eigenen Land sichert der Staat.'],['enge Verflechtung von Wirtschaft und Politik',2,'Politik und Unternehmen arbeiten eng zusammen: Staat.'],['großer Binnenmarkt',3,'Viele Käufer im eigenen Land: ein Absatzmarkt für die Firmen.'],['geringe Lohnnebenkosten',3,'Niedrige Kosten für die Unternehmen: Wirtschaft.'],['standardisierte Massenproduktion',3,'Betriebe produzieren in großer Zahl: Wirtschaft.'],['sehr gut ausgebautes Verkehrsnetz',3,'Gute Wege für Waren: Wirtschaft.'],['hohe Risikobereitschaft von Kapitalgebern und Unternehmern',3,'Geldgeber investieren mutig: Wirtschaft.']])
+]},
+{id:'mb',nr:'Station 2',title:'Manufacturing Belt und Rust Belt',sub:'Aufstieg und Niedergang der Industrie',steps:[
+ {type:'card',title:'Der älteste Industrieraum der USA',html:`<p>Im Nordosten der USA, rund um die Großen Seen, liegt der <b>Manufacturing Belt</b> (Manufactury = Fabrik, Belt = Gürtel). Es ist der größte Industrieraum der Erde.</p><div class="key"><b>Warum hier?</b> Steinkohle aus den Appalachen und Eisenerz aus der Region, dazu Arbeitskräfte aus Europa und Asien. Wichtige Städte: Pittsburgh (Stahl), Detroit (Autos), Chicago, Cleveland.</div><p>In Detroit saßen die „Big Three“ der Autoindustrie: General Motors, Ford und Chrysler.</p>`,us:{show:['mb'],labels:['mb'],pl:['pit','det','chi','cle']}},
+ {type:'tap',q:'Tippe auf den Manufacturing Belt.',region:'mb',why:'Er liegt im Nordosten der USA, rund um die Großen Seen.'},
+ {type:'order',q:'Bringe Aufstieg und Niedergang in die richtige Reihenfolge.',items:['Steinkohle und Eisenerz werden gefunden','Stahl- und Eisenindustrie wachsen','Einwanderer arbeiten in den Fabriken','Autoindustrie der „Big Three“ blüht','Krise ab Ende der 1970er-Jahre','Aus dem Manufacturing Belt wird der Rust Belt'],why:'Erst Rohstoffe, dann Industrie, Arbeiter und Autos. Dann kommt die Krise.'},
+ {type:'card',title:'Vom Manufacturing Belt zum Rust Belt',html:`<p>Ab Ende der 1970er-Jahre geriet die Industrie in die Krise. Die alten Fabriken verfielen. Deshalb heißt die Region heute auch <b>Rust Belt</b> (Rostgürtel).</p><div class="key"><b>Strukturwandel</b> bedeutet: Die Wirtschaft einer Region verändert sich. Alte Branchen verlieren an Bedeutung, neue Branchen (zum Beispiel Hightech und Dienstleistungen) kommen dazu.</div><p>Beispiel Akron: Die Stadt lebte von Reifen. Heute spielt die Kunststoffindustrie eine große Rolle.</p>`},
+ SORT('Ist das ein Grund oder eine Folge der Krise?',['Grund','Folge'],[['Neue Werkstoffe (z. B. Kunststoffe) ersetzen Stahl',0,'Dadurch wurde weniger Stahl gebraucht.'],['Ausländischer Stahl ist günstiger',0,'Die heimischen Betriebe konnten nicht mithalten.'],['Fabriken wurden nicht modernisiert',0,'Alte Anlagen sind nicht konkurrenzfähig.'],['Es gab nur wenige Branchen (geringe Vielfalt)',0,'Fiel eine Branche aus, brach die ganze Region weg.'],['Betriebe schließen',1,'Das ist eine Folge.'],['Arbeitslosigkeit steigt',1,'Das ist eine Folge.'],['Arbeitskräfte wandern ab',1,'Das ist eine Folge.']]),
+ MC('Was bedeutet „Rust Belt“?',['Gürtel der Landwirtschaft','Rostgürtel mit verfallenden Industrieanlagen','Gürtel der Hightech-Firmen','Küstenregion im Süden'],1,'Rust = Rost: die alten Industrieanlagen verfallen.'),
+ MC('Wie heißen die „Big Three“ der amerikanischen Autoindustrie?',['Tesla, Apple, Google','General Motors, Ford, Chrysler','Boeing, Intel, Nike','Chevrolet, Toyota, BMW'],1,'General Motors, Ford und Chrysler, vor allem rund um Detroit.')
+]},
+{id:'sun',nr:'Station 3',title:'Sun Belt und Silicon Valley',sub:'Neue Wirtschaftsräume im Süden',steps:[
+ {type:'card',title:'Der Sonnengürtel',html:`<p>Als der Manufacturing Belt zusammenbrach, wuchs der Süden. Dieses Gebiet heißt <b>Sun Belt</b> (Sonnengürtel). Er reicht von Kalifornien bis Florida.</p><div class="key">Seit den 1970er-Jahren wachsen dort Erdöl, Chemie, Luft- und Raumfahrt und Dienstleistungen. Viele Menschen ziehen aus dem Norden dorthin.</div>`,us:{show:['sb'],labels:['sb']}},
+ {type:'tap',q:'Tippe auf den Sun Belt.',region:'sb',why:'Der Sonnengürtel liegt im Süden, von Kalifornien bis Florida.'},
+ {type:'card',title:'Standortfaktoren: hart und weich',html:`<p>Unternehmen überlegen genau, wo sie sich ansiedeln. Dabei achten sie auf <b>Standortfaktoren</b>.</p><div class="two"><div class="key" style="border-color:var(--blue)"><b>Harte Faktoren</b><br>lassen sich in Kosten messen: Grundstückspreise, Mieten, Löhne, Rohstoffe, Verkehrsanbindung, qualifizierte Arbeitskräfte.</div><div class="key" style="border-color:var(--green)"><b>Weiche Faktoren</b><br>sind nicht direkt in Geld messbar, aber wichtig: Klima, Wohn- und Freizeitwert, Kulturangebot, Umweltqualität, Image.</div></div>`},
+ SORT('Harter oder weicher Standortfaktor?',['Hart','Weich'],[['Günstige Grundstückspreise',0,'Sie sind in Euro messbar: hart.'],['Niedrige Löhne',0,'Kostenfaktor: hart.'],['Gute Straßen und Flughäfen',0,'Infrastruktur: hart.'],['Qualifizierte Arbeitskräfte',0,'Laut Lehrbuch ein harter Faktor.'],['Sonniges Klima',1,'Nicht in Geld messbar: weich.'],['Kulturangebot (Theater, Museen)',1,'Weich.'],['Guter Ruf und Image der Region',1,'Weich.'],['Hoher Freizeitwert (Strand, Berge)',1,'Weich.']]),
+ {type:'card',title:'Silicon Valley',html:`<p>Das <b>Silicon Valley</b> liegt in Kalifornien, bei San Francisco. Hier sitzen viele Unternehmen der <b>Informationsbranche</b>, zum Beispiel Google, Apple, Intel und Netflix.</p><div class="key"><b>Warum gerade dort?</b> Die Nähe zu großen Universitäten bringt Wissen und neue Ideen. Dazu kommt Kapital von Geldgebern, die in junge Firmen investieren.</div><p>Obwohl dort alles teuer ist, ziehen viele Menschen hin, denn das Durchschnittseinkommen lag 2021 bei etwa 77 000 US-Dollar.</p>`,us:{pl:['sv']}},
+ MC('Wo liegt das Silicon Valley?',['In Texas','In Florida','In Kalifornien','In New York'],2,'In Kalifornien, bei San Francisco.'),
+ MC('Warum siedeln sich Hightech-Firmen im Silicon Valley an?',['Weil dort die Löhne am niedrigsten sind','Wegen der Nähe zu Universitäten und der vielen Geldgeber','Weil es dort viel Kohle gibt','Weil dort Autos gebaut werden'],1,'Wissen aus den Universitäten und Kapital sind die wichtigsten Faktoren.'),
+ MC('Was ist ein weicher Standortfaktor?',['Die Höhe der Löhne','Der Preis für Grundstücke','Der Wohn- und Freizeitwert','Die Entfernung zu Rohstoffen'],2,'Wohn- und Freizeitwert lässt sich nicht direkt in Kosten messen.')
+]},
+{id:'agrar',nr:'Station 4',title:'Landwirtschaft: Agrargigant USA',sub:'Warum die USA so viel Nahrung erzeugen',steps:[
+ {type:'card',title:'Ein Agrargigant',html:`<p>Die USA haben über <b>180 Millionen Hektar</b> Anbaufläche. Sie erzeugen viel mehr, als sie selbst brauchen, und exportieren den Rest.</p><div class="key"><b>Rechnung:</b> gutes Farmland + Klima + anpassungsfähige Farmer + Bewässerung = ertragreiche, intensive Landwirtschaft.</div><p>Die Landwirtschaft ist hoch technisiert (zum Beispiel GPS-gesteuerte Traktoren). Trotzdem arbeiten nur etwa <b>1,5 %</b> der Beschäftigten in der Landwirtschaft.</p>`},
+ MC('Wie viel Prozent der Beschäftigten in den USA arbeiten in der Landwirtschaft?',['Etwa 1,5 %','Etwa 15 %','Etwa 50 %','Etwa 75 %'],0,'Nur etwa 1,5 %. Maschinen und Technik ersetzen viele Arbeitskräfte.'),
+ {type:'card',title:'Produktion und Export (Lehrbuch S. 43)',html:`<div class="bars">${[['Mais',356,63],['Sojabohnen',116,55.8],['Rindfleisch',12,1.4]].map(x=>`<div class="r"><span class="l">${x[0]}</span><span class="v">Produktion ${x[1]} Mio. t · Export ${x[2]} Mio. t</span></div>`).join('')}</div><p class="sub">Anteil exportiert = Export geteilt durch Produktion mal 100.</p>`},
+ MC('Welches Produkt wird anteilig am stärksten exportiert?',['Mais (63 von 356 Mio. t)','Sojabohnen (55,8 von 116 Mio. t)','Rindfleisch (1,4 von 12 Mio. t)','Alle gleich'],1,'Sojabohnen: etwa 48 % werden exportiert. Bei Mais sind es etwa 18 %, bei Rindfleisch etwa 12 %.'),
+ SORT('Was gehört zur ertragreichen Landwirtschaft?',['Ja','Nein'],[['Fruchtbarer Boden',0,'Das ist eine Grundlage.'],['Bewässerung der Felder',0,'Gerade im Westen nötig.'],['Anpassungsfähige Farmer',0,'Farmer reagieren schnell auf den Markt.'],['Moderne Technik (GPS-Traktoren)',0,'Das steigert die Erträge.'],['Dauerfrost das ganze Jahr',1,'Das verhindert den Anbau.'],['Sehr kleine Felder von Hand bearbeitet',1,'Die USA haben große, maschinell bearbeitete Flächen.']]),
+ MC('Was bedeutet „Agrargigant“?',['Ein riesiger Bauernhof','Ein Land mit sehr großer landwirtschaftlicher Produktion','Eine Maschine','Ein Dünger'],1,'Ein Land mit sehr großer Landwirtschaft, das viel exportiert.')
+]},
+{id:'wasser',nr:'Station 5',title:'Wassermangel in Kalifornien',sub:'Ursachen, Folgen und Maßnahmen',steps:[
+ {type:'card',title:'Viel Landwirtschaft, wenig Wasser',html:`<p>In Südkalifornien gilt: „It never rains in Southern California“. Das Klima ist trocken, trotzdem gibt es riesige Felder, Rasenflächen und Großstädte wie Los Angeles.</p><div class="key">Seit 2007 herrscht in Kalifornien fast dauernd Dürre. Der Wasserspiegel von Lake Mead am Hoover-Staudamm sinkt, und der Salton Sea trocknet aus.</div>`,us:{pl:['la','mead','car']}},
+ SORT('Ursache, Folge oder Maßnahme?',['Ursache','Folge','Maßnahme'],[['Trockenes Klima, kaum Regen',0,'Das ist eine Ursache.'],['Bewässerung der Felder und Rasenflächen',0,'Sie verbraucht viel Wasser: Ursache.'],['Wachsende Bevölkerung',0,'Mehr Menschen brauchen mehr Wasser: Ursache.'],['Dürreperioden seit 2007',1,'Folge.'],['Lake Mead sinkt',1,'Folge.'],['Der Salton Sea kippt (ökologische Katastrophe)',1,'Folge.'],['Kleine Farmer geben auf',1,'Folge.'],['Meerwasser-Entsalzung (Carlsbad)',2,'Maßnahme.'],['Verbot: Rasen sprengen und Autos waschen',2,'Maßnahme.'],['Sparsamer Umgang mit Wasser',2,'Maßnahme.']]),
+ MC('Was macht die Entsalzungsanlage in Carlsbad?',['Sie macht Meerwasser zu Trinkwasser','Sie baut Salz ab','Sie leitet Flüsse um','Sie reinigt die Luft'],0,'Sie macht aus Meerwasser Trinkwasser für etwa 400 000 Menschen.'),
+ MC('Was ist ein Beispiel für sparsamen Umgang mit Wasser?',['Rasen täglich sprengen','Verbot, Rasen zu sprengen und Autos zu waschen','Mehr Felder bewässern','Mehr Pools bauen'],1,'Verbote und Sparmaßnahmen senken den Verbrauch.')
+]}
+];
+const FINAL=[
+ ['Wofür steht BIP?',['Bruttoinlandsprodukt','Bruttoindustrieprofit','Bundesinvestitionsplan','Binnenimportprodukt'],0,'Bruttoinlandsprodukt.'],
+ ['Zu welchem Sektor gehört ein Autowerk?',['Primär','Sekundär','Tertiär','Keinem'],1,'Industrie: sekundärer Sektor.'],
+ ['Wo liegt der Manufacturing Belt?',['Im Nordosten der USA','Im Süden','An der Westküste','In Alaska'],0,'Im Nordosten, um die Großen Seen.'],
+ ['Wovon lebte der Manufacturing Belt?',['Tourismus','Eisen, Stahl und Autos','Landwirtschaft','Filmindustrie'],1,'Von Eisen, Stahl und Autos.'],
+ ['Warum wurde aus dem Manufacturing Belt der Rust Belt?',['Wegen einer Krise der Industrie ab Ende der 1970er-Jahre','Weil es dort zu heiß wurde','Weil alle Fabriken neu gebaut wurden','Wegen eines Krieges'],0,'Durch Krise, Schließungen und Arbeitslosigkeit.'],
+ ['Was ist der Sun Belt?',['Sonnengürtel im Süden der USA','Ein Gebirge','Ein Fluss','Ein Industriegebiet im Norden'],0,'Der Süden mit starkem Wachstum.'],
+ ['Was ist ein Beispiel für einen harten Standortfaktor?',['Image','Klima','Grundstückspreis','Kulturangebot'],2,'Preise und Kosten sind hart.'],
+ ['Wofür ist das Silicon Valley bekannt?',['Autoindustrie','Informationsbranche (Google, Apple)','Landwirtschaft','Bergbau'],1,'Informationsbranche.'],
+ ['Wie viele Beschäftigte arbeiten in den USA in der Landwirtschaft?',['Etwa 1,5 %','Etwa 25 %','Etwa 60 %','Etwa 90 %'],0,'Etwa 1,5 %.'],
+ ['Warum hat Kalifornien Wassermangel?',['Trockenes Klima, Bewässerung und wachsende Bevölkerung','Zu viele Flüsse','Zu viel Regen','Keine Landwirtschaft'],0,'Trockenheit und hoher Verbrauch.'],
+ ['Wie reagiert Kalifornien auf Wassermangel?',['Entsalzung und Wasserspar-Verbote','Mehr Rasen','Mehr Reisanbau','Gar nicht'],0,'Entsalzung, Verbote, Sparen.']
+].map(x=>MC(x[0],x[1],x[2],x[3]));
+const GLOS=[['BIP (Bruttoinlandsprodukt)','Wert aller Waren und Dienstleistungen, die in einem Jahr im Land hergestellt werden.'],['BNE (Bruttonationaleinkommen)','Einkommen aller Bürger eines Landes in einem Jahr, im In- oder Ausland verdient.'],['Primärer Sektor','Rohstoffe gewinnen: Land- und Forstwirtschaft, Bergbau, Fischerei.'],['Sekundärer Sektor','Rohstoffe verarbeiten: Industrie, Handwerk, Bau.'],['Tertiärer Sektor','Dienstleistungen: Handel, Banken, Bildung, Gesundheit, Tourismus.'],['Standortvorteil','Vorteil, der einen Ort oder ein Land für Unternehmen attraktiv macht.'],['Harter Standortfaktor','Faktor, der sich in Kosten messen lässt (Preise, Löhne, Rohstoffe, Verkehr).'],['Weicher Standortfaktor','Faktor, der nicht direkt Kosten ist (Klima, Freizeitwert, Image).'],['Manufacturing Belt','Industriegürtel im Nordosten der USA (Eisen, Stahl, Autos).'],['Rust Belt','Rostgürtel: der Manufacturing Belt nach der Industriekrise.'],['Strukturwandel','Veränderung der Wirtschaft einer Region: alte Branchen verschwinden, neue entstehen.'],['Sun Belt','Sonnengürtel im Süden der USA mit starkem Wirtschaftswachstum.'],['Silicon Valley','Zentrum der Informationsbranche in Kalifornien.'],['Agrargigant','Land mit riesiger Landwirtschaft und hohem Export.'],['Entsalzung','Meerwasser wird zu Trinkwasser aufbereitet.']];
+/* ---------- App ---------- */
+const app=$('#app');let cur=null,idx=0,mist=0,STEP=null;
+const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+function home(){cur=null;const total=ST.reduce((a,s)=>a+(SAVE[s.id]||0),0);
+ app.innerHTML=`<div class="top"><span class="tag">Geografie · USA</span><span class="stars">${total} / ${ST.length*3} ★</span></div><h1>USA: Die Wirtschaft</h1>
+ <p class="sub">Fünf Stationen mit Erklärung und Übungen, dazu Quiz und Wörterbuch. Du kannst alles beliebig oft wiederholen.</p>
+ <div class="grid">${ST.map((s,i)=>`<button class="st" data-i="${i}"><span class="n">${s.nr}</span><b>${s.title}</b><small>${s.sub}</small><span class="stars">${stars(SAVE[s.id]||0)}</span></button>`).join('')}
+ <button class="st" data-i="final" style="border-color:var(--red)"><span class="n">Abschluss</span><b>Quiz</b><small>10 gemischte Fragen</small><span class="stars">${stars(SAVE.final||0)}</span></button>
+ <button class="st" data-i="glos"><span class="n">Nachschlagen</span><b>Wörterbuch</b><small>Alle Fachbegriffe kurz erklärt</small></button></div>`;
+ app.querySelectorAll('.st').forEach(b=>b.onclick=()=>b.dataset.i==='glos'?glos():start(b.dataset.i))}
+function glos(){app.innerHTML=`<div class="top"><button class="btn sec" id="back">← Übersicht</button></div><h1>Wörterbuch</h1><div class="card"><dl class="glos">${GLOS.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl></div>`;$('#back').onclick=home}
+function start(i){cur=i==='final'?{id:'final',title:'Quiz',steps:sh(FINAL).slice(0,10)}:ST[i];idx=0;mist=0;draw()}
+function frame(inner,canNext,label){const n=cur.steps.length;return `<div class="top"><button class="btn sec" id="back">← Übersicht</button><span class="sub">${cur.title}</span></div><div class="bar"><i style="width:${idx/n*100}%"></i></div>${inner}<div class="row"><button class="btn" id="next" ${canNext?'':'disabled'}>${label||'Weiter'}</button></div>`}
+function bind(){$('#back').onclick=home;$('#next').onclick=()=>{idx++;draw()}}
+function draw(){if(idx>=cur.steps.length)return done();STEP=cur.steps[idx];({card:rCard,mc:rMC,tap:rTap,sort:rSort,order:rOrder})[STEP.type]()}
+function done(){const n=cur.steps.filter(s=>s.type!=='card').length;
+ if(cur.id==='final'){const ok=Math.max(0,n-mist),st=ok>=9?3:ok>=7?2:ok>=5?1:0;SAVE.final=Math.max(SAVE.final||0,st);save();
+  app.innerHTML=`<div class="top"><span class="tag">Abschluss</span></div><div class="card"><div class="big">${st>=2?'🏆':'📚'}</div><h2 style="text-align:center">${ok} von ${n} Fragen richtig</h2><p style="text-align:center" class="stars">${stars(st)}</p><p style="text-align:center">${st===3?'Spitze! Die USA-Wirtschaft sitzt.':st===2?'Gut gemacht! Schau dir noch die Stationen mit Fehlern an.':'Das wird noch! Gehe die Stationen noch einmal durch.'}</p></div><div class="row"><button class="btn" id="again">Nochmal versuchen</button><button class="btn sec" id="h">Zur Übersicht</button></div>`;$('#again').onclick=()=>start('final');$('#h').onclick=home;return}
+ const s=mist===0?3:mist<=2?2:1;SAVE[cur.id]=Math.max(SAVE[cur.id]||0,s);save();
+ app.innerHTML=`<div class="top"><span class="tag">${cur.nr}</span></div><div class="card"><div class="big">${s===3?'🌟':'👍'}</div><h2 style="text-align:center">Station geschafft!</h2><p style="text-align:center" class="stars">${stars(s)}</p><p style="text-align:center">${mist===0?'Fehlerfrei!':mist+' Fehler. Wiederhole die Station für mehr Sterne.'}</p></div><div class="row"><button class="btn" id="h">Zur Übersicht</button><button class="btn sec" id="again">Station wiederholen</button></div>`;$('#h').onclick=home;$('#again').onclick=()=>{idx=0;mist=0;draw()}}
+function rCard(){app.innerHTML=frame(`<div class="card"><h2>${STEP.title}</h2>${STEP.html}${STEP.us?mapBox(STEP.us):''}</div>`,true);bind()}
+function rMC(){const ids=sh(STEP.opts.map((_,k)=>k));let dn=false;
+ app.innerHTML=frame(`<h2>${STEP.q}</h2><div id="mc">${ids.map(k=>`<button class="opt" data-k="${k}">${STEP.opts[k]}</button>`).join('')}</div><div id="fb"></div>`,false);bind();
+ $('#mc').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(dn)return;dn=true;const k=+b.dataset.k,ok=k===STEP.ok;if(!ok){mist++;b.classList.add('bad')}
+  $('#mc').querySelectorAll('.opt').forEach(o=>{if(+o.dataset.k===STEP.ok)o.classList.add('ok');o.disabled=true});
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Richtig! ':'Nicht ganz. '}${STEP.why}</div>`;$('#next').disabled=false})}
+function rTap(){let dn=false;
+ app.innerHTML=frame(`<h2>${STEP.q}</h2><p class="sub">Tippe in die Karte.</p>${mapBox({})}<div id="fb"></div>`,false);bind();
+ $('#map').onclick=ev=>{if(dn)return;dn=true;const [lo,la]=pick(ev);const ok=inPoly([lo,la],REG[STEP.region].poly)&&inPoly([lo,la],US);if(!ok)mist++;
+  $('#mb').innerHTML=usSVG({show:[STEP.region],labels:[STEP.region],marks:[[la,lo,ok?'#2E8B57':'#C8102E']]});
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Richtig! ':'Nicht ganz. Die farbige Fläche zeigt den richtigen Bereich. '}${STEP.why}</div>`;$('#next').disabled=false}}
+function rSort(){const its=sh(STEP.items).slice(0,STEP.items.length>8?9:99);let i=0,wrong=0,lock=false;const B=STEP.buckets;
+ const paint=()=>{if(i>=its.length){$('#so').innerHTML=`<div class="fb ${wrong?'bad':'ok'}">${its.length-wrong} von ${its.length} richtig.</div>`;if(wrong)mist++;$('#next').disabled=false;return}
+  const it=its[i];lock=false;
+  $('#so').innerHTML=`<p class="sub">Karte ${i+1} von ${its.length}</p><div class="card" style="font-size:1.2rem;font-weight:700;text-align:center">${it[0]}</div><div class="${B.length===2?'two':B.length===3?'three':'four'}" style="margin-top:12px">${B.map((b,k)=>`<button class="btn ${k%2?'sec':''}" data-k="${k}">${b}</button>`).join('')}</div><div id="fb"></div>`;
+  $('#so').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const ok=+b.dataset.k===it[1];if(!ok)wrong++;
+   $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Richtig! ':'Leider falsch. Richtig ist: '+B[it[1]]+'. '}${it[2]}</div><div class="row"><button class="btn" id="nx">${i+1<its.length?'Nächste Karte':'Fertig'}</button></div>`;$('#nx').onclick=()=>{i++;paint()}})};
+ app.innerHTML=frame(`<h2>${STEP.q}</h2><div id="so"></div>`,false);bind();paint()}
+function rOrder(){const items=STEP.items;let pool=sh(items),got=[],res=false;if(pool.join()===items.join())pool=sh(items);
+ const paint=()=>{$('#od').innerHTML=`${items.map((_,i)=>`<div class="card" style="margin:6px 0;padding:8px 12px;display:flex;gap:10px;border-style:${got[i]?'solid':'dashed'};${res?(got[i]===items[i]?'background:var(--okbg);border-color:var(--green)':'background:var(--badbg);border-color:var(--red)'):''}"><b style="color:var(--red)">${i+1}</b><span>${got[i]||''}</span></div>`).join('')}
+  <div class="chips">${pool.map(t=>`<button class="chip" data-t="${t}" ${got.includes(t)||res?'disabled':''} style="${got.includes(t)?'opacity:.35':''}">${t}</button>`).join('')}</div>
+  <div class="row"><button class="btn red" id="chk" ${got.length<items.length||res?'disabled':''}>Prüfen</button><button class="btn sec" id="undo" ${!got.length||res?'disabled':''}>Letzten entfernen</button></div><div id="fb"></div>`;
+  $('#od').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{got.push(c.dataset.t);paint()});$('#undo').onclick=()=>{got.pop();paint()};
+  $('#chk').onclick=()=>{res=true;const ok=got.join('|')===items.join('|');if(!ok)mist++;paint();$('#fb').innerHTML=ok?`<div class="fb ok">Richtig! ${STEP.why}</div>`:`<div class="fb bad">Noch nicht ganz. Richtig: ${items.map((t,i)=>(i+1)+'. '+t).join(' → ')}<br>${STEP.why}</div>`;$('#next').disabled=false}};
+ app.innerHTML=frame(`<h2>${STEP.q}</h2><p class="sub">Tippe die Schritte nacheinander in der richtigen Reihenfolge an.</p><div id="od"></div>`,false);bind();paint()}
+home();
+
+</script>
+
+</body></html>
