@@ -3,25 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unsere Lernwelt</title>
+<title>Die Lernwelt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Kalam:wght@400;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: abenteuerlich, nachtblau, neon – wie ein Spiele-Menü für Schüler
-   IDEA: eine nächtliche Lernstadt mit zwei leuchtenden Räumen: Bibliothek (Deutsch) und Kartenraum (Geografie)
-   PICTURE: zwei große gezeichnete Szenen als Banner, Titel und Knopf darauf
-   COLOUR and TYPE: Nachtviolett, Neon-Pink für Deutsch, Neon-Türkis für Geografie, Gold für Escape Rooms; Fredoka + Nunito
-   LAYOUT: eine Spalte, Banner volle Breite, darunter Klassen-Pillen und Karten */
-:root{color-scheme:dark;--bg:#0c0a22;--bg2:#15123a;--ink:#f4f2ff;--mute:#b8b3e0;--de:#ff5fa8;--geo:#35e0d0;--gold:#ffb83d;--vio:#8b5cff}
+/* VOICE: Abenteuer, warm und freundlich, für Schüler der Klassen 5–9
+   IDEA: eine alte Schatzkarte auf Pergament; jedes Fach ist eine Expedition
+   PICTURE: zwei gezeichnete Kartenausschnitte als Banner, Übungen als angepinnte Notizzettel
+   COLOUR and TYPE: Pergament, Tinte braun, Meerblau, Siegelrot, Gold; Pirata One + Kalam + Nunito
+   LAYOUT: eine Spalte, Banner volle Breite, Klassen als Siegel, Zettel im Raster */
+:root{color-scheme:light;--paper:#f1e2bf;--paper2:#fbf3dc;--ink:#3a2817;--mute:#6e5638;--sea:#2c6a8a;--red:#b2372a;--gold:#c8963a;--green:#4d7a3a;--line:#c9b28a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2a1f6b 0,transparent 60%),var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+body{margin:0;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background:radial-gradient(ellipse at 15% 10%,rgb(255 248 225/.7),transparent 45%),radial-gradient(ellipse at 85% 90%,rgb(160 110 50/.18),transparent 50%),radial-gradient(ellipse at 90% 5%,rgb(150 100 40/.12),transparent 35%),
+repeating-linear-gradient(0deg,transparent 0 79px,rgb(120 85 40/.08) 79px 80px),repeating-linear-gradient(90deg,transparent 0 79px,rgb(120 85 40/.08) 79px 80px),var(--paper)}
+h1,h2,h3{font-family:"Pirata One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
 button{font:inherit;color:inherit;cursor:pointer}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.wrap{max-width:960px;margin:0 auto;padding:0 max(4vw,16px)}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
 [hidden]{display:none!important}
-.neon{border:2px solid var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 70%,transparent),inset 0 0 10px color-mix(in srgb,var(--c) 35%,transparent)}
+.hand{font-family:Kalam,cursive}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -29,87 +30,94 @@ a{color:inherit}
 
 <style>
 #gate{min-height:100vh;display:grid;place-items:center;padding:24px}
-.gbox{--c:var(--vio);background:rgb(21 18 58/.85);border-radius:26px;padding:34px 26px;width:min(400px,100%);text-align:center}
-.gbox svg{width:90px;height:90px;margin-bottom:8px;filter:drop-shadow(0 0 12px var(--gold))}
-.gbox h1{font-size:34px;margin-bottom:6px}
-.gbox p{color:var(--mute);margin:0 0 18px}
-.gbox input{width:100%;font-size:18px;padding:13px;border-radius:14px;border:2px solid #3b3480;background:#0c0a22;color:var(--ink);text-align:center}
-.gbox button{--c:var(--geo);margin-top:14px;width:100%;min-height:52px;border-radius:999px;background:#0c0a22;font-weight:800;font-size:19px}
-.err{color:var(--de);font-weight:800;min-height:1.5em;margin-top:10px}
+.gbox{background:var(--paper2);border:2px solid var(--ink);border-radius:6px;padding:30px 26px;width:min(400px,100%);text-align:center;box-shadow:6px 6px 0 rgb(58 40 23/.25);position:relative}
+.gbox svg{width:110px;height:110px;margin:-4px 0 6px}
+.gbox h1{font-size:42px}
+.gbox p{color:var(--mute);margin:4px 0 18px}
+.gbox input{width:100%;font-size:18px;padding:12px;border-radius:4px;border:2px solid var(--line);background:#fff8e6;color:var(--ink);text-align:center}
+.gbox input:focus{border-color:var(--sea)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border:0;border-radius:4px;background:var(--ink);color:var(--paper2);font-weight:800;font-size:18px;box-shadow:3px 3px 0 var(--gold);text-decoration:none;transition:transform .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--gold)}
+.gbox .btn{margin-top:14px;width:100%}
+.err{color:var(--red);font-weight:800;min-height:1.5em;margin-top:10px}
 </style>
 <section id="gate">
-  <form class="gbox neon" id="gform">
-    <svg viewBox="0 0 84 84" aria-hidden="true"><rect x="16" y="36" width="52" height="40" rx="9" fill="none" stroke="var(--gold)" stroke-width="5"/><path d="M27 36V26a15 15 0 0 1 30 0v10" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="54" r="5" fill="var(--gold)"/><rect x="39.5" y="56" width="5" height="10" rx="2.5" fill="var(--gold)"/></svg>
-    <h1>Unsere Lernwelt</h1>
-    <p>Gib das Passwort ein, das du von deiner Lehrerin bekommen hast.</p>
+  <form class="gbox" id="gform">
+    <svg viewBox="0 0 120 120" aria-hidden="true" id="gateRose"></svg>
+    <h1>Die Lernwelt</h1>
+    <p>Gib das geheime Passwort ein, das du von deiner Lehrerin bekommen hast.</p>
     <input id="pw" type="password" aria-label="Passwort" autocomplete="current-password" placeholder="Passwort">
-    <button type="submit" class="neon">Eintreten →</button>
+    <button type="submit" class="btn">Expedition starten →</button>
     <div class="err" id="err" aria-live="polite"></div>
   </form>
 </section>
 
 <div id="app" hidden>
 <style>
-header{text-align:center;padding:34px 0 26px}
-.kicker{font-family:Fredoka;font-weight:600;color:var(--gold);letter-spacing:.06em;font-size:18px}
-header h1{font-size:clamp(44px,11vw,76px);font-weight:700;text-shadow:0 0 18px var(--vio),0 0 40px rgb(139 92 255/.6)}
-header p{font-size:clamp(18px,4.4vw,24px);margin:6px 0 0;font-weight:700}
-.back{--c:var(--vio);display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:transparent;font-weight:800;margin-bottom:18px}
-.banner{position:relative;display:block;width:100%;border:0;padding:0;background:none;text-align:center;overflow:hidden;margin:0 0 4px}
-.banner svg{display:block;width:100%;height:clamp(300px,52vw,440px)}
-.banner .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;background:radial-gradient(closest-side,rgb(12 10 34/.55),transparent)}
-.banner .bt{display:block;font-family:Fredoka,sans-serif;line-height:1.05;font-size:clamp(42px,10vw,70px);font-weight:700;text-shadow:0 0 16px var(--c),0 2px 0 #000}
-.banner .sub{font-size:clamp(17px,4.2vw,23px);font-weight:800;text-shadow:0 2px 8px #000}
-.go{display:inline-block;margin-top:10px;padding:14px 30px;border-radius:999px;background:rgb(12 10 34/.88);font-family:Fredoka;font-weight:600;font-size:clamp(20px,5vw,28px)}
-.banner:hover .go{background:color-mix(in srgb,var(--c) 22%,#0c0a22)}
-.b-de{--c:var(--de)}.b-geo{--c:var(--geo)}
+header{text-align:center;padding:30px 0 22px;position:relative}
+header .rose{width:84px;height:84px;display:block;margin:0 auto 4px}
+.kicker{font-family:Kalam,cursive;font-size:21px;color:var(--red)}
+header h1{font-size:clamp(50px,12vw,84px);color:var(--ink)}
+header p{font-size:clamp(18px,4.4vw,22px);margin:4px 0 0;font-weight:700;color:var(--mute)}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:4px;background:var(--paper2);font-weight:800;margin-bottom:14px}
+.banners{display:grid;gap:26px;margin:4px 0 30px}
+.banner{position:relative;display:block;width:100%;border:3px solid var(--ink);border-radius:6px;padding:0;background:var(--paper2);overflow:hidden;text-align:left;box-shadow:7px 7px 0 rgb(58 40 23/.22);transition:transform .15s}
+.banner:hover{transform:translate(-2px,-2px)}
+.banner svg{display:block;width:100%;height:clamp(230px,40vw,330px)}
+.banner .over{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 22px;background:linear-gradient(transparent,rgb(251 243 220/.96) 38%)}
+.banner .bt{display:block;font-family:"Pirata One",Georgia,serif;font-size:clamp(44px,10vw,66px);line-height:1}
+.banner .sub{display:block;font-family:Kalam,cursive;font-size:clamp(17px,4.2vw,21px);color:var(--mute)}
+.b-geo .bt{color:var(--sea)}.b-de .bt{color:var(--red)}
+.banner .btn{pointer-events:none}
+@media(max-width:560px){.banner .over{position:static;padding:12px 16px 16px;background:var(--paper2);border-top:2px solid var(--ink)}.banner svg{height:190px}.banner .btn{width:100%}}
 </style>
 <div class="wrap">
   <header>
-    <div id="backWrap" hidden><button class="back neon" id="homeBtn">← Startseite</button></div>
+    <div id="backWrap" hidden><button class="back" id="homeBtn">← Zur Karte</button></div>
+    <svg class="rose" viewBox="0 0 120 120" aria-hidden="true" id="headRose"></svg>
     <div class="kicker" id="kicker">Willkommen in der</div>
     <h1 id="title">Lernwelt</h1>
-    <p id="sub">Wähle dein Fach – und los geht's.</p>
+    <p id="sub">Wähle deine Expedition.</p>
   </header>
-</div>
 
-<section id="start">
-  <button class="banner b-de" data-go="deutsch" aria-label="Deutsch öffnen">
-    <svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="sceneDe"></svg>
-    <span class="over"><span class="bt">Deutsch</span><span class="sub">Lesen · Schreiben · Sprache entdecken</span><span class="go neon">Zur Bibliothek →</span></span>
-  </button>
-  <button class="banner b-geo" data-go="geografie" aria-label="Geografie öffnen">
-    <svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="sceneGeo"></svg>
-    <span class="over"><span class="bt">Geografie</span><span class="sub">Karten lesen · Länder entdecken · Welt verstehen</span><span class="go neon">Zum Kartenraum →</span></span>
-  </button>
-</section>
+  <section id="start" class="banners">
+    <button class="banner b-geo" data-go="geografie" aria-label="Geografie öffnen">
+      <svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="sceneGeo"></svg>
+      <span class="over"><span><span class="bt">Geografie</span><span class="sub">Karten lesen · Länder entdecken · Welt verstehen</span></span><span class="btn">Zum Kartenraum →</span></span>
+    </button>
+    <button class="banner b-de" data-go="deutsch" aria-label="Deutsch öffnen">
+      <svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="sceneDe"></svg>
+      <span class="over"><span><span class="bt">Deutsch</span><span class="sub">Lesen · Schreiben · Sprache entdecken</span></span><span class="btn">Zur Schreibstube →</span></span>
+    </button>
+  </section>
 
 <style>
 .classes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 34px}
-.cls{--c:#4a4390;min-height:50px;padding:0 24px;border-radius:999px;background:transparent;font-weight:800;font-size:18px}
-.cls[aria-pressed=true]{--c:var(--fc);background:color-mix(in srgb,var(--fc) 22%,transparent)}
-.topic{margin:0 0 38px}
-.topic h3{font-size:clamp(26px,6vw,34px);margin-bottom:16px;color:var(--fc);text-shadow:0 0 12px color-mix(in srgb,var(--fc) 60%,transparent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.card{--c:color-mix(in srgb,var(--fc) 55%,#2b2560);background:linear-gradient(160deg,var(--bg2),#0e0c2a);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.card.esc{--c:var(--gold)}
-.card h4{font-size:22px;font-weight:600}
+.cls{min-height:50px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--paper2);font-weight:800;font-size:18px}
+.cls[aria-pressed=true]{background:var(--fc);border-color:var(--fc);color:#fff8e6;box-shadow:0 0 0 4px rgb(255 248 230/.7),0 0 0 6px var(--fc)}
+.topic{margin:0 0 40px}
+.topic h3{font-size:clamp(30px,7vw,40px);color:var(--fc);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.topic h3::after{content:"";flex:1;border-top:3px dashed var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px 20px}
+.card{position:relative;background:var(--paper2);padding:24px 18px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:2px 3px 0 rgb(58 40 23/.15),0 8px 18px rgb(90 60 20/.15);transform:rotate(-.8deg);border:1px solid #e3cfa6}
+.card:nth-child(even){transform:rotate(.9deg)}
+.card::before{content:"";position:absolute;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e6766a,var(--red) 60%,#7a2219);box-shadow:1px 2px 2px rgb(0 0 0/.3)}
+.card h4{margin:0;font-family:Kalam,cursive;font-weight:700;font-size:23px;line-height:1.2}
 .card p{margin:0;color:var(--mute);font-size:16px}
-.tag{align-self:flex-start;font-size:14px;font-weight:800;padding:2px 12px;border-radius:999px;color:#1a1400;background:var(--gold)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
-.btns a{--c:var(--fc);flex:1 1 auto;text-align:center;min-height:48px;display:flex;align-items:center;justify-content:center;padding:0 16px;border-radius:999px;font-weight:800;text-decoration:none;background:#0c0a22}
-.card.esc .btns a{--c:var(--gold)}
-.btns a:hover{background:color-mix(in srgb,var(--c) 22%,#0c0a22)}
-.empty{color:var(--mute);border:2px dashed #3b3480;border-radius:20px;padding:22px;text-align:center}
-footer{color:var(--mute);font-size:15px;text-align:center;padding:40px 16px 50px}
+.card.esc{border:2px solid var(--gold);background:linear-gradient(#fbf3dc,#f6e6bd)}
+.card.esc::before{background:radial-gradient(circle at 35% 35%,#f2cf7d,var(--gold) 60%,#7d5a1c)}
+.tag{align-self:flex-start;font-size:14px;font-weight:800;padding:1px 10px;border-radius:3px;background:var(--gold);color:#2a1c08}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.btns .btn{flex:1 1 auto;min-height:46px;font-size:17px;padding:0 16px}
+.empty{color:var(--mute);border:2px dashed var(--line);border-radius:6px;padding:22px;text-align:center;font-family:Kalam,cursive;font-size:19px}
+footer{color:var(--mute);font-size:15px;text-align:center;padding:40px 16px 50px;font-family:Kalam,cursive}
 </style>
-<div class="wrap">
   <section id="subject" hidden>
     <div class="classes" id="classes" role="group" aria-label="Klasse wählen"></div>
     <div id="topics"></div>
   </section>
 </div>
-<footer>Nichtkommerzielle Lernseite für meine Schülerinnen und Schüler · Viel Spaß beim Üben!</footer>
+<footer>Nichtkommerzielle Lernseite für meine Schülerinnen und Schüler · Viel Erfolg auf deiner Expedition!</footer>
 </div>
 
 <script>
@@ -117,8 +125,8 @@ footer{color:var(--mute);font-size:15px;text-align:center;padding:40px 16px 50px
 // ===== INHALT: hier neue Übungen eintragen =====
 // Jede Übung liegt in einem eigenen Ordner, z. B. geografie/mittelgebirge/
 // Einfache Übung: {n:'Name', d:'kurze Beschreibung', url:'ordner/name/'}
-// Escape Room (goldene Karte): zusätzlich esc:true
-// Mit Niveaustufen: {n:'Name', d:'…', levels:[{l:'Stufe 1', url:'…'}, {l:'Stufe 2', url:'…'}]}
+// Escape Room (goldener Zettel): zusätzlich esc:true
+// Mit Niveaustufen: {n:'Name', d:'…', levels:[{l:'RS', url:'…'}, {l:'HS', url:'…'}]}
 const DATA = {
   deutsch: {name:'Deutsch', kicker:'Die Bibliothek', sub:'Wähle deine Klasse.', color:'--de', classes:[
     {k:'Klasse 7', topics:[
@@ -167,6 +175,7 @@ const DATA = {
     ]}
   ]}
 };
+
 const HASH = '6953b81fc981ab2828522c51614efe318dd3a56c0c78524388569656ab9b7791';
 // ===============================================
 
@@ -175,36 +184,41 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const store = {get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}, set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 const chosen = {};
 
-// ---------- Szenen ----------
-const defs = (id,a,b) => `<defs><linearGradient id="${id}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><filter id="${id}glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
-const stars = n => Array.from({length:n},(_,i)=>`<circle cx="${(i*137)%800}" cy="${(i*53)%140+8}" r="${i%3?1:1.8}" fill="#fff" opacity="${.3+(i%4)*.15}"/>`).join('');
-function sceneDe(){
-  const spines=['#ff5fa8','#8b5cff','#ffb83d','#35e0d0','#ff7d5f','#5f8bff'];
-  const shelf=(x,y,n)=>Array.from({length:n},(_,i)=>{const h=46+(i*17)%22,w=14+(i%3)*4;return `<rect x="${x+i*22}" y="${y-h}" width="${w}" height="${h}" rx="2" fill="${spines[(i+x)%6]}" opacity=".85"/>`}).join('')+`<rect x="${x-8}" y="${y}" width="${n*22+12}" height="8" rx="2" fill="#3a2a6e"/>`;
-  const letters=['A','b','ä','?','Ü','!','g','ß'].map((t,i)=>`<text x="${250+i*45}" y="${110+((i*37)%60)}" font-family="Fredoka" font-size="${26+(i%3)*8}" fill="${spines[i%6]}" opacity=".9" filter="url(#dglow)">${t}</text>`).join('');
-  return defs('d','#2b1360','#120a30')+`<rect width="800" height="440" fill="url(#dsky)"/>${stars(30)}
-  <rect x="0" y="0" width="170" height="440" fill="#1a1045"/><rect x="630" y="0" width="170" height="440" fill="#1a1045"/>
-  ${shelf(14,120,7)}${shelf(14,220,7)}${shelf(14,320,7)}${shelf(650,120,6)}${shelf(650,220,6)}${shelf(650,320,6)}
-  <path d="M0 440 L800 440 L800 380 Q400 350 0 380Z" fill="#1d1350"/>
-  <ellipse cx="400" cy="400" rx="240" ry="26" fill="#ff5fa8" opacity=".18" filter="url(#dglow)"/>
-  <g transform="translate(400 372)"><path d="M0 -6 C-40 -26 -110 -26 -150 -12 V18 C-110 6 -40 6 0 22Z" fill="#fff4fb"/><path d="M0 -6 C40 -26 110 -26 150 -12 V18 C110 6 40 6 0 22Z" fill="#ffe7f3"/><path d="M0 -6 V22" stroke="#c9a" stroke-width="2"/></g>
-  <path d="M560 370 L600 250 L612 254 L574 374Z" fill="#ffb83d" filter="url(#dglow)"/>
-  <circle cx="120" cy="60" r="24" fill="#ffb83d" opacity=".9" filter="url(#dglow)"/><path d="M120 36 V8" stroke="#ffb83d" stroke-width="3"/>
-  ${letters}`;
+// ---------- Zeichnungen ----------
+function rose(){
+  const pts = [0,90,180,270].map(a=>{const r=a*Math.PI/180;return `<path d="M60 60 L${60+52*Math.sin(r)} ${60-52*Math.cos(r)} L${60+9*Math.sin(r+Math.PI/2)} ${60-9*Math.cos(r+Math.PI/2)}Z" fill="#3a2817"/><path d="M60 60 L${60+52*Math.sin(r)} ${60-52*Math.cos(r)} L${60+9*Math.sin(r-Math.PI/2)} ${60-9*Math.cos(r-Math.PI/2)}Z" fill="#c8963a"/>`}).join('');
+  const small = [45,135,225,315].map(a=>{const r=a*Math.PI/180;return `<path d="M60 60 L${60+32*Math.sin(r)} ${60-32*Math.cos(r)} L${60+6*Math.sin(r+Math.PI/2)} ${60-6*Math.cos(r+Math.PI/2)}Z" fill="#b2372a"/>`}).join('');
+  return `<circle cx="60" cy="60" r="44" fill="none" stroke="#3a2817" stroke-width="2"/><circle cx="60" cy="60" r="38" fill="none" stroke="#3a2817" stroke-width="1" stroke-dasharray="2 4"/>${small}${pts}<circle cx="60" cy="60" r="5" fill="#fbf3dc" stroke="#3a2817" stroke-width="2"/><text x="60" y="8" text-anchor="middle" font-family="Pirata One,serif" font-size="14" fill="#b2372a">N</text>`;
 }
+const waves = (y,n,x0=0) => Array.from({length:n},(_,i)=>`<path d="M${x0+i*70+(y%2)*30} ${y} q8 -7 16 0 t16 0" fill="none" stroke="#2c6a8a" stroke-width="2" opacity=".55"/>`).join('');
+const mtn = (x,y,s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 L22 -36 L44 0Z" fill="#e8d4a6" stroke="#3a2817" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 -36 L30 0" stroke="#3a2817" stroke-width="1.5"/><path d="M15 -24 L22 -36 L29 -24 L25 -27 L22 -22 L18 -27Z" fill="#fbf3dc" stroke="#3a2817" stroke-width="1.2"/></g>`;
+const tree = (x,y) => `<g transform="translate(${x} ${y})"><path d="M0 0 L8 -18 L16 0Z" fill="#4d7a3a" stroke="#3a2817" stroke-width="1.6"/><path d="M8 0 V5" stroke="#3a2817" stroke-width="2"/></g>`;
 function sceneGeo(){
-  const mts=(x,h,c)=>`<path d="M${x} 400 L${x+h*.9} ${400-h} L${x+h*1.8} 400Z" fill="${c}"/><path d="M${x+h*.9} ${400-h} L${x+h*.72} ${400-h*.8} L${x+h*1.08} ${400-h*.8}Z" fill="#e8fffb"/>`;
-  return defs('g','#062a3d','#0c0a22')+`<rect width="800" height="440" fill="url(#gsky)"/>${stars(40)}
-  ${mts(-40,170,'#0f4b5c')}${mts(80,120,'#136070')}${mts(560,190,'#0f4b5c')}${mts(660,130,'#136070')}
-  <rect x="0" y="396" width="800" height="44" fill="#0a2f3a"/>
-  <g transform="translate(400 210)" filter="url(#gglow)"><circle r="120" fill="#0b3f57" stroke="#35e0d0" stroke-width="4"/>
-  <path d="M-60 -80c30-14 58 0 54 22s-36 14-44 36 18 36 4 52c-26-10-48-48-14-110zM26 -96c34 8 60 34 56 60-22 8-30-14-52-4s-18 40-44 32c8-26-14-40 4-62zM20 30c30-4 50 16 40 44-14 14-36 6-44-12s-10-28 4-32z" fill="#35e0d0" opacity=".85"/>
-  <g fill="none" stroke="#8ff5ea" stroke-width="1.4" opacity=".5"><ellipse rx="120" ry="40"/><ellipse rx="120" ry="84"/><ellipse rx="44" ry="120"/><ellipse rx="88" ry="120"/><path d="M-120 0H120M0 -120V120"/></g></g>
-  <g transform="translate(110 110)"><circle r="40" fill="#0c0a22" stroke="#ffb83d" stroke-width="4"/><path d="M0 -30 L8 0 L0 30 L-8 0Z" fill="#ffb83d"/><path d="M0 -30 L8 0 L-8 0Z" fill="#ff5fa8"/></g>
-  <g transform="translate(640 80) rotate(8)"><rect width="120" height="80" rx="4" fill="#f3e7c4"/><path d="M10 60 Q40 20 70 44 T112 20" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="6 5"/><circle cx="112" cy="20" r="5" fill="#c0392b"/></g>`;
+  return `<rect width="900" height="340" fill="#cfe3e3"/>${waves(40,13)}${waves(80,13)}${waves(120,13)}${waves(300,13)}
+  <path d="M120 340 C110 270 150 230 210 220 C250 160 330 150 380 110 C430 70 520 80 560 120 C600 150 660 140 700 180 C760 200 800 260 790 340Z" fill="#ead39f" stroke="#3a2817" stroke-width="3"/>
+  <path d="M760 70 C790 40 850 50 860 90 C870 120 830 140 800 130 C770 125 745 100 760 70Z" fill="#ead39f" stroke="#3a2817" stroke-width="3"/>
+  ${mtn(330,170,1.3)}${mtn(375,175,1)}${mtn(410,160,1.4)}${mtn(460,170,1.1)}
+  ${tree(250,250)}${tree(272,262)}${tree(232,270)}${tree(600,240)}${tree(622,250)}${tree(580,262)}
+  <path d="M520 130 C540 170 500 200 540 230 C570 255 560 290 600 340" fill="none" stroke="#2c6a8a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M215 300 C280 290 300 230 360 220 S470 250 520 230 S650 190 690 230" fill="none" stroke="#b2372a" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"/>
+  <g stroke="#b2372a" stroke-width="7" stroke-linecap="round"><path d="M678 218 L702 242"/><path d="M702 218 L678 242"/></g>
+  <g transform="translate(40 30) scale(.8)">${rose()}</g>
+  <g transform="translate(800 260) rotate(-12)"><path d="M0 0 h50 l-6 18 h-38z" fill="#7a5530" stroke="#3a2817" stroke-width="2"/><path d="M25 0 V-46" stroke="#3a2817" stroke-width="3"/><path d="M25 -44 L50 -14 H25z" fill="#fbf3dc" stroke="#3a2817" stroke-width="2"/></g>`;
 }
-$('#sceneDe').innerHTML = sceneDe();
+function sceneDe(){
+  const letters = ['A','b','ä','ß','?','Ü','g','!','Wort'].map((t,i)=>`<text x="${130+i*80}" y="${70+((i*41)%70)}" font-family="Kalam,cursive" font-size="${t.length>1?34:30+(i%3)*8}" fill="${['#b2372a','#2c6a8a','#3a2817','#4d7a3a'][i%4]}" transform="rotate(${(i%3-1)*8} ${130+i*80} 70)">${t}</text>`).join('');
+  return `<rect width="900" height="340" fill="#f3e2b8"/>
+  <g stroke="#c9b28a" stroke-width="1.5" opacity=".7">${Array.from({length:8},(_,i)=>`<path d="M0 ${40+i*40}H900"/>`).join('')}</g>
+  ${letters}
+  <g transform="translate(450 250)"><path d="M0 -10 C-60 -40 -170 -40 -230 -18 V70 C-170 48 -60 48 0 78Z" fill="#fbf3dc" stroke="#3a2817" stroke-width="3"/><path d="M0 -10 C60 -40 170 -40 230 -18 V70 C170 48 60 48 0 78Z" fill="#fff8e6" stroke="#3a2817" stroke-width="3"/><path d="M0 -10 V78" stroke="#3a2817" stroke-width="3"/>
+  <g stroke="#a58c64" stroke-width="3" stroke-linecap="round"><path d="M-200 4 h150 M-200 22 h170 M-200 40 h120 M30 4 h160 M30 22 h120 M30 40 h165"/></g></g>
+  <g transform="translate(720 210) rotate(28)"><path d="M0 0 C20 -60 40 -100 70 -130 C60 -90 40 -40 8 4Z" fill="#fbf3dc" stroke="#3a2817" stroke-width="2.4"/><path d="M4 2 L70 -130" stroke="#3a2817" stroke-width="1.6"/><path d="M0 0 L-6 22" stroke="#3a2817" stroke-width="3" stroke-linecap="round"/></g>
+  <g transform="translate(120 230)"><path d="M0 40 h56 v-30 c0-14 -10-22 -28-22 s-28 8 -28 22z" fill="#2b3540" stroke="#3a2817" stroke-width="2.4"/><rect x="14" y="-22" width="28" height="12" fill="#2b3540" stroke="#3a2817" stroke-width="2"/></g>
+  <g transform="translate(820 70)"><circle r="30" fill="#b2372a" stroke="#7a2219" stroke-width="3"/><text y="10" text-anchor="middle" font-family="Pirata One,serif" font-size="30" fill="#fbe1d8">D</text></g>`;
+}
+['gateRose','headRose'].forEach(id => $('#'+id).innerHTML = rose());
 $('#sceneGeo').innerHTML = sceneGeo();
+$('#sceneDe').innerHTML = sceneDe();
 
 // ---------- Logik ----------
 async function sha(t){
@@ -221,19 +235,20 @@ $('#gform').addEventListener('submit', async e => {
 });
 
 function card(it){
-  const tag = it.tag ? `<span class="tag">${esc(it.tag)}</span>` : '';
+  const tag = it.tag ? `<span class="tag">${esc(it.tag)}</span>` : (it.esc ? '<span class="tag">Rätsel</span>' : '');
   const btns = it.levels
-    ? it.levels.map(l => `<a class="neon" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.l)}</a>`).join('')
-    : `<a class="neon" href="${esc(it.url)}" target="_blank" rel="noopener">${it.esc?'Code knacken →':'Starten →'}</a>`;
-  return `<article class="card neon${it.esc?' esc':''}">${tag}<h4>${esc(it.n)}</h4><p>${esc(it.d||'')}</p><div class="btns">${btns}</div></article>`;
+    ? it.levels.map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.l)}</a>`).join('')
+    : `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${it.esc?'Code knacken →':'Los geht’s →'}</a>`;
+  return `<article class="card${it.esc?' esc':''}">${tag}<h4>${esc(it.n)}</h4><p>${esc(it.d||'')}</p><div class="btns">${btns}</div></article>`;
 }
+const LOOK = {geografie:{kicker:'Der Kartenraum', fc:'var(--sea)'}, deutsch:{kicker:'Die Schreibstube', fc:'var(--red)'}};
 function showSubject(key){
   const s = DATA[key];
-  document.documentElement.style.setProperty('--fc', `var(${s.color})`);
-  $('#kicker').textContent = s.kicker; $('#title').textContent = s.name; $('#sub').textContent = s.sub;
+  document.documentElement.style.setProperty('--fc', LOOK[key].fc);
+  $('#kicker').textContent = LOOK[key].kicker; $('#title').textContent = s.name; $('#sub').textContent = 'Wähle deine Klasse.';
   $('#start').hidden = true; $('#subject').hidden = false; $('#backWrap').hidden = false;
   const idx = Math.min(chosen[key] ?? 0, s.classes.length - 1);
-  $('#classes').innerHTML = s.classes.map((c,i) => `<button class="cls neon" data-i="${i}" aria-pressed="${i===idx}">${esc(c.k)}</button>`).join('');
+  $('#classes').innerHTML = s.classes.map((c,i) => `<button class="cls" data-i="${i}" aria-pressed="${i===idx}">${esc(c.k)}</button>`).join('');
   const c = s.classes[idx];
   $('#topics').innerHTML = c.topics.length
     ? c.topics.map(t => `<section class="topic"><h3>${esc(t.t)}</h3><div class="cards">${t.items.map(card).join('')}</div></section>`).join('')
@@ -241,7 +256,7 @@ function showSubject(key){
   $('#classes').onclick = e => { const b = e.target.closest('.cls'); if(!b) return; chosen[key] = +b.dataset.i; showSubject(key); };
 }
 function showStart(){
-  $('#kicker').textContent = 'Willkommen in der'; $('#title').textContent = 'Lernwelt'; $('#sub').textContent = "Wähle dein Fach – und los geht's.";
+  $('#kicker').textContent = 'Willkommen in der'; $('#title').textContent = 'Lernwelt'; $('#sub').textContent = 'Wähle deine Expedition.';
   $('#start').hidden = false; $('#subject').hidden = true; $('#backWrap').hidden = true;
 }
 function route(){ const h = location.hash.slice(1); if(DATA[h]) showSubject(h); else showStart(); window.scrollTo(0,0); }
