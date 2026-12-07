@@ -15,7 +15,7 @@
 :root{color-scheme:light;--paper:#f1e2bf;--paper2:#fbf3dc;--ink:#3a2817;--mute:#6e5638;--sea:#2c6a8a;--red:#b2372a;--gold:#c8963a;--green:#4d7a3a;--line:#c9b28a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:var(--paper)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(hintergrund.jpg) center/cover no-repeat,var(--paper)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(hintergrund.jpg) center/cover no-repeat,url(background.jpg) center/cover no-repeat,var(--paper)}
 @media(max-aspect-ratio:1/1){body::before{background-position:center top}}
 h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:.005em}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -157,7 +157,7 @@ const DATA = {
         {n:'Flusslauf-Quest', d:'Vom Oberlauf bis zur Mündung.', url:'geografie/flusslauf-quest/'}
       ]},
       {t:'Alpen', items:[
-        {n:'Alpen-Expedition', d:'Entdecke die Alpen.', url:'https://claude.ai/artifact/HQMe4oXHADNGknYPfX6FJV'}
+        {n:'Alpen-Expedition', d:'Entdecke die Alpen.', url:'geografie/alpen-expedition/'}
       ]}
     ]},
     {k:'Klasse 7', topics:[
