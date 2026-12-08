@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape Room Zeitformen</title>
+<style>
+  :root{--ink:#2a1d12;--muted:#6b5a48;--paper:#fbf4e6;--card:#fffaf0;--line:#d9c7a6;--gold:#c8922a;--red:#7d1f2a;--ok:#2f7d4a;--okbg:#e4f3e8;--bad:#b23a2e;--badbg:#fbe6e1;--tip:#fff3cf;--tipline:#d7a52f}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Comic Sans MS","Comic Neue","Chalkboard SE",Verdana,sans-serif;color:var(--ink);background:#21150c;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:1200px;margin:0 auto;padding:10px 10px 40px}
+  .top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+  .pill{font-size:15px;padding:6px 12px;border-radius:999px;background:#4a3020;color:#f3e3c3;border:1px solid #6b4a30}
+  .pill.cur{background:var(--gold);color:#2b1b10;font-weight:bold}
+  .pill.done{background:#3e5f3a;color:#e9f5e4}
+  .stage{position:relative;border-radius:12px;overflow:hidden;border:3px solid var(--gold);background:#000;user-select:none}
+  .stage img{display:block;width:100%;height:auto;pointer-events:none}
+  .hs{position:absolute;border:none;background:transparent;cursor:pointer;border-radius:14px;padding:0}
+  .hs:focus-visible{outline:3px solid #fff}
+  .hs.found::after{content:"✓";position:absolute;right:4px;top:4px;width:30px;height:30px;border-radius:50%;background:var(--ok);color:#fff;font:bold 18px/30px Verdana,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+  .hs.open::after{content:"?";background:var(--gold);color:#2b1b10}
+  .stage.hint .hs:not(.found):not(.door){box-shadow:0 0 0 4px rgba(255,230,140,.95),0 0 24px 8px rgba(255,210,90,.8);animation:glow 1s ease-in-out infinite alternate}
+  @keyframes glow{from{opacity:.55}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.stage.hint .hs{animation:none}}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(#4a3020,#33200f);border:2px solid var(--gold);border-radius:12px;padding:10px 12px;margin-top:8px;color:#f3e3c3}
+  .slots{display:flex;gap:6px;align-items:center}
+  .slot{width:44px;height:52px;border-radius:8px;background:#1f130b;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;color:var(--gold)}
+  .info{font-size:17px}
+  .btn{font:inherit;font-size:18px;min-height:50px;padding:8px 18px;border-radius:12px;border:none;cursor:pointer}
+  .primary{background:var(--red);color:#fff}
+  .gold{background:var(--gold);color:#2b1b10;font-weight:bold}
+  .secondary{background:#e9dcc2;color:var(--ink)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .overlay{position:fixed;inset:0;background:rgba(20,10,4,.65);display:none;align-items:center;justify-content:center;padding:12px;z-index:10}
+  .overlay.show{display:flex}
+  #ov2{z-index:20}
+  .dialog{background:var(--card);border-radius:16px;padding:18px;max-width:820px;width:100%;max-height:94vh;overflow:auto;border:3px solid var(--gold)}
+  .dialog h2{margin:0 0 6px;color:var(--red);font-size:22px}
+  .lead{font-size:17px;color:var(--muted);margin:0 0 12px}
+  .story{font-size:18px;line-height:1.5}
+  .q{font-size:19px;margin:0 0 12px;line-height:1.45}
+  .sentence{font-size:21px;line-height:2.4;margin-bottom:6px}
+  .mark{font:inherit;font-size:21px;display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;padding:2px 10px;margin:0 2px;border:2px solid var(--gold);border-radius:10px;background:#fff;cursor:pointer;color:var(--ink);line-height:1.2;min-height:56px;justify-content:center}
+  .mark small{font-size:13px;color:var(--muted);min-height:16px}
+  .mark.set{background:#f6ead0} .mark.set small{color:var(--red);font-weight:bold}
+  .mark.ok{border-color:var(--ok);background:var(--okbg)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+  .opt{font:inherit;font-size:19px;text-align:left;min-height:56px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  .opt.sel{border-color:var(--red);background:#f6ead0} .opt.ok{border-color:var(--ok);background:var(--okbg)}
+  .fields{display:grid;gap:10px}
+  .field label{display:block;font-size:16px;color:var(--muted);margin-bottom:4px}
+  input.in{font:inherit;font-size:20px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;width:100%;max-width:420px;min-height:52px}
+  input.in:focus{outline:none;border-color:var(--red)}
+  input.in.ok{border-color:var(--ok);background:var(--okbg)}
+  .taptext{font-size:21px;line-height:2.3}
+  .tw{font:inherit;font-size:21px;padding:3px 8px;margin:2px 0;border:2px solid transparent;border-radius:8px;background:#f1e6d0;cursor:pointer;color:var(--ink)}
+  .tw.on{background:#ffe9a8;border-color:var(--gold);text-decoration:underline}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .fb{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:17px;line-height:1.45}
+  .fb.tip{background:var(--tip);border-left:5px solid var(--tipline)}
+  .fb.win{background:var(--okbg);border-left:5px solid var(--ok)}
+  .digit{display:inline-block;font-size:28px;font-weight:bold;background:var(--gold);color:#2b1b10;border-radius:8px;padding:0 10px;margin:0 4px}
+  .wheels{display:flex;gap:10px;justify-content:center;margin:12px 0}
+  .wheel{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .wheel button{font:inherit;font-size:22px;width:60px;height:48px;border-radius:10px;border:2px solid var(--gold);background:#3d2616;color:var(--gold);cursor:pointer}
+  .wheel .num{width:60px;height:70px;border-radius:10px;background:#1f130b;border:3px solid var(--gold);color:#ffe3a0;font-size:38px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+  .wheel .lbl{font-size:13px;color:var(--muted)}
+  .letters{display:flex;gap:8px;justify-content:center;margin:10px 0}
+  .letters span{width:48px;height:56px;border-radius:8px;border:2px solid var(--gold);background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;color:var(--red)}
+  .choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .choice{font:inherit;text-align:left;min-height:64px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  .choice b{display:block;font-size:20px}.choice span{font-size:15px;color:var(--muted)}
+  .choice.cur{border-color:var(--red);background:#f6ead0}
+  .chosen{font-size:28px;font-weight:bold;color:var(--red)}
+  .center{text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage"><img id="bg" alt=""></div>
+  <div class="bar" id="bar"></div>
+</div>
+
+<div class="overlay" id="ov"><div class="dialog" role="dialog" aria-modal="true" id="dlg"></div></div>
+<div class="overlay" id="ov2">
+  <div class="dialog" role="dialog" aria-modal="true">
+    <p class="q">Welche Wortart ist <span class="chosen" id="chosen"></span>?</p>
+    <div class="choices" id="choices"></div>
+    <div class="row"><button class="btn secondary" id="cancel2">Abbrechen</button></div>
+  </div>
+</div>
+
+<script>
+{
+const CATS = [["Artikel","Geschlechtswort"],["Nomen","Hauptwort"],["Verb","Tätigkeitswort"],["Adjektiv","Eigenschaftswort"],["Pronomen","Fürwort"],["Präposition","Verhältniswort"],["Adverb","Umstandswort"],["Interjektion","Ausrufewort"],["Numerale","Zahlwort"],["Konjunktion","Bindewort"]];
+
+/* Räume: Bild, Klickflächen (x, y, Breite, Höhe in %), Code, Buchstabe für das Finale */
+const ROOMS = [
+ { name:"Raum 1", title:"Das Klassenzimmer (Gegenwart)", img:"raum1.jpg", code:"59126", letter:"T", door:[79,8,20,56],
+   intro:"Die Zeitmaschine hat euch in ein Klassenzimmer von heute gebracht – hier ist alles Gegenwart. Sucht die 5 Gegenstände mit den Aufgaben zum Präsens!",
+   items:[["das Tablet",[6,55,23,28]],["den Rucksack",[66,58,14,30]],["die Wanduhr",[62,2,11,19]],["die Pflanze",[10,25,9,22]],["den Globus",[47,17,7,13]]],
+   tasks:[
+    {type:"type", q:"Setze das Verb im Präsens ein: „Du ______ die Antwort bestimmt.“ (wissen)", fields:[{label:"Verb:", acc:["weißt"]}],
+     tip:"„wissen“ ist unregelmäßig: ich weiß, du …", why:"wissen → ich weiß, du weißt, er weiß."},
+    {type:"type", q:"Setze das Verb im Präsens ein: „Der Bus ______ direkt vor der Schule.“ (halten)", fields:[{label:"Verb:", acc:["hält"]}],
+     tip:"Bei „er/sie/es“ bekommt „halten“ einen Umlaut – und die Endung ist besonders.", why:"halten → er hält (aus a wird ä, kein zusätzliches -t)."},
+    {type:"mc", q:"In welchem Satz drückt das Präsens etwas <b>Zukünftiges</b> aus?", opts:["Ich schreibe gerade einen Brief.","Nächste Woche schreiben wir einen Test.","Wasser kocht bei 100 Grad.","Er liest jeden Abend."], ans:1,
+     tip:"Suche ein Zeitwort, das in die Zukunft zeigt.", why:"„Nächste Woche schreiben wir …“: Das Verb steht im Präsens, das Zeitwort zeigt aber in die Zukunft."},
+    {type:"mc", q:"Welche Präsensform ist <b>falsch</b>?", opts:["du gibst","er nimmt","sie lest","ihr seid"], ans:2,
+     tip:"Prüfe bei jedem Verb die Form mit „er/sie/es“.", why:"Richtig heißt es „sie liest“ (e → ie)."},
+    {type:"type", q:"Setze beide Verben im Präsens ein: „Ihr ______ (sein) müde und ______ (schlafen) sofort ein.“", fields:[{label:"sein:", acc:["seid"]},{label:"schlafen:", acc:["schlaft"]}],
+     tip:"Achtung: „ihr seid“ (Verb) schreibt man mit d. Bei „ihr“ gibt es keinen Umlaut.", why:"Ihr seid müde und schlaft sofort ein."}
+   ]},
+ { name:"Raum 2", title:"Die Ritterburg (Präteritum)", img:"raum2.jpg", code:"83047", letter:"E", door:[53,9,24,55],
+   intro:"Ihr seid im Mittelalter gelandet! In Sagen und Märchen erzählt man im Präteritum. Findet die 5 Gegenstände in der Burg!",
+   items:[["die Rüstung",[0,8,17,70]],["das Wappenschild",[26,10,10,30]],["die Truhe",[21,49,18,22]],["den Kelch",[51,59,7,21]],["die Laute",[74,46,21,34]]],
+   tasks:[
+    {type:"type", q:"Setze das Verb im Präteritum ein: „Die Ritter ______ in den Kampf.“ (ziehen)", fields:[{label:"Verb:", acc:["zogen"]}],
+     tip:"„ziehen“ ist unregelmäßig. Denke an die Mehrzahl!", why:"ziehen → sie zogen."},
+    {type:"type", q:"Setze das Verb im Präteritum ein: „Der Knappe ______ das Pferd in den Stall.“ (bringen)", fields:[{label:"Verb:", acc:["brachte"]}],
+     tip:"„bringen“ hat eine Mischform: unregelmäßiger Stamm, aber Endung -te.", why:"bringen → er brachte."},
+    {type:"type", q:"Setze das Verb im Präteritum ein: „Wir ______ den König um Hilfe.“ (bitten)", fields:[{label:"Verb:", acc:["baten"]}],
+     tip:"bitten – … – gebeten. Der Vokal ändert sich zu a.", why:"bitten → wir baten."},
+    {type:"mc", q:"Welche Präteritumform ist <b>falsch</b>?", opts:["er rief","sie lief","er schwamm","sie trinkte"], ans:3,
+     tip:"Welches Verb ist unregelmäßig und wurde wie ein regelmäßiges gebildet?", why:"Richtig heißt es „sie trank“. „trinken“ ist unregelmäßig."},
+    {type:"type", q:"Setze den Satz ins Präteritum: „Die Burg brennt, und alle rennen hinaus.“ → „Die Burg ______, und alle ______ hinaus.“", fields:[{label:"brennen:", acc:["brannte"]},{label:"rennen:", acc:["rannten"]}],
+     tip:"„brennen“ und „rennen“ sind Mischverben: Vokal wird a, Endung -te.", why:"Die Burg brannte, und alle rannten hinaus."}
+   ]},
+ { name:"Raum 3", title:"Der Dachboden (Perfekt)", img:"raum3.jpg", code:"16390", letter:"M", door:[57,6,20,47],
+   intro:"Auf dem Dachboden liegen alte Erinnerungen. Wenn wir erzählen, was passiert ist, benutzen wir oft das Perfekt. Sucht die 5 Gegenstände!",
+   items:[["das Fotoalbum",[10,63,34,35]],["das Schaukelpferd",[26,31,22,31]],["das Grammophon",[5,13,17,41]],["den Koffer",[58,59,29,29]],["die Spielzeugkiste",[81,37,19,25]]],
+   tasks:[
+    {type:"type", q:"Setze ins Perfekt: „Der Zug ______ pünktlich ______.“ (abfahren)", fields:[{label:"Hilfsverb:", acc:["ist"]},{label:"Partizip II:", acc:["abgefahren"]}],
+     tip:"Bewegung → Hilfsverb „sein“. Bei trennbaren Verben steht „ge“ in der Mitte.", why:"Der Zug ist pünktlich abgefahren."},
+    {type:"type", q:"Schreibe das Partizip II: „Ich habe dich gut ______.“ (verstehen)", fields:[{label:"Partizip II:", acc:["verstanden"]}],
+     tip:"Verben mit der Vorsilbe „ver-“ bekommen kein „ge-“.", why:"verstehen → verstanden (ohne ge-)."},
+    {type:"mc", q:"Welcher Satz ist <b>richtig</b>?", opts:["Wir haben ins Kino gegangen.","Wir sind ins Kino gegangen.","Wir sind den Film gesehen.","Wir haben ins Kino gegeht."], ans:1,
+     tip:"Bewegung → sein. Und „gehen“ ist unregelmäßig.", why:"„gehen“ bildet das Perfekt mit „sein“: Wir sind gegangen."},
+    {type:"type", q:"Schreibe das Partizip II: „Sie hat lange mit ihrer Oma ______.“ (telefonieren)", fields:[{label:"Partizip II:", acc:["telefoniert"]}],
+     tip:"Verben auf „-ieren“ bekommen kein „ge-“.", why:"telefonieren → telefoniert (ohne ge-)."},
+    {type:"type", q:"Setze den Satz ins Perfekt: „Opa erzählte eine Geschichte.“ → „Opa ______ eine Geschichte ______.“", fields:[{label:"Hilfsverb:", acc:["hat"]},{label:"Partizip II:", acc:["erzählt"]}],
+     tip:"„erzählen“ beginnt mit „er-“ – daher kein „ge-“.", why:"Opa hat eine Geschichte erzählt."}
+   ]},
+ { name:"Raum 4", title:"Die Urzeit (Plusquamperfekt)", img:"raum4.jpg", code:"72854", letter:"P", door:[65,6,22,48],
+   intro:"Noch weiter zurück – bis zu den Dinosauriern! Das Plusquamperfekt ist die „Vorvergangenheit“: Es passierte noch vor etwas anderem in der Vergangenheit. Findet die 5 Gegenstände!",
+   items:[["das Dinosaurier-Ei",[5,57,15,29]],["das Fossil",[30,65,28,26]],["das Farnblatt",[80,48,20,42]],["den Knochen",[62,61,16,15]],["das Lagerfeuer",[29,37,16,26]]],
+   tasks:[
+    {type:"type", q:"Setze ins Plusquamperfekt: „Nachdem der Vulkan ______ ______ (ausbrechen), flohen die Tiere.“", fields:[{label:"Partizip II:", acc:["ausgebrochen"]},{label:"Hilfsverb:", acc:["war"]}],
+     tip:"„ausbrechen“ bildet die Vergangenheit mit „sein“. Hilfsverb im Präteritum.", why:"Nachdem der Vulkan ausgebrochen war, flohen die Tiere."},
+    {type:"mc", q:"Welcher Satz zeigt die <b>richtige Zeitenfolge</b>?", opts:["Nachdem er gegessen hat, ging er schlafen.","Nachdem er gegessen hatte, ging er schlafen.","Nachdem er aß, war er schlafen gegangen.","Nachdem er essen wird, ging er schlafen."], ans:1,
+     tip:"Nach „nachdem“ steht das, was zuerst passiert ist – in der Vorvergangenheit.", why:"Erst gegessen (Plusquamperfekt), dann schlafen gegangen (Präteritum)."},
+    {type:"type", q:"Setze ins Plusquamperfekt: „Die Forscherin ______ das Fossil schon ______, bevor es dunkel wurde.“ (entdecken)", fields:[{label:"Hilfsverb:", acc:["hatte"]},{label:"Partizip II:", acc:["entdeckt"]}],
+     tip:"„entdecken“ beginnt mit „ent-“ – kein „ge-“.", why:"Die Forscherin hatte das Fossil schon entdeckt."},
+    {type:"mc", q:"„Der Dino war in den Fluss gesprungen.“ – Warum steht hier „war“ und nicht „hatte“?", opts:["Weil der Satz im Präteritum steht.","Weil „springen“ eine Bewegung ist und mit „sein“ gebildet wird.","Weil es um ein Tier geht.","Weil im Plusquamperfekt immer „war“ steht."], ans:1,
+     tip:"Erinnert euch an das Perfekt: Wann nimmt man „sein“?", why:"Verben der Bewegung bilden Perfekt und Plusquamperfekt mit „sein“: war gesprungen."},
+    {type:"type", q:"Setze den Satz ins Plusquamperfekt: „Wir zünden ein Feuer an.“ → „Wir ______ ein Feuer ______.“", fields:[{label:"Hilfsverb:", acc:["hatten"]},{label:"Partizip II:", acc:["angezündet"]}],
+     tip:"Trennbares Verb: „ge“ steht zwischen „an“ und „zündet“.", why:"Wir hatten ein Feuer angezündet."}
+   ]},
+ { name:"Raum 5", title:"Die Raumstation (Futur I)", img:"raum5.jpg", code:"30612", letter:"O", door:[60,8,35,53],
+   intro:"Jetzt seid ihr in der Zukunft gelandet! Hier spricht man im Futur I. Findet die 5 Gegenstände auf der Raumstation!",
+   items:[["den Roboter",[4,39,13,35]],["den Bildschirm",[35,16,21,23]],["den Raumhelm",[77,56,22,30]],["die Pflanze",[30,44,27,37]],["das Teleskop",[18,26,15,42]]],
+   tasks:[
+    {type:"type", q:"Setze den Satz ins Futur I: „Der Roboter repariert die Station.“ → „Der Roboter ______ die Station ______.“", fields:[{label:"Hilfsverb:", acc:["wird"]},{label:"Infinitiv:", acc:["reparieren"]}],
+     tip:"werden (passend zu „der Roboter“) + Grundform.", why:"Der Roboter wird die Station reparieren."},
+    {type:"mc", q:"In welchem Satz ist „werden“ <b>kein</b> Futur I?", opts:["Ich werde Astronautin.","Ich werde zum Mond fliegen.","Wir werden bald landen.","Du wirst staunen."], ans:0,
+     tip:"Beim Futur I steht am Ende eine Grundform (Infinitiv).", why:"„Ich werde Astronautin“ – hier ist „werden“ ein Vollverb (= zu etwas werden), kein Futur."},
+    {type:"type", q:"Setze das passende Hilfsverb ein: „Du ______ den Mars durch das Teleskop sehen.“", fields:[{label:"Hilfsverb:", acc:["wirst"]}],
+     tip:"„werden“ mit „du“.", why:"Du wirst den Mars sehen."},
+    {type:"mc", q:"Welcher Satz drückt eine <b>Vermutung</b> aus?", opts:["Der Kapitän schläft.","Der Kapitän schlief.","Der Kapitän wird wohl noch schlafen.","Der Kapitän hat geschlafen."], ans:2,
+     tip:"Mit „wohl“ und Futur I kann man vermuten, was jetzt gerade ist.", why:"„wird wohl noch schlafen“: Futur I + wohl drückt eine Vermutung aus."},
+    {type:"mc", q:"Wiederholung: „Wir hatten den Planeten schon entdeckt.“ – Welche Zeitform?", opts:["Perfekt","Präteritum","Plusquamperfekt","Futur I"], ans:2,
+     tip:"Hilfsverb im Präteritum + Partizip II.", why:"„hatten entdeckt“ = Plusquamperfekt."}
+   ]}
+];
+const FINAL = "TEMPO";
+ROOMS.forEach(R => R.tasks.forEach(T => { if (T.type === "wa") T.why = T.words.filter(w => w[1]).map(w => w[2]).join(" "); }));
+
+/* ---------- Zustand ---------- */
+const KEY = "escape-zeitformen-rs-v2";
+const fresh = () => ({screen:"start", room:0, found:{}, solved:{}, ans:{}, fails:{}, opened:{}, start:null, end:null});
+let st = fresh();
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.solved) st = Object.assign(st, x); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+const $ = id => document.getElementById(id);
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+const html = (t, c, h) => { const e = el(t, c); e.innerHTML = h; return e; };
+const K = (r, t) => r + "_" + t;
+const norm = s => (s || "").trim().replace(/\s+/g, " ");
+const clean = w => w.replace(/[„“!.,?]/g, "");
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+let openTask = null, justSolved = null;
+
+/* ---------- Kopfzeile ---------- */
+function renderTop(){
+  const t = $("top"); t.innerHTML = "";
+  ROOMS.forEach((r, i) => {
+    let c = "pill"; if (st.opened[i]) c += " done"; if (st.screen === "room" && st.room === i) c += " cur";
+    t.appendChild(el("span", c, (st.opened[i] ? "✓ " : (i > 0 && !st.opened[i - 1] ? "🔒 " : "")) + r.name));
+  });
+  t.appendChild(el("span", "pill" + (st.screen === "final" ? " cur" : ""), "⚙️ Zeitmaschine"));
+}
+
+/* ---------- Bühne ---------- */
+function hotspot(box, label, cls, fn){
+  const b = el("button", "hs" + (cls ? " " + cls : ""));
+  const [x, y, w, h] = box;
+  Object.assign(b.style, {left: x + "%", top: y + "%", width: w + "%", height: h + "%"});
+  b.setAttribute("aria-label", label); b.onclick = fn; return b;
+}
+function renderStage(){
+  const s = $("stage"); [...s.querySelectorAll(".hs")].forEach(n => n.remove()); s.classList.remove("hint");
+  const bar = $("bar"); bar.innerHTML = "";
+  if (st.screen === "start") {
+    $("bg").src = "start.jpg";
+    s.appendChild(hotspot([30, 8, 40, 72], "Zeitmaschine", "", () => showIntro()));
+    bar.appendChild(el("span", "info", "Tippe auf die Zeitmaschine, um das Abenteuer zu beginnen."));
+    const b = el("button", "btn gold", st.start ? "Weiterspielen" : "Abenteuer starten"); b.onclick = showIntro; bar.appendChild(b);
+    return;
+  }
+  if (st.screen === "final") return renderFinalStage();
+  const ri = st.room, R = ROOMS[ri];
+  $("bg").src = R.img;
+  R.items.forEach(([name, box], ti) => {
+    const k = K(ri, ti), cls = st.solved[k] ? "found" : st.found[k] ? "found open" : "";
+    s.appendChild(hotspot(box, cap(name), cls, () => { st.found[k] = true; save(); renderStage(); openTaskDlg(ri, ti, true); }));
+  });
+  s.appendChild(hotspot(R.door, "Tür", "door", () => openLock(ri)));
+  // Leiste
+  const found = R.items.filter((_, ti) => st.found[K(ri, ti)]).length;
+  const left = el("div", "info"); left.innerHTML = "<b>" + R.title + "</b> · Gefunden: " + found + " von 5";
+  const slots = el("div", "slots");
+  [...R.code].forEach((d, i) => slots.appendChild(el("div", "slot", st.solved[K(ri, i)] ? d : "")));
+  const right = el("div", "row"); right.style.marginTop = "0";
+  const hint = el("button", "btn secondary", "🔍 Hilfe beim Suchen");
+  hint.onclick = () => { s.classList.add("hint"); setTimeout(() => s.classList.remove("hint"), 2500); };
+  const info = el("button", "btn secondary", "📜 Auftrag"); info.onclick = () => showRoomIntro(ri);
+  right.append(info, hint);
+  bar.append(left, slots, right);
+}
+
+/* ---------- Dialoge ---------- */
+function dlg(build){ const d = $("dlg"); d.innerHTML = ""; build(d); $("ov").classList.add("show"); d.scrollTop = 0; }
+function closeDlg(){ $("ov").classList.remove("show"); openTask = null; renderAll(); }
+$("ov").onclick = e => { if (e.target.id === "ov") closeDlg(); };
+
+function showIntro(){
+  dlg(d => {
+    d.appendChild(el("h2", null, "Die kaputte Zeitmaschine"));
+    d.appendChild(html("div", "story",
+      "Ihr besucht die Werkstatt des Uhrmachers Professor Tempus. In der Mitte steht seine Zeitmaschine. Aus Versehen drückt jemand auf einen Hebel – " +
+      "und die Maschine schleudert euch durch die Zeit! Um zurückzukommen, müsst ihr in jeder Zeit die Zeitformen beherrschen.<br><br><b>So geht's:</b><br>" +
+      "🔎 In jedem Raum sind <b>5 Gegenstände</b> versteckt. Tippt sie an – dahinter steckt eine Aufgabe.<br>" +
+      "🔢 Jede gelöste Aufgabe verrät eine <b>Ziffer</b> für das Zahlenschloss.<br>" +
+      "🚪 Habt ihr alle 5 Ziffern, tippt auf die <b>Tür mit dem Uhrenschloss</b> und stellt den Code ein.<br>" +
+      "💡 Findet ihr nichts? Dann hilft der Knopf „Hilfe beim Suchen“."));
+    const row = el("div", "row");
+    const b = el("button", "btn gold", st.start ? "Weiterspielen" : "Los geht's!");
+    b.onclick = () => { const first = !st.start; if (first) st.start = Date.now(); st.screen = st.screen === "start" ? (Object.keys(st.opened).length >= ROOMS.length ? "final" : "room") : st.screen; save(); closeDlg(); if (first) showRoomIntro(st.room); };
+    row.appendChild(b);
+    if (st.start) { const r = el("button", "btn secondary", "Ganz von vorne beginnen"); r.onclick = () => armReset(r); row.appendChild(r); }
+    d.appendChild(row);
+  });
+}
+function showRoomIntro(ri){
+  const R = ROOMS[ri];
+  dlg(d => { d.appendChild(el("h2", null, R.name + ": " + R.title)); d.appendChild(el("div", "story", R.intro));
+    const b = el("button", "btn gold", "Suchen!"); b.onclick = closeDlg; const row = el("div", "row"); row.appendChild(b); d.appendChild(row); });
+}
+
+/* ---------- Aufgabe ---------- */
+function openTaskDlg(ri, ti, fresh){
+  openTask = [ri, ti];
+  const R = ROOMS[ri], T = R.tasks[ti], k = K(ri, ti), solved = !!st.solved[k];
+  const a = st.ans[k] = st.ans[k] || {};
+  const d = $("dlg"); const y = d.scrollTop;
+  dlg(d => {
+    d.appendChild(el("h2", null, "Ihr habt " + R.items[ti][0] + " gefunden!"));
+    d.appendChild(el("p", "lead", solved ? (k === justSolved ? "Super, die Aufgabe ist gelöst!" : "Diese Aufgabe habt ihr schon gelöst.") : "Darunter liegt ein Zettel mit einer Aufgabe. Löst sie, dann verrät der Zettel eine Ziffer."));
+    if (T.type === "wa") {
+      d.appendChild(el("p", "q", "Bestimme die Wortarten der markierten Wörter."));
+      const s = el("div", "sentence");
+      T.words.forEach(([w, sol], wi) => {
+        if (!sol) { s.appendChild(document.createTextNode(w + " ")); return; }
+        const v = a[wi], b = el("button", "mark" + (solved ? " ok" : v ? " set" : ""));
+        b.append(el("u", null, w), el("small", null, v || "?"));
+        b.disabled = solved; b.onclick = () => pickCat(k, wi, clean(w));
+        s.appendChild(b); s.appendChild(document.createTextNode(" "));
+      });
+      d.appendChild(s);
+    }
+    if (T.type === "mc") {
+      d.appendChild(html("p", "q", T.q));
+      const o = el("div", "opts");
+      T.opts.forEach((t, oi) => { const b = el("button", "opt" + (solved && oi === T.ans ? " ok" : a.sel === oi ? " sel" : ""), t);
+        b.disabled = solved; b.onclick = () => { a.sel = oi; save(); openTaskDlg(ri, ti); }; o.appendChild(b); });
+      d.appendChild(o);
+    }
+    if (T.type === "type") {
+      d.appendChild(html("p", "q", T.q));
+      const f = el("div", "fields");
+      T.fields.forEach((fd, fi) => {
+        const w = el("div", "field"); w.appendChild(el("label", null, fd.label));
+        const i = el("input", "in" + (solved ? " ok" : "")); i.value = a[fi] || ""; i.disabled = solved;
+        i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocorrect", "off"); i.setAttribute("autocapitalize", "off");
+        i.oninput = () => { a[fi] = i.value; save(); };
+        i.onkeydown = e => { if (e.key === "Enter") checkTask(ri, ti); };
+        w.appendChild(i); f.appendChild(w);
+      });
+      d.appendChild(f);
+    }
+    if (T.type === "tap") {
+      d.appendChild(el("p", "q", "Tippe alle Nomen an. Sie werden dann großgeschrieben."));
+      const box = el("div", "taptext"); a.on = a.on || {};
+      T.text.split(" ").forEach((w, wi) => {
+        const core = clean(w), tail = w.slice(w.indexOf(core) + core.length);
+        if (core.charAt(0) !== core.charAt(0).toLowerCase()) { box.appendChild(document.createTextNode(w + " ")); return; }
+        const on = !!a.on[wi];
+        const b = el("button", "tw" + (on ? " on" : ""), on ? cap(core) : core);
+        b.disabled = solved; b.onclick = () => { on ? delete a.on[wi] : a.on[wi] = 1; save(); openTaskDlg(ri, ti); };
+        box.appendChild(b); box.appendChild(document.createTextNode(tail + " "));
+      });
+      d.appendChild(box);
+    }
+    if (solved) d.appendChild(html("div", "fb win", "<b>Richtig!</b> Auf dem Zettel steht: <b>Ziffer " + (ti + 1) + " =</b><span class='digit'>" + R.code[ti] + "</span><br>" + (T.why || "")));
+    else if (a.msg) d.appendChild(html("div", "fb tip", a.msg));
+    const row = el("div", "row");
+    if (!solved) { const c = el("button", "btn primary", "Prüfen"); c.onclick = () => checkTask(ri, ti); row.appendChild(c); }
+    const x = el("button", "btn secondary", solved ? "Weitersuchen" : "Schließen"); x.onclick = closeDlg; row.appendChild(x);
+    d.appendChild(row);
+  });
+  if (!fresh) d.scrollTop = y;
+}
+
+function checkTask(ri, ti){
+  const T = ROOMS[ri].tasks[ti], k = K(ri, ti), a = st.ans[k] = st.ans[k] || {};
+  let ok = false, extra = "";
+  const need = m => { a.msg = m; save(); openTaskDlg(ri, ti); };
+  if (T.type === "wa") {
+    const marked = T.words.map((w, i) => [w, i]).filter(([w]) => w[1]);
+    if (marked.some(([, i]) => !a[i])) return need("Bestimme zuerst alle markierten Wörter.");
+    const wrong = marked.filter(([w, i]) => a[i] !== w[1]);
+    ok = !wrong.length;
+    if (!ok) { const f = (st.fails[k] || 0) + 1;
+      extra = (wrong.length === 1 ? "Ein Wort ist noch falsch." : wrong.length + " Wörter sind noch falsch.") +
+        (f >= 2 ? "<br>" + wrong.map(([w]) => "<b>„" + clean(w[0]) + "“:</b> " + w[2]).join("<br>") : "<br><b>Tipp:</b> " + T.tip); }
+  }
+  if (T.type === "mc") { if (a.sel == null) return need("Tippe zuerst eine Antwort an."); ok = a.sel === T.ans; }
+  if (T.type === "type") {
+    if (T.fields.some((_, i) => !norm(a[i]))) return need("Fülle zuerst alle Felder aus.");
+    ok = T.fields.every((fd, i) => fd.acc.some(x => fd.ci ? norm(a[i]).toLowerCase() === x.toLowerCase() : norm(a[i]) === x));
+  }
+  if (T.type === "tap") {
+    const words = T.text.split(" ").map(clean), chosen = Object.keys(a.on || {}).map(i => words[+i]);
+    ok = chosen.length === T.nouns.length && T.nouns.every(n => chosen.includes(n));
+    if (!ok) { const m = T.nouns.filter(n => !chosen.includes(n)).length, w = chosen.filter(c => !T.nouns.includes(c)).length;
+      extra = (m ? (m === 1 ? "1 Nomen fehlt noch. " : m + " Nomen fehlen noch. ") : "") + (w ? (w === 1 ? "1 markiertes Wort ist kein Nomen." : w + " markierte Wörter sind keine Nomen.") : ""); }
+  }
+  if (ok) { st.solved[k] = true; a.msg = ""; justSolved = k; }
+  else {
+    const f = st.fails[k] = (st.fails[k] || 0) + 1;
+    a.msg = "<b>Noch nicht richtig.</b> " + extra + (T.type === "wa" ? "" : (f >= 2 ? "<br><b>Erklärung:</b> " + T.why + " Probiert es noch einmal!" : "<br><b>Tipp:</b> " + T.tip));
+  }
+  save(); renderStage(); openTaskDlg(ri, ti);
+}
+
+/* ---------- Wortarten-Auswahl ---------- */
+let cur = null;
+function pickCat(k, wi, w){ cur = [k, wi]; $("chosen").textContent = "„" + w + "“"; const v = st.ans[k][wi];
+  [...$("choices").children].forEach(c => c.classList.toggle("cur", c.dataset.n === v)); $("ov2").classList.add("show"); }
+CATS.forEach(([n, d]) => { const c = el("button", "choice"); c.dataset.n = n; c.append(el("b", null, n), el("span", null, d));
+  c.onclick = () => { const [k, wi] = cur; st.ans[k][wi] = n; save(); $("ov2").classList.remove("show"); openTaskDlg(openTask[0], openTask[1]); }; $("choices").appendChild(c); });
+$("cancel2").onclick = () => $("ov2").classList.remove("show");
+$("ov2").onclick = e => { if (e.target.id === "ov2") $("ov2").classList.remove("show"); };
+
+/* ---------- Zahlenschloss ---------- */
+function openLock(ri){
+  const R = ROOMS[ri], n = R.tasks.filter((_, i) => st.solved[K(ri, i)]).length;
+  st.lock = st.lock || {}; const v = st.lock[ri] = st.lock[ri] || [0, 0, 0, 0, 0];
+  dlg(d => {
+    d.appendChild(el("h2", null, "🔒 Das Zahlenschloss"));
+    d.appendChild(el("p", "lead", n < 5 ? "Ihr habt erst " + n + " von 5 Ziffern. Sucht weiter – oder probiert es trotzdem!" : "Ihr habt alle 5 Ziffern. Stellt den Code ein: Ziffer 1 bis 5 von links nach rechts."));
+    const wh = el("div", "wheels");
+    v.forEach((val, i) => {
+      const w = el("div", "wheel");
+      const up = el("button", null, "▲"), num = el("div", "num", String(val)), dn = el("button", null, "▼");
+      up.setAttribute("aria-label", "Ziffer " + (i + 1) + " hoch"); dn.setAttribute("aria-label", "Ziffer " + (i + 1) + " runter");
+      up.onclick = () => { v[i] = (v[i] + 1) % 10; num.textContent = v[i]; save(); };
+      dn.onclick = () => { v[i] = (v[i] + 9) % 10; num.textContent = v[i]; save(); };
+      w.append(up, num, dn, el("span", "lbl", "Ziffer " + (i + 1))); wh.appendChild(w);
+    });
+    d.appendChild(wh);
+    const msg = el("div"); const row = el("div", "row"); row.style.justifyContent = "center";
+    const go = el("button", "btn gold", "Schloss öffnen");
+    go.onclick = () => {
+      if (v.join("") === R.code) {
+        st.opened[ri] = true; save();
+        dlg(d2 => {
+          d2.appendChild(el("h2", null, "🔓 Die Tür springt auf!"));
+          d2.appendChild(html("div", "story", "Hinter der Tür liegt ein goldenes Zahnrad mit einem Buchstaben: <span class='digit'>" + R.letter + "</span><br>Merkt ihn euch gut – ihr braucht ihn am Ende, um die Zeitmaschine zu starten!"));
+          const b = el("button", "btn gold", ri < ROOMS.length - 1 ? "Weiter zu " + ROOMS[ri + 1].name : "Zurück in die Werkstatt");
+          b.onclick = () => { if (ri < ROOMS.length - 1) { st.room = ri + 1; save(); closeDlg(); showRoomIntro(st.room); } else { st.screen = "final"; save(); closeDlg(); showFinalIntro(); } };
+          const r = el("div", "row"); r.appendChild(b); d2.appendChild(r);
+        });
+      } else { msg.className = "fb tip"; msg.innerHTML = "Das Schloss bleibt zu." + (n < 5 ? " Ihr braucht noch alle Ziffern – sucht weiter!" : " Schaut noch einmal auf eure Ziffern unten in der Leiste."); }
+    };
+    const x = el("button", "btn secondary", "Schließen"); x.onclick = closeDlg;
+    row.append(go, x); d.append(row, msg);
+    if (st.opened[ri]) { const nx = el("button", "btn gold", ri < ROOMS.length - 1 ? "Weiter zu " + ROOMS[ri + 1].name : "Zurück in die Werkstatt");
+      nx.onclick = () => { if (ri < ROOMS.length - 1) { st.room = ri + 1; } else st.screen = "final"; save(); closeDlg(); }; const r2 = el("div", "row"); r2.style.justifyContent = "center"; r2.appendChild(nx); d.appendChild(r2); }
+  });
+}
+
+/* ---------- Finale: Werkstatt ---------- */
+function renderFinalStage(){
+  const s = $("stage"); $("bg").src = "finale.jpg";
+  s.appendChild(hotspot([32, 3, 40, 74], "Zeitmaschine", "", openFinalLock));
+  const bar = $("bar"); bar.innerHTML = "";
+  bar.appendChild(html("div", "info", "<b>Zurück in der Werkstatt</b> · Eure Buchstaben: " + ROOMS.map(r => "<b>" + r.letter + "</b>").join(" ")));
+  const b = el("button", "btn secondary", "📜 Auftrag"); b.onclick = showFinalIntro; bar.appendChild(b);
+}
+function showFinalIntro(){
+  dlg(d => { d.appendChild(el("h2", null, "Zurück in der Werkstatt")); d.appendChild(html("div", "story", "Ihr habt alle fünf Zeiten geschafft und seid zurück in der Werkstatt von Professor Tempus! Die Zeitmaschine leuchtet – aber sie braucht noch das Startwort.<br><i>„Setzt die fünf goldenen Zahnräder in der Reihenfolge der Räume ein.“</i><br><br>Tippt auf die Zeitmaschine.")); const r = el("div", "row"); const b = el("button", "btn gold", "Verstanden"); b.onclick = closeDlg; r.appendChild(b); d.appendChild(r); });
+}
+function openFinalLock(){
+  dlg(d => {
+    if (st.end) return finishScreen(d);
+    d.appendChild(el("h2", null, "⚙️ Das Startwort"));
+    d.appendChild(el("p", "lead", "Eure goldenen Buchstaben aus Raum 1 bis 5:"));
+    const L = el("div", "letters"); ROOMS.forEach(r => L.appendChild(el("span", null, r.letter))); d.appendChild(L);
+    d.appendChild(el("p", "lead", "Welches Wort ergeben sie? (Tipp: Es hat mit Geschwindigkeit und Zeit zu tun.)"));
+    const i = el("input", "in"); i.style.textAlign = "center"; i.style.letterSpacing = "4px"; i.maxLength = 10;
+    i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocorrect", "off");
+    const msg = el("div"); const row = el("div", "row");
+    const go = () => { if (norm(i.value).toUpperCase() === FINAL) { st.end = Date.now(); save(); dlg(finishScreen); } else { msg.className = "fb tip"; msg.textContent = "Die Maschine bleibt still. Lest die Buchstaben noch einmal von links nach rechts."; } };
+    const b = el("button", "btn gold", "Zeitmaschine starten"); b.onclick = go; i.onkeydown = e => { if (e.key === "Enter") go(); };
+    const x = el("button", "btn secondary", "Schließen"); x.onclick = closeDlg;
+    row.append(i, b, x); d.append(row, msg);
+  });
+}
+function finishScreen(d){
+  const min = Math.max(1, Math.round((st.end - st.start) / 60000));
+  d.appendChild(el("h2", null, "🎉 Geschafft! Ihr seid zurück in eurer Zeit!"));
+  d.appendChild(html("div", "story center", "Die Zeitmaschine brummt, funkelt – und bringt euch sicher in eure Zeit zurück. Professor Tempus lächelt:<br><i>„Wer die Zeitformen kennt, verliert sich nie in der Zeit.“</i><br><br>Eure Zeit: <b>" + min + (min === 1 ? " Minute" : " Minuten") + "</b>"));
+  const r = el("div", "row"); r.style.justifyContent = "center";
+  const again = el("button", "btn secondary", "Noch einmal spielen"); again.onclick = () => armReset(again);
+  const x = el("button", "btn gold", "Schließen"); x.onclick = closeDlg; r.append(x, again); d.appendChild(r);
+}
+
+/* ---------- Neustart ---------- */
+function armReset(btn){
+  if (btn.dataset.armed) { st = fresh(); save(); closeDlg(); return; }
+  btn.dataset.armed = 1; btn.textContent = "Wirklich alles löschen? Nochmal tippen";
+  setTimeout(() => { delete btn.dataset.armed; btn.textContent = "Ganz von vorne beginnen"; }, 4000);
+}
+
+function renderAll(){ renderTop(); renderStage(); }
+renderAll();
+if (st.screen === "start") showIntro();
+}
+</script>
+</body>
+</html>
