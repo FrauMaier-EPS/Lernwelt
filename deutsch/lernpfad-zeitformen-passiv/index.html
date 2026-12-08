@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernpfad Zeitformen und Aktiv/Passiv</title>
+<style>
+  :root{--ink:#22303a;--muted:#5d6b75;--bg:#eef4ef;--card:#fff;--line:#cdd9d2;--green:#5f9e2f;--green2:#e8f3dc;--blue:#2c5d8f;--bluebg:#e3edf7;--ok:#2f7d4a;--okbg:#e2f3e7;--bad:#b23a2e;--badbg:#fbe5e1;--tip:#fff5d4;--tipline:#d9a520}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Comic Sans MS","Comic Neue","Chalkboard SE",Verdana,sans-serif;color:var(--ink);background:var(--bg);-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:960px;margin:0 auto;padding:16px 16px 60px}
+  header.top{background:var(--green);color:#fff;border-radius:14px;padding:18px 20px;margin-bottom:16px}
+  header.top h1{margin:0;font-size:28px}
+  header.top p{margin:6px 0 0;font-size:17px;opacity:.95}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .tile{font:inherit;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;color:var(--ink);min-height:96px;display:flex;gap:12px;align-items:flex-start}
+  .tile .ic{font-size:30px;line-height:1}
+  .tile b{display:block;font-size:19px}
+  .tile small{color:var(--muted);font-size:14px}
+  .tile .st{margin-top:6px;font-size:14px;color:var(--muted)}
+  .tile.done{border-color:var(--ok);background:#f3faf2}
+  .tile.done .st{color:var(--ok);font-weight:bold}
+  .tile.test{border-color:var(--blue);background:var(--bluebg)}
+  .nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .btn{font:inherit;font-size:18px;min-height:50px;padding:8px 18px;border-radius:12px;border:none;cursor:pointer}
+  .primary{background:var(--green);color:#fff}
+  .blue{background:var(--blue);color:#fff}
+  .secondary{background:#dfe7e2;color:var(--ink)}
+  .tipbtn{background:var(--tip);color:var(--ink);border:2px solid var(--tipline)}
+  h2{font-size:24px;margin:4px 0 12px}
+  .merk{background:var(--bluebg);border-left:6px solid var(--blue);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:17px;line-height:1.5}
+  .merk .lbl{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:2px 10px;font-size:14px;margin-bottom:6px}
+  .merk p{margin:6px 0}
+  .msec{margin-bottom:10px}
+  .msec .lbl{margin-bottom:4px}
+  .merk .hint{background:#fff;border-radius:8px;padding:6px 10px}
+  h2.ueb{font-size:21px;margin:18px 0 10px}
+  table.mini{border-collapse:collapse;margin:6px 0;background:#fff}
+  table.mini th,table.mini td{border:1px solid #a9bfd4;padding:4px 10px;text-align:left;font-size:16px}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+  .card.solved{border-color:var(--ok)}
+  .card h3{margin:0 0 6px;font-size:16px;color:var(--muted)}
+  .q{font-size:19px;margin:0 0 12px;line-height:1.45}
+  .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .opt{font:inherit;font-size:18px;text-align:left;min-height:54px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  .opt.sel{border-color:var(--blue);background:var(--bluebg)}
+  .opt.ok{border-color:var(--ok);background:var(--okbg)}
+  .opt.bad{border-color:var(--bad);background:var(--badbg)}
+  .fline{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:10px 0;font-size:19px}
+  .fline>span{padding-top:12px}
+  .fbox{display:inline-flex;flex-direction:column}
+  .fbox small{font-size:13px;color:var(--muted)}
+  input.in{font:inherit;font-size:19px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;min-height:48px;width:200px;background:#fff}
+  input.in.wide{width:260px}
+  input.in:focus{outline:none;border-color:var(--blue)}
+  input.in.ok{border-color:var(--ok);background:var(--okbg)}
+  input.in.bad{border-color:var(--bad);background:var(--badbg)}
+  .clsrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .clsrow:last-child{border-bottom:none}
+  .clsrow .t{flex:1 1 260px;font-size:18px}
+  .chip{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  .chip.sel{border-color:var(--blue);background:var(--bluebg);font-weight:bold}
+  .chip.ok{border-color:var(--ok);background:var(--okbg)}
+  .chip.bad{border-color:var(--bad);background:var(--badbg)}
+  .marktext{font-size:20px;line-height:2.3}
+  .mw{font:inherit;font-size:20px;padding:2px 6px;border:2px solid transparent;border-radius:8px;background:#f1f4f2;cursor:pointer;color:var(--ink)}
+  .mw.on{background:#ffe9a8;border-color:#d4a200;text-decoration:underline}
+  .mw.ok{background:var(--okbg);border-color:var(--ok)}
+  .mw.bad{background:var(--badbg);border-color:var(--bad)}
+  .mw.miss{border:2px dashed var(--bad)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .fb{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:17px;line-height:1.45}
+  .fb.tip{background:var(--tip);border-left:5px solid var(--tipline)}
+  .fb.win{background:var(--okbg);border-left:5px solid var(--ok)}
+  .fb.err{background:var(--badbg);border-left:5px solid var(--bad)}
+  .pts{float:right;font-size:15px;color:var(--muted)}
+  .result{background:#fff;border:3px solid var(--blue);border-radius:14px;padding:16px;margin-bottom:14px;text-align:center}
+  .result .big{font-size:34px;font-weight:bold;color:var(--blue)}
+  .result .smile{font-size:44px}
+  .progress{height:12px;background:#dfe7e2;border-radius:999px;overflow:hidden;margin:8px 0 16px}
+  .progress div{height:100%;background:var(--green)}
+  footer{color:var(--muted);text-align:center;font-size:14px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+{
+const STATIONS = [
+ { id:"praesens", title:"Präsens", sub:"Gegenwart", icon:"⏱️",
+   wann:"<b>Gegenwart</b>: Die Handlung findet <b>gerade</b> oder <b>regelmäßig</b> statt.",
+   bildung:"<b>Stamm des Verbs + Endung</b> (-e, -st, -t, -en)<table class='mini'><tr><td>ich spiel<b>e</b></td><td>wir spiel<b>en</b></td></tr><tr><td>du spiel<b>st</b></td><td>ihr spiel<b>t</b></td></tr><tr><td>er/sie/es spiel<b>t</b></td><td>sie spiel<b>en</b></td></tr></table>",
+   beispiel:"Der Ball <u>rollt</u>. · Ich <u>spiele</u> gern Fußball.",
+   extra:["Achtung: Bei manchen Verben ändert sich der Vokal bei <b>du</b> und <b>er/sie/es</b>: <i>nehmen → du nimmst, fahren → er fährt</i>."],
+   items:[
+    {type:"type", q:"Setze das Verb im Präsens ein.", fields:[{pre:"Ich", label:"(spielen)", post:"Fußball.", acc:["spiele"]},{pre:"Du", label:"(kaufen)", post:"ein Eis.", acc:["kaufst"]},{pre:"Er", label:"(lernen)", post:"Vokabeln.", acc:["lernt"]},{pre:"Wir", label:"(singen)", post:"ein Lied.", acc:["singen"]}],
+     tip:"Nimm den Stamm (spiel-, kauf-, lern-, sing-) und hänge die passende Endung an: ich -e, du -st, er -t, wir -en.", why:"ich spiele · du kaufst · er lernt · wir singen."},
+    {type:"type", q:"Achtung, hier ändert sich der Vokal!", fields:[{pre:"Du", label:"(nehmen)", post:"den Bus.", acc:["nimmst"]},{pre:"Er", label:"(fahren)", post:"nach Erfurt.", acc:["fährt"]},{pre:"Sie", label:"(lesen)", post:"ein Buch.", acc:["liest"]}],
+     tip:"e wird zu i oder ie, a wird zu ä.", why:"nehmen → du nimmst · fahren → er fährt · lesen → sie liest."},
+    {type:"cls", q:"Steht der Satz im Präsens?", cats:["Präsens","andere Zeitform"],
+     rows:[["Der Hund bellt laut.","Präsens"],["Er trank eine Cola.","andere Zeitform"],["Wir gehen ins Kino.","Präsens"],["Ich habe gelesen.","andere Zeitform"],["Du räumst dein Zimmer auf.","Präsens"]],
+     tip:"Im Präsens gibt es nur ein Verb in der Gegenwart. Steht „habe“ + Partizip da oder eine Vergangenheitsform, ist es nicht Präsens.", why:"Präsens: bellt, gehen, räumst … auf · nicht Präsens: trank (Präteritum), habe gelesen (Perfekt)."},
+    {type:"mc", q:"Wann benutzt man das Präsens?", opts:["für Dinge, die lange zurückliegen","für Dinge, die gerade oder regelmäßig passieren","nur für die Zukunft","nur in Geschichten"], ans:1,
+     tip:"Präsens = Gegenwart.", why:"Das Präsens zeigt, was gerade oder regelmäßig passiert."}
+   ]},
+ { id:"praeteritum", title:"Präteritum", sub:"einfache Vergangenheit · starke und schwache Verben", icon:"📜",
+   wann:"<b>Einfache Vergangenheit</b>: Die Handlung liegt etwas zurück. Das Präteritum ist die <b>schriftliche Erzählform</b> (Geschichten, Berichte).",
+   bildung:"<b>Schwache Verben:</b> Endung mit <b>t</b> → <i>spielen → ich spiel<b>t</b>e, planen → du plan<b>t</b>est</i><br><b>Starke Verben:</b> der <b>Vokal ändert sich</b> → <i>fl<b>ie</b>gen → wir fl<b>o</b>gen, g<b>e</b>hen → er g<b>i</b>ng</i>",
+   beispiel:"Du <u>plantest</u> etwas. (schwach) · Wir <u>flogen</u>. (stark)",
+   extra:[],
+   items:[
+    {type:"cls", q:"Starkes oder schwaches Verb?", cats:["schwach","stark"],
+     rows:[["er lachte","schwach"],["sie fand","stark"],["wir bauten","schwach"],["ihr gingt","stark"],["du reistest","schwach"],["sie sangen","stark"]],
+     tip:"Kommt ein t in die Endung (-te)? Dann schwach. Ändert sich der Vokal im Stamm? Dann stark.", why:"schwach: lachte, bauten, reistest · stark: fand (finden), gingt (gehen), sangen (singen)."},
+    {type:"type", q:"Schwache Verben: Setze das Präteritum ein.", fields:[{pre:"Ich", label:"(spielen)", post:"Fußball.", acc:["spielte"]},{pre:"Du", label:"(kaufen)", post:"ein Eis.", acc:["kauftest"]},{pre:"Wir", label:"(lernen)", post:"für den Test.", acc:["lernten"]}],
+     tip:"Stamm + t + Endung: ich spiel-te, du kauf-test, wir lern-ten.", why:"ich spielte · du kauftest · wir lernten."},
+    {type:"type", q:"Starke Verben: Setze das Präteritum ein.", fields:[{pre:"Ich", label:"(fliegen)", post:"nach Spanien.", acc:["flog"]},{pre:"Er", label:"(gehen)", post:"nach Hause.", acc:["ging"]},{pre:"Wir", label:"(fahren)", post:"mit dem Rad.", acc:["fuhren"]},{pre:"Sie", label:"(bekommen)", post:"ein Geschenk.", acc:["bekamen","bekam"]}],
+     tip:"Der Vokal ändert sich: fliegen → flog, gehen → ging, fahren → fuhr, bekommen → bekam.", why:"ich flog · er ging · wir fuhren · sie bekamen (oder: sie bekam)."},
+    {type:"type", q:"Wie heißt der Infinitiv (die Grundform)?", fields:[{pre:"du gingst →", label:"Infinitiv", post:"", acc:["gehen"]},{pre:"wir begannen →", label:"Infinitiv", post:"", acc:["beginnen"]},{pre:"sie trug →", label:"Infinitiv", post:"", acc:["tragen"]}],
+     tip:"Frage: Wie heißt das Verb im Wörterbuch? (… -en)", why:"gingst → gehen · begannen → beginnen · trug → tragen."},
+    {type:"mc", q:"Woran erkennst du ein starkes Verb?", opts:["Es bekommt im Präteritum ein -t.","Der Vokal im Stamm ändert sich.","Es hat immer „ge-“.","Es steht immer am Satzende."], ans:1,
+     tip:"Denk an fliegen → flog.", why:"Starke Verben ändern ihren Stammvokal. Schwache Verben bekommen ein -t."}
+   ]},
+ { id:"perfekt", title:"Perfekt", sub:"vollendete Gegenwart", icon:"💬",
+   wann:"<b>Vollendete Gegenwart</b>: Die Handlung wurde <b>vor kurzer Zeit abgeschlossen</b>. Das Perfekt ist die <b>mündliche Erzählform</b>.",
+   bildung:"<b>Form von haben oder sein im Präsens + Partizip II</b><br><i>ich <b>habe</b> gespielt · du <b>bist</b> geschwommen</i>",
+   beispiel:"Du <u>bist</u> <u>geschwommen</u>. · Wir <u>haben</u> Fußball <u>gespielt</u>.",
+   extra:["Das <b>Partizip II</b> hat meist <b>ge-</b>: <i>gespielt, gesungen, aufgeräumt</i>. Es steht am Satzende.","Mit <b>sein</b> bildet man das Perfekt meist bei <b>Bewegung</b> (gehen, laufen, fahren, schwimmen) und bei <i>sein, bleiben</i>."],
+   items:[
+    {type:"mark", q:"Tippe alle Teile der Verbformen im Perfekt an.", text:"Gestern haben wir Fußball gespielt. Danach ist Tim nach Hause gelaufen. Ich habe noch ein Eis gegessen.",
+     targets:["haben","gespielt","ist","gelaufen","habe","gegessen"],
+     tip:"Jede Perfektform hat zwei Teile: haben/sein + Partizip II. Es sind 3 Formen.", why:"haben … gespielt · ist … gelaufen · habe … gegessen."},
+    {type:"type", q:"Bilde das Partizip II.", fields:[{pre:"spielen →", label:"Partizip II", post:"", acc:["gespielt"]},{pre:"singen →", label:"Partizip II", post:"", acc:["gesungen"]},{pre:"aufräumen →", label:"Partizip II", post:"", acc:["aufgeräumt"]}],
+     tip:"Meist mit ge-. Bei aufräumen steht ge- in der Mitte: auf-ge-räumt.", why:"gespielt · gesungen · aufgeräumt."},
+    {type:"cls", q:"Perfekt mit haben oder sein?", cats:["haben","sein"],
+     rows:[["laufen","sein"],["lesen","haben"],["schwimmen","sein"],["kaufen","haben"],["fahren","sein"],["helfen","haben"]],
+     tip:"Bewegung von einem Ort zum anderen (laufen, schwimmen, fahren) → sein.", why:"sein: laufen, schwimmen, fahren · haben: lesen, kaufen, helfen."},
+    {type:"type", q:"Setze ins Perfekt.", fields:[{pre:"Du", label:"Hilfsverb", post:"im See", acc:["bist"]},{pre:"", label:"Partizip II (schwimmen)", post:".", acc:["geschwommen"]},{pre:"Er", label:"Hilfsverb", post:"mir", acc:["hat"]},{pre:"", label:"Partizip II (helfen)", post:".", acc:["geholfen"]}],
+     tip:"schwimmen ist Bewegung → sein. helfen → haben.", why:"Du bist im See geschwommen. · Er hat mir geholfen."},
+    {type:"mc", q:"Wie wird das Perfekt gebildet?", opts:["haben/sein im Präteritum + Partizip II","haben/sein im Präsens + Partizip II","werden + Infinitiv","Stamm + Endung mit t"], ans:1,
+     tip:"Beispiel: ich habe gespielt – „habe“ ist Präsens.", why:"Perfekt = haben/sein im Präsens + Partizip II."}
+   ]},
+ { id:"plusquam", title:"Plusquamperfekt", sub:"vollendete Vergangenheit", icon:"⏪",
+   wann:"<b>Vollendete Vergangenheit</b>: Die Handlung liegt <b>lange zurück</b> – sie passierte noch <b>vor</b> einer anderen Handlung in der Vergangenheit.",
+   bildung:"<b>Form von haben oder sein im Präteritum + Partizip II</b><br><i>ich <b>hatte</b> gespielt · wir <b>waren</b> gelaufen</i>",
+   beispiel:"Bevor wir in den Klassenraum kamen, <u>waren</u> wir auf dem Schulhof <u>gewesen</u>.",
+   extra:["Signalwörter: <b>nachdem, bevor</b>."],
+   items:[
+    {type:"type", q:"Bilde das Plusquamperfekt.", fields:[{pre:"ich (spielen)", label:"", post:"", acc:["hatte gespielt"]},{pre:"wir (lernen)", label:"", post:"", acc:["hatten gelernt"]},{pre:"du (aufräumen)", label:"", post:"", acc:["hattest aufgeräumt"]}],
+     tip:"hatte/hattest/hatten + Partizip II.", why:"ich hatte gespielt · wir hatten gelernt · du hattest aufgeräumt."},
+    {type:"mark", q:"Tippe alle Teile der Verbformen im Plusquamperfekt an.", text:"Nachdem Tim die Anleitung gelesen hatte, baute er das Regal. Seine Schwester war schon ins Bett gegangen.",
+     targets:["gelesen","hatte","war","gegangen"],
+     tip:"Suche hatte/war + Partizip II. Es sind 2 Formen.", why:"gelesen hatte · war gegangen. („baute“ ist Präteritum.)"},
+    {type:"mc", q:"„Nachdem Lea gegessen hatte, ging sie zum Training.“ – Was passierte zuerst?", opts:["Lea ging zum Training.","Lea aß.","Beides gleichzeitig."], ans:1,
+     tip:"Das Plusquamperfekt zeigt die frühere Handlung.", why:"„gegessen hatte“ ist Plusquamperfekt – das passierte zuerst."},
+    {type:"type", q:"Setze ins Plusquamperfekt.", fields:[{pre:"Bevor wir in die Klasse kamen,", label:"Hilfsverb", post:"wir auf dem Schulhof", acc:["waren"]},{pre:"", label:"Partizip II (sein)", post:".", acc:["gewesen"]}],
+     tip:"sein → war … gewesen.", why:"…, waren wir auf dem Schulhof gewesen."},
+    {type:"mc", q:"„Nachdem er die Hausaufgaben ______, spielte er Fußball.“", opts:["macht","hatte gemacht","hat gemacht","wird machen"], ans:1,
+     tip:"Der zweite Teil steht im Präteritum („spielte“). Was davor passierte, steht im …", why:"hatte gemacht (Plusquamperfekt) → spielte (Präteritum)."}
+   ]},
+ { id:"futur1", title:"Futur I", sub:"Zukunft", icon:"🔮",
+   wann:"<b>Zukunft</b>: eine <b>geplante Handlung</b>.",
+   bildung:"<b>Form von werden + Infinitiv (Grundform)</b><table class='mini'><tr><td>ich <b>werde</b></td><td>wir <b>werden</b></td></tr><tr><td>du <b>wirst</b></td><td>ihr <b>werdet</b></td></tr><tr><td>er/sie/es <b>wird</b></td><td>sie <b>werden</b></td></tr></table>",
+   beispiel:"Morgen <u>werden</u> wir Fußball <u>spielen</u>.",
+   extra:["Der Infinitiv steht am <b>Satzende</b>."],
+   items:[
+    {type:"type", q:"Setze die richtige Form von „werden“ ein.", fields:[{pre:"Ich", label:"", post:"morgen lernen.", acc:["werde"]},{pre:"Du", label:"", post:"mir helfen.", acc:["wirst"]},{pre:"Er", label:"", post:"bald kommen.", acc:["wird"]},{pre:"Ihr", label:"", post:"ins Kino gehen.", acc:["werdet"]}],
+     tip:"ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden.", why:"ich werde · du wirst · er wird · ihr werdet."},
+    {type:"type", q:"Setze ins Futur I.", fields:[{pre:"Wir", label:"werden-Form", post:"den Pokal", acc:["werden"]},{pre:"", label:"Infinitiv (gewinnen)", post:".", acc:["gewinnen"]},{pre:"Du", label:"werden-Form", post:"dein Zimmer", acc:["wirst"]},{pre:"", label:"Infinitiv (aufräumen)", post:".", acc:["aufräumen"]}],
+     tip:"werden-Form passend zur Person + Grundform am Ende.", why:"Wir werden den Pokal gewinnen. · Du wirst dein Zimmer aufräumen."},
+    {type:"mark", q:"Tippe alle Teile der Verbformen im Futur I an.", text:"Am Samstag werden wir ins Kino gehen. Danach wird Papa uns abholen.",
+     targets:["werden","gehen","wird","abholen"],
+     tip:"Suche werden + Infinitiv. Es sind 2 Formen.", why:"werden … gehen · wird … abholen."},
+    {type:"mc", q:"In welchem Satz steht Futur I?", opts:["Ich spiele Fußball.","Ich werde Fußball spielen.","Ich habe Fußball gespielt.","Ich spielte Fußball."], ans:1,
+     tip:"Futur I = werden + Infinitiv.", why:"„werde spielen“ = werden + Infinitiv = Futur I."}
+   ]},
+ { id:"futur2", title:"Futur II", sub:"vollendete Zukunft", icon:"🏁",
+   wann:"<b>Vollendete Zukunft</b>: Die Handlung wird in der Zukunft <b>abgeschlossen sein</b>.",
+   bildung:"<b>Form von werden + Partizip II + Infinitiv von haben oder sein</b><br><i>ich <b>werde</b> gespielt <b>haben</b> · er <b>wird</b> gegangen <b>sein</b></i>",
+   beispiel:"Morgen <u>werden</u> wir in die Schule <u>gegangen sein</u>. · Bis Freitag <u>werde</u> ich das Buch <u>gelesen haben</u>.",
+   extra:["Haben oder sein? Wie beim Perfekt: Bewegung → <b>sein</b>, sonst meist <b>haben</b>.","Unterschied: Futur I = werden + <b>Infinitiv</b> · Futur II = werden + <b>Partizip II + haben/sein</b>."],
+   items:[
+    {type:"mark", q:"Tippe alle drei Teile der Verbform im Futur II an.", text:"Bis heute Abend werde ich mein Zimmer aufgeräumt haben.",
+     targets:["werde","aufgeräumt","haben"],
+     tip:"werden-Form + Partizip II + haben/sein.", why:"werde … aufgeräumt haben."},
+    {type:"type", q:"Bilde das Futur II.", fields:[{pre:"ich (spielen)", label:"", post:"", acc:["werde gespielt haben"]},{pre:"du (aufräumen)", label:"", post:"", acc:["wirst aufgeräumt haben"]},{pre:"er (gehen)", label:"", post:"", acc:["wird gegangen sein"]}],
+     tip:"werde/wirst/wird + Partizip II + haben (bei gehen: sein).", why:"ich werde gespielt haben · du wirst aufgeräumt haben · er wird gegangen sein."},
+    {type:"type", q:"Setze ins Futur II.", fields:[{pre:"Sie", label:"werden-Form", post:"im Test eine gute Note", acc:["wird"]},{pre:"", label:"Partizip II (schreiben)", post:"", acc:["geschrieben"]},{pre:"", label:"haben/sein", post:".", acc:["haben"]}],
+     tip:"„Sie“ ist hier eine Person (Einzahl): sie wird …", why:"Sie wird im Test eine gute Note geschrieben haben."},
+    {type:"cls", q:"Futur I oder Futur II?", cats:["Futur I","Futur II"],
+     rows:[["Wir werden lernen.","Futur I"],["Wir werden gelernt haben.","Futur II"],["Sie wird gelesen haben.","Futur II"],["Er wird helfen.","Futur I"],["Du wirst gegangen sein.","Futur II"]],
+     tip:"Steht am Ende haben oder sein? Dann Futur II.", why:"Futur I: werden lernen, wird helfen · Futur II: gelernt haben, gelesen haben, gegangen sein."},
+    {type:"mc", q:"Wie wird das Futur II gebildet?", opts:["werden + Infinitiv","werden + Partizip II + haben/sein","haben/sein + Partizip II","werden + Partizip II"], ans:1,
+     tip:"Beispiel: ich werde gespielt haben.", why:"Futur II = werden + Partizip II + Infinitiv von haben/sein. (werden + Partizip II allein ist das Passiv!)"}
+   ]},
+ { id:"passiv1", title:"Aktiv und Passiv", sub:"Unterschied erkennen", icon:"🔁",
+   wann:"<b>Aktiv:</b> Der <b>Handelnde</b> steht im Vordergrund (Wer tut etwas?).<br><b>Passiv:</b> Die <b>Handlung</b> steht im Vordergrund (Was passiert?).",
+   bildung:"<b>Passiv = Form von werden + Partizip II</b><br>Den Handelnden kann man weglassen oder mit <b>von</b> nennen.",
+   beispiel:"Aktiv: <u>Jugendliche</u> nutzen Social Media.<br>Passiv: Social Media <u>wird</u> (von Jugendlichen) <u>genutzt</u>.",
+   extra:["Achtung, Falle: werden + <b>Infinitiv</b> ist <b>Futur I</b> (Aktiv), nicht Passiv!"],
+   items:[
+    {type:"cls", q:"Aktiv oder Passiv?", cats:["Aktiv","Passiv"],
+     rows:[["Viele Bilder werden geteilt.","Passiv"],["Jugendliche nutzen Social Media.","Aktiv"],["Die Nachricht wird gelesen.","Passiv"],["Wir schreiben eine Nachricht.","Aktiv"],["Das Video wird von vielen Nutzern angesehen.","Passiv"],["Die Nutzer teilen ihre Gedanken.","Aktiv"]],
+     tip:"Passiv erkennst du an werden + Partizip II.", why:"Passiv: werden geteilt, wird gelesen, wird angesehen · Aktiv: nutzen, schreiben, teilen."},
+    {type:"mc", q:"Was steht im Passiv im Vordergrund?", opts:["der Handelnde","die Handlung","die Zeit","der Ort"], ans:1,
+     tip:"Im Passiv ist oft egal, wer es tut.", why:"Passiv: die Handlung steht im Vordergrund. Aktiv: der Handelnde."},
+    {type:"mark", q:"Aktivsatz: Tippe an, wer oder was handelt.", text:"Die Schüler schreiben einen Test.",
+     targets:["Die","Schüler"],
+     tip:"Frage: Wer schreibt?", why:"„Die Schüler“ handeln."},
+    {type:"cls", q:"Vorsicht Falle! Futur I oder Passiv?", cats:["Futur I","Passiv"],
+     rows:[["Ich werde dich anrufen.","Futur I"],["Der Akku wird aufgeladen.","Passiv"],["Wir werden bald telefonieren.","Futur I"],["Das Foto wird gepostet.","Passiv"]],
+     tip:"Steht am Ende ein Infinitiv (anrufen) oder ein Partizip II (aufgeladen)?", why:"werden + Infinitiv = Futur I · werden + Partizip II = Passiv."},
+    {type:"mark", q:"Passivsatz: Tippe alle Wörter an, die den Handelnden nennen.", text:"Das Video wird von den Nutzern geteilt.",
+     targets:["von","den","Nutzern"],
+     tip:"Der Handelnde steht im Passiv mit „von“.", why:"„von den Nutzern“ nennt, wer handelt."}
+   ]},
+ { id:"passiv2", title:"Aktiv in Passiv umformen", sub:"Schritt für Schritt", icon:"🔄",
+   wann:"So formst du einen Aktivsatz in einen Passivsatz um.",
+   bildung:"1. Frage: <b>Wen oder was?</b> – dieses Wort wird das neue <b>Subjekt</b> am Satzanfang.<br>2. Bilde die Passivform: <b>werden + Partizip II</b>.<br>3. Den Handelnden lässt du weg oder nennst ihn mit <b>von</b>.",
+   beispiel:"Aktiv: Die Schüler schreiben <u>einen Test</u>.<br>Passiv: <u>Der Test</u> <b>wird</b> (von den Schülern) <b>geschrieben</b>.",
+   extra:["Einzahl → <b>wird</b>, Mehrzahl → <b>werden</b>."],
+   items:[
+    {type:"mc", q:"„Jugendliche verwenden Social Media.“ – Was wird im Passivsatz zum Subjekt?", opts:["Jugendliche","Social Media","verwenden"], ans:1,
+     tip:"Frage: Wen oder was verwenden Jugendliche?", why:"„Social Media“ wird Subjekt: Social Media wird verwendet."},
+    {type:"type", q:"Forme ins Passiv um: „Jugendliche verwenden Social Media.“", fields:[{pre:"Social Media", label:"werden-Form", post:"von Jugendlichen", acc:["wird"]},{pre:"", label:"Partizip II", post:".", acc:["verwendet"]}],
+     tip:"Social Media ist Einzahl → wird.", why:"Social Media wird von Jugendlichen verwendet."},
+    {type:"type", q:"Forme ins Passiv um (ohne Handelnden): „Sie erstellen Profile.“", fields:[{pre:"Profile", label:"werden-Form", post:"", acc:["werden"]},{pre:"", label:"Partizip II", post:".", acc:["erstellt"]}],
+     tip:"Profile ist Mehrzahl → werden. erstellen bekommt kein ge-.", why:"Profile werden erstellt."},
+    {type:"type", q:"Forme ins Passiv um (ohne Handelnden): „Die Nutzer teilen Bilder und Videos.“", fields:[{pre:"Bilder und Videos", label:"werden-Form", post:"", acc:["werden"]},{pre:"", label:"Partizip II", post:".", acc:["geteilt"]}],
+     tip:"Bilder und Videos = Mehrzahl.", why:"Bilder und Videos werden geteilt."},
+    {type:"type", q:"Forme ins Passiv um: „Der Hausmeister öffnet die Turnhalle.“", fields:[{pre:"Die Turnhalle", label:"werden-Form", post:"vom Hausmeister", acc:["wird"]},{pre:"", label:"Partizip II", post:".", acc:["geöffnet"]}],
+     tip:"Die Turnhalle = Einzahl. Der Hausmeister kommt mit „vom“ dazu.", why:"Die Turnhalle wird vom Hausmeister geöffnet."}
+   ]}
+];
+
+const TEST = { title:"Probetest", items:[
+  {type:"cls", pts:6, q:"1. In welcher Zeitform steht der Satz?", cats:["Präsens","Präteritum","Perfekt","Plusquamperfekt","Futur I","Futur II"],
+   rows:[["Der Hund bellt laut.","Präsens"],["Wir fuhren mit dem Bus nach Erfurt.","Präteritum"],["Lena hat ihr Zimmer aufgeräumt.","Perfekt"],["Er hatte vorher lange geübt.","Plusquamperfekt"],["Morgen werden wir einen Test schreiben.","Futur I"],["Bis Freitag wird sie das Buch gelesen haben.","Futur II"]],
+   why:"bellt = Präsens · fuhren = Präteritum · hat aufgeräumt = Perfekt · hatte geübt = Plusquamperfekt · werden schreiben = Futur I · wird gelesen haben = Futur II."},
+  {type:"type", pts:5, q:"2. Setze „schreiben“ mit „ich“ in alle Zeitformen. Das Plusquamperfekt ist schon da: <i>ich hatte geschrieben</i>.", fields:[
+     {pre:"Präsens: ich", label:"", post:"", acc:["schreibe","ich schreibe"]},
+     {pre:"Präteritum: ich", label:"", post:"", acc:["schrieb","ich schrieb"]},
+     {pre:"Perfekt: ich", label:"", post:"", acc:["habe geschrieben","ich habe geschrieben"]},
+     {pre:"Futur I: ich", label:"", post:"", acc:["werde schreiben","ich werde schreiben"]},
+     {pre:"Futur II: ich", label:"", post:"", acc:["werde geschrieben haben","ich werde geschrieben haben"]}],
+   why:"ich schreibe · ich schrieb · ich habe geschrieben · ich werde schreiben · ich werde geschrieben haben."},
+  {type:"type", pts:5, q:"3. Ergänze den Infinitiv oder das Präteritum.", fields:[
+     {pre:"helfen → ich", label:"Präteritum", post:"", acc:["half"]},
+     {pre:"Infinitiv:", label:"", post:"→ du gingst", acc:["gehen"]},
+     {pre:"malen → er", label:"Präteritum", post:"", acc:["malte"]},
+     {pre:"bauen → sie", label:"Präteritum", post:"", acc:["baute","bauten"]},
+     {pre:"Infinitiv:", label:"", post:"→ wir begannen", acc:["beginnen"]}],
+   why:"ich half · gehen · er malte · sie baute · beginnen."},
+  {type:"cls", pts:5, q:"4. Starkes oder schwaches Verb?", cats:["schwach","stark"],
+   rows:[["helfen – half","stark"],["gehen – ging","stark"],["malen – malte","schwach"],["bauen – baute","schwach"],["beginnen – begann","stark"]],
+   why:"stark (Vokal ändert sich): helfen, gehen, beginnen · schwach (-t): malen, bauen."},
+  {type:"cls", pts:4, q:"5. Woran erkennt man starke und schwache Verben? Richtig oder falsch?", cats:["richtig","falsch"],
+   rows:[["Schwache Verben verändern ihren Stammvokal.","falsch"],["Starke Verben verändern ihren Stammvokal.","richtig"],["Schwache Verben werden mit einem -t im Präteritum gebildet.","richtig"],["Starke Verben werden mit einem -t im Präteritum gebildet.","falsch"]],
+   why:"Starke Verben ändern den Stammvokal. Schwache Verben bekommen ein -t."},
+  {type:"cls", pts:4, q:"6. Unterschied zwischen Aktiv und Passiv: Richtig oder falsch?", cats:["richtig","falsch"],
+   rows:[["Im Passiv steht die Handlung im Vordergrund.","richtig"],["Im Aktiv steht die Handlung im Vordergrund.","falsch"],["Im Passiv steht der Handelnde im Vordergrund.","falsch"],["Im Aktiv steht der Handelnde im Vordergrund.","richtig"]],
+   why:"Passiv: Handlung im Vordergrund · Aktiv: Handelnder im Vordergrund."},
+  {type:"cls", pts:6, q:"7. Aktivsatz oder Passivsatz?", cats:["Aktiv","Passiv"],
+   rows:[["Jugendliche nutzen Social Media.","Aktiv"],["Persönliche Erfahrungen werden in Posts geteilt.","Passiv"],["Social Media ermöglicht es ihnen, Trends zu verfolgen.","Aktiv"],["Die Plattformen werden oft für den Austausch verwendet.","Passiv"],["Die Nutzer teilen ihre Gedanken.","Aktiv"],["Viele Bilder werden jeden Tag hochgeladen.","Passiv"]],
+   why:"Passiv: werden geteilt, werden verwendet, werden hochgeladen · Aktiv: nutzen, ermöglicht, teilen."},
+  {type:"mark", pts:3, q:"8. Tippe in beiden Sätzen alle Teile der Verbformen an.", text:"Jugendliche nutzen Social Media. Dabei werden viele Bilder geteilt.",
+   targets:["nutzen","werden","geteilt"],
+   why:"nutzen · werden geteilt."},
+  {type:"mark", pts:3, q:"9. Tippe in den Aktivsätzen an, wer oder was handelt.", text:"Jugendliche lesen Posts. Die Nutzer teilen ihre Gedanken.",
+   targets:["Jugendliche","Die","Nutzer"],
+   why:"Jugendliche · Die Nutzer."},
+  {type:"type", pts:4, q:"10. Forme die Aktivsätze in Passivsätze um.<br>a) „Jugendliche verwenden Social Media.“<br>b) „Sie erstellen Profile.“", fields:[
+     {pre:"a) Social Media", label:"werden-Form", post:"von Jugendlichen", acc:["wird"]},{pre:"", label:"Partizip II", post:".", acc:["verwendet"]},
+     {pre:"b) Profile", label:"werden-Form", post:"", acc:["werden"]},{pre:"", label:"Partizip II", post:".", acc:["erstellt"]}],
+   why:"a) Social Media wird von Jugendlichen verwendet. · b) Profile werden erstellt."},
+  {type:"mc", pts:1, q:"11. In welcher Form steht das Wort „geschwommen“?", opts:["Infinitiv","Präteritum","Partizip II","Präsens"], ans:2,
+   why:"„geschwommen“ ist das Partizip II von „schwimmen“."},
+  {type:"mc", pts:1, q:"12. Wie wird das Futur II gebildet?", opts:["werden + Infinitiv","haben/sein im Präteritum + Partizip II","werden + Partizip II + haben/sein","werden + Partizip II"], ans:2,
+   why:"Futur II = werden + Partizip II + haben/sein (ich werde gespielt haben)."}
+]};
+const GRADES = [[38,"😀","Super! Du bist bestens vorbereitet!"],[24,"😐","Gar nicht schlecht! Schau dir die Stationen an, bei denen du Fehler hattest."],[0,"☹️","Du solltest weiter üben! Arbeite die Stationen noch einmal gründlich durch."]];
+
+
+/* ---------- Zustand ---------- */
+const KEY = "lernpfad-zeitformen-passiv-v2";
+let st = {view:"home", ans:{}, solved:{}, fails:{}, testAns:{}, testDone:false};
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.ans) st = Object.assign(st, x); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+const $ = id => document.getElementById(id);
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+const html = (t, c, h) => { const e = el(t, c); e.innerHTML = h; return e; };
+const norm = s => (s || "").toLowerCase().replace(/[.,!?;:„“"]/g, " ").replace(/\s+/g, " ").trim();
+const clean = w => w.replace(/[.,!?;:„“"]/g, "");
+
+/* ---------- Bewertung ---------- */
+function tokens(text){ const cnt = {}; return text.split(" ").map(w => { const c = clean(w); cnt[c] = (cnt[c] || 0) + 1; return {w, c, key: c + "#" + cnt[c]}; }); }
+function targetKeys(item){ const t = tokens(item.text); return item.targets.map(x => x.includes("#") ? x : x + "#1").filter(k => t.some(tk => tk.key === k)); }
+function grade(item, a){   // gibt [richtig, gesamt, offen]
+  a = a || {};
+  if (item.type === "mc") return a.sel == null ? [0, 1, 1] : [a.sel === item.ans ? 1 : 0, 1, 0];
+  if (item.type === "type") { let r = 0, o = 0; item.fields.forEach((f, i) => { const v = norm(a["f" + i]); if (!v) o++; else if (f.acc.some(x => norm(x) === v)) r++; }); return [r, item.fields.length, o]; }
+  if (item.type === "cls") { let r = 0, o = 0; item.rows.forEach((row, i) => { const v = a["r" + i]; if (!v) o++; else if (v === row[1]) r++; }); return [r, item.rows.length, o]; }
+  if (item.type === "mark") { const tk = targetKeys(item), on = Object.keys(a.on || {}); const hit = on.filter(k => tk.includes(k)).length, wrong = on.length - hit; return [Math.max(0, hit - wrong), tk.length, on.length ? 0 : 1]; }
+}
+function fieldOk(item, a, i){ const v = norm(a["f" + i]); return v ? item.fields[i].acc.some(x => norm(x) === v) : null; }
+
+/* ---------- Aufgaben-Darstellung ---------- */
+// mode: "station" (sofort prüfen) oder "test" (gemeinsam auswerten)
+function renderItem(item, a, opts){
+  const {mode, checked, solved, onChange} = opts;
+  const lock = solved || (mode === "test" && checked);
+  const box = el("div");
+  box.appendChild(html("p", "q", item.q));
+  if (item.type === "mc") {
+    const o = el("div", "opts");
+    item.opts.forEach((t, i) => {
+      let c = "opt"; if (a.sel === i) c += " sel";
+      if (checked && a.sel === i) c = "opt " + (i === item.ans ? "ok" : "bad");
+      if (solved && i === item.ans) c = "opt ok";
+      const b = el("button", c, t); b.disabled = lock; b.onclick = () => { a.sel = i; onChange(); }; o.appendChild(b);
+    });
+    box.appendChild(o);
+  }
+  if (item.type === "type") {
+    let line = null;
+    item.fields.forEach((f, i) => {
+      if (!line || f.pre) { line = el("div", "fline"); box.appendChild(line); }
+      if (f.pre) line.appendChild(el("span", null, f.pre));
+      const fb = el("span", "fbox");
+      const inp = el("input", "in" + (f.acc[0].includes(" ") ? " wide" : ""));
+      inp.value = a["f" + i] || ""; inp.autocomplete = "off"; inp.spellcheck = false;
+      inp.setAttribute("autocorrect", "off"); inp.setAttribute("autocapitalize", "off"); inp.disabled = lock;
+      if (checked || solved) { const ok = fieldOk(item, a, i); if (ok === true) inp.classList.add("ok"); else if (ok === false) inp.classList.add("bad"); }
+      inp.oninput = () => { a["f" + i] = inp.value; inp.classList.remove("ok", "bad"); save(); };
+      fb.appendChild(inp); if (f.label) fb.appendChild(el("small", null, f.label));
+      line.appendChild(fb);
+      if (f.post) line.appendChild(el("span", null, f.post));
+    });
+  }
+  if (item.type === "cls") {
+    item.rows.forEach(([t, sol], i) => {
+      const r = el("div", "clsrow"); r.appendChild(el("span", "t", t));
+      item.cats.forEach(c => {
+        let cl = "chip"; if (a["r" + i] === c) cl += " sel";
+        if ((checked || solved) && a["r" + i] === c) cl = "chip " + (c === sol ? "ok" : "bad");
+        const b = el("button", cl, c); b.disabled = lock; b.onclick = () => { a["r" + i] = c; onChange(); }; r.appendChild(b);
+      });
+      box.appendChild(r);
+    });
+  }
+  if (item.type === "mark") {
+    const tk = targetKeys(item); a.on = a.on || {};
+    const p = el("div", "marktext");
+    tokens(item.text).forEach(t => {
+      const tail = t.w.slice(t.w.indexOf(t.c) + t.c.length), head = t.w.slice(0, t.w.indexOf(t.c));
+      if (head) p.appendChild(document.createTextNode(head));
+      let cl = "mw" + (a.on[t.key] ? " on" : "");
+      if (checked || solved) { const isT = tk.includes(t.key); if (a.on[t.key]) cl = "mw " + (isT ? "ok" : "bad"); else if (isT && checked) cl = "mw miss"; }
+      const b = el("button", cl, t.c); b.disabled = lock;
+      b.onclick = () => { a.on[t.key] ? delete a.on[t.key] : a.on[t.key] = 1; onChange(); };
+      p.appendChild(b); p.appendChild(document.createTextNode(tail + " "));
+    });
+    box.appendChild(p);
+  }
+  return box;
+}
+
+/* ---------- Ansichten ---------- */
+function go(view){ st.view = view; save(); render(); window.scrollTo(0, 0); }
+function stationDone(s){ return s.items.every((_, i) => st.solved[s.id + "_" + i]); }
+
+function renderHome(app){
+  app.appendChild(html("header", "top", "<h1>⏳ Lernpfad: Zeitformen und Aktiv/Passiv</h1><p>Deutsch Klasse 7 · Zu jeder Station: Erklärung, Beispiel und Übungen. Am Ende kommt der Probetest.</p>"));
+  const n = STATIONS.filter(stationDone).length;
+  app.appendChild(el("div", null, `Geschafft: ${n} von ${STATIONS.length} Stationen`));
+  const pr = el("div", "progress"); const bar = el("div"); bar.style.width = (n / STATIONS.length * 100) + "%"; pr.appendChild(bar); app.appendChild(pr);
+  const tiles = el("div", "tiles");
+  STATIONS.forEach((s, i) => {
+    const solved = s.items.filter((_, k) => st.solved[s.id + "_" + k]).length;
+    const b = el("button", "tile" + (stationDone(s) ? " done" : ""));
+    b.appendChild(el("span", "ic", s.icon));
+    const t = el("span"); t.appendChild(el("b", null, (i + 1) + ". " + s.title)); t.appendChild(el("small", null, s.sub));
+    t.appendChild(el("div", "st", stationDone(s) ? "✓ geschafft" : solved + " von " + s.items.length + " Aufgaben gelöst"));
+    b.appendChild(t); b.onclick = () => go(s.id); tiles.appendChild(b);
+  });
+  const tb = el("button", "tile test"); tb.appendChild(el("span", "ic", "📝"));
+  const tt = el("span"); tt.appendChild(el("b", null, "Probetest")); tt.appendChild(el("small", null, "Alles gemischt – mit Punkten"));
+  tt.appendChild(el("div", "st", st.testDone ? "ausgewertet – nochmal versuchen?" : "noch nicht gemacht"));
+  tb.appendChild(tt); tb.onclick = () => go("test"); tiles.appendChild(tb);
+  app.appendChild(tiles);
+  const r = el("div", "row"); r.style.marginTop = "24px";
+  const reset = el("button", "btn secondary", "Alles zurücksetzen");
+  reset.onclick = () => { if (reset.dataset.arm) { st = {view:"home", ans:{}, solved:{}, fails:{}, testAns:{}, testDone:false}; save(); render(); } else { reset.dataset.arm = 1; reset.textContent = "Wirklich alles löschen? Nochmal tippen"; } };
+  r.appendChild(reset); app.appendChild(r);
+}
+
+function renderStation(app, s){
+  const idx = STATIONS.indexOf(s);
+  const nav = el("div", "nav"); const back = el("button", "btn secondary", "← Übersicht"); back.onclick = () => go("home"); nav.appendChild(back); app.appendChild(nav);
+  app.appendChild(el("h2", null, s.icon + " " + (idx + 1) + ". " + s.title));
+  const m = el("div", "merk");
+  [["🕐 Wann?", s.wann], ["🔧 Bildung", s.bildung], ["✏️ Beispiel", s.beispiel]].forEach(([l, t]) => {
+    const sec = el("div", "msec"); sec.appendChild(el("span", "lbl", l)); sec.appendChild(html("div", null, t)); m.appendChild(sec); });
+  (s.extra || []).forEach(t => m.appendChild(html("p", "hint", "👉 " + t))); app.appendChild(m);
+  app.appendChild(el("h2", "ueb", "Übungen"));
+  s.items.forEach((item, i) => {
+    const k = s.id + "_" + i, a = st.ans[k] = st.ans[k] || {}, solved = !!st.solved[k];
+    const card = el("div", "card" + (solved ? " solved" : ""));
+    card.appendChild(el("h3", null, "Aufgabe " + (i + 1) + (solved ? " ✓" : "")));
+    card.appendChild(renderItem(item, a, {mode:"station", checked: !!a.checked, solved, onChange: () => { a.checked = false; a.msg = ""; save(); render(true); }}));
+    if (solved) card.appendChild(html("div", "fb win", "<b>Richtig!</b> " + item.why));
+    else if (a.msg) card.appendChild(html("div", "fb " + (a.msgType || "tip"), a.msg));
+    if (!solved) {
+      const row = el("div", "row");
+      const c = el("button", "btn primary", "Prüfen");
+      c.onclick = () => {
+        const [r, n, o] = grade(item, a);
+        if (o && item.type !== "mark") { a.msg = "Bearbeite zuerst alle Teile der Aufgabe."; a.msgType = "tip"; save(); render(true); return; }
+        a.checked = true;
+        if (r === n && !(item.type === "mark" && Object.keys(a.on || {}).length !== n)) { st.solved[k] = true; a.msg = ""; }
+        else { const f = st.fails[k] = (st.fails[k] || 0) + 1;
+          a.msgType = "err";
+          a.msg = "<b>Noch nicht ganz richtig.</b> " + (n > 1 ? `${r} von ${n} richtig. ` : "") + (f >= 2 ? "<br><b>Erklärung:</b> " + item.why : "<br><b>Tipp:</b> " + item.tip); }
+        save(); render(true);
+      };
+      const tip = el("button", "btn tipbtn", "💡 Tipp");
+      tip.onclick = () => { a.msg = "<b>Tipp:</b> " + item.tip; a.msgType = "tip"; save(); render(true); };
+      row.append(c, tip); card.appendChild(row);
+    }
+    app.appendChild(card);
+  });
+  const row = el("div", "row");
+  if (idx < STATIONS.length - 1) { const n = el("button", "btn primary", "Weiter: " + STATIONS[idx + 1].title + " →"); n.onclick = () => go(STATIONS[idx + 1].id); row.appendChild(n); }
+  else { const n = el("button", "btn blue", "Zum Probetest →"); n.onclick = () => go("test"); row.appendChild(n); }
+  const b2 = el("button", "btn secondary", "Übersicht"); b2.onclick = () => go("home"); row.appendChild(b2);
+  app.appendChild(row);
+}
+
+function renderTest(app){
+  const nav = el("div", "nav"); const back = el("button", "btn secondary", "← Übersicht"); back.onclick = () => go("home"); nav.appendChild(back); app.appendChild(nav);
+  app.appendChild(el("h2", null, "📝 Probetest: Zeitformen und Aktiv/Passiv"));
+  const total = TEST.items.reduce((s, i) => s + i.pts, 0);
+  if (st.testDone) {
+    const got = TEST.items.reduce((s, it, i) => s + grade(it, st.testAns["t" + i])[0], 0);
+    const g = GRADES.find(x => got >= x[0]);
+    const r = el("div", "result");
+    r.append(el("div", "smile", g[1]), el("div", "big", got + " von " + total + " Punkten"), el("p", null, g[2]));
+    app.appendChild(r);
+  } else app.appendChild(el("p", "q", "Bearbeite alle Aufgaben. Erst am Ende tippst du auf „Test auswerten“. Gesamt: " + total + " Punkte."));
+  TEST.items.forEach((item, i) => {
+    const a = st.testAns["t" + i] = st.testAns["t" + i] || {};
+    const card = el("div", "card");
+    const [r, n] = grade(item, a);
+    card.appendChild(el("span", "pts", st.testDone ? r + " / " + item.pts + " P" : item.pts + " P"));
+    card.appendChild(renderItem(item, a, {mode:"test", checked: st.testDone, solved:false, onChange: () => { save(); render(true); }}));
+    if (st.testDone && r < n) card.appendChild(html("div", "fb tip", "<b>Lösung:</b> " + item.why));
+    app.appendChild(card);
+  });
+  const row = el("div", "row");
+  if (!st.testDone) { const b = el("button", "btn blue", "Test auswerten"); b.onclick = () => { st.testDone = true; save(); render(); window.scrollTo(0, 0); }; row.appendChild(b); }
+  else { const b = el("button", "btn blue", "Test noch einmal machen"); b.onclick = () => { st.testAns = {}; st.testDone = false; save(); render(); window.scrollTo(0, 0); }; row.appendChild(b); }
+  const h = el("button", "btn secondary", "Übersicht"); h.onclick = () => go("home"); row.appendChild(h);
+  app.appendChild(row);
+}
+
+function render(keep){
+  const y = window.scrollY, app = $("app"); app.innerHTML = "";
+  const s = STATIONS.find(x => x.id === st.view);
+  if (s) renderStation(app, s); else if (st.view === "test") renderTest(app); else renderHome(app);
+  app.appendChild(el("footer", null, "Lernwelt von Frau Maier · Emil-Petri-Schule Arnstadt"));
+  if (keep) window.scrollTo(0, y);
+}
+render();
+}
+</script>
+</body>
+</html>
