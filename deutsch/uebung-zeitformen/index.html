@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übung Zeitformen</title>
+<style>
+  :root{--ink:#22303A;--muted:#5D6B75;--blue:#2C5D8F;--green:#3F7A1E;--red:#B23A2E;--line:#C9D3CE;--card:#F4F7F5;--vg:#DCE6F2;--ge:#E2EFD9;--zk:#FFF2CC}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Comic Sans MS","Comic Neue","Comic Relief",cursive,sans-serif;color:var(--ink);background:#fff;font-size:18px;line-height:1.4}
+  main{max-width:980px;margin:0 auto;padding:16px 14px 60px}
+  h1{color:var(--blue);font-size:30px;margin:6px 0 4px}
+  h2{color:var(--blue);font-size:22px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 16px}
+  .levels{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+  .lvl{flex:1 1 220px;border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit}
+  .lvl b{display:block;font-size:24px;color:var(--blue)}
+  .lvl:hover,.lvl:focus{border-color:var(--blue);outline:none}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 14px}
+  .pill{background:var(--blue);color:#fff;border-radius:999px;padding:3px 12px;font-size:15px}
+  .task{border:2px solid var(--line);border-radius:14px;padding:14px;margin:0 0 18px}
+  .task p.q{margin:0 0 10px}
+  .hint{background:#FFF8E1;border:1px solid #F0D58C;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:16px}
+  .why{background:#EEF4FA;border:1px solid #BFD3E8;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:16px}
+  .bank{background:var(--card);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:16px}
+  button.b{font:inherit;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;background:var(--blue);color:#fff;margin:4px 6px 0 0}
+  button.b.sec{background:#E6ECEA;color:var(--ink)}
+  button.b:focus{outline:3px solid #F0C040}
+  .result{font-weight:bold;margin-top:8px}
+  /* Aufgabe 1 */
+  .rows{display:grid;gap:10px}
+  .row{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+  .row.ex{background:#EEEEEE}
+  .row .rh{font-weight:bold;margin-bottom:6px;color:var(--muted);font-size:15px}
+  .cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .cell{min-width:0}
+  @media(min-width:900px){.cells{grid-template-columns:repeat(6,minmax(0,1fr))}}
+  @media(max-width:560px){.cells{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  table.t3,table.t3 tbody,table.t3 tr,table.t3 td{display:block;width:100%}
+  table.t3 tr:first-child{display:none}
+  table.t3 tr{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:6px}
+  table.t3 td{border:0 !important;padding:3px !important}
+  table.t3 td:first-child{font-weight:bold}
+  .cell label{display:block;font-size:13px;font-weight:bold;border-radius:6px;padding:1px 6px;margin-bottom:3px}
+  .c0 label,.c1 label,.c2 label{background:var(--vg);color:var(--blue)}
+  .c3 label{background:var(--ge);color:var(--green)}
+  .c4 label,.c5 label{background:var(--zk);color:#8A5A00}
+  .given{font-size:16px;padding:7px 4px;min-height:40px}
+  .inp{display:flex;align-items:center;border:2px solid var(--line);border-radius:8px;background:#fff}
+  .inp span{padding-left:6px;color:var(--muted);font-size:15px;white-space:nowrap}
+  .given,.sol{overflow-wrap:anywhere}
+  .inp input{flex:1;min-width:0;border:0;font:inherit;font-size:16px;padding:7px 6px;background:transparent}
+  .inp input:focus{outline:none}
+  .inp:focus-within{border-color:var(--blue)}
+  .ok{border-color:#5F9E2F !important;background:#EAF5E2 !important}
+  .bad{border-color:var(--red) !important;background:#FBE9E7 !important}
+  .sol{font-size:13px;color:var(--red);margin-top:2px}
+  /* Aufgabe 2 */
+  .sent{margin:0 0 14px}
+  .sent .s{margin-bottom:6px}
+  .sent .s b{text-decoration:underline}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font:inherit;font-size:15px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;color:inherit}
+  .chip.on{border-color:var(--blue);background:var(--vg)}
+  .chip.ok{border-color:#5F9E2F;background:#EAF5E2}
+  .chip.bad{border-color:var(--red);background:#FBE9E7}
+  .tin{max-width:340px}
+  /* Aufgabe 3 */
+  table.t3{border-collapse:collapse;width:100%;max-width:640px}
+  table.t3 td,table.t3 th{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:middle}
+  table.t3 th{background:var(--card)}
+  .sw{display:flex;gap:6px;flex-wrap:wrap}
+  .sw .chip.st.on{background:#FBE5E1;border-color:var(--red);color:var(--red)}
+  .sw .chip.sc.on{background:var(--vg);border-color:var(--blue);color:var(--blue)}
+  /* Hilfe */
+  .help{display:none;border:2px solid var(--line);border-radius:12px;padding:10px;margin:0 0 14px;background:#fff}
+  .help.open{display:block}
+  table.hk{border-collapse:collapse;width:100%}
+  table.hk td,table.hk th{border:1px solid var(--line);padding:6px 8px;text-align:left;font-size:16px}
+  table.hk th{background:#E6E6E6}
+  .end{border:3px solid var(--blue);border-radius:14px;padding:16px;text-align:center}
+  .end .big{font-size:42px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+const TENSES = ["Plusquamperfekt","Präteritum","Perfekt","Präsens","Futur I","Futur II"];
+// Lösungstabelle Aufgabe 1: [Pronomen, Infinitiv, 6 Formen ohne Pronomen (Alternativen mit |)]
+const T1 = [
+ ["ich","spielen",["hatte gespielt","spielte","habe gespielt","spiele","werde spielen","werde gespielt haben"]],
+ ["du","kaufen",["hattest gekauft","kauftest","hast gekauft","kaufst","wirst kaufen","wirst gekauft haben"]],
+ ["sie","arbeiten",["hatten gearbeitet","arbeiteten","haben gearbeitet","arbeiten","werden arbeiten","werden gearbeitet haben"]],
+ ["er","helfen",["hatte geholfen","half","hat geholfen","hilft","wird helfen","wird geholfen haben"]],
+ ["wir","lernen",["hatten gelernt","lernten","haben gelernt","lernen","werden lernen","werden gelernt haben"]],
+ ["du","aufräumen",["hattest aufgeräumt","räumtest auf","hast aufgeräumt","räumst auf","wirst aufräumen","wirst aufgeräumt haben"]],
+ ["ich","singen",["hatte gesungen","sang","habe gesungen","singe","werde singen","werde gesungen haben"]],
+ ["wir","essen",["hatten gegessen","aßen|assen","haben gegessen","essen","werden essen","werden gegessen haben"]],
+ ["sie","lesen",["hatten gelesen","lasen","haben gelesen","lesen","werden lesen","werden gelesen haben"]]];
+const BASE = {0:[3],1:[1],2:[4],3:[2],4:[0],5:[5],6:[3],7:[1],8:[5]};   // wie im Arbeitsblatt
+const GIVEN = {
+  RS: r => BASE[r] || [],
+  HS: r => r === 0 ? [0,1,2,3,4,5] : [...new Set([...BASE[r], 3])],
+  LF: r => r === 0 ? [0,1,2,3,4,5] : [...new Set([...BASE[r], ...({1:[3,2],2:[3,0],3:[4,1],4:[2,4],5:[3,1],6:[0,4],7:[0,5],8:[1,2]})[r]])]
+};
+const T2 = [
+ ["Die Gletscher hatten das Tal vor langer Zeit geformt.","Plusquamperfekt",["hatten","geformt"],"„hatten“ (Präteritum von haben) + Partizip II „geformt“ = Plusquamperfekt."],
+ ["Der Rhein fließt in die Nordsee.","Präsens",["fließt"],"„fließt“ passiert jetzt und immer = Präsens."],
+ ["Wir haben im Urlaub den Brocken im Harz bestiegen.","Perfekt",["haben","bestiegen"],"„haben“ (Präsens) + Partizip II „bestiegen“ = Perfekt."],
+ ["Im Sommer werden wir an die Ostsee fahren.","Futur I",["werden","fahren"],"„werden“ + Grundform „fahren“ = Futur I."],
+ ["Der Vesuv begrub im Jahr 79 die Stadt Pompeji.","Präteritum",["begrub"],"„begrub“ ist die einfache Vergangenheit von begraben = Präteritum."],
+ ["Bis zum Abend werden die Wanderer den Gipfel der Zugspitze erreicht haben.","Futur II",["werden","erreicht","haben"],"„werden“ + Partizip II „erreicht“ + „haben“ = Futur II."]];
+const T3 = [["wandern","ich","wanderte","schwach"],["steigen","du","stiegst","stark"],["fließen","er","floss|floß","stark"],["entdecken","wir","entdeckten","schwach"],["messen","sie","maßen|massen","stark"]];
+
+let LVL = null, state = {};
+const app = document.getElementById("app");
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const norm = s => s.toLowerCase().replace(/[.!]/g, "").replace(/\s+/g, " ").trim();
+function matches(input, ans, pron) {
+  const v = norm(input); if (!v) return false;
+  return ans.split("|").some(a => v === norm(a) || v === norm(pron + " " + a));
+}
+function tenseNorm(s) {
+  let v = norm(s).replace(/futur 1\b|futur eins/, "futur i").replace(/futur 2\b|futur zwei/, "futur ii").replace(/prateritum/, "präteritum").replace(/prasens/, "präsens");
+  return v;
+}
+
+function start() {
+  app.innerHTML = "";
+  app.appendChild(el("h1", null, "Übung Zeitformen"));
+  app.appendChild(el("p", "sub", "Deutsch Klasse 7 · Wähle deine Niveaustufe."));
+  const box = el("div", "levels");
+  [["RS","Regelschule"],["HS","Hauptschule"],["LF","Lernförderung"]].forEach(([k, n]) => {
+    const b = el("button", "lvl", `<b>${k}</b>${n}`); b.onclick = () => go(k); box.appendChild(b); });
+  app.appendChild(box);
+}
+
+function go(lvl) {
+  LVL = lvl; state = { t1: 0, t2: 0, t3: 0, checks: {} };
+  try { history.replaceState(null, "", "?n=" + lvl); } catch (e) {}
+  app.innerHTML = "";
+  const bar = el("div", "bar");
+  bar.appendChild(el("h1", null, "Übung Zeitformen"));
+  bar.appendChild(el("span", "pill", lvl));
+  app.appendChild(bar);
+  const back = el("button", "b sec", "↩ Niveau wechseln"); back.onclick = () => { try { history.replaceState(null, "", location.pathname); } catch (e) {} start(); };
+  app.appendChild(back);
+  if (lvl !== "RS") {
+    const hb = el("button", "b sec", "💡 Hilfekarte zeigen");
+    const help = el("div", "help", helpCard());
+    hb.onclick = () => { help.classList.toggle("open"); hb.textContent = help.classList.contains("open") ? "💡 Hilfekarte ausblenden" : "💡 Hilfekarte zeigen"; };
+    app.appendChild(hb); app.appendChild(help);
+  }
+  app.appendChild(el("div", null, "&nbsp;"));
+  task1(); task2(); task3(); finish();
+}
+
+function helpCard() {
+  const rows = [["Plusquamperfekt","hatte / war + Partizip II","ich hatte gespielt","#DCE6F2"],["Präteritum","schwach: mit t<br>stark: Vokal ändert sich","ich spielte<br>ich sang","#DCE6F2"],
+    ["Perfekt","habe / bin + Partizip II","ich habe gespielt","#DCE6F2"],["Präsens","Stamm + Endung","ich spiele","#E2EFD9"],["Futur I","werde + Grundform","ich werde spielen","#FFF2CC"],["Futur II","werde + Partizip II + haben/sein","ich werde gespielt haben","#FFF2CC"]];
+  let h = "<table class='hk'><tr><th>Zeitform</th><th>So geht es</th><th>Beispiel</th></tr>";
+  rows.forEach(r => h += `<tr><td style="background:${r[3]}"><b>${r[0]}</b></td><td>${r[1]}</td><td><i>${r[2]}</i></td></tr>`);
+  if (LVL === "LF") h += "<tr><td colspan='3'>hatte: ich hatte, du hattest, er hatte, wir hatten · werden: ich werde, du wirst, er wird, wir werden</td></tr>";
+  return h + "</table>";
+}
+
+function feedback(box, key, allOk, tip, showSol) {
+  state.checks[key] = (state.checks[key] || 0) + 1;
+  box.querySelectorAll(".hint,.why").forEach(e => e.remove());
+  if (allOk) { box.appendChild(el("div", "why", "✅ Super, alles richtig!")); return; }
+  if (state.checks[key] === 1) box.appendChild(el("div", "hint", "💡 Tipp: " + tip + " Verbessere die roten Felder und prüfe noch einmal."));
+  else { box.appendChild(el("div", "why", "📖 Die Lösungen stehen jetzt unter den roten Feldern. Schreibe sie richtig ab.")); showSol(); }
+}
+
+function task1() {
+  const box = el("div", "task");
+  box.appendChild(el("h2", null, "Aufgabe 1"));
+  box.appendChild(el("p", "q", "Ergänze die Tabelle mit den verschiedenen Zeitformen der Verben." + (LVL !== "RS" ? " Die graue Zeile ist ein Beispiel." : "")));
+  const rows = el("div", "rows"); const inputs = [];
+  T1.forEach(([pron, inf, forms], r) => {
+    const giv = GIVEN[LVL](r);
+    const row = el("div", "row" + (giv.length === 6 ? " ex" : ""));
+    row.appendChild(el("div", "rh", (giv.length === 6 ? "Beispiel · " : "Zeile " + (LVL === "RS" ? r + 1 : r) + " · ") + (LVL === "RS" ? pron + " …" : pron + " + " + inf)));
+    const cells = el("div", "cells");
+    forms.forEach((f, c) => {
+      const cell = el("div", "cell c" + c);
+      cell.appendChild(el("label", null, TENSES[c]));
+      if (giv.includes(c)) cell.appendChild(el("div", "given", pron + " " + f.split("|")[0]));
+      else {
+        const w = el("div", "inp"); w.appendChild(el("span", null, pron));
+        const i = el("input"); i.setAttribute("aria-label", TENSES[c] + ", " + pron + " " + inf); i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocapitalize", "off");
+        w.appendChild(i); cell.appendChild(w); inputs.push({ i, w, f, pron, cell });
+      }
+      cells.appendChild(cell);
+    });
+    row.appendChild(cells); rows.appendChild(row);
+  });
+  box.appendChild(rows);
+  const res = el("div", "result");
+  const btn = el("button", "b", "Aufgabe 1 prüfen");
+  btn.onclick = () => {
+    let ok = 0;
+    inputs.forEach(o => { const g = matches(o.i.value, o.f, o.pron); o.w.classList.toggle("ok", g); o.w.classList.toggle("bad", !g); if (g) ok++; const s = o.cell.querySelector(".sol"); if (s && g) s.remove(); });
+    state.t1 = ok; state.t1max = inputs.length;
+    res.textContent = `Richtig: ${ok} von ${inputs.length}`;
+    feedback(box, "t1", ok === inputs.length, "Schau, welche Zeitform in der Spalte steht. Perfekt: habe/hat + Partizip II. Futur I: werde/wirst/wird + Grundform. Futur II: am Ende steht haben.",
+      () => inputs.forEach(o => { if (o.w.classList.contains("bad") && !o.cell.querySelector(".sol")) o.cell.appendChild(el("div", "sol", o.pron + " " + o.f.split("|")[0])); }));
+    box.appendChild(res); updateEnd();
+  };
+  state.t1max = inputs.length;
+  box.appendChild(btn); box.appendChild(res);
+  app.appendChild(box);
+}
+
+function task2() {
+  const box = el("div", "task");
+  box.appendChild(el("h2", null, "Aufgabe 2"));
+  box.appendChild(el("p", "q", "In welcher Zeitform stehen die Sätze?" + (LVL === "RS" ? " Schreibe die Zeitform auf." : " Tippe die richtige Zeitform an.")));
+  if (LVL !== "RS") box.appendChild(el("div", "bank", "Jede Zeitform kommt einmal vor."));
+  const items = [];
+  T2.forEach(([s, ans, verbs, why], k) => {
+    const d = el("div", "sent");
+    let txt = s;
+    if (LVL === "LF") verbs.forEach(v => { txt = txt.replace(new RegExp("\\b" + v + "\\b"), "<b>" + v + "</b>"); });
+    d.appendChild(el("div", "s", String.fromCharCode(65 + k) + ") " + txt));
+    const it = { ans, why, d, val: null };
+    if (LVL === "RS") {
+      const w = el("div", "inp tin"); const i = el("input"); i.setAttribute("aria-label", "Zeitform Satz " + String.fromCharCode(65 + k)); i.autocomplete = "off"; i.spellcheck = false;
+      w.appendChild(i); d.appendChild(w); it.get = () => i.value; it.mark = g => { w.classList.toggle("ok", g); w.classList.toggle("bad", !g); };
+    } else {
+      const ch = el("div", "chips"); const bs = [];
+      TENSES.forEach(t => { const b = el("button", "chip", t); b.type = "button";
+        b.onclick = () => { bs.forEach(x => x.classList.remove("on", "ok", "bad")); b.classList.add("on"); it.val = t; }; bs.push(b); ch.appendChild(b); });
+      d.appendChild(ch); it.get = () => it.val || ""; it.mark = g => bs.forEach(b => { b.classList.remove("ok", "bad"); if (b.textContent === it.val) b.classList.add(g ? "ok" : "bad"); });
+    }
+    items.push(it); box.appendChild(d);
+  });
+  const res = el("div", "result");
+  const btn = el("button", "b", "Aufgabe 2 prüfen");
+  btn.onclick = () => {
+    let ok = 0;
+    items.forEach(it => { const g = tenseNorm(it.get()) === tenseNorm(it.ans); it.mark(g); if (g) { ok++; const s = it.d.querySelector(".sol"); if (s) s.remove(); } });
+    state.t2 = ok; res.textContent = `Richtig: ${ok} von ${items.length}`;
+    feedback(box, "t2", ok === items.length, "Suche zuerst alle Verbteile im Satz. Gibt es ein Hilfsverb (haben, sein, werden)? In welcher Form steht es?",
+      () => items.forEach(it => { if (tenseNorm(it.get()) !== tenseNorm(it.ans) && !it.d.querySelector(".sol")) it.d.appendChild(el("div", "sol", it.ans + " – " + it.why)); }));
+    box.appendChild(res); updateEnd();
+  };
+  box.appendChild(btn); box.appendChild(res);
+  app.appendChild(box);
+}
+
+function task3() {
+  const box = el("div", "task");
+  box.appendChild(el("h2", null, "Aufgabe 3"));
+  box.appendChild(el("p", "q", "Bilde von den Verben das Präteritum. Entscheide dann: starkes Verb (rot) oder schwaches Verb (blau)?"));
+  if (LVL !== "RS") box.appendChild(el("div", "bank", "Tipp: stark = der Vokal ändert sich · schwach = t in der Endung" + (LVL === "LF" ? "<br>Diese Formen brauchst du: maßen · wanderte · floss · entdeckten · stiegst" : "")));
+  const tab = el("table", "t3"); tab.innerHTML = "<tr><th>Infinitiv</th><th>Präteritum</th><th>stark oder schwach?</th></tr>";
+  const items = [];
+  T3.forEach(([inf, pron, ans, typ]) => {
+    const tr = el("tr"); tr.appendChild(el("td", null, inf));
+    const td = el("td"); const w = el("div", "inp"); w.appendChild(el("span", null, pron)); const i = el("input"); i.setAttribute("aria-label", "Präteritum von " + inf); i.autocomplete = "off"; i.spellcheck = false; w.appendChild(i); td.appendChild(w); tr.appendChild(td);
+    const td2 = el("td"); const sw = el("div", "sw"); const it = { inf, pron, ans, typ, i, w, td, sel: null, bs: [] };
+    [["stark", "st"], ["schwach", "sc"]].forEach(([t, c]) => { const b = el("button", "chip " + c, t); b.type = "button"; b.onclick = () => { it.bs.forEach(x => x.classList.remove("on", "ok", "bad")); b.classList.add("on"); it.sel = t; }; it.bs.push(b); sw.appendChild(b); });
+    td2.appendChild(sw); tr.appendChild(td2); tab.appendChild(tr); items.push(it);
+  });
+  box.appendChild(tab);
+  const res = el("div", "result");
+  const btn = el("button", "b", "Aufgabe 3 prüfen");
+  btn.onclick = () => {
+    let ok = 0;
+    items.forEach(it => {
+      const g1 = matches(it.i.value, it.ans, it.pron); it.w.classList.toggle("ok", g1); it.w.classList.toggle("bad", !g1);
+      const g2 = it.sel === it.typ; it.bs.forEach(b => { b.classList.remove("ok", "bad"); if (b.textContent === it.sel) b.classList.add(g2 ? "ok" : "bad"); });
+      if (!it.sel) it.bs.forEach(b => b.classList.add("bad"));
+      ok += (g1 ? 1 : 0) + (g2 ? 1 : 0);
+      it.g = g1 && g2; const s = it.td.querySelector(".sol"); if (s && it.g) s.remove();
+    });
+    state.t3 = ok; res.textContent = `Richtig: ${ok} von ${items.length * 2}`;
+    feedback(box, "t3", ok === items.length * 2, "Sprich das Verb laut: ich wandere – ich wanderte. Ändert sich der Vokal (steigen → stieg), ist es stark.",
+      () => items.forEach(it => { if (!it.g && !it.td.querySelector(".sol")) it.td.appendChild(el("div", "sol", it.pron + " " + it.ans.split("|")[0] + " (" + it.typ + ")")); }));
+    box.appendChild(res); updateEnd();
+  };
+  box.appendChild(btn); box.appendChild(res);
+  app.appendChild(box);
+}
+
+let endBox;
+function finish() { endBox = el("div", "end"); app.appendChild(endBox); updateEnd(); }
+function updateEnd() {
+  const max = state.t1max + T2.length + T3.length * 2, got = state.t1 + state.t2 + state.t3;
+  const done = ["t1", "t2", "t3"].every(k => state.checks[k]);
+  if (!done) { endBox.innerHTML = "<b>Gesamtergebnis</b><br>Prüfe alle drei Aufgaben, dann siehst du hier dein Ergebnis."; return; }
+  const p = got / max, s = p >= .8 ? "😀" : p >= .5 ? "😐" : "☹️";
+  const msg = p >= .8 ? "Super! Du kannst die Zeitformen!" : p >= .5 ? "Gar nicht schlecht! Übe die roten Stellen noch einmal." : "Übe weiter! Schau dir die Hilfekarte oder den Lernpfad an.";
+  endBox.innerHTML = `<div class="big">${s}</div><b>Gesamtergebnis (${LVL}): ${got} von ${max} Punkten</b><br>${msg}<br><small>Aufgabe 1: ${state.t1}/${state.t1max} · Aufgabe 2: ${state.t2}/${T2.length} · Aufgabe 3: ${state.t3}/${T3.length * 2}</small>`;
+}
+
+(function init() {
+  let n = null; try { n = new URLSearchParams(location.search).get("n"); } catch (e) {}
+  if (n && ["RS", "HS", "LF"].includes(n.toUpperCase())) go(n.toUpperCase()); else start();
+})();
+</script>
+</body>
+</html>
