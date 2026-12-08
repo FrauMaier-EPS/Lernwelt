@@ -188,7 +188,7 @@ const ST=[
   {k:'fill',h:'Der Merkspruch',q:'Ergänze den Merkspruch. Tippe zuerst auf ein Kärtchen, dann auf die Lücke.',text:'Im {Osten} geht die Sonne auf, im {Süden} nimmt sie ihren Lauf, im {Westen} wird sie untergehen, im {Norden} ist sie nie zu sehen.',extra:[],tip:'Der zweite Merkspruch hilft dir auch: <b>N</b>icht <b>o</b>hne <b>S</b>eife <b>w</b>aschen. Er nennt N, O, S, W im Uhrzeigersinn.'},
   {k:'label',h:'Die Kompassrose',q:'Ergänze die fehlenden Himmelsrichtungen.',svg:compass,vb:[400,400],small:true,slots:[{a:'N',x:200,y:26},{a:'NO',x:330,y:70},{a:'O',x:374,y:200},{a:'SO',x:330,y:330},{a:'S',x:200,y:374},{a:'SW',x:70,y:330},{a:'W',x:26,y:200},{a:'NW',x:70,y:70}],extra:[],tip:'Oben ist Norden. Zwischen Norden und Osten liegt Nordosten (NO). Im Uhrzeigersinn: N, NO, O, SO, S, SW, W, NW.'}]},
  {t:'Lagebeziehungen',s:'Wo liegt was?',tasks:[
-  {k:'fill',h:'Die Lageskizze',q:'Schau dir die Skizze genau an. Ergänze dann den Lückentext. Der Pfeil zeigt nach Norden.',pic:sketch,text:'Der Wald befindet sich {nordöstlich} von der Siedlung. Der See liegt {östlich} von der Stadt. Die Autobahn verläuft von {Westen|Osten} nach {Osten|Westen}. Die Kirche befindet sich im {Süden} der Stadt in {westlicher} Richtung vom See.',extra:['nördlich','Norden'],tip:'Lege in Gedanken eine Kompassrose auf die Skizze: oben Norden, rechts Osten, unten Süden, links Westen.'}]},
+  {k:'fill',h:'Die Lageskizze',q:'Schau dir die Skizze genau an. Ergänze dann den Lückentext. Der Pfeil zeigt nach Norden.',pic:sketch,text:'Der Wald befindet sich {östlich} von der Siedlung. Der See liegt {östlich} von der Stadt. Die Autobahn verläuft von {Westen|Osten} nach {Osten|Westen}. Die Kirche befindet sich im {Süden} der Stadt in {westlicher} Richtung vom See.',extra:['nordöstlich','Norden'],tip:'Lege in Gedanken eine Kompassrose auf die Skizze: oben Norden, rechts Osten, unten Süden, links Westen.'}]},
  {t:'Land und Meer',s:'Ozeane und Kontinente',tasks:[
   {k:'fill',h:'Unsere Erde',q:'Ergänze die Sätze.',text:'Land und Meer sind nicht {gleichmäßig} verteilt. Der größte Teil der Erde ist mit {Wasser} bedeckt. Diese Flächen heißen {Ozeane}. Den kleineren Teil bilden die Festlandsflächen, die {Kontinente}. Auf der {Nordhalbkugel} gibt es mehr Land, auf der {Südhalbkugel} mehr Wasser.',extra:['Land','Inseln'],tip:'Denke an den Globus: Er ist vor allem blau.'}]},
  {t:'Die Kontinente',s:'Nord, Süd oder beides?',tasks:[
@@ -248,7 +248,7 @@ function makeTask(t,done){
         if(sel!=null){place[s]=sel;sel=null}else if(place[s]!=null){delete place[s]}draw();return}
       act(b.dataset.a)});
     var check=()=>{let n=0;el.querySelectorAll('[data-s]').forEach(b=>{const c=place[b.dataset.s],ok=c!=null&&ans[b.dataset.s].includes(chips[c].x);if(ok)n++;b.classList.toggle('ok',ok);b.classList.toggle('bad',!ok)});
-      if(t.k==='fill'){const vals=Object.values(place).map(c=>chips[c].x);if(new Set(vals).size!==vals.length)n=Math.min(n,ans.length-1)}
+      if(t.k==='fill'){const vals=Object.keys(place).filter(k=>ans[k].length>1).map(k=>chips[place[k]].x);if(new Set(vals).size!==vals.length)n=Math.min(n,ans.length-1)}
       finish(n===ans.length,n,ans.length)};
     var show=()=>{Object.keys(place).forEach(k=>delete place[k]);const free=new Set(chips.map(c=>c.i));ans.forEach((a,s)=>{const c=chips.find(c=>free.has(c.i)&&a.includes(c.x));if(c){place[s]=c.i;free.delete(c.i)}});draw();check()};
     draw();
