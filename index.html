@@ -3,277 +3,316 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lernwelt von Frau Maier</title>
+<title>Unsere Erde – Übung</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Kalam:wght@400;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: Abenteuer, warm und freundlich, für Schüler der Klassen 5–9
-   IDEA: eine alte Schatzkarte auf Pergament; jedes Fach ist eine Expedition
-   PICTURE: zwei gezeichnete Kartenausschnitte als Banner, Übungen als angepinnte Notizzettel
-   COLOUR and TYPE: Pergament, Tinte braun, Meerblau, Siegelrot, Gold; Lilita One + Kalam + Nunito
-   LAYOUT: eine Spalte, Banner volle Breite, Klassen als Siegel, Zettel im Raster */
-:root{color-scheme:light;--paper:#f1e2bf;--paper2:#fbf3dc;--ink:#3a2817;--mute:#6e5638;--sea:#2c6a8a;--red:#b2372a;--gold:#c8963a;--green:#4d7a3a;--line:#c9b28a}
+/* VOICE: freundlich, klar, für 10-Jährige – Lernpfad zur Lernkontrolle
+   IDEA: eine Expedition um den Globus, Station für Station wie Stempel im Reisepass
+   PICTURE: selbst gezeichnete Globen, Kompassrose, Lageskizze, Städteskizze (SVG)
+   COLOUR and TYPE: Ozeanblau dominant, Landgrün als Stütze, Orange als Akzent; Fredoka (rund) + Nunito
+   LAYOUT: Startseite mit Stationenkarte, danach je Station eine ruhige Spalte mit Aufgaben */
+:root{color-scheme:light dark;--bg:light-dark(#f3f8fb,#0f1c24);--card:light-dark(#ffffff,#172a35);--ink:light-dark(#14303f,#e6f1f6);--mute:light-dark(#5b7380,#9db5c1);--sea:light-dark(#1f6f9f,#4aa3d6);--sea2:light-dark(#d9ecf7,#1d3b4d);--land:light-dark(#3f9a4a,#6cc276);--acc:#f08a1c;--ok:light-dark(#1e8a3c,#5fd07d);--bad:light-dark(#c0392b,#ff7a6b);--line:light-dark(#c9dce6,#2b4757)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:var(--paper)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(hintergrund.jpg) center/cover no-repeat,url(background.jpg) center/cover no-repeat,var(--paper)}
-@media(max-aspect-ratio:1/1){body::before{background-position:center top}}
-h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:.005em}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
-.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
-[hidden]{display:none!important}
-.hand{font-family:Kalam,cursive}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-#gate{min-height:100vh;display:grid;place-items:center;padding:24px}
-.gbox{background:var(--paper2);border:2px solid var(--ink);border-radius:6px;padding:30px 26px;width:min(400px,100%);text-align:center;box-shadow:6px 6px 0 rgb(58 40 23/.25);position:relative}
-.gbox svg{width:110px;height:110px;margin:-4px 0 6px}
-.gbox h1{font-size:46px}
-.byline{font-family:Kalam,cursive;font-weight:700;font-size:clamp(22px,5vw,28px);color:var(--red);margin:-2px 0 6px;transform:rotate(-1.5deg)}
-.school{display:inline-block;font-weight:800;font-size:14px;letter-spacing:.04em;color:var(--red);border:2px solid var(--red);border-radius:4px;padding:2px 10px;margin:4px 0 10px;transform:rotate(-2deg);background:rgb(251 243 220/.7)}
-.gbox p{color:var(--mute);margin:4px 0 18px}
-.gbox input{width:100%;font-size:18px;padding:12px;border-radius:4px;border:2px solid var(--line);background:#fff8e6;color:var(--ink);text-align:center}
-.gbox input:focus{border-color:var(--sea)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border:0;border-radius:4px;background:var(--ink);color:var(--paper2);font-weight:800;font-size:18px;box-shadow:3px 3px 0 var(--gold);text-decoration:none;transition:transform .12s}
-.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--gold)}
-.gbox .btn{margin-top:14px;width:100%}
-.err{color:var(--red);font-weight:800;min-height:1.5em;margin-top:10px}
+.top{background:var(--sea);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
+.top h1{font-size:clamp(30px,6vw,46px)}
+.top p{margin:6px 0 0;opacity:.92;max-width:34em}
+.top .home{position:absolute;right:max(4vw,14px);top:20px;background:rgba(255,255,255,.18);border:0;border-radius:99px;padding:8px 16px;color:#fff;font-weight:700;display:none}
+.top.in .home{display:block}
 </style>
-<section id="gate">
-  <form class="gbox" id="gform">
-    <svg viewBox="0 0 120 120" aria-hidden="true" id="gateRose"></svg>
-    <div class="school">Emil-Petri-Schule Arnstadt</div>
-    <h1>Lernwelt</h1>
-    <div class="byline">von Frau Maier</div>
-    <p>Gib das geheime Passwort ein, das du von deiner Lehrerin bekommen hast.</p>
-    <input id="pw" type="password" aria-label="Passwort" autocomplete="current-password" placeholder="Passwort">
-    <button type="submit" class="btn">Expedition starten →</button>
-    <div class="err" id="err" aria-live="polite"></div>
-  </form>
-</section>
-
-<div id="app" hidden>
-<style>
-header{text-align:center;padding:30px 0 22px;position:relative}
-header .rose{width:84px;height:84px;display:block;margin:0 auto 4px}
-.kicker{font-family:Kalam,cursive;font-size:21px;color:var(--red)}
-header h1{font-size:clamp(54px,13vw,88px);color:var(--ink)}
-header p{font-size:clamp(18px,4.4vw,22px);margin:4px 0 0;font-weight:700;color:var(--mute)}
-.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:4px;background:var(--paper2);font-weight:800;margin-bottom:14px}
-.banners{display:grid;gap:26px;margin:4px 0 30px}
-.banner{position:relative;display:block;width:100%;border:3px solid var(--ink);border-radius:6px;padding:0;background:var(--paper2);overflow:hidden;text-align:left;box-shadow:7px 7px 0 rgb(58 40 23/.22);transition:transform .15s}
-.banner:hover{transform:translate(-2px,-2px)}
-.banner svg{display:block;width:100%;height:clamp(230px,40vw,330px)}
-.banner .over{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 22px;background:linear-gradient(transparent,rgb(251 243 220/.96) 38%)}
-.banner .bt{display:block;font-family:"Lilita One",Nunito,sans-serif;font-size:clamp(44px,10vw,66px);line-height:1}
-.banner .sub{display:block;font-family:Kalam,cursive;font-size:clamp(17px,4.2vw,21px);color:var(--mute)}
-.b-geo .bt{color:var(--sea)}.b-de .bt{color:var(--red)}
-.banner .btn{pointer-events:none}
-@media(max-width:560px){.banner .over{position:static;padding:12px 16px 16px;background:var(--paper2);border-top:2px solid var(--ink)}.banner svg{height:190px}.banner .btn{width:100%}}
-</style>
-<div class="wrap">
-  <header>
-    <div id="backWrap" hidden><button class="back" id="homeBtn">← Zur Karte</button></div>
-    <svg class="rose" viewBox="0 0 120 120" aria-hidden="true" id="headRose"></svg>
-    <div class="school">Emil-Petri-Schule Arnstadt</div>
-    <div class="kicker" id="kicker">Willkommen in der</div>
-    <h1 id="title">Lernwelt</h1>
-    <div class="byline" id="byline">von Frau Maier</div>
-    <p id="sub">Wähle deine Expedition.</p>
-  </header>
-
-  <section id="start" class="banners">
-    <button class="banner b-geo" data-go="geografie" aria-label="Geografie öffnen">
-      <svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="sceneGeo"></svg>
-      <span class="over"><span><span class="bt">Geografie</span><span class="sub">Karten lesen · Länder entdecken · Welt verstehen</span></span><span class="btn">Zum Kartenraum →</span></span>
-    </button>
-    <button class="banner b-de" data-go="deutsch" aria-label="Deutsch öffnen">
-      <svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="sceneDe"></svg>
-      <span class="over"><span><span class="bt">Deutsch</span><span class="sub">Lesen · Schreiben · Sprache entdecken</span></span><span class="btn">Zur Schreibstube →</span></span>
-    </button>
-  </section>
+<header class="top" id="top">
+  <div class="wrap">
+    <h1 id="ttl">Unsere Erde</h1>
+    <p id="sub">Übe für die Lernkontrolle: Himmelsrichtungen, Kontinente, Globus und Gradnetz. Löse die Stationen der Reihe nach.</p>
+  </div>
+  <button class="home" id="homeBtn">Alle Stationen</button>
+</header>
 
 <style>
-.classes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 34px}
-.cls{min-height:50px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--paper2);font-weight:800;font-size:18px}
-.cls[aria-pressed=true]{background:var(--fc);border-color:var(--fc);color:#fff8e6;box-shadow:0 0 0 4px rgb(255 248 230/.7),0 0 0 6px var(--fc)}
-.topic{margin:0 0 40px}
-.topic h3{font-size:clamp(30px,7vw,40px);color:var(--fc);display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.topic h3::after{content:"";flex:1;border-top:3px dashed var(--line)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px 20px}
-.card{position:relative;background:var(--paper2);padding:24px 18px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:2px 3px 0 rgb(58 40 23/.15),0 8px 18px rgb(90 60 20/.15);transform:rotate(-.8deg);border:1px solid #e3cfa6}
-.card:nth-child(even){transform:rotate(.9deg)}
-.card::before{content:"";position:absolute;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e6766a,var(--red) 60%,#7a2219);box-shadow:1px 2px 2px rgb(0 0 0/.3)}
-.card h4{margin:0;font-family:Kalam,cursive;font-weight:700;font-size:23px;line-height:1.2}
-.card p{margin:0;color:var(--mute);font-size:16px}
-.card.esc{border:2px solid var(--gold);background:linear-gradient(#fbf3dc,#f6e6bd)}
-.card.esc::before{background:radial-gradient(circle at 35% 35%,#f2cf7d,var(--gold) 60%,#7d5a1c)}
-.tag{align-self:flex-start;font-size:14px;font-weight:800;padding:1px 10px;border-radius:3px;background:var(--gold);color:#2a1c08}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
-.btns .btn{flex:1 1 auto;min-height:46px;font-size:17px;padding:0 16px}
-.empty{color:var(--mute);border:2px dashed var(--line);border-radius:6px;padding:22px;text-align:center;font-family:Kalam,cursive;font-size:19px}
-footer{color:var(--mute);font-size:15px;text-align:center;padding:40px 16px 50px;font-family:Kalam,cursive}
-footer div:first-child{font-size:19px;margin-bottom:10px}footer .copy{font-family:Nunito,sans-serif;font-size:14px;max-width:520px;margin:2px auto 0}
+.stations{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin:26px 0}
+.st{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;text-align:left;display:flex;gap:14px;align-items:center;min-height:88px}
+.st:hover{border-color:var(--sea)}
+.st .nr{flex:none;width:46px;height:46px;border-radius:50%;background:var(--sea2);color:var(--sea);display:grid;place-items:center;font:600 22px Fredoka,sans-serif}
+.st.done .nr{background:var(--land);color:#fff}
+.st b{display:block;font-size:17px}
+.st small{color:var(--mute);font-size:14px}
+.stars{color:var(--acc);letter-spacing:2px;font-size:15px}
+.total{background:var(--card);border-radius:20px;padding:16px 18px;border:2px dashed var(--line);margin-bottom:30px}
 </style>
-  <section id="subject" hidden>
-    <div class="classes" id="classes" role="group" aria-label="Klasse wählen"></div>
-    <div id="topics"></div>
-  </section>
-</div>
-<footer><div>Viel Erfolg auf deiner Expedition!</div><div class="copy">© Erstellt von Daniela Maier (Dezember 2026) für die Schülerinnen und Schüler der Emil-Petri-Schule Arnstadt</div><div class="copy">Nichtkommerzielle Lernseite</div></footer>
-</div>
+<main class="wrap" id="app"></main>
+
+<style>
+.task{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px clamp(14px,3vw,24px);margin:20px 0}
+.task.solved{border-color:var(--ok)}
+.task h3{font-size:21px;margin-bottom:6px}
+.task .q{margin:0 0 12px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:16px;background:var(--sea2);min-height:58px;margin:12px 0}
+.pool:empty::after{content:"Alle Kärtchen sind verteilt.";color:var(--mute);font-size:14px;align-self:center}
+.chip{border:2px solid var(--sea);background:var(--card);border-radius:12px;padding:6px 12px;min-height:40px;font-weight:700}
+.chip.sel{background:var(--acc);border-color:var(--acc);color:#fff;transform:translateY(-2px)}
+.gap{display:inline-block;min-width:7.5em;min-height:38px;border:0;border-bottom:3px dashed var(--sea);background:var(--sea2);border-radius:10px 10px 0 0;padding:2px 10px;margin:3px 2px;font-weight:800;vertical-align:middle}
+.gap.ok,.slot.ok{background:light-dark(#dff5e4,#18402a);border-color:var(--ok);color:var(--ok)}
+.gap.bad,.slot.bad{background:light-dark(#fde3df,#4a1e1a);border-color:var(--bad);color:var(--bad);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.ftext{line-height:2.4;font-size:18px}
+.fig{position:relative;width:100%;max-width:560px;margin:6px auto}
+.fig svg{display:block;width:100%;height:auto}
+.slot{position:absolute;transform:translate(-50%,-50%);width:28%;min-height:34px;padding:3px 4px;border:2px solid var(--sea);border-radius:10px;background:var(--card);font-weight:800;font-size:clamp(11px,2.7vw,15px);line-height:1.1}
+.slot.sm{width:15%}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{border:0;border-radius:99px;padding:10px 20px;min-height:44px;font-weight:800;background:var(--sea);color:#fff}
+.btn.alt{background:transparent;color:var(--sea);border:2px solid var(--sea)}
+.msg{font-weight:700}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.tip{background:light-dark(#fff4e5,#3a2a14);border-radius:14px;padding:10px 14px;margin-top:10px;display:none}
+.tip.show{display:block}
+.note{font-size:13px;color:var(--mute);margin:4px 0 0}
+</style>
+
+<style>
+.bucks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.buck{border:2px dashed var(--sea);border-radius:16px;background:var(--card);padding:10px;min-height:120px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.buck>b{font-family:Fredoka,sans-serif;font-size:18px}
+.buck .chip{font-size:15px}
+.buck .chip.ok{border-color:var(--ok);color:var(--ok)}.buck .chip.bad{border-color:var(--bad);color:var(--bad)}
+.tf{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.tf button,.mc button{border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:6px 12px;font-weight:700}
+.tf button.on,.mc button.on{border-color:var(--sea);background:var(--sea2)}
+.tf button.ok,.mc button.ok{border-color:var(--ok);background:light-dark(#dff5e4,#18402a)}
+.tf button.bad,.mc button.bad{border-color:var(--bad);background:light-dark(#fde3df,#4a1e1a)}
+.mc{margin:14px 0}
+.mc p{font-weight:700;margin:0 0 8px}
+.mc .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:10px 0 40px;flex-wrap:wrap}
+@media(max-width:600px){.tf{grid-template-columns:1fr 1fr}.tf span{grid-column:1/-1}.ftext{font-size:17px}}
+</style>
 
 <script>
 {
-// ===== INHALT: hier neue Übungen eintragen =====
-// Jede Übung liegt in einem eigenen Ordner, z. B. geografie/mittelgebirge/
-// Einfache Übung: {n:'Name', d:'kurze Beschreibung', url:'ordner/name/'}
-// Escape Room (goldener Zettel): zusätzlich esc:true
-// Mit Niveaustufen: {n:'Name', d:'…', levels:[{l:'RS', url:'…'}, {l:'HS', url:'…'}]}
-const DATA = {
-  deutsch: {name:'Deutsch', kicker:'Die Bibliothek', sub:'Wähle deine Klasse.', color:'--de', classes:[
-    {k:'Klasse 7', topics:[
-      {t:'Wortarten', items:[
-        {n:'Übung Wortarten', d:'Wortarten erkennen und üben.', url:'deutsch/wortarten-uebung/'},
-        {n:'Wortarten-Tabelle', d:'Wortarten in die Tabelle einordnen.', url:'deutsch/wortarten-tabelle/'},
-        {n:'Escape Room Wortarten', d:'Löse die Rätsel und knacke den Code!', esc:true, levels:[
-          {l:'RS', url:'deutsch/escape-room-rs/'}, {l:'HS', url:'deutsch/escape-room-hs/'}]}
-      ]}
-    ]}
-  ]},
-  geografie: {name:'Geografie', kicker:'Der Kartenraum', sub:'Wähle deine Klasse.', color:'--geo', classes:[
-    {k:'Klasse 5', topics:[
-      {t:'Unsere Erde', items:[
-        {n:'Himmelsrichtungen und Gradnetz', d:'Himmelsrichtungen und Gradnetz der Erde üben.', url:'geografie/unsere-erde/'}
-      ]}
-    ]},
-    {k:'Klasse 6', topics:[
-      {t:'Mittelgebirge', items:[
-        {n:'Mittelgebirge Deutschlands', d:'Zuordnungsspiel zu den Mittelgebirgen.', url:'geografie/mittelgebirge/'},
-        {n:'Flusslauf-Quest', d:'Vom Oberlauf bis zur Mündung.', url:'geografie/flusslauf-quest/'}
-      ]},
-      {t:'Alpen', items:[
-        {n:'Alpen-Expedition', d:'Entdecke die Alpen.', url:'geografie/alpen-expedition/'}
-      ]}
-    ]},
-    {k:'Klasse 7', topics:[
-      {t:'Einführung Afrika', items:[
-        {n:'Topographie Afrikas', d:'Zuordnungsspiel zu Afrika.', url:'geografie/topographie-afrika/'}
-      ]},
-      {t:'Klima Afrikas', items:[
-        {n:'Klima in Afrika', d:'Übungspfad zu den Klimazonen.', url:'geografie/klima-afrika/'}
-      ]}
-    ]},
-    {k:'Klasse 8', topics:[
-      {t:'Gradnetz und Zeitzonen', items:[
-        {n:'Gradnetz-Trainer', d:'Netz verstehen, Koordinaten lesen, Orte finden.', url:'geografie/gradnetz-trainer/'},
-        {n:'Zeitzonen-Reise', d:'Reise durch die Zeitzonen der Welt.', url:'geografie/zeitzonen-reise/'}
-      ]}
-    ]},
-    {k:'Klasse 9', topics:[
-      {t:'USA', items:[
-        {n:'USA-Städte', d:'Lernpfad mit Erklärungen, Übungen und Abschluss-Quiz.', url:'geografie/usa-staedte/'},
-        {n:'USA-Wirtschaft', d:'Lernpfad mit Karte, Quiz und Wörterbuch.', url:'geografie/usa-wirtschaft/'}
-      ]}
-    ]}
-  ]}
-};
+/* ---------- Zeichnungen (alle selbst gebaut) ---------- */
+const C={sea:'#cfe8f7',seaD:'#2b6c8f',lat:'#f0a020',lon:'#7cc24a',eq:'#e02020',nm:'#1a9a40'};
+function lead(slots){return slots.map(s=>`<line x1="${s.x}" y1="${s.y}" x2="${s.tx}" y2="${s.ty}" stroke="#334" stroke-width="1.6"/><circle cx="${s.tx}" cy="${s.ty}" r="3.2" fill="#334"/>`).join('')}
 
-const HASH = '6953b81fc981ab2828522c51614efe318dd3a56c0c78524388569656ab9b7791';
-// ===============================================
-
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store = {get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}, set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
-const chosen = {};
-
-// ---------- Zeichnungen ----------
-function rose(){
-  const pts = [0,90,180,270].map(a=>{const r=a*Math.PI/180;return `<path d="M60 60 L${60+52*Math.sin(r)} ${60-52*Math.cos(r)} L${60+9*Math.sin(r+Math.PI/2)} ${60-9*Math.cos(r+Math.PI/2)}Z" fill="#3a2817"/><path d="M60 60 L${60+52*Math.sin(r)} ${60-52*Math.cos(r)} L${60+9*Math.sin(r-Math.PI/2)} ${60-9*Math.cos(r-Math.PI/2)}Z" fill="#c8963a"/>`}).join('');
-  const small = [45,135,225,315].map(a=>{const r=a*Math.PI/180;return `<path d="M60 60 L${60+32*Math.sin(r)} ${60-32*Math.cos(r)} L${60+6*Math.sin(r+Math.PI/2)} ${60-6*Math.cos(r+Math.PI/2)}Z" fill="#b2372a"/>`}).join('');
-  return `<circle cx="60" cy="60" r="44" fill="none" stroke="#3a2817" stroke-width="2"/><circle cx="60" cy="60" r="38" fill="none" stroke="#3a2817" stroke-width="1" stroke-dasharray="2 4"/>${small}${pts}<circle cx="60" cy="60" r="5" fill="#fbf3dc" stroke="#3a2817" stroke-width="2"/><text x="60" y="8" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="14" fill="#b2372a">N</text>`;
+function compass(){
+  const c=200,pts=[];
+  const ray=(deg,r,w,d,l)=>{const a=deg*Math.PI/180,tx=c+r*Math.sin(a),ty=c-r*Math.cos(a),s1x=c+w*Math.sin(a+Math.PI/2),s1y=c-w*Math.cos(a+Math.PI/2),s2x=c+w*Math.sin(a-Math.PI/2),s2y=c-w*Math.cos(a-Math.PI/2);
+    return `<polygon points="${c},${c} ${tx},${ty} ${s1x},${s1y}" fill="${d}"/><polygon points="${c},${c} ${tx},${ty} ${s2x},${s2y}" fill="${l}"/>`};
+  for(const d of [45,135,225,315])pts.push(ray(d,100,13,'#6b7f8a','#c8d3d9'));
+  for(const d of [0,90,180,270])pts.push(ray(d,150,20,'#24566f','#9cc6dc'));
+  return `<svg viewBox="0 0 400 400" role="img" aria-label="Kompassrose"><circle cx="200" cy="200" r="112" fill="none" stroke="#9cc6dc" stroke-width="3"/>${pts.join('')}<circle cx="200" cy="200" r="7" fill="#fff" stroke="#24566f" stroke-width="3"/></svg>`;
 }
-const waves = (y,n,x0=0) => Array.from({length:n},(_,i)=>`<path d="M${x0+i*70+(y%2)*30} ${y} q8 -7 16 0 t16 0" fill="none" stroke="#2c6a8a" stroke-width="2" opacity=".55"/>`).join('');
-const mtn = (x,y,s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 L22 -36 L44 0Z" fill="#e8d4a6" stroke="#3a2817" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 -36 L30 0" stroke="#3a2817" stroke-width="1.5"/><path d="M15 -24 L22 -36 L29 -24 L25 -27 L22 -22 L18 -27Z" fill="#fbf3dc" stroke="#3a2817" stroke-width="1.2"/></g>`;
-const tree = (x,y) => `<g transform="translate(${x} ${y})"><path d="M0 0 L8 -18 L16 0Z" fill="#4d7a3a" stroke="#3a2817" stroke-width="1.6"/><path d="M8 0 V5" stroke="#3a2817" stroke-width="2"/></g>`;
-function sceneGeo(){
-  return `<rect width="900" height="340" fill="#cfe3e3"/>${waves(40,13)}${waves(80,13)}${waves(120,13)}${waves(300,13)}
-  <path d="M120 340 C110 270 150 230 210 220 C250 160 330 150 380 110 C430 70 520 80 560 120 C600 150 660 140 700 180 C760 200 800 260 790 340Z" fill="#ead39f" stroke="#3a2817" stroke-width="3"/>
-  <path d="M760 70 C790 40 850 50 860 90 C870 120 830 140 800 130 C770 125 745 100 760 70Z" fill="#ead39f" stroke="#3a2817" stroke-width="3"/>
-  ${mtn(330,170,1.3)}${mtn(375,175,1)}${mtn(410,160,1.4)}${mtn(460,170,1.1)}
-  ${tree(250,250)}${tree(272,262)}${tree(232,270)}${tree(600,240)}${tree(622,250)}${tree(580,262)}
-  <path d="M520 130 C540 170 500 200 540 230 C570 255 560 290 600 340" fill="none" stroke="#2c6a8a" stroke-width="4" stroke-linecap="round"/>
-  <path d="M215 300 C280 290 300 230 360 220 S470 250 520 230 S650 190 690 230" fill="none" stroke="#b2372a" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"/>
-  <g stroke="#b2372a" stroke-width="7" stroke-linecap="round"><path d="M678 218 L702 242"/><path d="M702 218 L678 242"/></g>
-  <g transform="translate(40 30) scale(.8)">${rose()}</g>
-  <g transform="translate(800 260) rotate(-12)"><path d="M0 0 h50 l-6 18 h-38z" fill="#7a5530" stroke="#3a2817" stroke-width="2"/><path d="M25 0 V-46" stroke="#3a2817" stroke-width="3"/><path d="M25 -44 L50 -14 H25z" fill="#fbf3dc" stroke="#3a2817" stroke-width="2"/></g>`;
-}
-function sceneDe(){
-  const letters = ['A','b','ä','ß','?','Ü','g','!','Wort'].map((t,i)=>`<text x="${130+i*80}" y="${70+((i*41)%70)}" font-family="Kalam,cursive" font-size="${t.length>1?34:30+(i%3)*8}" fill="${['#b2372a','#2c6a8a','#3a2817','#4d7a3a'][i%4]}" transform="rotate(${(i%3-1)*8} ${130+i*80} 70)">${t}</text>`).join('');
-  return `<rect width="900" height="340" fill="#f3e2b8"/>
-  <g stroke="#c9b28a" stroke-width="1.5" opacity=".7">${Array.from({length:8},(_,i)=>`<path d="M0 ${40+i*40}H900"/>`).join('')}</g>
-  ${letters}
-  <g transform="translate(450 250)"><path d="M0 -10 C-60 -40 -170 -40 -230 -18 V70 C-170 48 -60 48 0 78Z" fill="#fbf3dc" stroke="#3a2817" stroke-width="3"/><path d="M0 -10 C60 -40 170 -40 230 -18 V70 C170 48 60 48 0 78Z" fill="#fff8e6" stroke="#3a2817" stroke-width="3"/><path d="M0 -10 V78" stroke="#3a2817" stroke-width="3"/>
-  <g stroke="#a58c64" stroke-width="3" stroke-linecap="round"><path d="M-200 4 h150 M-200 22 h170 M-200 40 h120 M30 4 h160 M30 22 h120 M30 40 h165"/></g></g>
-  <g transform="translate(720 210) rotate(28)"><path d="M0 0 C20 -60 40 -100 70 -130 C60 -90 40 -40 8 4Z" fill="#fbf3dc" stroke="#3a2817" stroke-width="2.4"/><path d="M4 2 L70 -130" stroke="#3a2817" stroke-width="1.6"/><path d="M0 0 L-6 22" stroke="#3a2817" stroke-width="3" stroke-linecap="round"/></g>
-  <g transform="translate(120 230)"><path d="M0 40 h56 v-30 c0-14 -10-22 -28-22 s-28 8 -28 22z" fill="#2b3540" stroke="#3a2817" stroke-width="2.4"/><rect x="14" y="-22" width="28" height="12" fill="#2b3540" stroke="#3a2817" stroke-width="2"/></g>
-  <g transform="translate(820 70)"><circle r="30" fill="#b2372a" stroke="#7a2219" stroke-width="3"/><text y="10" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="30" fill="#fbe1d8">D</text></g>`;
-}
-['gateRose','headRose'].forEach(id => $('#'+id).innerHTML = rose());
-$('#sceneGeo').innerHTML = sceneGeo();
-$('#sceneDe').innerHTML = sceneDe();
 
-
-// ---------- Logik ----------
-async function sha(t){
-  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
-  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+function sketch(){
+  const house=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-10" y="-6" width="20" height="14" fill="#fff" stroke="#333" stroke-width="1.5"/><polygon points="-13,-6 0,-17 13,-6" fill="#d9644a" stroke="#333" stroke-width="1.5"/><rect x="-3" y="1" width="6" height="7" fill="#8b5a2b"/></g>`;
+  const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="4" width="4" height="7" fill="#7a5230"/><polygon points="0,-18 -10,6 10,6" fill="#2f8a3e" stroke="#1d5e28" stroke-width="1"/></g>`;
+  let t='';
+  [[40,45],[78,38],[58,72],[98,70],[36,98],[80,100]].forEach(p=>t+=house(...p));
+  [[275,40],[300,30],[325,42],[350,32],[372,45],[288,68],[315,70],[342,64],[365,75],[300,52],[335,52]].forEach(p=>t+=tree(...p,1.1));
+  [[150,180],[188,170],[232,178],[160,212],[245,210],[130,200]].forEach(p=>t+=house(...p));
+  [[365,282],[380,290],[350,292]].forEach(p=>t+=tree(...p,.9));
+  return `<svg viewBox="0 0 400 310" role="img" aria-label="Lageskizze mit Siedlung, Wald, Autobahn, Stadt, Kirche und See">
+  <rect x="2" y="2" width="396" height="306" rx="10" fill="#f4f1e6" stroke="#333" stroke-width="2"/>
+  <path d="M393 152 C 372 185, 392 205, 362 238 C 340 262, 352 280, 338 306" fill="none" stroke="#5aa9d6" stroke-width="4"/>
+  <rect x="2" y="126" width="396" height="20" fill="#b9b9b9"/><line x1="4" y1="136" x2="396" y2="136" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>
+  ${t}
+  <g transform="translate(196 282)"><rect x="-16" y="-30" width="32" height="34" fill="#fff" stroke="#333" stroke-width="1.6"/><polygon points="-9,-30 0,-78 9,-30" fill="#9aa5ad" stroke="#333" stroke-width="1.6"/><path d="M-5 4 v-12 a5 5 0 0 1 10 0 v12" fill="#8b5a2b"/></g>
+  <ellipse cx="332" cy="250" rx="44" ry="17" fill="#8cc8ea" stroke="#3b88b6" stroke-width="2"/>
+  <g font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="#223">
+   <text x="70" y="121" text-anchor="middle">Siedlung</text><text x="325" y="104" text-anchor="middle">Wald</text>
+   <text x="110" y="162" text-anchor="middle">Autobahn</text><text x="130" y="238" text-anchor="middle">Stadt</text>
+   <text x="236" y="300" text-anchor="middle">Kirche</text><text x="332" y="254" text-anchor="middle">See</text></g>
+  <g transform="translate(205 22)"><polygon points="0,-12 7,10 0,5 -7,10" fill="#24566f"/><text x="0" y="28" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" fill="#24566f">N</text></g>
+  </svg>`;
 }
-function unlock(){ $('#gate').hidden = true; $('#app').hidden = false; route(); }
-$('#gform').addEventListener('submit', async e => {
-  e.preventDefault();
-  try{
-    if(await sha($('#pw').value.trim()) === HASH){ store.set('ok','1'); unlock(); }
-    else { $('#err').textContent = 'Das Passwort stimmt nicht. Versuch es noch einmal.'; $('#pw').select(); }
-  }catch(err){ $('#err').textContent = 'Das hat nicht geklappt. Bitte lade die Seite neu.'; }
-});
 
-function card(it){
-  const tag = it.tag ? `<span class="tag">${esc(it.tag)}</span>` : (it.esc ? '<span class="tag">Rätsel</span>' : '');
-  const btns = it.levels
-    ? it.levels.map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.l)}</a>`).join('')
-    : `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${it.esc?'Code knacken →':'Los geht’s →'}</a>`;
-  return `<article class="card${it.esc?' esc':''}">${tag}<h4>${esc(it.n)}</h4><p>${esc(it.d||'')}</p><div class="btns">${btns}</div></article>`;
+const GS=[{a:'Erdachse',x:335,y:24,tx:256,ty:37},{a:'Nordpol',x:72,y:40,tx:246,ty:60},{a:'Nordhalbkugel',x:340,y:100,tx:282,ty:112},{a:'Äquator',x:345,y:262,tx:305,ty:211},{a:'Südhalbkugel',x:60,y:236,tx:138,ty:222},{a:'Südpol',x:62,y:296,tx:154,ty:270}];
+function globeStand(){
+  return `<svg viewBox="0 0 400 340" role="img" aria-label="Globus mit Erdachse"><defs><radialGradient id="gg" cx=".38" cy=".33" r=".75"><stop offset="0" stop-color="#e9f6fd"/><stop offset="1" stop-color="#8cc4e4"/></radialGradient></defs>
+  <path d="M250.7 48.5 A127 127 0 0 0 149.3 281.5" fill="none" stroke="#8a7a62" stroke-width="10" stroke-linecap="round"/>
+  <line x1="150" y1="284" x2="150" y2="314" stroke="#6d6250" stroke-width="10"/><ellipse cx="150" cy="320" rx="62" ry="11" fill="#6d6250"/>
+  <circle cx="200" cy="165" r="115" fill="url(#gg)" stroke="${C.seaD}" stroke-width="3"/>
+  <ellipse cx="200" cy="165" rx="115" ry="32" transform="rotate(23.5 200 165)" fill="none" stroke="${C.eq}" stroke-width="3"/>
+  <line x1="140.2" y1="302.6" x2="259.8" y2="27.5" stroke="#334" stroke-width="2.5" stroke-dasharray="8 6"/>
+  ${lead(GS)}</svg>`;
 }
-const LOOK = {geografie:{kicker:'Der Kartenraum', fc:'var(--sea)'}, deutsch:{kicker:'Die Schreibstube', fc:'var(--red)'}};
-function showSubject(key){
-  const s = DATA[key];
-  document.documentElement.style.setProperty('--fc', LOOK[key].fc);
-  $('#byline').hidden = true; $('#kicker').textContent = LOOK[key].kicker; $('#title').textContent = s.name; $('#sub').textContent = 'Wähle deine Klasse.';
-  $('#start').hidden = true; $('#subject').hidden = false; $('#backWrap').hidden = false;
-  const idx = Math.min(chosen[key] ?? 0, s.classes.length - 1);
-  $('#classes').innerHTML = s.classes.map((c,i) => `<button class="cls" data-i="${i}" aria-pressed="${i===idx}">${esc(c.k)}</button>`).join('');
-  const c = s.classes[idx];
-  $('#topics').innerHTML = c.topics.length
-    ? c.topics.map(t => `<section class="topic"><h3>${esc(t.t)}</h3><div class="cards">${t.items.map(card).join('')}</div></section>`).join('')
-    : `<p class="empty">Hier kommen bald Übungen für ${esc(c.k)} dazu.</p>`;
-  $('#classes').onclick = e => { const b = e.target.closest('.cls'); if(!b) return; chosen[key] = +b.dataset.i; showSubject(key); };
-}
-function showStart(){
-  $('#kicker').textContent = 'Willkommen in der'; $('#title').textContent = 'Lernwelt'; $('#byline').hidden = false; $('#sub').textContent = 'Wähle deine Expedition.';
-  $('#start').hidden = false; $('#subject').hidden = true; $('#backWrap').hidden = true;
-}
-function route(){ const h = location.hash.slice(1); if(DATA[h]) showSubject(h); else showStart(); window.scrollTo(0,0); }
 
-document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.go; }));
-$('#homeBtn').addEventListener('click', () => { if(location.hash) location.hash = ''; else route(); });
-window.addEventListener('hashchange', () => { if(!$('#app').hidden) route(); });
+const NS=[{a:'Nullmeridian',x:200,y:16,tx:200,ty:40},{a:'Längenkreise',x:62,y:62,tx:130,ty:88},{a:'Nordhalbkugel',x:340,y:62,tx:238,ty:104},{a:'Äquator',x:350,y:155,tx:316,ty:155},{a:'Breitenkreise',x:62,y:250,tx:118,ty:232},{a:'Südhalbkugel',x:340,y:250,tx:238,ty:206}];
+function gradnetz(withLead=true){
+  const c=155,R=115;let p='',m='';
+  for(let i=-5;i<=5;i++){if(!i)continue;const y=c+R*i/6,h=Math.sqrt(1-(i/6)**2)*R;p+=`<line x1="${200-h}" y1="${y}" x2="${200+h}" y2="${y}" stroke="${C.lat}" stroke-width="2.4"/>`}
+  for(const k of [.25,.5,.75])m+=`<ellipse cx="200" cy="${c}" rx="${R*k}" ry="${R}" fill="none" stroke="${C.lon}" stroke-width="2.4"/>`;
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="Gradnetz der Erde"><circle cx="200" cy="${c}" r="${R}" fill="#eef7ff" stroke="${C.seaD}" stroke-width="4"/>${m}${p}
+  <line x1="${200-R}" y1="${c}" x2="${200+R}" y2="${c}" stroke="${C.eq}" stroke-width="4.5"/><line x1="200" y1="${c-R}" x2="200" y2="${c+R}" stroke="${C.nm}" stroke-width="4.5"/>${withLead?lead(NS):''}</svg>`;
+}
 
-if(store.get('ok') === '1') unlock(); else $('#pw').focus();
+const CITY=[['Lissabon',38.7,-9.1,1],['Madrid',40.4,-3.7,1],['London',51.5,-.1,0],['Paris',48.9,2.35,1],['Rom',41.9,12.5,1],['Berlin',52.5,13.4,1],['Kopenhagen',55.7,12.6,1],['Prag',50.1,14.4,0],['Wien',48.2,16.4,1],['Warschau',52.2,21,1],['Stockholm',59.3,18.1,1],['Bukarest',44.4,26.1,0],['Athen',38,23.7,0],['Istanbul',41,29,0]];
+const LAND=[
+ [[-9,37],[-9.5,38.7],[-8.8,40.5],[-8.9,42.5],[-9.3,43],[-8,43.7],[-5,43.5],[-1.8,43.4],[-1.4,44.5],[-1.2,46],[-2.2,47.1],[-4.5,47.8],[-4.7,48.5],[-3,48.8],[-1.6,48.7],[-1.3,49.7],[.2,49.5],[1.6,50.2],[2.5,51.1],[3.6,51.4],[4,51.9],[4.6,52.5],[4.8,53],[5.6,53.4],[6.9,53.4],[8,53.6],[8.6,53.9],[8.6,55],[8.1,56.5],[8.6,57.1],[10,57.6],[10.5,57],[10.3,56.3],[10,55.7],[9.6,55.2],[9.9,54.8],[10.9,54.3],[11.5,54.1],[12.5,54.4],[13.8,54.2],[14.2,53.9],[16,54.3],[17.5,54.8],[18.6,54.7],[19.5,54.4],[20,54.9],[21.1,55.3],[21.1,56],[21,56.8],[21.6,57.5],[22.6,57.7],[23.3,57],[24.1,57],[24.4,57.9],[23.6,58.4],[23.5,59.2],[24.5,59.5],[26,59.6],[28,59.5],[30,59.9],[29,60.3],[27,60.5],[25,60.2],[23,59.9],[21.5,60.5],[21.3,61.5],[21.4,63],[34,63],[34,46.2],[31.5,46.6],[30.2,46],[29.7,45.2],[28.7,44.2],[28,43.2],[27.9,42.3],[28,42],[28.9,41.3],[29.06,41.2],[29.04,41],[28,40.95],[27,40.9],[26.6,40.6],[26.2,40.1],[26,40.7],[25,40.9],[23.8,40.7],[22.9,40.6],[22.6,40],[23.3,39.2],[22.8,38.9],[23.5,38.5],[24.1,38.2],[24.05,37.65],[23.7,37.85],[23.4,37.95],[23.1,37.9],[23.2,37.3],[22.8,36.5],[22.5,36.4],[21.7,36.8],[21.1,37.8],[21.6,38.3],[21,38.8],[20.2,39.6],[19.4,40.5],[19.5,41.8],[18.6,42.4],[17,43.4],[15.9,43.7],[15.2,44.3],[14.4,45.3],[13.7,45.6],[12.3,45.4],[12.4,44.4],[13.6,43.6],[14.2,42.5],[16,41.9],[17.1,41.1],[18.5,40.1],[17.3,40.5],[16.6,39.9],[17.1,39],[16.1,38],[15.7,38.3],[15.8,39.5],[15,40.2],[14.3,40.8],[13,41.3],[12,41.9],[11.1,42.4],[10.5,43],[10.2,43.9],[8.8,44.4],[7.5,43.8],[6,43.1],[4.8,43.4],[3.1,43.1],[3.2,42],[2.2,41.4],[.8,40.8],[-.3,39.5],[.2,38.8],[-.7,37.6],[-2.1,36.7],[-4.4,36.7],[-5.6,36],[-6.3,36.5],[-7.4,37.2]],
+ [[5,63],[17.6,63],[17.4,61.5],[17.2,60.7],[18.6,60.2],[18.9,59.6],[18.4,59],[17,58.4],[16.6,57.7],[16.4,56.6],[15.9,56.1],[14.3,55.6],[13,55.4],[12.9,55.9],[12.6,56.2],[11.9,57.7],[11.2,58.9],[10.6,59.4],[10,59],[8,58.1],[7,58],[5.5,58.7],[5,60],[5,61]],
+ [[11,55.4],[11.2,56],[12,56.1],[12.6,56.05],[12.75,55.7],[12.3,55.2],[11.9,55],[11.2,55.2]],
+ [[18.2,57],[18.8,57.6],[18.9,57.9],[18.4,57.6]],
+ [[-5.7,50.1],[-4.2,50.4],[-3,50.7],[-1.3,50.8],[.3,50.8],[1.4,51.2],[.9,51.6],[1.7,52.6],[1.6,52.9],[.3,53],[.1,53.6],[-.5,54.5],[-1.4,55],[-1.6,55.6],[-2.1,56],[-2.5,56.6],[-1.8,57.5],[-3,57.7],[-4,57.6],[-3,58.6],[-5,58.6],[-5.7,57.5],[-5.6,56.5],[-5,55.8],[-4.8,55],[-3.4,54.5],[-3,53.8],[-3.1,53.3],[-4.6,53.3],[-4.1,52.8],[-4.1,52.3],[-5.1,51.8],[-4.2,51.6],[-3.1,51.4],[-4.2,51.2]],
+ [[-6,52.2],[-6.2,53.4],[-5.9,54.6],[-6.2,55.2],[-7.3,55.3],[-8.4,55.1],[-8.6,54.3],[-10,54.2],[-9.9,53.4],[-9.3,53.2],[-9.9,52.2],[-10.2,51.8],[-9.6,51.5],[-8.5,51.6],[-7,52.1]],
+ [[8.6,41.6],[8.6,42.4],[9.4,43],[9.5,42],[9.2,41.4]],
+ [[8.4,39],[8.4,40.6],[9.2,41.2],[9.8,40.5],[9.6,39.2],[9,38.9]],
+ [[12.4,37.8],[13.3,38.2],[15.6,38.3],[15.1,37],[14.3,37],[12.6,37.6]],
+ [[23.5,35.5],[24.5,35.4],[26.3,35.3],[25.5,35],[24,35.2]],
+ [[-13,34],[-6.2,34],[-5.9,35.8],[-5.3,35.9],[-2,35.1],[1,36.5],[3,36.8],[6.5,37],[9.8,37.3],[11,37],[10.6,35.8],[11.1,35.2],[11,34]],
+ [[26.5,40.2],[27.5,40.4],[29,40.4],[29.4,40.8],[29.1,41],[29.15,41.2],[31.5,41.2],[34,42],[34,36],[30.5,36.6],[29,36.6],[27.4,37],[27.2,38.3],[26.6,38.8],[26.8,39.5],[26.2,39.6]]];
+function europe(){
+  const X=l=>20+(l+12)*8.18,Y=b=>18+(62-b)*12.4;let g='';
+  for(let l=-10;l<=30;l+=10)g+=`<line x1="${X(l)}" y1="${Y(62)}" x2="${X(l)}" y2="${Y(35)}" stroke="#7cc24a" stroke-width="1.2"/><text x="${X(l)}" y="${Y(35)+16}" text-anchor="middle" font-size="11" fill="#567">${Math.abs(l)}° ${l<0?'w. L.':l>0?'ö. L.':''}</text>`;
+  for(let b=40;b<=60;b+=5)g+=`<line x1="${X(-12)}" y1="${Y(b)}" x2="${X(32)}" y2="${Y(b)}" stroke="#f0a020" stroke-width="1.2"/><text x="${X(-12)-4}" y="${Y(b)+4}" text-anchor="end" font-size="11" fill="#567">${b}°</text>`;
+  const d=CITY.map(([n,b,l,r])=>`<circle cx="${X(l)}" cy="${Y(b)}" r="5" fill="#c0392b" stroke="#fff" stroke-width="1.5"/><text x="${X(l)+(r?8:-8)}" y="${Y(b)+4}" text-anchor="${r?'start':'end'}" font-size="13" font-weight="800" fill="#223">${n}</text>`).join('');
+  const fr=`x="${X(-12)}" y="${Y(62)}" width="${X(32)-X(-12)}" height="${Y(35)-Y(62)}"`;
+  const lp=LAND.map(poly=>`<polygon points="${poly.map(([l,b])=>X(l).toFixed(1)+','+Y(b).toFixed(1)).join(' ')}"/>`).join('');
+  return `<svg viewBox="-20 0 420 370" role="img" aria-label="Vereinfachte Europakarte mit Hauptstädten im Gradnetz"><defs><clipPath id="eu"><rect ${fr} rx="6"/></clipPath></defs><rect ${fr} fill="#e3f1fa" rx="6"/><g clip-path="url(#eu)" fill="#ece5cc" stroke="#c4b78f" stroke-width="1" stroke-linejoin="round">${lp}</g>${g}${d}
+  <g transform="translate(372 40)"><polygon points="0,-14 8,12 0,6 -8,12" fill="#24566f"/><text x="0" y="30" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" fill="#24566f">N</text></g></svg>`;
+}
+
+/* ---------- Inhalte (aus der PowerPoint) ---------- */
+const ST=[
+ {t:'Himmelsrichtungen',s:'Merkspruch und Kompassrose',tasks:[
+  {k:'fill',h:'Der Merkspruch',q:'Ergänze den Merkspruch. Tippe zuerst auf ein Kärtchen, dann auf die Lücke.',text:'Im {Osten} geht die Sonne auf, im {Süden} nimmt sie ihren Lauf, im {Westen} wird sie untergehen, im {Norden} ist sie nie zu sehen.',extra:[],tip:'Der zweite Merkspruch hilft dir auch: <b>N</b>icht <b>o</b>hne <b>S</b>eife <b>w</b>aschen. Er nennt N, O, S, W im Uhrzeigersinn.'},
+  {k:'label',h:'Die Kompassrose',q:'Ergänze die fehlenden Himmelsrichtungen.',svg:compass,vb:[400,400],small:true,slots:[{a:'N',x:200,y:26},{a:'NO',x:330,y:70},{a:'O',x:374,y:200},{a:'SO',x:330,y:330},{a:'S',x:200,y:374},{a:'SW',x:70,y:330},{a:'W',x:26,y:200},{a:'NW',x:70,y:70}],extra:[],tip:'Oben ist Norden. Zwischen Norden und Osten liegt Nordosten (NO). Im Uhrzeigersinn: N, NO, O, SO, S, SW, W, NW.'}]},
+ {t:'Lagebeziehungen',s:'Wo liegt was?',tasks:[
+  {k:'fill',h:'Die Lageskizze',q:'Schau dir die Skizze genau an. Ergänze dann den Lückentext. Der Pfeil zeigt nach Norden.',pic:sketch,text:'Der Wald befindet sich {östlich} von der Siedlung. Der See liegt {östlich} von der Stadt. Die Autobahn verläuft von {Westen|Osten} nach {Osten|Westen}. Die Kirche befindet sich im {Süden} der Stadt in {westlicher} Richtung vom See.',extra:['nordöstlich','Norden'],tip:'Lege in Gedanken eine Kompassrose auf die Skizze: oben Norden, rechts Osten, unten Süden, links Westen.'}]},
+ {t:'Land und Meer',s:'Ozeane und Kontinente',tasks:[
+  {k:'fill',h:'Unsere Erde',q:'Ergänze die Sätze.',text:'Land und Meer sind nicht {gleichmäßig} verteilt. Der größte Teil der Erde ist mit {Wasser} bedeckt. Diese Flächen heißen {Ozeane}. Den kleineren Teil bilden die Festlandsflächen, die {Kontinente}. Auf der {Nordhalbkugel} gibt es mehr Land, auf der {Südhalbkugel} mehr Wasser.',extra:['Land','Inseln'],tip:'Denke an den Globus: Er ist vor allem blau.'}]},
+ {t:'Die Kontinente',s:'Nord, Süd oder beides?',tasks:[
+  {k:'sort',h:'Kontinente sortieren',q:'Auf welcher Halbkugel liegt der Kontinent? Tippe auf einen Kontinent und dann auf das passende Feld.',b:[['Nordhalbkugel',['Nordamerika','Europa','Asien']],['Südhalbkugel',['Australien','Antarktis']],['auf beiden Halbkugeln',['Südamerika','Afrika']]],tip:'Zwei Kontinente werden vom Äquator durchschnitten.'}]},
+ {t:'Der Globus',s:'Achse, Pole, Halbkugeln',tasks:[
+  {k:'label',h:'Beschrifte den Globus',q:'Tippe auf ein Kärtchen und dann auf das passende Feld.',svg:globeStand,vb:[400,340],slots:GS,extra:[],tip:'Die Erdachse ist eine gedachte Linie durch Nordpol und Südpol. Der Äquator teilt die Erde in zwei Hälften.'}]},
+ {t:'Das Gradnetz',s:'Ein gedachtes Netz aus Linien',tasks:[
+  {k:'fill',h:'Was ist das Gradnetz?',q:'Ergänze.',text:'Das Gradnetz ist ein {gedachtes} Netz aus Linien. Seine Maßeinheit ist {Grad} (°). Es dient der {Orientierung} und der {Lagebestimmung} von Orten.',extra:['echtes','Meter'],tip:'Die Linien kann man nicht in der Natur sehen, nur auf dem Globus und auf Karten.'},
+  {k:'label',h:'Beschrifte das Gradnetz',q:'Tippe auf ein Kärtchen und dann auf das passende Feld.',svg:gradnetz,vb:[400,300],slots:NS,extra:[],tip:'Orange = Breitenkreise, Hellgrün = Längenkreise, Rot = Äquator, Dunkelgrün = Nullmeridian.'}]},
+ {t:'Breiten- und Längenkreise',s:'Unterschiede erkennen',tasks:[
+  {k:'sort',h:'Was passt wozu?',q:'Sortiere die Aussagen.',b:[['Breitenkreise',['verlaufen parallel zum Äquator','sind unterschiedlich lang','Der Äquator ist der längste.','An den Polen sind sie nur noch Punkte.','Ihr Abstand beträgt immer 111 km.']],['Längenkreise',['verlaufen über beide Pole','sind alle gleich lang','Ein halber heißt Meridian.','Ihr Abstand wird zu den Polen hin kleiner.']]],tip:'Breitenkreise liegen wie Gürtel um die Erde. Längenkreise gehen von Pol zu Pol.'},
+  {k:'mc',h:'Quiz',q:'Wähle jeweils die richtige Antwort.',items:[
+   ['Wie lang ist der Äquator ungefähr?',['etwa 40 000 km','etwa 4 000 km','etwa 111 km','etwa 400 000 km']],
+   ['Durch welchen Ort verläuft der Nullmeridian?',['Greenwich (London)','Berlin','Paris','den Äquator']],
+   ['Was bedeutet das Wort „Meridian“?',['Mittagslinie','Mitternachtslinie','Mittellinie','Morgenlinie']],
+   ['Wie viele Breitenkreise gibt es vom Äquator nach Norden?',['90','180','360','111']],
+   ['Wie viele Meridiane verlaufen vom Nullmeridian nach Osten?',['180','90','360','40']],
+   ['Was bedeutet die Abkürzung „ö. L.“?',['östliche Länge','örtliche Linie','östlicher Längenkreis-Pol','öffentliche Lage']]],tip:'Schau noch einmal auf die Buchseiten in der Präsentation zu Breitenkreisen und Längenkreisen.'}]},
+ {t:'Städte in Europa',s:'Himmelsrichtungen anwenden',tasks:[
+  {k:'tf',h:'Richtig oder falsch?',q:'Nutze die Karte. Oben ist Norden.',pic:europe,note:'Vereinfachte, selbst gezeichnete Karte. Die Städte liegen an der richtigen Stelle im Gradnetz.',items:[['Madrid liegt nördlich von Rom.',false],['Prag liegt östlich von Warschau.',false],['Berlin liegt westlich von Stockholm.',true],['Wien liegt südlich von Kopenhagen.',true]],tip:'Weiter oben = weiter nördlich. Weiter rechts = weiter östlich.'},
+  {k:'fill',h:'Ergänze die Himmelsrichtung',q:'Benutze wieder die Karte.',pic:europe,text:'Istanbul liegt {östlich} von Lissabon. Paris liegt {südlich} von London. Bukarest liegt {nördlich} von Athen.',extra:['westlich'],tip:'Suche zuerst die zweite Stadt. Von dort aus schaust du, in welcher Richtung die erste liegt.'}]}
+];
+
+/* ---------- Spiel-Logik ---------- */
+const KEY='unsereErde5_v1';let SAVE={};
+try{SAVE=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const app=document.getElementById('app'),hdr=document.getElementById('top');
+
+function frame(t,inner){return `<h3>${esc(t.h)}</h3><p class="q">${esc(t.q)}</p>${t.pic?`<div class="fig">${t.pic()}</div>`:''}${t.note?`<p class="note">${esc(t.note)}</p>`:''}${inner}<div class="bar"><button class="btn" data-a="check">Prüfen</button><button class="btn alt" data-a="tip">Tipp</button><button class="btn alt" data-a="show" hidden>Lösung zeigen</button><span class="msg"></span></div><div class="tip">${t.tip}</div>`}
+
+function makeTask(t,done){
+  const el=document.createElement('section');el.className='task';
+  let tries=0,sel=null,solved=false;
+  const msg=()=>el.querySelector('.msg');
+  const finish=(ok,n,tot)=>{tries++;const m=msg();
+    if(ok){solved=true;el.classList.add('solved');m.className='msg ok';m.textContent=tries===1?'Super, alles richtig!':'Geschafft, jetzt stimmt alles!';done(tries)}
+    else{m.className='msg bad';m.textContent=`${n} von ${tot} richtig. Verbessere die roten Felder.`;if(tries>=2)el.querySelector('[data-a=show]').hidden=false}};
+
+  if(t.k==='fill'||t.k==='label'){
+    const ans=[];let html='';
+    if(t.k==='fill'){html=`<div class="ftext">${esc(t.text).replace(/\{([^}]+)\}/g,(_,a)=>{ans.push(a.split('|'));return `<button class="gap" data-s="${ans.length-1}">&nbsp;</button>`})}</div>`}
+    else{t.slots.forEach(s=>ans.push([s.a]));html=`<div class="fig">${t.svg()}${t.slots.map((s,i)=>`<button class="slot${t.small?' sm':''}" style="left:${s.x/t.vb[0]*100}%;top:${s.y/t.vb[1]*100}%" data-s="${i}">&nbsp;</button>`).join('')}</div>`}
+    const chips=shuf([...ans.map(a=>a[0]),...t.extra]).map((x,i)=>({i,x}));
+    const place={};
+    el.innerHTML=frame(t,`<div class="pool"></div>`);
+    (el.querySelector('.note')||el.querySelector('.fig')||el.querySelector('.q')).insertAdjacentHTML('afterend',html);
+    const pool=el.querySelector('.pool');
+    const draw=()=>{pool.innerHTML=chips.filter(c=>!Object.values(place).includes(c.i)).map(c=>`<button class="chip${sel===c.i?' sel':''}" data-c="${c.i}">${esc(c.x)}</button>`).join('');
+      el.querySelectorAll('[data-s]').forEach(b=>{const c=place[b.dataset.s];b.innerHTML=c==null?'&nbsp;':esc(chips[c].x)})};
+    el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||solved&&!b.dataset.a)return;
+      if(b.dataset.c!=null){sel=sel===+b.dataset.c?null:+b.dataset.c;draw();return}
+      if(b.dataset.s!=null){b.classList.remove('ok','bad');const s=b.dataset.s;
+        if(sel!=null){place[s]=sel;sel=null}else if(place[s]!=null){delete place[s]}draw();return}
+      act(b.dataset.a)});
+    var check=()=>{let n=0;el.querySelectorAll('[data-s]').forEach(b=>{const c=place[b.dataset.s],ok=c!=null&&ans[b.dataset.s].includes(chips[c].x);if(ok)n++;b.classList.toggle('ok',ok);b.classList.toggle('bad',!ok)});
+      if(t.k==='fill'){const vals=Object.keys(place).filter(k=>ans[k].length>1).map(k=>chips[place[k]].x);if(new Set(vals).size!==vals.length)n=Math.min(n,ans.length-1)}
+      finish(n===ans.length,n,ans.length)};
+    var show=()=>{Object.keys(place).forEach(k=>delete place[k]);const free=new Set(chips.map(c=>c.i));ans.forEach((a,s)=>{const c=chips.find(c=>free.has(c.i)&&a.includes(c.x));if(c){place[s]=c.i;free.delete(c.i)}});draw();check()};
+    draw();
+  }
+
+  if(t.k==='sort'){
+    const items=[];t.b.forEach((b,bi)=>b[1].forEach(x=>items.push({x,b:bi})));const chips=shuf(items).map((c,i)=>({...c,i}));const pos={};
+    el.innerHTML=frame(t,`<div class="pool"></div><div class="bucks">${t.b.map((b,i)=>`<button class="buck" data-b="${i}"><b>${esc(b[0])}</b><span></span></button>`).join('')}</div>`);
+    const pool=el.querySelector('.pool');
+    const chip=c=>`<span class="chip${sel===c.i?' sel':''}" role="button" tabindex="0" data-c="${c.i}">${esc(c.x)}</span>`;
+    const draw=()=>{pool.innerHTML=chips.filter(c=>pos[c.i]==null).map(chip).join('');el.querySelectorAll('.buck').forEach(b=>b.querySelector('span').innerHTML=chips.filter(c=>pos[c.i]==+b.dataset.b).map(chip).join(''))};
+    el.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c&&!solved){sel=sel===+c.dataset.c?null:+c.dataset.c;draw();e.stopPropagation();return}
+      const b=e.target.closest('[data-b]');if(b&&!solved){if(sel!=null){pos[sel]=+b.dataset.b;sel=null;draw()}return}
+      const a=e.target.closest('[data-a]');if(a)act(a.dataset.a)});
+    var check=()=>{let n=0;draw();el.querySelectorAll('.buck .chip').forEach(s=>{const c=chips[s.dataset.c],ok=pos[c.i]===c.b;if(ok)n++;s.classList.add(ok?'ok':'bad')});finish(n===chips.length,n,chips.length)};
+    var show=()=>{chips.forEach(c=>pos[c.i]=c.b);check()};
+    draw();
+  }
+
+  if(t.k==='tf'){
+    const pick={};
+    el.innerHTML=frame(t,t.items.map((it,i)=>`<div class="tf"><span>${esc(it[0])}</span><button data-r="${i}" data-v="1">richtig</button><button data-r="${i}" data-v="0">falsch</button></div>`).join(''));
+    el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.r!=null&&!solved){pick[b.dataset.r]=b.dataset.v==='1';el.querySelectorAll(`[data-r="${b.dataset.r}"]`).forEach(x=>{x.classList.remove('ok','bad');x.classList.toggle('on',x===b)});return}
+      if(b.dataset.a)act(b.dataset.a)});
+    var check=()=>{let n=0;t.items.forEach((it,i)=>{const ok=pick[i]===it[1];if(ok)n++;el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>{x.classList.remove('ok','bad');if(x.classList.contains('on'))x.classList.add(ok?'ok':'bad')})});finish(n===t.items.length,n,t.items.length)};
+    var show=()=>{t.items.forEach((it,i)=>{pick[i]=it[1];el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>x.classList.toggle('on',(x.dataset.v==='1')===it[1]))});check()};
+  }
+
+  if(t.k==='mc'){
+    const pick={},opts=t.items.map(it=>shuf(it[1]));
+    el.innerHTML=frame(t,t.items.map((it,i)=>`<div class="mc"><p>${i+1}. ${esc(it[0])}</p><div class="opts">${opts[i].map(o=>`<button data-r="${i}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`).join(''));
+    el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.r!=null&&!solved){pick[b.dataset.r]=b.dataset.o;el.querySelectorAll(`[data-r="${b.dataset.r}"]`).forEach(x=>{x.classList.remove('ok','bad');x.classList.toggle('on',x===b)});return}
+      if(b.dataset.a)act(b.dataset.a)});
+    var check=()=>{let n=0;t.items.forEach((it,i)=>{const ok=pick[i]===it[1][0];if(ok)n++;el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>{x.classList.remove('ok','bad');if(x.classList.contains('on'))x.classList.add(ok?'ok':'bad')})});finish(n===t.items.length,n,t.items.length)};
+    var show=()=>{t.items.forEach((it,i)=>{pick[i]=it[1][0];el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>x.classList.toggle('on',x.dataset.o===it[1][0]))});check()};
+  }
+
+  function act(a){if(a==='tip')el.querySelector('.tip').classList.toggle('show');if(a==='check'&&!solved)check();if(a==='show'&&!solved){tries=Math.max(tries,3);show()}}
+  return el;
+}
+
+function home(){
+  hdr.classList.remove('in');document.getElementById('ttl').textContent='Unsere Erde';
+  document.getElementById('sub').textContent='Übe für die Lernkontrolle: Himmelsrichtungen, Kontinente, Globus und Gradnetz. Löse die Stationen der Reihe nach.';
+  const got=ST.reduce((s,_,i)=>s+(SAVE[i]||0),0),fin=ST.filter((_,i)=>SAVE[i]).length;
+  app.innerHTML=`<div class="stations">${ST.map((s,i)=>`<button class="st${SAVE[i]?' done':''}" data-go="${i}"><span class="nr">${i+1}</span><span><b>${esc(s.t)}</b><small>${esc(s.s)}</small><br><span class="stars">${SAVE[i]?starTxt(SAVE[i]):''}</span></span></button>`).join('')}</div>
+  <div class="total"><b>${fin} von ${ST.length} Stationen geschafft</b> · ${got} von ${ST.length*3} Sternen${fin===ST.length?'<br>Toll! Du bist gut vorbereitet für die Lernkontrolle.':''}</div>`;
+}
+
+function station(i){
+  const s=ST[i];hdr.classList.add('in');document.getElementById('ttl').textContent=`${i+1}. ${s.t}`;document.getElementById('sub').textContent=s.s;
+  app.innerHTML='';const res=[];
+  s.tasks.forEach((t,k)=>app.appendChild(makeTask(t,tr=>{res[k]=tr;if(s.tasks.every((_,j)=>res[j])){const avg=res.reduce((a,b)=>a+b,0)/res.length,st=avg<=1?3:avg<=2?2:1;SAVE[i]=Math.max(SAVE[i]||0,st);store();nav.querySelector('.msg').textContent=`Station geschafft: ${starTxt(st)}`}})));
+  const nav=document.createElement('div');nav.className='nav';
+  nav.innerHTML=`<button class="btn alt" data-go="h">Alle Stationen</button><span class="msg ok"></span>${i<ST.length-1?`<button class="btn" data-go="${i+1}">Weiter zu Station ${i+2}</button>`:`<button class="btn" data-go="h">Fertig</button>`}`;
+  app.appendChild(nav);scrollTo(0,0);
+}
+
+function route(){const m=location.hash.match(/^#station-(\d+)$/);const i=m?+m[1]-1:-1;i>=0&&i<ST.length?station(i):home()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;location.hash=g.dataset.go==='h'?'start':'station-'+(+g.dataset.go+1)});
+document.getElementById('homeBtn').onclick=()=>location.hash='start';
+addEventListener('hashchange',route);route();
 }
 </script>
 </body>
