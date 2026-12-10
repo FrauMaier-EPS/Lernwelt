@@ -49,7 +49,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .st b{display:block;font-size:17px}
 .st small{color:var(--mute);font-size:14px}
 .stars{color:var(--acc);letter-spacing:2px;font-size:15px}
-.total{background:var(--card);border-radius:20px;padding:16px 18px;border:2px dashed var(--line);margin-bottom:30px}
+.total{background:var(--card);border-radius:20px;padding:16px 18px;border:2px dashed var(--line);margin-bottom:18px}
+.reset{margin-bottom:40px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.reset .ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:2px solid var(--bad);border-radius:16px;padding:12px 14px;font-weight:700}
+.reset .ask[hidden]{display:none}
 </style>
 <main class="wrap" id="app"></main>
 
@@ -297,7 +300,14 @@ function home(){
   document.getElementById('sub').textContent='Übe für die Lernkontrolle: Himmelsrichtungen, Kontinente, Globus und Gradnetz. Löse die Stationen der Reihe nach.';
   const got=ST.reduce((s,_,i)=>s+(SAVE[i]||0),0),fin=ST.filter((_,i)=>SAVE[i]).length;
   app.innerHTML=`<div class="stations">${ST.map((s,i)=>`<button class="st${SAVE[i]?' done':''}" data-go="${i}"><span class="nr">${i+1}</span><span><b>${esc(s.t)}</b><small>${esc(s.s)}</small><br><span class="stars">${SAVE[i]?starTxt(SAVE[i]):''}</span></span></button>`).join('')}</div>
-  <div class="total"><b>${fin} von ${ST.length} Stationen geschafft</b> · ${got} von ${ST.length*3} Sternen${fin===ST.length?'<br>Toll! Du bist gut vorbereitet für die Lernkontrolle.':''}</div>`;
+  <div class="total"><b>${fin} von ${ST.length} Stationen geschafft</b> · ${got} von ${ST.length*3} Sternen${fin===ST.length?'<br>Toll! Du bist gut vorbereitet für die Lernkontrolle.':''}</div>
+  <div class="reset"><button class="btn alt" data-reset="ask">Alles zurücksetzen und von vorne beginnen</button>
+  <div class="ask" hidden><span>Wirklich alle Sterne löschen?</span><button class="btn" data-reset="yes">Ja, alles löschen</button><button class="btn alt" data-reset="no">Abbrechen</button></div></div>`;
+  const rs=app.querySelector('.reset'),ask=rs.querySelector('.ask'),first=rs.querySelector('[data-reset=ask]');
+  rs.onclick=e=>{const b=e.target.closest('[data-reset]');if(!b)return;const v=b.dataset.reset;
+    if(v==='ask'){ask.hidden=false;first.hidden=true}
+    if(v==='no'){ask.hidden=true;first.hidden=false}
+    if(v==='yes'){SAVE={};try{localStorage.removeItem(KEY)}catch(err){}home()}};
 }
 
 function station(i){
