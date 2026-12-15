@@ -713,15 +713,20 @@ function updateNav() {
   const cur = location.hash.slice(1);
   $('#chips').innerHTML = ST.map((s, i) => { const k = stars(s); return `<a href="#${s.id}" class="${s.id === cur ? 'cur' : ''} ${k.k === 3 ? 'full' : ''} ${s.zus ? 'zus' : ''}"><b>${s.zus ? '+' : i + 1}</b>${s.short}</a>`; }).join('');
   $$('.lv button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lv === LV));
-  const curA = $('#chips a.cur'); if (curA) curA.scrollIntoView({ block: 'nearest', inline: 'center' });
+  const curA = $('#chips a.cur'), ch = $('#chips'); if (curA) ch.scrollLeft = curA.offsetLeft - ch.offsetLeft - (ch.clientWidth - curA.offsetWidth) / 2;
   $$('.task').forEach(c => { /* keep */ });
   const sk = $('#skstars'); if (sk) { const s = ST.find(x => x.id === cur); if (s) { const k = stars(s); sk.innerHTML = [1, 2, 3].map(n => STAR(n <= k.k)).join('') + ` <span class="hint">${k.d} von ${k.n} Aufgaben</span>`; } }
 }
+const TIMG = {"station-1": "tag1", "station-2": "tag5", "station-3": "passat_bg", "station-4": "v_savanne", "station-5": "karte_veg", "station-6": "v_wueste", "station-7": "tag4", "station-8": "v_regenwald", "station-9": "v_hartlaub", "monsun": "monsun_bg"};
+const HAUPT = ST.filter(s => !s.zus);
 function startView() {
   $('#hero').hidden = false;
   app.innerHTML = `<div class="intro"><div class="card"><h2 style="font-size:30px">Hallo!</h2><p>Hier übst du parallel zum Unterricht. Die Stationen passen zu deinen Arbeitsblättern – geh sie am besten der Reihe nach durch. In jeder Station kannst du dir etwas <b>ansehen und ausprobieren</b> und danach Aufgaben lösen. Für jede Station bekommst du bis zu drei Sterne.</p><p class="hint">Dein Fortschritt wird nur auf diesem Gerät gespeichert.</p></div>
   <div class="card"><h2 style="font-size:26px">Wähle dein Niveau</h2><div class="lvpick"><button data-lv="basis"><strong>Basis</strong><span>mit Wortspeicher und Hilfen</span></button><button data-lv="plus"><strong>Plus</strong><span>selbst schreiben, mehr Aufgaben</span></button></div><p class="hint" style="margin-bottom:0">Du kannst das Niveau oben jederzeit wechseln.</p></div></div>
-  <div class="path">${ST.map((s, i) => { const k = stars(s); return `<a class="stop ${k.k === 3 ? 'full' : ''} ${s.zus ? 'zus' : ''}" href="#${s.id}"><span class="nr">${s.zus ? '+' : i + 1}</span><span><small>${s.ab}</small><span class="t">${s.title}</span><span style="display:flex;gap:2px;margin-top:3px">${[1, 2, 3].map(n => STAR(n <= k.k)).join('')}</span></span></a>`; }).join('')}</div>`;
+  <div class="reise"><div><h2>Deine Forschungsreise</h2><p>Erforsche alle Stationen. Für drei Sterne bekommst du einen Forscher-Stempel.</p></div>
+  <div class="pass"><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18" fill="var(--green)"/><path d="M-9 1 l6 6 l12 -13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${HAUPT.filter(s => stars(s).k === 3).length} von ${HAUPT.length} Stationen erforscht</div></div>
+  <div class="trip">${ST.map((s, i) => { const k = stars(s); return `<a class="tc ${k.k === 3 ? 'full' : ''} ${s.zus ? 'zus' : ''}" href="#${s.id}"><img src="img/${TIMG[s.id]}.jpg" alt="" loading="lazy">${k.k === 3 ? '<span class="stamp">Erforscht</span>' : ''}<span class="nr">${s.zus ? '+' : i + 1}</span><span class="tx"><small>${s.ab}</small><span class="t">${s.title}</span><span class="st">${[1, 2, 3].map(n => STAR(n <= k.k)).join('')}</span></span></a>`; }).join('')}</div>
+  ${HAUPT.every(s => stars(s).k === 3) ? '<div class="diplom"><h3>Afrika-Forscherin, Afrika-Forscher!</h3><p>Du hast alle Stationen mit drei Sternen erforscht. Super gemacht!</p></div>' : ''}`;
   $$('.lvpick button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.lv === LV); b.onclick = () => setLV(b.dataset.lv); });
 }
 function stationView(s) {

@@ -34,10 +34,11 @@ button{cursor:pointer}
 .hero{position:relative;background:linear-gradient(#ffd98a,#ffeec8 70%);color:#2a2118;overflow:hidden}
 :root[data-theme=dark] .hero{background:linear-gradient(#2b1d3a,#5a3a2a 75%);color:#f6ecdb}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(#2b1d3a,#5a3a2a 75%);color:#f6ecdb}}
-.hero svg.pano{display:block;width:100%;height:auto;margin-top:-10px}
-.hero .ht{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 max(5vw,16px) 70px}
+.hero img.pano{display:block;width:100%;height:clamp(230px,36vw,400px);object-fit:cover;object-position:50% 100%}
+.hero .ht{position:absolute;left:0;right:0;top:0;padding:clamp(16px,3vw,34px) max(5vw,16px);color:#17324a}
+.hero h1{text-shadow:0 2px 0 rgba(255,255,255,.5)}
 .hero h1{font-size:clamp(32px,5.4vw,56px)}
-.hero p{margin:.35em 0 0;font-size:clamp(15px,1.8vw,19px);font-weight:700;max-width:34ch}
+.hero p{margin:.35em 0 0;font-size:clamp(16px,2vw,21px);font-weight:800;max-width:34ch}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
 .bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:8px}
 .home{border:0;background:none;font-weight:800;color:var(--green);padding:10px 6px;min-height:44px}
@@ -53,17 +54,8 @@ button{cursor:pointer}
 .star{width:18px;height:18px;fill:var(--line)}.star.on{fill:var(--sun)}
 </style>
 <header class="hero" id="hero">
-  <svg class="pano" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <circle cx="930" cy="120" r="62" fill="#ffb627"/><circle cx="930" cy="120" r="88" fill="#ffb627" opacity=".25"/>
-    <path d="M0 210 Q200 170 420 200 T820 190 T1200 200 V300 H0Z" fill="#e9b45f"/>
-    <path d="M0 240 Q260 205 520 235 T1000 228 T1200 236 V300 H0Z" fill="#d79a3f"/>
-    <path d="M0 268 Q300 250 600 266 T1200 262 V300 H0Z" fill="#b97a2c"/>
-    <g fill="#5a4022"><rect x="606" y="160" width="7" height="62" rx="3"/><ellipse cx="610" cy="160" rx="62" ry="14"/><ellipse cx="596" cy="150" rx="36" ry="10"/>
-    <rect x="1046" y="170" width="6" height="52" rx="3"/><ellipse cx="1050" cy="170" rx="48" ry="11"/>
-    <rect x="782" y="192" width="5" height="38" rx="2"/><ellipse cx="785" cy="192" rx="34" ry="8"/></g>
-    <g fill="#8a6a2a" opacity=".7"><path d="M80 250 l6-22 4 22zM96 252 l5-18 4 18zM470 250 l5-20 4 20zM860 252 l6-24 4 24zM880 254 l4-16 4 16z"/></g>
-  </svg>
-  <div class="ht"><h1>Klima in Afrika</h1><p>Dein Übungspfad: üben, ausprobieren, verstehen – Station für Station.</p></div>
+  <img class="pano" src="img/passat_bg.jpg" alt="Landschaft von der Wüste über die Savanne bis zum Regenwald und wieder zur Wüste">
+  <div class="ht"><h1>Klima in Afrika</h1><p>Forschungsreise vom Regenwald bis in die Wüste</p></div>
 </header>
 <nav class="bar" aria-label="Stationen"><div class="wrap">
   <button class="home" id="homeBtn">Übersicht</button>
@@ -89,6 +81,26 @@ main{padding:22px 0 60px}
 .stop small{display:block;color:var(--mut);font-size:13px}
 .stop .t{font-weight:800;line-height:1.2}
 .stop.zus{border-style:dashed}
+.reise{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin:30px 0 4px}
+.reise h2{font-size:clamp(26px,4vw,36px)}
+.reise p{margin:4px 0 0;color:var(--mut);font-weight:700}
+.pass{display:flex;align-items:center;gap:10px;background:var(--card);border:2px dashed var(--sun);border-radius:16px;padding:8px 14px;font-weight:800}
+.pass svg{width:40px;height:40px;flex:none}
+.trip{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin-top:16px;counter-reset:t}
+.tc{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .15s}
+.tc:hover{transform:translateY(-3px);border-color:var(--sun)}
+.tc img{display:block;width:100%;height:130px;object-fit:cover}
+.tc .nr{position:absolute;top:96px;left:14px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:#fff;font:600 24px Fredoka;border:4px solid var(--card)}
+.tc.full .nr{background:var(--green)}
+.tc .tx{padding:26px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.tc small{color:var(--mut);font-size:13px;font-weight:700}
+.tc .t{font-weight:800;font-size:18px;line-height:1.2}
+.tc .st{display:flex;gap:2px;margin-top:auto;padding-top:6px}
+.tc .stamp{position:absolute;top:10px;right:10px;background:var(--green);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;transform:rotate(4deg);border:2px solid #fff}
+.tc.zus{border-style:dashed}
+.tc.zus .nr{background:var(--cold)}
+.diplom{margin-top:22px;text-align:center;border:5px double var(--sun);border-radius:20px;padding:18px;background:var(--card)}
+.diplom h3{font-size:26px;color:var(--green)}
 </style>
 <main class="wrap" id="app"></main>
 
