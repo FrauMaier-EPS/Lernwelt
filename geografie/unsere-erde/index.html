@@ -3,53 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unsere Erde – Übung</title>
+<title>Mission Blauer Planet – Unsere Erde</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: freundlich, klar, für 10-Jährige – Lernpfad zur Lernkontrolle
-   IDEA: eine Expedition um den Globus, Station für Station wie Stempel im Reisepass
-   PICTURE: selbst gezeichnete Globen, Kompassrose, Lageskizze, Städteskizze (SVG)
-   COLOUR and TYPE: Ozeanblau dominant, Landgrün als Stütze, Orange als Akzent; Fredoka (rund) + Nunito
-   LAYOUT: Startseite mit Stationenkarte, danach je Station eine ruhige Spalte mit Aufgaben */
-:root{color-scheme:light dark;--bg:light-dark(#f3f8fb,#0f1c24);--card:light-dark(#ffffff,#172a35);--ink:light-dark(#14303f,#e6f1f6);--mute:light-dark(#5b7380,#9db5c1);--sea:light-dark(#1f6f9f,#4aa3d6);--sea2:light-dark(#d9ecf7,#1d3b4d);--land:light-dark(#3f9a4a,#6cc276);--acc:#f08a1c;--ok:light-dark(#1e8a3c,#5fd07d);--bad:light-dark(#c0392b,#ff7a6b);--line:light-dark(#c9dce6,#2b4757)}
+/* IDEA: Raketenmission – je Station ein Stück höher, vom Startplatz bis zur Raumstation; Abzeichen und Missionsurkunde
+   COLOUR: Nachthimmel-Blau dominant, Erdblau als Stütze, Raketen-Orange als Akzent; TYPE: Fredoka (rund) + Nunito */
+:root{color-scheme:light dark;--bg:light-dark(#eef3fb,#0c1030);--card:light-dark(#ffffff,#171c45);--ink:light-dark(#151a45,#e8ecff);--mute:light-dark(#5b6290,#a4abd8);--night:#14124a;--sky:light-dark(#2e6fd0,#6aa8ff);--sky2:light-dark(#dde8fb,#22295e);--land:light-dark(#3f9a4a,#6cc276);--acc:#f0801c;--sun:#ffc845;--ok:light-dark(#1e8a3c,#5fd07d);--bad:light-dark(#c0392b,#ff7a6b);--line:light-dark(#cdd7ee,#2c3470)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px)}
+svg{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{background:var(--sea);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
-.top h1{font-size:clamp(30px,6vw,46px)}
-.top p{margin:6px 0 0;opacity:.92;max-width:34em}
-.top .home{position:absolute;right:max(4vw,14px);top:20px;background:rgba(255,255,255,.18);border:0;border-radius:99px;padding:8px 16px;color:#fff;font-weight:700;display:none}
+.top{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.top .wrap{position:relative;padding-top:20px;padding-bottom:20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top h1{font-size:clamp(30px,6.5vw,48px);color:var(--sun)}
+.top p{margin:4px 0 0;color:#cfd3ff;font-weight:700}
+.top .home{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 18px;min-height:44px;color:#fff;font-weight:800;display:none}
 .top.in .home{display:block}
+.sky{position:absolute;inset:0;pointer-events:none}
 </style>
 <header class="top" id="top">
+  <svg class="sky" id="stars" aria-hidden="true" width="100%" height="100%"></svg>
   <div class="wrap">
-    <h1 id="ttl">Unsere Erde</h1>
-    <p id="sub">Übe für die Lernkontrolle: Himmelsrichtungen, Kontinente, Globus und Gradnetz. Löse die Stationen der Reihe nach.</p>
+    <div><h1 id="ttl">Mission Blauer Planet</h1><p id="sub">Unsere Erde · Geografie Klasse 5</p></div>
+    <button class="home" id="homeBtn">Zur Flugkarte</button>
   </div>
-  <button class="home" id="homeBtn">Alle Stationen</button>
 </header>
 
 <style>
-.stations{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin:26px 0}
-.st{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;text-align:left;display:flex;gap:14px;align-items:center;min-height:88px}
-.st:hover{border-color:var(--sea)}
-.st .nr{flex:none;width:46px;height:46px;border-radius:50%;background:var(--sea2);color:var(--sea);display:grid;place-items:center;font:600 22px Fredoka,sans-serif}
-.st.done .nr{background:var(--land);color:#fff}
-.st b{display:block;font-size:17px}
-.st small{color:var(--mute);font-size:14px}
+.map{background:var(--night);border-radius:0 0 28px 28px;overflow:hidden;margin:0 calc(-1*max(4vw,14px))}
+.map svg{width:100%;height:auto}
+.intro{display:flex;gap:14px;align-items:flex-end;margin:22px 0 6px}
+.bot{flex:none;width:74px}
+.say{background:var(--card);border:3px solid var(--sun);border-radius:20px 20px 20px 6px;padding:12px 16px;font-size:17px}
+.say b{font-family:Fredoka,sans-serif;font-weight:500;color:var(--acc);display:block;font-size:15px}
+.stations{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin:20px 0}
+.st{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 14px;text-align:left;display:flex;gap:12px;align-items:center;min-height:84px}
+.st:hover{border-color:var(--sky)}
+.st .bd{flex:none;width:56px}
+.st b{display:block;font-size:17px;font-family:Fredoka,sans-serif;font-weight:500}
+.st small{color:var(--mute);font-size:14px;font-weight:700}
 .stars{color:var(--acc);letter-spacing:2px;font-size:15px}
-.total{background:var(--card);border-radius:20px;padding:16px 18px;border:2px dashed var(--line);margin-bottom:18px}
+.total{background:var(--card);border-radius:20px;padding:14px 18px;border:2px dashed var(--line);margin-bottom:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .reset{margin-bottom:40px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .reset .ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:2px solid var(--bad);border-radius:16px;padding:12px 14px;font-weight:700}
 .reset .ask[hidden]{display:none}
@@ -57,57 +63,125 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <main class="wrap" id="app"></main>
 
 <style>
+.scene{margin:0 calc(-1*max(4vw,14px));background:var(--night);border-radius:0 0 28px 28px;overflow:hidden}
+.scene svg{width:100%;height:auto;max-height:260px}
 .task{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px clamp(14px,3vw,24px);margin:20px 0}
 .task.solved{border-color:var(--ok)}
 .task h3{font-size:21px;margin-bottom:6px}
 .task .q{margin:0 0 12px}
-.pool{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:16px;background:var(--sea2);min-height:58px;margin:12px 0}
+.pool{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:16px;background:var(--sky2);min-height:58px;margin:12px 0}
 .pool:empty::after{content:"Alle Kärtchen sind verteilt.";color:var(--mute);font-size:14px;align-self:center}
-.chip{border:2px solid var(--sea);background:var(--card);border-radius:12px;padding:6px 12px;min-height:40px;font-weight:700}
+.chip{border:2px solid var(--sky);background:var(--card);border-radius:12px;padding:6px 12px;min-height:40px;font-weight:700}
 .chip.sel{background:var(--acc);border-color:var(--acc);color:#fff;transform:translateY(-2px)}
-.gap{display:inline-block;min-width:7.5em;min-height:38px;border:0;border-bottom:3px dashed var(--sea);background:var(--sea2);border-radius:10px 10px 0 0;padding:2px 10px;margin:3px 2px;font-weight:800;vertical-align:middle}
+.gap{display:inline-block;min-width:7.5em;min-height:38px;border:0;border-bottom:3px dashed var(--sky);background:var(--sky2);border-radius:10px 10px 0 0;padding:2px 10px;margin:3px 2px;font-weight:800;vertical-align:middle}
 .gap.ok,.slot.ok{background:light-dark(#dff5e4,#18402a);border-color:var(--ok);color:var(--ok)}
 .gap.bad,.slot.bad{background:light-dark(#fde3df,#4a1e1a);border-color:var(--bad);color:var(--bad);animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .ftext{line-height:2.4;font-size:18px}
 .fig{position:relative;width:100%;max-width:560px;margin:6px auto}
-.fig svg{display:block;width:100%;height:auto}
-.slot{position:absolute;transform:translate(-50%,-50%);width:28%;min-height:34px;padding:3px 4px;border:2px solid var(--sea);border-radius:10px;background:var(--card);font-weight:800;font-size:clamp(11px,2.7vw,15px);line-height:1.1}
+.fig svg{width:100%;height:auto}
+.slot{position:absolute;transform:translate(-50%,-50%);width:28%;min-height:34px;padding:3px 4px;border:2px solid var(--sky);border-radius:10px;background:var(--card);font-weight:800;font-size:clamp(11px,2.7vw,15px);line-height:1.1}
 .slot.sm{width:15%}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-.btn{border:0;border-radius:99px;padding:10px 20px;min-height:44px;font-weight:800;background:var(--sea);color:#fff}
-.btn.alt{background:transparent;color:var(--sea);border:2px solid var(--sea)}
+.btn{border:0;border-radius:99px;padding:10px 20px;min-height:44px;font-weight:800;background:var(--sky);color:#fff}
+.btn.go{background:var(--acc)}
+.btn.alt{background:transparent;color:var(--sky);border:2px solid var(--sky)}
 .msg{font-weight:700}
 .msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
 .tip{background:light-dark(#fff4e5,#3a2a14);border-radius:14px;padding:10px 14px;margin-top:10px;display:none}
 .tip.show{display:block}
-.note{font-size:13px;color:var(--mute);margin:4px 0 0}
-</style>
-
-<style>
 .bucks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
-.buck{border:2px dashed var(--sea);border-radius:16px;background:var(--card);padding:10px;min-height:120px;text-align:left;display:flex;flex-direction:column;gap:6px}
-.buck>b{font-family:Fredoka,sans-serif;font-size:18px}
+.buck{border:2px dashed var(--sky);border-radius:16px;background:var(--card);padding:10px;min-height:120px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.buck>b{font-family:Fredoka,sans-serif;font-size:18px;font-weight:500}
 .buck .chip{font-size:15px}
 .buck .chip.ok{border-color:var(--ok);color:var(--ok)}.buck .chip.bad{border-color:var(--bad);color:var(--bad)}
-.tf{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.tf button,.mc button{border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:6px 12px;font-weight:700}
-.tf button.on,.mc button.on{border-color:var(--sea);background:var(--sea2)}
-.tf button.ok,.mc button.ok{border-color:var(--ok);background:light-dark(#dff5e4,#18402a)}
-.tf button.bad,.mc button.bad{border-color:var(--bad);background:light-dark(#fde3df,#4a1e1a)}
 .mc{margin:14px 0}
 .mc p{font-weight:700;margin:0 0 8px}
 .mc .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+.mc button{border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:6px 12px;font-weight:700}
+.mc button.on{border-color:var(--sky);background:var(--sky2)}
+.mc button.ok{border-color:var(--ok);background:light-dark(#dff5e4,#18402a)}
+.mc button.bad{border-color:var(--bad);background:light-dark(#fde3df,#4a1e1a)}
+.earn{display:none;gap:14px;align-items:center;background:var(--night);color:#fff;border-radius:22px;padding:14px 18px;margin:20px 0}
+.earn.show{display:flex;animation:pop .5s}
+.earn .bd{flex:none;width:72px}
+.earn b{font-family:Fredoka,sans-serif;font-weight:500;color:var(--sun);font-size:20px;display:block}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:none;opacity:1}}
 .nav{display:flex;justify-content:space-between;gap:10px;margin:10px 0 40px;flex-wrap:wrap}
-@media(max-width:600px){.tf{grid-template-columns:1fr 1fr}.tf span{grid-column:1/-1}.ftext{font-size:17px}}
+@media(max-width:600px){.ftext{font-size:17px}}
+</style>
+
+<style>
+.cert{background:#fffaf0;color:#1c1f4a;border:6px double #d9a21b;border-radius:26px;padding:26px clamp(16px,4vw,36px);margin:26px 0;text-align:center}
+.cert h2{font-size:clamp(28px,6vw,42px);color:#14124a}
+.cert .patch{width:140px;margin:14px auto}
+.cert input{font:600 22px Fredoka,sans-serif;text-align:center;border:0;border-bottom:3px dashed #d9a21b;background:transparent;width:min(100%,360px);padding:6px;color:#14124a}
+.cert .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.cert .row svg{width:52px}
+.cert small{color:#5b6290}
 </style>
 
 <script>
 {
-/* ---------- Zeichnungen (alle selbst gebaut) ---------- */
+/* ---------- Weltraum-Zeichnungen ---------- */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function starField(w,h,n,s=3){seed=s;let o='';for(let i=0;i<n;i++)o+=`<circle cx="${(rnd()*w).toFixed(0)}" cy="${(rnd()*h).toFixed(0)}" r="${(rnd()*1.4+.5).toFixed(1)}" fill="#fff" opacity="${(rnd()*.6+.4).toFixed(2)}"/>`;return o}
+function rocket(x,y,s=1,r=0,flame=true){
+  return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${flame?'<path d="M-9 24 Q0 60 9 24Z" fill="#ffc845"/><path d="M-5 24 Q0 44 5 24Z" fill="#f0801c"/>':''}
+  <path d="M-12 6 L-24 30 L-12 24Z M12 6 L24 30 L12 24Z" fill="#e8452c" stroke="#2b2a5e" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M0 -42 C15 -28 15 10 12 24 L-12 24 C-15 10 -15 -28 0 -42Z" fill="#fff" stroke="#2b2a5e" stroke-width="2.5"/>
+  <path d="M0 -42 C7 -36 10 -30 11.5 -24 L-11.5 -24 C-10 -30 -7 -36 0 -42Z" fill="#e8452c"/>
+  <circle cy="-6" r="7" fill="#6ec1f5" stroke="#2b2a5e" stroke-width="2.5"/></g>`}
+function cloud(x,y,s=1){return `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><circle cx="-22" cy="4" r="14"/><circle cx="0" cy="-6" r="20"/><circle cx="24" cy="2" r="15"/><rect x="-36" y="2" width="74" height="16" rx="8"/></g>`}
+function house(x,y,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-9" y="-5" width="18" height="12" fill="#fff" stroke="#333" stroke-width="1.4"/><polygon points="-12,-5 0,-15 12,-5" fill="#d9644a" stroke="#333" stroke-width="1.4"/></g>`}
+function tree(x,y,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="3" width="4" height="7" fill="#7a5230"/><polygon points="0,-16 -9,5 9,5" fill="#2f8a3e"/></g>`}
+function earth(cx,cy,r,grid=false,axis=false){
+  let g='';
+  if(grid){for(let i=-4;i<=4;i++){if(!i)continue;const y=cy+r*i/5,h=Math.sqrt(1-(i/5)**2)*r;g+=`<line x1="${cx-h}" y1="${y}" x2="${cx+h}" y2="${y}" stroke="#f0a020" stroke-width="2"/>`}
+    for(const k of [.35,.7])g+=`<ellipse cx="${cx}" cy="${cy}" rx="${r*k}" ry="${r}" fill="none" stroke="#7cc24a" stroke-width="2"/>`;
+    g+=`<line x1="${cx-r}" y1="${cy}" x2="${cx+r}" y2="${cy}" stroke="#e02020" stroke-width="3.5"/><line x1="${cx}" y1="${cy-r}" x2="${cx}" y2="${cy+r}" stroke="#1a9a40" stroke-width="3.5"/>`}
+  const land=`<g fill="#5bb36a"><path d="M${cx-r*.55} ${cy-r*.55} q${r*.3} ${-r*.2} ${r*.5} ${r*.05} q${-r*.05} ${r*.35} ${-r*.3} ${r*.45} q${-r*.25} ${-r*.1} ${-r*.2} ${-r*.5}z"/><path d="M${cx+r*.1} ${cy-r*.35} q${r*.35} ${-r*.15} ${r*.55} ${r*.15} q${-r*.1} ${r*.25} ${-r*.3} ${r*.2} q${-r*.05} ${r*.45} ${-r*.2} ${r*.55} q${-r*.2} ${-r*.4} ${-r*.05} ${-r*.9}z"/><path d="M${cx-r*.35} ${cy+r*.15} q${r*.2} 0 ${r*.22} ${r*.25} q${-r*.05} ${r*.3} ${-r*.18} ${r*.35} q${-r*.12} ${-r*.3} ${-r*.04} ${-r*.6}z"/></g>`;
+  const ax=axis?(()=>{const a=23.5*Math.PI/180,dx=Math.sin(a)*(r+28),dy=Math.cos(a)*(r+28);return `<line x1="${cx-dx}" y1="${cy+dy}" x2="${cx+dx}" y2="${cy-dy}" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/><ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*.22}" transform="rotate(${23.5} ${cx} ${cy})" fill="none" stroke="#e02020" stroke-width="3"/>`})():'';
+  return `<circle cx="${cx}" cy="${cy}" r="${r+6}" fill="#8fd3ff" opacity=".25"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#2e86de"/>${grid?'':land}${g}${ax}`}
+function satellite(x,y,s=1,r=-20){return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><rect x="-46" y="-9" width="30" height="18" fill="#3b6fd8" stroke="#cfe0ff" stroke-width="2"/><rect x="16" y="-9" width="30" height="18" fill="#3b6fd8" stroke="#cfe0ff" stroke-width="2"/><line x1="-16" y1="0" x2="16" y2="0" stroke="#cfe0ff" stroke-width="3"/><rect x="-11" y="-13" width="22" height="26" rx="4" fill="#e8e8f0" stroke="#2b2a5e" stroke-width="2"/><line x1="0" y1="-13" x2="0" y2="-24" stroke="#cfe0ff" stroke-width="2"/><circle cx="0" cy="-26" r="4" fill="#ffc845"/></g>`}
+function spaceStation(x,y,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-80" y="-14" width="44" height="28" fill="#3b6fd8" stroke="#cfe0ff" stroke-width="2"/><rect x="36" y="-14" width="44" height="28" fill="#3b6fd8" stroke="#cfe0ff" stroke-width="2"/><line x1="-36" y1="0" x2="36" y2="0" stroke="#cfe0ff" stroke-width="4"/><rect x="-24" y="-12" width="48" height="24" rx="12" fill="#e8e8f0" stroke="#2b2a5e" stroke-width="2"/><circle cx="0" cy="-26" r="12" fill="#e8e8f0" stroke="#2b2a5e" stroke-width="2"/><circle cx="-8" cy="0" r="4" fill="#6ec1f5"/><circle cx="8" cy="0" r="4" fill="#6ec1f5"/></g>`}
+
+const SC=[
+ ()=>`<rect width="600" height="220" fill="#9fd6f5"/><circle cx="520" cy="52" r="28" fill="#ffd34d"/><ellipse cx="120" cy="185" rx="200" ry="50" fill="#7cc66a"/><ellipse cx="520" cy="190" rx="200" ry="45" fill="#7cc66a"/><rect y="180" width="600" height="40" fill="#5aa64a"/>
+   <g stroke="#6b7090" stroke-width="5"><line x1="268" y1="62" x2="268" y2="182"/><line x1="290" y1="62" x2="290" y2="182"/></g><g stroke="#6b7090" stroke-width="2.5">${[80,104,128,152].map(y=>`<line x1="268" y1="${y}" x2="290" y2="${y+22}"/><line x1="290" y1="${y}" x2="268" y2="${y+22}"/>`).join('')}<line x1="290" y1="96" x2="314" y2="96"/></g>
+   <ellipse cx="330" cy="188" rx="74" ry="12" fill="#c9cbd8"/><g fill="#2b2a5e" font-family="Fredoka,sans-serif" font-size="13" text-anchor="middle"><text x="330" y="186">N</text></g>
+   ${rocket(330,138,1.15,0,false)}${cloud(110,58,.8)}${cloud(430,90,.6)}`,
+ ()=>`<rect width="600" height="220" fill="#7cc3ef"/>${cloud(90,50,.7)}${cloud(500,40,.8)}<rect y="186" width="600" height="34" fill="#6cbf5a"/><rect y="196" width="600" height="8" fill="#b9b9b9"/>
+   ${[[40,190],[70,188],[100,191],[480,190],[515,188]].map(p=>house(...p,.8)).join('')}${[[150,190],[170,188],[420,190],[440,188],[560,190]].map(p=>tree(...p,.9)).join('')}
+   ${cloud(300,186,1.1)}${cloud(250,176,.7)}${cloud(352,178,.7)}${rocket(300,92,1.1,0)}`,
+ ()=>`<rect width="600" height="220" fill="#3f86d6"/>${starField(600,60,6,5)}<g>${[40,140,250,360,470,570].map((x,i)=>cloud(x,192-(i%2)*8,1.2)).join('')}<rect y="196" width="600" height="24" fill="#fff"/></g>
+   ${rocket(300,86,1.1,8)}<path d="M120 120 q30 -20 60 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/><path d="M430 70 q30 -20 60 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>`,
+ ()=>`<rect width="600" height="220" fill="#1d2a78"/>${starField(600,140,40,11)}<circle cx="300" cy="640" r="470" fill="#8fd3ff" opacity=".3"/><circle cx="300" cy="640" r="460" fill="#2e86de"/>
+   <g fill="#5bb36a"><path d="M60 214 q40 -40 110 -30 q30 10 10 36 z"/><path d="M250 186 q60 -20 120 -4 q10 24 -30 38 l-100 0 q-20 -20 10 -34z"/><path d="M450 196 q50 -10 90 14 l0 10 l-100 0z"/></g>${rocket(430,80,1,62)}`,
+ ()=>`<rect width="600" height="220" fill="#121042"/>${starField(600,220,70,19)}${earth(260,112,80,false,true)}${rocket(500,70,.8,70)}`,
+ ()=>`<rect width="600" height="220" fill="#121042"/>${starField(600,220,70,23)}${earth(260,112,84,true)}${satellite(470,70,1.1)}<path d="M440 92 Q380 120 350 116" stroke="#ffc845" stroke-width="2" stroke-dasharray="5 5" fill="none"/>`,
+ ()=>`<rect width="600" height="220" fill="#121042"/>${starField(600,220,60,29)}<circle cx="300" cy="700" r="520" fill="#8fd3ff" opacity=".3"/><circle cx="300" cy="700" r="510" fill="#2e86de"/>
+   <g stroke="#f0a020" stroke-width="2" fill="none" opacity=".7"><ellipse cx="300" cy="700" rx="510" ry="530"/><ellipse cx="300" cy="700" rx="500" ry="500"/></g><line x1="300" y1="190" x2="300" y2="220" stroke="#1a9a40" stroke-width="3"/>
+   ${spaceStation(300,80,1.15)}${rocket(150,104,.7,90,false)}<path d="M178 104 L210 92" stroke="#ffc845" stroke-width="2" stroke-dasharray="4 4"/>`
+];
+const scene=i=>`<svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Szene: ${ST[i].place}">${SC[i]()}</svg>`;
+
+const BC=['#f0801c','#3f9a4a','#2e86de','#7a5bd6','#1d9e75','#e8452c','#d9a21b'];
+const GL=[
+ '<polygon points="0,-20 6,0 0,20 -6,0" fill="#fff"/><polygon points="0,-20 6,0 -6,0" fill="#e8452c"/>',
+ '<rect x="-12" y="-4" width="24" height="16" fill="#fff"/><polygon points="-16,-4 0,-18 16,-4" fill="#fff"/>',
+ '<path d="M-18 -6 q4.5 -6 9 0 t9 0 t9 0 t9 0 M-18 6 q4.5 -6 9 0 t9 0 t9 0 t9 0" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+ '<path d="M-16 -12 q10 -6 16 2 q-4 10 -12 12 q-8 -4 -4 -14z M4 -4 q10 -4 14 4 q-6 6 -6 16 q-10 -6 -8 -20z" fill="#fff"/>',
+ '<circle r="15" fill="none" stroke="#fff" stroke-width="3.5"/><line x1="-7" y1="19" x2="7" y2="-19" stroke="#fff" stroke-width="3.5"/>',
+ '<circle r="16" fill="none" stroke="#fff" stroke-width="3"/><line x1="-16" y1="0" x2="16" y2="0" stroke="#fff" stroke-width="3"/><ellipse rx="7" ry="16" fill="none" stroke="#fff" stroke-width="3"/><line x1="-13" y1="-9" x2="13" y2="-9" stroke="#fff" stroke-width="2"/><line x1="-13" y1="9" x2="13" y2="9" stroke="#fff" stroke-width="2"/>',
+ '<polygon points="0,-20 5,-6 20,-6 8,3 12,18 0,9 -12,18 -8,3 -20,-6 -5,-6" fill="#fff"/>'];
+const badge=(i,on=true)=>`<svg viewBox="-36 -36 72 72" role="img" aria-label="Abzeichen ${ST[i].badge}${on?'':' (noch nicht erreicht)'}"><circle r="33" fill="${on?BC[i]:'#b8bccf'}" stroke="${on?'#ffc845':'#9599ad'}" stroke-width="4" ${on?'':'stroke-dasharray="6 5"'}/><g opacity="${on?1:.55}">${GL[i]}</g></svg>`;
+
+const bot=()=>`<svg viewBox="0 0 80 96" role="img" aria-label="Roboter Kompi"><line x1="40" y1="6" x2="40" y2="18" stroke="#2b2a5e" stroke-width="3"/><circle cx="40" cy="6" r="5" fill="#f0801c"/><rect x="14" y="18" width="52" height="38" rx="16" fill="#dfe6ff" stroke="#2b2a5e" stroke-width="3"/><circle cx="30" cy="36" r="6" fill="#2b2a5e"/><circle cx="50" cy="36" r="6" fill="#2b2a5e"/><circle cx="32" cy="34" r="2" fill="#fff"/><circle cx="52" cy="34" r="2" fill="#fff"/><path d="M33 46 q7 5 14 0" stroke="#2b2a5e" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="20" y="58" width="40" height="32" rx="10" fill="#dfe6ff" stroke="#2b2a5e" stroke-width="3"/><circle cx="40" cy="74" r="10" fill="#fff" stroke="#2b2a5e" stroke-width="2"/><polygon points="40,65 43,74 40,83 37,74" fill="#e8452c"/></svg>`;
+
+/* ---------- Zeichnungen für die Aufgaben (unverändert) ---------- */
 const C={sea:'#cfe8f7',seaD:'#2b6c8f',lat:'#f0a020',lon:'#7cc24a',eq:'#e02020',nm:'#1a9a40'};
 function lead(slots){return slots.map(s=>`<line x1="${s.x}" y1="${s.y}" x2="${s.tx}" y2="${s.ty}" stroke="#334" stroke-width="1.6"/><circle cx="${s.tx}" cy="${s.ty}" r="3.2" fill="#334"/>`).join('')}
-
 function compass(){
   const c=200,pts=[];
   const ray=(deg,r,w,d,l)=>{const a=deg*Math.PI/180,tx=c+r*Math.sin(a),ty=c-r*Math.cos(a),s1x=c+w*Math.sin(a+Math.PI/2),s1y=c-w*Math.cos(a+Math.PI/2),s2x=c+w*Math.sin(a-Math.PI/2),s2y=c-w*Math.cos(a-Math.PI/2);
@@ -116,7 +190,6 @@ function compass(){
   for(const d of [0,90,180,270])pts.push(ray(d,150,20,'#24566f','#9cc6dc'));
   return `<svg viewBox="0 0 400 400" role="img" aria-label="Kompassrose"><circle cx="200" cy="200" r="112" fill="none" stroke="#9cc6dc" stroke-width="3"/>${pts.join('')}<circle cx="200" cy="200" r="7" fill="#fff" stroke="#24566f" stroke-width="3"/></svg>`;
 }
-
 function sketch(){
   const house=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-10" y="-6" width="20" height="14" fill="#fff" stroke="#333" stroke-width="1.5"/><polygon points="-13,-6 0,-17 13,-6" fill="#d9644a" stroke="#333" stroke-width="1.5"/><rect x="-3" y="1" width="6" height="7" fill="#8b5a2b"/></g>`;
   const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="4" width="4" height="7" fill="#7a5230"/><polygon points="0,-18 -10,6 10,6" fill="#2f8a3e" stroke="#1d5e28" stroke-width="1"/></g>`;
@@ -139,7 +212,6 @@ function sketch(){
   <g transform="translate(205 22)"><polygon points="0,-12 7,10 0,5 -7,10" fill="#24566f"/><text x="0" y="28" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" fill="#24566f">N</text></g>
   </svg>`;
 }
-
 const GS=[{a:'Erdachse',x:335,y:24,tx:256,ty:37},{a:'Nordpol',x:72,y:40,tx:246,ty:60},{a:'Nordhalbkugel',x:340,y:100,tx:282,ty:112},{a:'Äquator',x:345,y:262,tx:305,ty:211},{a:'Südhalbkugel',x:60,y:236,tx:138,ty:222},{a:'Südpol',x:62,y:296,tx:154,ty:270}];
 function globeStand(){
   return `<svg viewBox="0 0 400 340" role="img" aria-label="Globus mit Erdachse"><defs><radialGradient id="gg" cx=".38" cy=".33" r=".75"><stop offset="0" stop-color="#e9f6fd"/><stop offset="1" stop-color="#8cc4e4"/></radialGradient></defs>
@@ -150,58 +222,53 @@ function globeStand(){
   <line x1="140.2" y1="302.6" x2="259.8" y2="27.5" stroke="#334" stroke-width="2.5" stroke-dasharray="8 6"/>
   ${lead(GS)}</svg>`;
 }
-
 const NS=[{a:'Nullmeridian',x:200,y:16,tx:200,ty:40},{a:'Längenkreise',x:62,y:62,tx:130,ty:88},{a:'Nordhalbkugel',x:340,y:62,tx:238,ty:104},{a:'Äquator',x:350,y:155,tx:316,ty:155},{a:'Breitenkreise',x:62,y:250,tx:118,ty:232},{a:'Südhalbkugel',x:340,y:250,tx:238,ty:206}];
-function gradnetz(withLead=true){
+function gradnetz(){
   const c=155,R=115;let p='',m='';
   for(let i=-5;i<=5;i++){if(!i)continue;const y=c+R*i/6,h=Math.sqrt(1-(i/6)**2)*R;p+=`<line x1="${200-h}" y1="${y}" x2="${200+h}" y2="${y}" stroke="${C.lat}" stroke-width="2.4"/>`}
   for(const k of [.25,.5,.75])m+=`<ellipse cx="200" cy="${c}" rx="${R*k}" ry="${R}" fill="none" stroke="${C.lon}" stroke-width="2.4"/>`;
   return `<svg viewBox="0 0 400 300" role="img" aria-label="Gradnetz der Erde"><circle cx="200" cy="${c}" r="${R}" fill="#eef7ff" stroke="${C.seaD}" stroke-width="4"/>${m}${p}
-  <line x1="${200-R}" y1="${c}" x2="${200+R}" y2="${c}" stroke="${C.eq}" stroke-width="4.5"/><line x1="200" y1="${c-R}" x2="200" y2="${c+R}" stroke="${C.nm}" stroke-width="4.5"/>${withLead?lead(NS):''}</svg>`;
+  <line x1="${200-R}" y1="${c}" x2="${200+R}" y2="${c}" stroke="${C.eq}" stroke-width="4.5"/><line x1="200" y1="${c-R}" x2="200" y2="${c+R}" stroke="${C.nm}" stroke-width="4.5"/>${lead(NS)}</svg>`;
 }
 
-const CITY=[['Lissabon',38.7,-9.1,1],['Madrid',40.4,-3.7,1],['London',51.5,-.1,0],['Paris',48.9,2.35,1],['Rom',41.9,12.5,1],['Berlin',52.5,13.4,1],['Kopenhagen',55.7,12.6,1],['Prag',50.1,14.4,0],['Wien',48.2,16.4,1],['Warschau',52.2,21,1],['Stockholm',59.3,18.1,1],['Bukarest',44.4,26.1,0],['Athen',38,23.7,0],['Istanbul',41,29,0]];
-const LAND=[
- [[-9,37],[-9.5,38.7],[-8.8,40.5],[-8.9,42.5],[-9.3,43],[-8,43.7],[-5,43.5],[-1.8,43.4],[-1.4,44.5],[-1.2,46],[-2.2,47.1],[-4.5,47.8],[-4.7,48.5],[-3,48.8],[-1.6,48.7],[-1.3,49.7],[.2,49.5],[1.6,50.2],[2.5,51.1],[3.6,51.4],[4,51.9],[4.6,52.5],[4.8,53],[5.6,53.4],[6.9,53.4],[8,53.6],[8.6,53.9],[8.6,55],[8.1,56.5],[8.6,57.1],[10,57.6],[10.5,57],[10.3,56.3],[10,55.7],[9.6,55.2],[9.9,54.8],[10.9,54.3],[11.5,54.1],[12.5,54.4],[13.8,54.2],[14.2,53.9],[16,54.3],[17.5,54.8],[18.6,54.7],[19.5,54.4],[20,54.9],[21.1,55.3],[21.1,56],[21,56.8],[21.6,57.5],[22.6,57.7],[23.3,57],[24.1,57],[24.4,57.9],[23.6,58.4],[23.5,59.2],[24.5,59.5],[26,59.6],[28,59.5],[30,59.9],[29,60.3],[27,60.5],[25,60.2],[23,59.9],[21.5,60.5],[21.3,61.5],[21.4,63],[34,63],[34,46.2],[31.5,46.6],[30.2,46],[29.7,45.2],[28.7,44.2],[28,43.2],[27.9,42.3],[28,42],[28.9,41.3],[29.06,41.2],[29.04,41],[28,40.95],[27,40.9],[26.6,40.6],[26.2,40.1],[26,40.7],[25,40.9],[23.8,40.7],[22.9,40.6],[22.6,40],[23.3,39.2],[22.8,38.9],[23.5,38.5],[24.1,38.2],[24.05,37.65],[23.7,37.85],[23.4,37.95],[23.1,37.9],[23.2,37.3],[22.8,36.5],[22.5,36.4],[21.7,36.8],[21.1,37.8],[21.6,38.3],[21,38.8],[20.2,39.6],[19.4,40.5],[19.5,41.8],[18.6,42.4],[17,43.4],[15.9,43.7],[15.2,44.3],[14.4,45.3],[13.7,45.6],[12.3,45.4],[12.4,44.4],[13.6,43.6],[14.2,42.5],[16,41.9],[17.1,41.1],[18.5,40.1],[17.3,40.5],[16.6,39.9],[17.1,39],[16.1,38],[15.7,38.3],[15.8,39.5],[15,40.2],[14.3,40.8],[13,41.3],[12,41.9],[11.1,42.4],[10.5,43],[10.2,43.9],[8.8,44.4],[7.5,43.8],[6,43.1],[4.8,43.4],[3.1,43.1],[3.2,42],[2.2,41.4],[.8,40.8],[-.3,39.5],[.2,38.8],[-.7,37.6],[-2.1,36.7],[-4.4,36.7],[-5.6,36],[-6.3,36.5],[-7.4,37.2]],
- [[5,63],[17.6,63],[17.4,61.5],[17.2,60.7],[18.6,60.2],[18.9,59.6],[18.4,59],[17,58.4],[16.6,57.7],[16.4,56.6],[15.9,56.1],[14.3,55.6],[13,55.4],[12.9,55.9],[12.6,56.2],[11.9,57.7],[11.2,58.9],[10.6,59.4],[10,59],[8,58.1],[7,58],[5.5,58.7],[5,60],[5,61]],
- [[11,55.4],[11.2,56],[12,56.1],[12.6,56.05],[12.75,55.7],[12.3,55.2],[11.9,55],[11.2,55.2]],
- [[18.2,57],[18.8,57.6],[18.9,57.9],[18.4,57.6]],
- [[-5.7,50.1],[-4.2,50.4],[-3,50.7],[-1.3,50.8],[.3,50.8],[1.4,51.2],[.9,51.6],[1.7,52.6],[1.6,52.9],[.3,53],[.1,53.6],[-.5,54.5],[-1.4,55],[-1.6,55.6],[-2.1,56],[-2.5,56.6],[-1.8,57.5],[-3,57.7],[-4,57.6],[-3,58.6],[-5,58.6],[-5.7,57.5],[-5.6,56.5],[-5,55.8],[-4.8,55],[-3.4,54.5],[-3,53.8],[-3.1,53.3],[-4.6,53.3],[-4.1,52.8],[-4.1,52.3],[-5.1,51.8],[-4.2,51.6],[-3.1,51.4],[-4.2,51.2]],
- [[-6,52.2],[-6.2,53.4],[-5.9,54.6],[-6.2,55.2],[-7.3,55.3],[-8.4,55.1],[-8.6,54.3],[-10,54.2],[-9.9,53.4],[-9.3,53.2],[-9.9,52.2],[-10.2,51.8],[-9.6,51.5],[-8.5,51.6],[-7,52.1]],
- [[8.6,41.6],[8.6,42.4],[9.4,43],[9.5,42],[9.2,41.4]],
- [[8.4,39],[8.4,40.6],[9.2,41.2],[9.8,40.5],[9.6,39.2],[9,38.9]],
- [[12.4,37.8],[13.3,38.2],[15.6,38.3],[15.1,37],[14.3,37],[12.6,37.6]],
- [[23.5,35.5],[24.5,35.4],[26.3,35.3],[25.5,35],[24,35.2]],
- [[-13,34],[-6.2,34],[-5.9,35.8],[-5.3,35.9],[-2,35.1],[1,36.5],[3,36.8],[6.5,37],[9.8,37.3],[11,37],[10.6,35.8],[11.1,35.2],[11,34]],
- [[26.5,40.2],[27.5,40.4],[29,40.4],[29.4,40.8],[29.1,41],[29.15,41.2],[31.5,41.2],[34,42],[34,36],[30.5,36.6],[29,36.6],[27.4,37],[27.2,38.3],[26.6,38.8],[26.8,39.5],[26.2,39.6]]];
-function europe(){
-  const X=l=>20+(l+12)*8.18,Y=b=>18+(62-b)*12.4;let g='';
-  for(let l=-10;l<=30;l+=10)g+=`<line x1="${X(l)}" y1="${Y(62)}" x2="${X(l)}" y2="${Y(35)}" stroke="#7cc24a" stroke-width="1.2"/><text x="${X(l)}" y="${Y(35)+16}" text-anchor="middle" font-size="11" fill="#567">${Math.abs(l)}° ${l<0?'w. L.':l>0?'ö. L.':''}</text>`;
-  for(let b=40;b<=60;b+=5)g+=`<line x1="${X(-12)}" y1="${Y(b)}" x2="${X(32)}" y2="${Y(b)}" stroke="#f0a020" stroke-width="1.2"/><text x="${X(-12)-4}" y="${Y(b)+4}" text-anchor="end" font-size="11" fill="#567">${b}°</text>`;
-  const d=CITY.map(([n,b,l,r])=>`<circle cx="${X(l)}" cy="${Y(b)}" r="5" fill="#c0392b" stroke="#fff" stroke-width="1.5"/><text x="${X(l)+(r?8:-8)}" y="${Y(b)+4}" text-anchor="${r?'start':'end'}" font-size="13" font-weight="800" fill="#223">${n}</text>`).join('');
-  const fr=`x="${X(-12)}" y="${Y(62)}" width="${X(32)-X(-12)}" height="${Y(35)-Y(62)}"`;
-  const lp=LAND.map(poly=>`<polygon points="${poly.map(([l,b])=>X(l).toFixed(1)+','+Y(b).toFixed(1)).join(' ')}"/>`).join('');
-  return `<svg viewBox="-20 0 420 370" role="img" aria-label="Vereinfachte Europakarte mit Hauptstädten im Gradnetz"><defs><clipPath id="eu"><rect ${fr} rx="6"/></clipPath></defs><rect ${fr} fill="#e3f1fa" rx="6"/><g clip-path="url(#eu)" fill="#ece5cc" stroke="#c4b78f" stroke-width="1" stroke-linejoin="round">${lp}</g>${g}${d}
-  <g transform="translate(372 40)"><polygon points="0,-14 8,12 0,6 -8,12" fill="#24566f"/><text x="0" y="30" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" fill="#24566f">N</text></g></svg>`;
-}
-
-/* ---------- Inhalte (aus der PowerPoint) ---------- */
+/* ---------- Inhalte (Aufgaben unverändert aus der bisherigen Übung) ---------- */
 const ST=[
- {t:'Himmelsrichtungen',s:'Merkspruch und Kompassrose',tasks:[
+ {t:'Himmelsrichtungen',s:'Merkspruch und Kompassrose',place:'Am Startplatz',badge:'Kompass-Profi',
+  story:'Willkommen an Bord! Bevor unsere Rakete abhebt, müssen wir den Bordkompass einstellen. Kennst du alle Himmelsrichtungen?',
+  win:'Der Kompass ist eingestellt. Countdown läuft: 3, 2, 1 …',
+  tasks:[
   {k:'fill',h:'Der Merkspruch',q:'Ergänze den Merkspruch. Tippe zuerst auf ein Kärtchen, dann auf die Lücke.',text:'Im {Osten} geht die Sonne auf, im {Süden} nimmt sie ihren Lauf, im {Westen} wird sie untergehen, im {Norden} ist sie nie zu sehen.',extra:[],tip:'Der zweite Merkspruch hilft dir auch: <b>N</b>icht <b>o</b>hne <b>S</b>eife <b>w</b>aschen. Er nennt N, O, S, W im Uhrzeigersinn.'},
   {k:'label',h:'Die Kompassrose',q:'Ergänze die fehlenden Himmelsrichtungen.',svg:compass,vb:[400,400],small:true,slots:[{a:'N',x:200,y:26},{a:'NO',x:330,y:70},{a:'O',x:374,y:200},{a:'SO',x:330,y:330},{a:'S',x:200,y:374},{a:'SW',x:70,y:330},{a:'W',x:26,y:200},{a:'NW',x:70,y:70}],extra:[],tip:'Oben ist Norden. Zwischen Norden und Osten liegt Nordosten (NO). Im Uhrzeigersinn: N, NO, O, SO, S, SW, W, NW.'}]},
- {t:'Lagebeziehungen',s:'Wo liegt was?',tasks:[
+ {t:'Lagebeziehungen',s:'Wo liegt was?',place:'Abheben',badge:'Lage-Lotse',
+  story:'Wir heben ab! Unter uns wird alles klein, und wir sehen unsere Gegend von oben wie auf einer Skizze. Wo liegt was?',
+  win:'Gut navigiert! Weiter geht es nach oben, durch die Wolken.',
+  tasks:[
   {k:'fill',h:'Die Lageskizze',q:'Schau dir die Skizze genau an. Ergänze dann den Lückentext. Der Pfeil zeigt nach Norden.',pic:sketch,text:'Der Wald befindet sich {östlich} von der Siedlung. Der See liegt {östlich} von der Stadt. Die Autobahn verläuft von {Westen|Osten} nach {Osten|Westen}. Die Kirche befindet sich im {Süden} der Stadt in {westlicher} Richtung vom See.',extra:['nordöstlich','Norden'],tip:'Lege in Gedanken eine Kompassrose auf die Skizze: oben Norden, rechts Osten, unten Süden, links Westen.'}]},
- {t:'Land und Meer',s:'Ozeane und Kontinente',tasks:[
+ {t:'Land und Meer',s:'Ozeane und Kontinente',place:'Über den Wolken',badge:'Ozean-Späher',
+  story:'Wir sind über den Wolken. Schau aus dem Fenster: Unter uns glitzert ganz viel Blau. Was bedeckt die Erde am meisten?',
+  win:'Richtig beobachtet! Jetzt fliegen wir in die Umlaufbahn.',
+  tasks:[
   {k:'fill',h:'Unsere Erde',q:'Ergänze die Sätze.',text:'Land und Meer sind nicht {gleichmäßig} verteilt. Der größte Teil der Erde ist mit {Wasser} bedeckt. Diese Flächen heißen {Ozeane}. Den kleineren Teil bilden die Festlandsflächen, die {Kontinente}. Auf der {Nordhalbkugel} gibt es mehr Land, auf der {Südhalbkugel} mehr Wasser.',extra:['Land','Inseln'],tip:'Denke an den Globus: Er ist vor allem blau.'}]},
- {t:'Die Kontinente',s:'Nord, Süd oder beides?',tasks:[
+ {t:'Die Kontinente',s:'Nord, Süd oder beides?',place:'In der Umlaufbahn',badge:'Kontinente-Kenner',
+  story:'Wir kreisen um die Erde. Von hier oben sehen wir die Kontinente vorbeiziehen. Auf welcher Halbkugel liegen sie?',
+  win:'Alle Kontinente erkannt! Weiter ins Weltall.',
+  tasks:[
   {k:'sort',h:'Kontinente sortieren',q:'Auf welcher Halbkugel liegt der Kontinent? Tippe auf einen Kontinent und dann auf das passende Feld.',b:[['Nordhalbkugel',['Nordamerika','Europa','Asien']],['Südhalbkugel',['Australien','Antarktis']],['auf beiden Halbkugeln',['Südamerika','Afrika']]],tip:'Zwei Kontinente werden vom Äquator durchschnitten.'}]},
- {t:'Der Globus',s:'Achse, Pole, Halbkugeln',tasks:[
+ {t:'Der Globus',s:'Achse, Pole, Halbkugeln',place:'Im Weltall',badge:'Globus-Gucker',
+  story:'Wow, jetzt sehen wir die ganze Erde! Sie sieht aus wie ein Globus. Kannst du alles richtig benennen?',
+  win:'Super! Jetzt brauchen wir den Satelliten.',
+  tasks:[
   {k:'label',h:'Beschrifte den Globus',q:'Tippe auf ein Kärtchen und dann auf das passende Feld.',svg:globeStand,vb:[400,340],slots:GS,extra:[],tip:'Die Erdachse ist eine gedachte Linie durch Nordpol und Südpol. Der Äquator teilt die Erde in zwei Hälften.'}]},
- {t:'Das Gradnetz',s:'Ein gedachtes Netz aus Linien',tasks:[
+ {t:'Das Gradnetz',s:'Ein gedachtes Netz aus Linien',place:'Beim Satelliten',badge:'Gradnetz-Experte',
+  story:'Unser Satellit legt ein gedachtes Netz aus Linien um die Erde. Damit findet man jeden Ort. Hilfst du ihm?',
+  win:'Das Netz liegt! Jetzt fliegen wir zur Raumstation.',
+  tasks:[
   {k:'fill',h:'Was ist das Gradnetz?',q:'Ergänze.',text:'Das Gradnetz ist ein {gedachtes} Netz aus Linien. Seine Maßeinheit ist {Grad} (°). Es dient der {Orientierung} und der {Lagebestimmung} von Orten.',extra:['echtes','Meter'],tip:'Die Linien kann man nicht in der Natur sehen, nur auf dem Globus und auf Karten.'},
   {k:'label',h:'Beschrifte das Gradnetz',q:'Tippe auf ein Kärtchen und dann auf das passende Feld.',svg:gradnetz,vb:[400,300],slots:NS,extra:[],tip:'Orange = Breitenkreise, Hellgrün = Längenkreise, Rot = Äquator, Dunkelgrün = Nullmeridian.'}]},
- {t:'Breiten- und Längenkreise',s:'Unterschiede erkennen',tasks:[
+ {t:'Breiten- und Längenkreise',s:'Unterschiede erkennen',place:'An der Raumstation',badge:'Navigator',
+  story:'Wir sind an der Raumstation! Zum Andocken brauchst du dein ganzes Wissen über Breitenkreise und Längenkreise.',
+  win:'Angedockt! Die Mission ist erfüllt.',
+  tasks:[
   {k:'sort',h:'Was passt wozu?',q:'Sortiere die Aussagen.',b:[['Breitenkreise',['verlaufen parallel zum Äquator','sind unterschiedlich lang','Der Äquator ist der längste.','An den Polen sind sie nur noch Punkte.','Ihr Abstand beträgt immer 111 km.']],['Längenkreise',['verlaufen über beide Pole','sind alle gleich lang','Ein halber heißt Meridian.','Ihr Abstand wird zu den Polen hin kleiner.']]],tip:'Breitenkreise liegen wie Gürtel um die Erde. Längenkreise gehen von Pol zu Pol.'},
   {k:'mc',h:'Quiz',q:'Wähle jeweils die richtige Antwort.',items:[
    ['Wie lang ist der Äquator ungefähr?',['etwa 40 000 km','etwa 4 000 km','etwa 111 km','etwa 400 000 km']],
@@ -209,26 +276,40 @@ const ST=[
    ['Was bedeutet das Wort „Meridian“?',['Mittagslinie','Mitternachtslinie','Mittellinie','Morgenlinie']],
    ['Wie viele Breitenkreise gibt es vom Äquator nach Norden?',['90','180','360','111']],
    ['Wie viele Meridiane verlaufen vom Nullmeridian nach Osten?',['180','90','360','40']],
-   ['Was bedeutet die Abkürzung „ö. L.“?',['östliche Länge','örtliche Linie','östlicher Längenkreis-Pol','öffentliche Lage']]],tip:'Schau noch einmal auf die Buchseiten in der Präsentation zu Breitenkreisen und Längenkreisen.'}]},
- {t:'Städte in Europa',s:'Himmelsrichtungen anwenden',tasks:[
-  {k:'tf',h:'Richtig oder falsch?',q:'Nutze die Karte. Oben ist Norden.',pic:europe,note:'Vereinfachte, selbst gezeichnete Karte. Die Städte liegen an der richtigen Stelle im Gradnetz.',items:[['Madrid liegt nördlich von Rom.',false],['Prag liegt östlich von Warschau.',false],['Berlin liegt westlich von Stockholm.',true],['Wien liegt südlich von Kopenhagen.',true]],tip:'Weiter oben = weiter nördlich. Weiter rechts = weiter östlich.'},
-  {k:'fill',h:'Ergänze die Himmelsrichtung',q:'Benutze wieder die Karte.',pic:europe,text:'Istanbul liegt {östlich} von Lissabon. Paris liegt {südlich} von London. Bukarest liegt {nördlich} von Athen.',extra:['westlich'],tip:'Suche zuerst die zweite Stadt. Von dort aus schaust du, in welcher Richtung die erste liegt.'}]}
+   ['Was bedeutet die Abkürzung „ö. L.“?',['östliche Länge','örtliche Linie','östlicher Längenkreis-Pol','öffentliche Lage']]],tip:'Schau noch einmal auf die Buchseiten in der Präsentation zu Breitenkreisen und Längenkreisen.'}]}
 ];
 
+/* ---------- Flugkarte ---------- */
+const PTS=[[80,322],[200,282],[320,238],[440,190],[560,140],[660,96],[745,48]];
+function flightMap(next){
+  const path='M'+PTS.map(p=>p.join(' ')).join(' L');
+  const r=next<ST.length?PTS[next]:PTS[ST.length-1];
+  return `<svg viewBox="0 0 800 360" role="img" aria-label="Flugkarte von der Erde bis zur Raumstation">
+  <rect width="800" height="360" fill="#14124a"/>${starField(800,150,60,41)}
+  <rect y="150" width="800" height="70" fill="#22307e"/><rect y="220" width="800" height="50" fill="#3f86d6"/><rect y="270" width="800" height="45" fill="#8fcdf2"/>
+  ${[60,190,330,470,610,750].map((x,i)=>cloud(x,262-(i%2)*6,.9)).join('')}
+  <rect y="315" width="800" height="45" fill="#5aa64a"/><ellipse cx="80" cy="338" rx="44" ry="8" fill="#c9cbd8"/>
+  ${satellite(640,140,.6)}${spaceStation(745,48,.55)}
+  <path d="${path}" fill="none" stroke="#ffc845" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+  ${PTS.map((p,i)=>{const d=SAVE[i];return `<g><circle cx="${p[0]}" cy="${p[1]}" r="24" fill="${d?BC[i]:'#fff'}" stroke="${d?'#ffc845':'#14124a'}" stroke-width="3"/><text x="${p[0]}" y="${p[1]+8}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="23" fill="${d?'#fff':'#14124a'}">${i+1}</text></g>`}).join('')}
+  ${rocket(r[0]+44,r[1]-30,.95,30,next>0)}</svg>`;
+}
+
 /* ---------- Spiel-Logik ---------- */
-const KEY='unsereErde5_v1';let SAVE={};
-try{SAVE=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const KEY='unsereErde5_rakete_v1',NK='unsereErde5_name';let SAVE={},NAME='';
+try{SAVE=JSON.parse(localStorage.getItem(KEY)||'{}');NAME=localStorage.getItem(NK)||''}catch(e){}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}};
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const app=document.getElementById('app'),hdr=document.getElementById('top');
+document.getElementById('stars').innerHTML=starField(1400,160,70,2);
 
-function frame(t,inner){return `<h3>${esc(t.h)}</h3><p class="q">${esc(t.q)}</p>${t.pic?`<div class="fig">${t.pic()}</div>`:''}${t.note?`<p class="note">${esc(t.note)}</p>`:''}${inner}<div class="bar"><button class="btn" data-a="check">Prüfen</button><button class="btn alt" data-a="tip">Tipp</button><button class="btn alt" data-a="show" hidden>Lösung zeigen</button><span class="msg"></span></div><div class="tip">${t.tip}</div>`}
+function frame(t,inner){return `<h3>${esc(t.h)}</h3><p class="q">${esc(t.q)}</p>${t.pic?`<div class="fig">${t.pic()}</div>`:''}${inner}<div class="bar"><button class="btn" data-a="check">Prüfen</button><button class="btn alt" data-a="tip">Tipp</button><button class="btn alt" data-a="show" hidden>Lösung zeigen</button><span class="msg"></span></div><div class="tip">${t.tip}</div>`}
 
 function makeTask(t,done){
   const el=document.createElement('section');el.className='task';
-  let tries=0,sel=null,solved=false;
+  let tries=0,sel=null,solved=false,check,show;
   const msg=()=>el.querySelector('.msg');
   const finish=(ok,n,tot)=>{tries++;const m=msg();
     if(ok){solved=true;el.classList.add('solved');m.className='msg ok';m.textContent=tries===1?'Super, alles richtig!':'Geschafft, jetzt stimmt alles!';done(tries)}
@@ -241,7 +322,7 @@ function makeTask(t,done){
     const chips=shuf([...ans.map(a=>a[0]),...t.extra]).map((x,i)=>({i,x}));
     const place={};
     el.innerHTML=frame(t,`<div class="pool"></div>`);
-    (el.querySelector('.note')||el.querySelector('.fig')||el.querySelector('.q')).insertAdjacentHTML('afterend',html);
+    (el.querySelector('.fig')||el.querySelector('.q')).insertAdjacentHTML('afterend',html);
     const pool=el.querySelector('.pool');
     const draw=()=>{pool.innerHTML=chips.filter(c=>!Object.values(place).includes(c.i)).map(c=>`<button class="chip${sel===c.i?' sel':''}" data-c="${c.i}">${esc(c.x)}</button>`).join('');
       el.querySelectorAll('[data-s]').forEach(b=>{const c=place[b.dataset.s];b.innerHTML=c==null?'&nbsp;':esc(chips[c].x)})};
@@ -250,10 +331,10 @@ function makeTask(t,done){
       if(b.dataset.s!=null){b.classList.remove('ok','bad');const s=b.dataset.s;
         if(sel!=null){place[s]=sel;sel=null}else if(place[s]!=null){delete place[s]}draw();return}
       act(b.dataset.a)});
-    var check=()=>{let n=0;el.querySelectorAll('[data-s]').forEach(b=>{const c=place[b.dataset.s],ok=c!=null&&ans[b.dataset.s].includes(chips[c].x);if(ok)n++;b.classList.toggle('ok',ok);b.classList.toggle('bad',!ok)});
+    check=()=>{let n=0;el.querySelectorAll('[data-s]').forEach(b=>{const c=place[b.dataset.s],ok=c!=null&&ans[b.dataset.s].includes(chips[c].x);if(ok)n++;b.classList.toggle('ok',ok);b.classList.toggle('bad',!ok)});
       if(t.k==='fill'){const vals=Object.keys(place).filter(k=>ans[k].length>1).map(k=>chips[place[k]].x);if(new Set(vals).size!==vals.length)n=Math.min(n,ans.length-1)}
       finish(n===ans.length,n,ans.length)};
-    var show=()=>{Object.keys(place).forEach(k=>delete place[k]);const free=new Set(chips.map(c=>c.i));ans.forEach((a,s)=>{const c=chips.find(c=>free.has(c.i)&&a.includes(c.x));if(c){place[s]=c.i;free.delete(c.i)}});draw();check()};
+    show=()=>{Object.keys(place).forEach(k=>delete place[k]);const free=new Set(chips.map(c=>c.i));ans.forEach((a,s)=>{const c=chips.find(c=>free.has(c.i)&&a.includes(c.x));if(c){place[s]=c.i;free.delete(c.i)}});draw();check()};
     draw();
   }
 
@@ -266,19 +347,9 @@ function makeTask(t,done){
     el.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c&&!solved){sel=sel===+c.dataset.c?null:+c.dataset.c;draw();e.stopPropagation();return}
       const b=e.target.closest('[data-b]');if(b&&!solved){if(sel!=null){pos[sel]=+b.dataset.b;sel=null;draw()}return}
       const a=e.target.closest('[data-a]');if(a)act(a.dataset.a)});
-    var check=()=>{let n=0;draw();el.querySelectorAll('.buck .chip').forEach(s=>{const c=chips[s.dataset.c],ok=pos[c.i]===c.b;if(ok)n++;s.classList.add(ok?'ok':'bad')});finish(n===chips.length,n,chips.length)};
-    var show=()=>{chips.forEach(c=>pos[c.i]=c.b);check()};
+    check=()=>{let n=0;draw();el.querySelectorAll('.buck .chip').forEach(s=>{const c=chips[s.dataset.c],ok=pos[c.i]===c.b;if(ok)n++;s.classList.add(ok?'ok':'bad')});finish(n===chips.length,n,chips.length)};
+    show=()=>{chips.forEach(c=>pos[c.i]=c.b);check()};
     draw();
-  }
-
-  if(t.k==='tf'){
-    const pick={};
-    el.innerHTML=frame(t,t.items.map((it,i)=>`<div class="tf"><span>${esc(it[0])}</span><button data-r="${i}" data-v="1">richtig</button><button data-r="${i}" data-v="0">falsch</button></div>`).join(''));
-    el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-      if(b.dataset.r!=null&&!solved){pick[b.dataset.r]=b.dataset.v==='1';el.querySelectorAll(`[data-r="${b.dataset.r}"]`).forEach(x=>{x.classList.remove('ok','bad');x.classList.toggle('on',x===b)});return}
-      if(b.dataset.a)act(b.dataset.a)});
-    var check=()=>{let n=0;t.items.forEach((it,i)=>{const ok=pick[i]===it[1];if(ok)n++;el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>{x.classList.remove('ok','bad');if(x.classList.contains('on'))x.classList.add(ok?'ok':'bad')})});finish(n===t.items.length,n,t.items.length)};
-    var show=()=>{t.items.forEach((it,i)=>{pick[i]=it[1];el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>x.classList.toggle('on',(x.dataset.v==='1')===it[1]))});check()};
   }
 
   if(t.k==='mc'){
@@ -287,40 +358,65 @@ function makeTask(t,done){
     el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
       if(b.dataset.r!=null&&!solved){pick[b.dataset.r]=b.dataset.o;el.querySelectorAll(`[data-r="${b.dataset.r}"]`).forEach(x=>{x.classList.remove('ok','bad');x.classList.toggle('on',x===b)});return}
       if(b.dataset.a)act(b.dataset.a)});
-    var check=()=>{let n=0;t.items.forEach((it,i)=>{const ok=pick[i]===it[1][0];if(ok)n++;el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>{x.classList.remove('ok','bad');if(x.classList.contains('on'))x.classList.add(ok?'ok':'bad')})});finish(n===t.items.length,n,t.items.length)};
-    var show=()=>{t.items.forEach((it,i)=>{pick[i]=it[1][0];el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>x.classList.toggle('on',x.dataset.o===it[1][0]))});check()};
+    check=()=>{let n=0;t.items.forEach((it,i)=>{const ok=pick[i]===it[1][0];if(ok)n++;el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>{x.classList.remove('ok','bad');if(x.classList.contains('on'))x.classList.add(ok?'ok':'bad')})});finish(n===t.items.length,n,t.items.length)};
+    show=()=>{t.items.forEach((it,i)=>{pick[i]=it[1][0];el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>x.classList.toggle('on',x.dataset.o===it[1][0]))});check()};
   }
 
   function act(a){if(a==='tip')el.querySelector('.tip').classList.toggle('show');if(a==='check'&&!solved)check();if(a==='show'&&!solved){tries=Math.max(tries,3);show()}}
   return el;
 }
 
+const nextOpen=()=>{const i=ST.findIndex((_,k)=>!SAVE[k]);return i<0?ST.length:i};
+
 function home(){
-  hdr.classList.remove('in');document.getElementById('ttl').textContent='Unsere Erde';
-  document.getElementById('sub').textContent='Übe für die Lernkontrolle: Himmelsrichtungen, Kontinente, Globus und Gradnetz. Löse die Stationen der Reihe nach.';
-  const got=ST.reduce((s,_,i)=>s+(SAVE[i]||0),0),fin=ST.filter((_,i)=>SAVE[i]).length;
-  app.innerHTML=`<div class="stations">${ST.map((s,i)=>`<button class="st${SAVE[i]?' done':''}" data-go="${i}"><span class="nr">${i+1}</span><span><b>${esc(s.t)}</b><small>${esc(s.s)}</small><br><span class="stars">${SAVE[i]?starTxt(SAVE[i]):''}</span></span></button>`).join('')}</div>
-  <div class="total"><b>${fin} von ${ST.length} Stationen geschafft</b> · ${got} von ${ST.length*3} Sternen${fin===ST.length?'<br>Toll! Du bist gut vorbereitet für die Lernkontrolle.':''}</div>
+  hdr.classList.remove('in');document.getElementById('ttl').textContent='Mission Blauer Planet';document.getElementById('sub').textContent='Unsere Erde · Geografie Klasse 5';
+  const got=ST.reduce((s,_,i)=>s+(SAVE[i]||0),0),fin=ST.filter((_,i)=>SAVE[i]).length,nx=nextOpen();
+  const line=fin===0?'Hallo, ich bin Kompi! Wir fliegen mit der Rakete vom Startplatz bis zur Raumstation. An jeder Station löst du Aufgaben und bekommst ein Abzeichen. Bereit?':
+    fin===ST.length?'Mission erfüllt! Du hast alle Abzeichen gesammelt. Hol dir jetzt deine Urkunde.':`Toll, schon ${fin} von ${ST.length} Stationen geschafft! Als Nächstes: ${ST[nx].place}.`;
+  app.innerHTML=`<div class="map">${flightMap(nx)}</div>
+  <div class="intro"><div class="bot">${bot()}</div><div class="say"><b>Kompi</b>${esc(line)}</div></div>
+  <div class="stations">${ST.map((s,i)=>`<button class="st" data-go="${i}"><span class="bd">${badge(i,!!SAVE[i])}</span><span><small>Station ${i+1} · ${esc(s.place)}</small><b>${esc(s.t)}</b><span class="stars">${SAVE[i]?starTxt(SAVE[i]):''}</span></span></button>`).join('')}</div>
+  <div class="total"><span><b>${fin} von ${ST.length} Abzeichen</b> · ${got} von ${ST.length*3} Sternen</span>${fin===ST.length?'<button class="btn go" data-go="u">Urkunde ansehen</button>':nx<ST.length?`<button class="btn go" data-go="${nx}">${fin?'Weiterfliegen':'Start!'}</button>`:''}</div>
   <div class="reset"><button class="btn alt" data-reset="ask">Alles zurücksetzen und von vorne beginnen</button>
-  <div class="ask" hidden><span>Wirklich alle Sterne löschen?</span><button class="btn" data-reset="yes">Ja, alles löschen</button><button class="btn alt" data-reset="no">Abbrechen</button></div></div>`;
+  <div class="ask" hidden><span>Wirklich alle Sterne und Abzeichen löschen?</span><button class="btn" data-reset="yes">Ja, alles löschen</button><button class="btn alt" data-reset="no">Abbrechen</button></div></div>`;
   const rs=app.querySelector('.reset'),ask=rs.querySelector('.ask'),first=rs.querySelector('[data-reset=ask]');
   rs.onclick=e=>{const b=e.target.closest('[data-reset]');if(!b)return;const v=b.dataset.reset;
     if(v==='ask'){ask.hidden=false;first.hidden=true}
     if(v==='no'){ask.hidden=true;first.hidden=false}
     if(v==='yes'){SAVE={};try{localStorage.removeItem(KEY)}catch(err){}home()}};
+  scrollTo(0,0);
 }
 
 function station(i){
-  const s=ST[i];hdr.classList.add('in');document.getElementById('ttl').textContent=`${i+1}. ${s.t}`;document.getElementById('sub').textContent=s.s;
-  app.innerHTML='';const res=[];
-  s.tasks.forEach((t,k)=>app.appendChild(makeTask(t,tr=>{res[k]=tr;if(s.tasks.every((_,j)=>res[j])){const avg=res.reduce((a,b)=>a+b,0)/res.length,st=avg<=1?3:avg<=2?2:1;SAVE[i]=Math.max(SAVE[i]||0,st);store();nav.querySelector('.msg').textContent=`Station geschafft: ${starTxt(st)}`}})));
+  const s=ST[i];hdr.classList.add('in');document.getElementById('ttl').textContent=`${i+1}. ${s.t}`;document.getElementById('sub').textContent=`Station ${i+1} · ${s.place}`;
+  app.innerHTML=`<div class="scene">${scene(i)}</div><div class="intro"><div class="bot">${bot()}</div><div class="say"><b>Kompi</b>${esc(s.story)}</div></div>`;
+  const res=[];
+  const earn=document.createElement('div');earn.className='earn';
+  s.tasks.forEach((t,k)=>app.appendChild(makeTask(t,tr=>{res[k]=tr;if(s.tasks.every((_,j)=>res[j])){const avg=res.reduce((a,b)=>a+b,0)/res.length,st=avg<=1?3:avg<=2?2:1;SAVE[i]=Math.max(SAVE[i]||0,st);store();
+    earn.innerHTML=`<div class="bd">${badge(i)}</div><div><b>Abzeichen „${esc(s.badge)}“</b>${starTxt(st)} · ${esc(s.win)}</div>`;earn.classList.add('show');earn.scrollIntoView({behavior:'smooth',block:'center'})}})));
+  app.appendChild(earn);
   const nav=document.createElement('div');nav.className='nav';
-  nav.innerHTML=`<button class="btn alt" data-go="h">Alle Stationen</button><span class="msg ok"></span>${i<ST.length-1?`<button class="btn" data-go="${i+1}">Weiter zu Station ${i+2}</button>`:`<button class="btn" data-go="h">Fertig</button>`}`;
+  nav.innerHTML=`<button class="btn alt" data-go="h">Zur Flugkarte</button>${i<ST.length-1?`<button class="btn go" data-go="${i+1}">Weiterfliegen: ${esc(ST[i+1].place)}</button>`:`<button class="btn go" data-go="u">Zur Urkunde</button>`}`;
   app.appendChild(nav);scrollTo(0,0);
 }
 
-function route(){const m=location.hash.match(/^#station-(\d+)$/);const i=m?+m[1]-1:-1;i>=0&&i<ST.length?station(i):home()}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;location.hash=g.dataset.go==='h'?'start':'station-'+(+g.dataset.go+1)});
+function cert(){
+  hdr.classList.add('in');document.getElementById('ttl').textContent='Missionsurkunde';document.getElementById('sub').textContent='Mission Blauer Planet';
+  const fin=ST.filter((_,i)=>SAVE[i]).length,got=ST.reduce((s,_,i)=>s+(SAVE[i]||0),0);
+  if(fin<ST.length){app.innerHTML=`<div class="intro"><div class="bot">${bot()}</div><div class="say"><b>Kompi</b>Die Urkunde gibt es, wenn du alle ${ST.length} Abzeichen hast. Dir fehlen noch ${ST.length-fin}.</div></div><div class="nav"><button class="btn go" data-go="h">Zur Flugkarte</button></div>`;return}
+  app.innerHTML=`<div class="cert"><h2>Mission erfüllt!</h2><div class="patch">${rocketPatch()}</div>
+  <p>Hiermit wird bestätigt, dass</p><input id="nm" maxlength="40" placeholder="Dein Name" aria-label="Dein Name" value="${esc(NAME)}">
+  <p>die <b>Mission Blauer Planet</b> erfolgreich abgeschlossen hat<br>und jetzt Expertin oder Experte für <b>Unsere Erde</b> ist.</p>
+  <div class="row">${ST.map((_,i)=>badge(i)).join('')}</div>
+  <p><b>${got} von ${ST.length*3} Sternen</b></p><small>${new Date().toLocaleDateString('de-DE')} · Mach ein Bildschirmfoto und zeig es deiner Lehrerin.</small></div>
+  <div class="nav"><button class="btn alt" data-go="h">Zur Flugkarte</button></div>`;
+  document.getElementById('nm').oninput=e=>{NAME=e.target.value;try{localStorage.setItem(NK,NAME)}catch(err){}};
+  scrollTo(0,0);
+}
+const rocketPatch=()=>`<svg viewBox="-70 -70 140 140" role="img" aria-label="Missionsabzeichen"><circle r="66" fill="#14124a" stroke="#ffc845" stroke-width="6"/>${starField(100,60,14,5).replace(/cx="(\d+)" cy="(\d+)"/g,(m,x,y)=>`cx="${x-50}" cy="${y-60}"`)}<defs><clipPath id="pc"><circle r="63"/></clipPath></defs><g clip-path="url(#pc)">${earth(0,40,34)}</g>${rocket(4,-6,.75,20)}</svg>`;
+
+function route(){const h=location.hash;const m=h.match(/^#station-(\d+)$/);const i=m?+m[1]-1:-1;if(h==='#urkunde')cert();else if(i>=0&&i<ST.length)station(i);else home()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const v=g.dataset.go;location.hash=v==='h'?'start':v==='u'?'urkunde':'station-'+(+v+1)});
 document.getElementById('homeBtn').onclick=()=>location.hash='start';
 addEventListener('hashchange',route);route();
 }
