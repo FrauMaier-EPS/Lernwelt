@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Nacht vor Heiligabend – Bildergeschichte</title>
+<style>
+  :root{--night:#14213D;--night2:#22386B;--gold:#F2C14E;--red:#B8322A;--green:#2E7D4F;--ink:#22303A;--paper:#FFFDF7;--line:#D9CFB8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Comic Sans MS","Comic Neue","Chalkboard SE",Verdana,sans-serif;color:var(--ink);font-size:19px;line-height:1.55;
+       background:radial-gradient(ellipse at top,var(--night2),var(--night) 75%) fixed}
+  main{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+  .hero{border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);border:4px solid var(--gold);background:var(--paper)}
+  .hero img{display:block;width:100%;height:auto}
+  .hero .in{padding:14px 18px 18px;text-align:center}
+  h1{margin:4px 0;color:var(--red);font-size:30px}
+  .sub{margin:0 0 6px;color:#5D6B75}
+  .levels{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+  button.b{font:inherit;border:0;border-radius:10px;padding:9px 18px;cursor:pointer;background:var(--red);color:#fff;margin:4px}
+  button.b.gold{background:var(--gold);color:var(--ink)}
+  button.b.sec{background:#E6ECF5;color:var(--ink)}
+  button.b.lvl{font-size:22px;padding:12px 26px;min-width:150px}
+  button.b.lvl small{display:block;font-size:14px;opacity:.85}
+  button.b:focus{outline:3px solid var(--gold)}
+  .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#fff;margin-bottom:12px}
+  .top h1{color:var(--gold);font-size:26px;margin:0}
+  .pill{background:var(--gold);color:var(--ink);border-radius:999px;padding:2px 12px;font-size:15px;margin-left:8px}
+  .card{background:var(--paper);border-radius:16px;overflow:hidden;margin:0 0 20px;box-shadow:0 8px 24px rgba(0,0,0,.4);border:3px solid #E8DDC4}
+  .card img{display:block;width:100%;height:auto}
+  .card .txt{padding:14px 18px 16px}
+  .card .nr{font-size:14px;color:#8A7A5A;margin-bottom:4px}
+  .story{margin:0 0 8px}
+  .gap{display:inline-flex;align-items:center;gap:4px;vertical-align:baseline;margin:2px 2px}
+  .gap input{font:inherit;font-size:18px;width:9.5em;max-width:60vw;border:0;border-bottom:3px solid #B9AE95;background:#FFF7E3;border-radius:6px 6px 0 0;padding:1px 6px}
+  .gap input.short{width:6em}
+  .gap input:focus{outline:none;border-bottom-color:var(--night2);background:#FFF1CC}
+  .gap input.ok{border-bottom-color:var(--green);background:#E7F5EC}
+  .gap input.bad{border-bottom-color:var(--red);background:#FBE9E7}
+  .inf{font-size:14px;color:#8A7A5A}
+  .ch{font:inherit;font-size:16px;border:2px solid #D4C9AE;background:#fff;border-radius:999px;padding:1px 11px;cursor:pointer;color:inherit}
+  .ch.on{border-color:var(--night2);background:#E3EAF7}
+  .ch.ok{border-color:var(--green);background:#E7F5EC}.ch.bad{border-color:var(--red);background:#FBE9E7}
+  .bank{background:#F3EEDF;border-radius:10px;padding:6px 12px;margin:6px 0 10px;font-size:16px}
+  .bank b{margin-right:4px}
+  .bank span{display:inline-block;background:#fff;border:1px solid #D9CFB8;border-radius:8px;padding:0 8px;margin:2px 3px}
+  .bank span.used{text-decoration:line-through;opacity:.45}
+  .sol{font-size:14px;color:var(--red);margin-left:2px}
+  .hint{background:#FFF8E1;border:1px solid #F0D58C;border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:16px}
+  .why{background:#EEF4FA;border:1px solid #BFD3E8;border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:16px}
+  .yay{background:#E7F5EC;border:1px solid #9CCFB0;border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:16px}
+  .sortbox{padding:16px 18px}
+  .sortrow{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px dashed #E1D6BE;padding:6px 0;flex-wrap:wrap}
+  .sortrow .sw{display:flex;gap:6px}
+  .sw .ch.st.on{background:#FBE5E1;border-color:var(--red);color:var(--red)}
+  .sw .ch.sc.on{background:#E3EAF7;border-color:#2C5D8F;color:#2C5D8F}
+  .end{text-align:center;padding:18px}
+  .end .big{font-size:46px}
+  .read{text-align:left;background:#FFF7E3;border-radius:12px;padding:10px 14px;margin-top:10px;font-size:17px}
+  .read b{color:var(--red)}
+  .snow{position:fixed;top:-20px;color:#fff;opacity:.6;pointer-events:none;z-index:0;animation:fall linear infinite}
+  main{position:relative;z-index:1}
+  @keyframes fall{to{transform:translateY(110vh)}}
+  @media (prefers-reduced-motion: reduce){.snow{display:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+// Lückentexte: Strings = Text, Objekte = Lücke {a: richtige Formen, inf: Hinweis, f: falsche Wahl für LF, s: kurz}
+const CARDS = [
+ { img: "bilder/bild1.jpg", alt: "Fridolin schläft in der Hängematte, der Wecker klingelt.",
+   parts: ["In der Nacht vor Heiligabend ", {a:["schlief"], inf:"schlafen", f:"schlafte"}, " der Wichtel Fridolin tief und fest. Sein Wecker ",
+           {a:["klingelte"], inf:"klingeln", f:"klang"}, ", aber er ", {a:["hörte"], inf:"hören", f:"hor"}, " ihn nicht."],
+   tip: "Präteritum: schwache Verben bekommen ein -te (klingeln → klingelte), bei starken ändert sich der Vokal (schlafen → schlief)." },
+ { img: "bilder/bild2.jpg", alt: "Fridolin wacht erschrocken auf, draußen steht der leere Schlitten.",
+   parts: ["Plötzlich ", {a:["wachte"], inf:"aufwachen", f:"wuchs", s:1}, " Fridolin auf. Er ", {a:["sah"], inf:"sehen", f:"sehte", s:1},
+           " aus dem Fenster: Der Schlitten ", {a:["stand"], inf:"stehen", f:"stehte", s:1}, " leer im Schnee!"],
+   tip: "aufwachen ist schwach (wachte … auf). sehen und stehen sind stark – der Vokal ändert sich." },
+ { img: "bilder/bild3.jpg", alt: "Fridolin läuft mit der Laterne durch den Schnee und findet Spuren.",
+   parts: ["Fridolin ", {a:["lief"], inf:"laufen", f:"laufte", s:1}, " hinaus. Im Schnee ", {a:["fand"], inf:"finden", f:"findete", s:1},
+           " er Spuren und Fetzen von Geschenkpapier."],
+   tip: "laufen und finden sind starke Verben: au → ie, i → a." },
+ { img: "bilder/bild4.jpg", alt: "Fridolin reitet auf Rentier Rudi, dessen Nase leuchtet.",
+   parts: ["Zum Glück ", {a:["kam"], inf:"kommen", f:"kommte", s:1}, " Rentier Rudi. Seine Nase ", {a:["leuchtete"], inf:"leuchten", f:"lucht"},
+           " hell, und die beiden ", {a:["folgten"], inf:"folgen", f:"falgen"}, " den Spuren."],
+   tip: "kommen ist stark (kam). leuchten und folgen sind schwach: -te / -ten." },
+ { img: "bilder/bild5.jpg", alt: "Fridolin, Rudi und die Waldtiere sammeln die Geschenke ein.",
+   parts: ["Hinter dem Hügel ", {a:["entdeckten"], inf:"entdecken", f:"entdacken"}, " sie die Geschenke. Der Wind ",
+           {a:["hatte"], inf:"Plusquamperfekt", f:"hat", s:1}, " sie in der Nacht vom Schlitten ", {a:["geweht"], inf:"wehen", f:"gewehen", s:1},
+           ". Die Waldtiere ", {a:["halfen"], inf:"helfen", f:"helften", s:1}, " beim Einsammeln."],
+   tip: "Was vorher passiert ist, steht im Plusquamperfekt: hatte + Partizip II. helfen ist stark: e → a." },
+ { img: "bilder/bild6.jpg", alt: "Fridolin fliegt mit dem vollen Schlitten und Rudi über das Dorf.",
+   parts: ["Bis zum Morgen ", {a:["wird"], inf:"Futur II", f:"wurde", s:1}, " Fridolin alle Geschenke ", {a:["verteilt"], inf:"verteilen", f:"verteilen", s:1},
+           " ", {a:["haben"], inf:"", f:"sein", s:1}, "."],
+   tip: "Futur II = werden + Partizip II + haben/sein. Verben mit ver- haben kein ge-." }
+];
+const SORT = [["schlafen","stark"],["klingeln","schwach"],["laufen","stark"],["finden","stark"],["leuchten","schwach"],["entdecken","schwach"]];
+const LV = { RS: "Regelschule", HS: "Hauptschule", LF: "Lernförderung" };
+let LVL = null, score = {}, tries = {}, sortScore = null;
+const app = document.getElementById("app");
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const norm = s => s.toLowerCase().replace(/[.!,]/g, "").replace(/\s+/g, " ").trim();
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+
+function start() {
+  app.innerHTML = "";
+  const h = el("div", "hero");
+  h.innerHTML = `<img src="bilder/titel.jpg" alt="Wichtel Fridolin und Rentier Rudi im Schnee"><div class="in"><h1>Die Nacht vor Heiligabend</h1>
+    <p class="sub">Eine Bildergeschichte mit Wichtel Fridolin und Rentier Rudi.<br>Erzähle sie im <b>Präteritum</b> – so wie man Geschichten aufschreibt.</p></div>`;
+  const lv = el("div", "levels");
+  Object.keys(LV).forEach(k => { const b = el("button", "b lvl", `${k}<small>${LV[k]}</small>`); b.onclick = () => go(k); lv.appendChild(b); });
+  h.querySelector(".in").appendChild(lv);
+  app.appendChild(h);
+}
+
+function go(lvl) {
+  LVL = lvl; score = {}; tries = {}; sortScore = null;
+  try { history.replaceState(null, "", "?n=" + lvl); } catch (e) {}
+  app.innerHTML = "";
+  const top = el("div", "top"); top.innerHTML = `<h1>🎄 Die Nacht vor Heiligabend <span class="pill">${lvl}</span></h1>`;
+  const back = el("button", "b sec", "↩ Niveau wechseln"); back.onclick = () => { try { history.replaceState(null, "", location.pathname); } catch (e) {} start(); };
+  top.appendChild(back); app.appendChild(top);
+  const intro = el("div", "card"); intro.innerHTML = `<div class="txt"><b>Aufgabe:</b> ${lvl === "LF" ? "Tippe bei jeder Lücke die richtige Form an." : "Setze die Verben in die Lücken."} Die Grundform steht klein daneben.
+    ${lvl === "HS" ? "Unter jedem Bild hilft dir ein Wortkasten." : ""} Prüfe nach jedem Bild mit dem Knopf.</div>`;
+  app.appendChild(intro);
+  CARDS.forEach((c, i) => card(c, i));
+  sortCard(); endCard();
+}
+
+function card(c, idx) {
+  const box = el("div", "card");
+  const img = el("img"); img.src = c.img; img.alt = c.alt; img.loading = "lazy"; box.appendChild(img);
+  const t = el("div", "txt"); t.appendChild(el("div", "nr", "Bild " + (idx + 1) + " von 6"));
+  const gaps = c.parts.filter(p => typeof p === "object");
+  let bankSpans = [];
+  if (LVL === "HS") {
+    const bank = el("div", "bank", "<b>Wortkasten:</b>");
+    shuffle(gaps.map(g => g.a[0])).forEach(w => { const s = el("span", null, w); bank.appendChild(s); bankSpans.push(s); });
+    t.appendChild(bank);
+  }
+  const p = el("p", "story"); const items = [];
+  c.parts.forEach(part => {
+    if (typeof part === "string") { p.appendChild(document.createTextNode(part)); return; }
+    const g = el("span", "gap"); const it = { part, g, val: "" };
+    if (LVL === "LF") {
+      const opts = shuffle([part.a[0], part.f]); it.bs = [];
+      opts.forEach(o => { const b = el("button", "ch", o); b.type = "button";
+        b.onclick = () => { it.bs.forEach(x => x.classList.remove("on", "ok", "bad")); b.classList.add("on"); it.val = o; }; it.bs.push(b); g.appendChild(b); });
+    } else {
+      const i = el("input"); if (part.s) i.className = "short";
+      i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocapitalize", "none"); i.setAttribute("autocorrect", "off");
+      i.setAttribute("aria-label", "Lücke" + (part.inf ? ": " + part.inf : ""));
+      i.addEventListener("input", () => { if (/^[A-ZÄÖÜ]/.test(i.value) && i.value.length <= 2) i.value = i.value[0].toLowerCase() + i.value.slice(1);
+        i.classList.remove("ok", "bad"); it.val = i.value; markBank(); });
+      i.addEventListener("keydown", e => { if (e.key === "Enter") btn.click(); });
+      it.i = i; g.appendChild(i);
+    }
+    if (part.inf) g.appendChild(el("span", "inf", "(" + part.inf + ")"));
+    p.appendChild(g); items.push(it);
+  });
+  function markBank() { if (!bankSpans.length) return; const vals = items.map(x => norm(x.val)); bankSpans.forEach(s => s.classList.toggle("used", vals.includes(norm(s.textContent)))); }
+  t.appendChild(p);
+  const fb = el("div");
+  const btn = el("button", "b", "✓ Bild " + (idx + 1) + " prüfen"); btn.type = "button";
+  btn.onclick = () => {
+    tries[idx] = (tries[idx] || 0) + 1; let ok = 0;
+    items.forEach(it => {
+      const good = it.part.a.some(a => norm(a) === norm(it.val));
+      if (good) ok++;
+      if (it.i) { it.i.classList.toggle("ok", good); it.i.classList.toggle("bad", !good); }
+      else it.bs.forEach(b => { b.classList.remove("ok", "bad"); if (b.textContent === it.val) b.classList.add(good ? "ok" : "bad"); });
+      if (!it.val && it.bs) it.bs.forEach(b => b.classList.add("bad"));
+      const s = it.g.querySelector(".sol"); if (s && good) s.remove();
+      it.good = good;
+    });
+    score[idx] = ok; fb.innerHTML = "";
+    if (ok === items.length) fb.appendChild(el("div", "yay", "🎉 Super, alles richtig! Weiter zum nächsten Bild."));
+    else if (tries[idx] === 1) fb.appendChild(el("div", "hint", `💡 ${ok} von ${items.length} richtig. Tipp: ${c.tip} Verbessere die roten Lücken und prüfe noch einmal.`));
+    else { items.forEach(it => { if (!it.good && !it.g.querySelector(".sol")) it.g.appendChild(el("span", "sol", "→ " + it.part.a[0])); });
+      fb.appendChild(el("div", "why", "📖 Die richtigen Formen stehen jetzt rot neben den Lücken. Schreibe sie ab und mach mit dem nächsten Bild weiter.")); }
+    updateEnd();
+  };
+  t.appendChild(btn); t.appendChild(fb); box.appendChild(t); app.appendChild(box);
+}
+
+function sortCard() {
+  const box = el("div", "card"); const t = el("div", "sortbox");
+  t.innerHTML = "<div class='nr'>Zum Schluss</div><b>Starkes oder schwaches Verb?</b> Tippe für jedes Verb aus der Geschichte an, ob es stark oder schwach ist." +
+    (LVL !== "RS" ? "<div class='bank'>Tipp: stark = der Vokal ändert sich · schwach = -te im Präteritum</div>" : "");
+  const rows = [];
+  SORT.forEach(([v, typ]) => { const r = el("div", "sortrow"); r.appendChild(el("span", null, "<b>" + v + "</b>"));
+    const sw = el("div", "sw"); const it = { typ, sel: null, bs: [], r };
+    [["stark", "st"], ["schwach", "sc"]].forEach(([n, c]) => { const b = el("button", "ch " + c, n); b.type = "button";
+      b.onclick = () => { it.bs.forEach(x => x.classList.remove("on", "ok", "bad")); b.classList.add("on"); it.sel = n; }; it.bs.push(b); sw.appendChild(b); });
+    r.appendChild(sw); t.appendChild(r); rows.push(it); });
+  const fb = el("div"); let tr = 0;
+  const btn = el("button", "b", "✓ Prüfen"); btn.type = "button";
+  btn.onclick = () => { tr++; let ok = 0;
+    rows.forEach(it => { const g = it.sel === it.typ; if (g) ok++; it.bs.forEach(b => { b.classList.remove("ok", "bad"); if (b.textContent === it.sel) b.classList.add(g ? "ok" : "bad"); });
+      if (!it.sel) it.bs.forEach(b => b.classList.add("bad"));
+      const s = it.r.querySelector(".sol"); if (s && g) s.remove();
+      if (!g && tr > 1 && !it.r.querySelector(".sol")) it.r.appendChild(el("span", "sol", "→ " + it.typ)); });
+    sortScore = ok; fb.innerHTML = "";
+    if (ok === rows.length) fb.appendChild(el("div", "yay", "🎉 Alles richtig!"));
+    else if (tr === 1) fb.appendChild(el("div", "hint", `💡 ${ok} von ${rows.length} richtig. Bilde das Präteritum: schlief, klingelte, lief … Ändert sich der Vokal?`));
+    else fb.appendChild(el("div", "why", "📖 Die Lösung steht jetzt rot neben den falschen Verben."));
+    updateEnd(); };
+  t.appendChild(btn); t.appendChild(fb); box.appendChild(t); app.appendChild(box);
+}
+
+let endBox;
+function endCard() { endBox = el("div", "card end"); app.appendChild(endBox); updateEnd(); }
+function updateEnd() {
+  const maxG = CARDS.reduce((n, c) => n + c.parts.filter(p => typeof p === "object").length, 0);
+  const done = CARDS.every((c, i) => score[i] != null) && sortScore != null;
+  if (!done) { endBox.innerHTML = "<b>Ergebnis</b><br>Prüfe alle 6 Bilder und die Schlussaufgabe – dann erscheint hier deine Geschichte."; return; }
+  const got = Object.values(score).reduce((a, b) => a + b, 0) + sortScore, max = maxG + SORT.length, p = got / max;
+  const s = p >= .85 ? "😀" : p >= .55 ? "😐" : "☹️";
+  const msg = p >= .85 ? "Wunderbar erzählt! Fridolin ist stolz auf dich." : p >= .55 ? "Gut gemacht! Schau dir die roten Stellen noch einmal an." : "Übe weiter – die starken Verben sind knifflig!";
+  const story = CARDS.map(c => c.parts.map(x => typeof x === "string" ? x : "<b>" + x.a[0] + "</b>").join("")).join(" ");
+  endBox.innerHTML = `<div class="big">${s}🎁</div><b>Ergebnis (${LVL}): ${got} von ${max} Punkten</b><br>${msg}<div class="read"><b style="color:#22303A">Die ganze Geschichte:</b><br>${story}</div>`;
+}
+
+for (let i = 0; i < 22; i++) { const s = el("div", "snow", "❄"); s.style.left = Math.random() * 100 + "vw"; s.style.fontSize = (8 + Math.random() * 12) + "px";
+  s.style.animationDuration = (9 + Math.random() * 10) + "s"; s.style.animationDelay = (-Math.random() * 18) + "s"; document.body.appendChild(s); }
+(function init() { let n = null; try { n = new URLSearchParams(location.search).get("n"); } catch (e) {}
+  if (n && LV[n.toUpperCase()]) go(n.toUpperCase()); else start(); })();
+</script>
+</body>
+</html>
