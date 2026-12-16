@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape Room: Das verhexte Weihnachtsdorf</title>
+<style>
+  :root{--night:#1A1430;--night2:#2E2350;--gold:#F2C14E;--red:#B8322A;--green:#2E7D4F;--ink:#22303A;--paper:#FFFDF7}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Comic Sans MS","Comic Neue","Chalkboard SE",Verdana,sans-serif;color:#fff;font-size:18px;line-height:1.5;
+       background:radial-gradient(ellipse at top,var(--night2),var(--night) 75%) fixed;min-height:100vh}
+  main{max-width:1100px;margin:0 auto;padding:14px 12px 40px}
+  h1{margin:2px 0;color:var(--gold);font-size:28px;text-align:center}
+  .sub{text-align:center;margin:0 0 10px;color:#E5DDF5}
+  .intro{background:var(--paper);color:var(--ink);border-radius:16px;padding:18px;max-width:720px;margin:20px auto;border:4px solid var(--gold);text-align:center}
+  .intro img{width:100%;border-radius:10px;margin-bottom:10px}
+  button.b{font:inherit;border:0;border-radius:10px;padding:9px 18px;cursor:pointer;background:var(--red);color:#fff;margin:4px}
+  button.b.gold{background:var(--gold);color:var(--ink)}
+  button.b.sec{background:#E6ECF5;color:var(--ink)}
+  button.b.lvl{font-size:22px;padding:12px 26px;min-width:160px}
+  button.b.lvl small{display:block;font-size:14px;opacity:.85}
+  button.b:focus{outline:3px solid var(--gold)}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:6px 0 10px}
+  .inv{display:flex;gap:6px}
+  .slot{width:40px;height:46px;border-radius:8px;background:rgba(255,255,255,.12);border:2px dashed rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;color:var(--gold)}
+  .slot.on{border-style:solid;border-color:var(--gold);background:rgba(242,193,78,.18)}
+  .room{position:relative;border-radius:14px;overflow:hidden;border:4px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .room img{display:block;width:100%;height:auto}
+  .hs{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:16px;padding:0}
+  .hs:focus{outline:3px solid #fff}
+  .hs .dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;
+           background:rgba(242,193,78,.92);color:var(--ink);font-size:26px;display:flex;align-items:center;justify-content:center;
+           box-shadow:0 0 0 0 rgba(242,193,78,.7);animation:pulse 1.8s infinite}
+  .hs.done .dot{background:rgba(46,125,79,.95);color:#fff;animation:none;font-size:22px}
+  .hs:hover{background:rgba(255,255,255,.12)}
+  .hs.lock .dot{background:rgba(184,50,42,.95);color:#fff}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,193,78,.75)}70%{box-shadow:0 0 0 18px rgba(242,193,78,0)}100%{box-shadow:0 0 0 0 rgba(242,193,78,0)}}
+  @media(max-width:640px){.hs .dot{width:38px;height:38px;font-size:18px}.slot{width:32px;height:38px;font-size:20px}}
+  .tipline{text-align:center;color:#E5DDF5;font-size:15px;margin-top:8px}
+  .ov{position:fixed;inset:0;background:rgba(10,5,25,.72);display:none;align-items:center;justify-content:center;padding:12px;z-index:5}
+  .ov.open{display:flex}
+  .box{background:var(--paper);color:var(--ink);border-radius:16px;max-width:640px;width:100%;padding:18px;max-height:92vh;overflow:auto;border:4px solid var(--gold);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  .box h2{margin:0 0 4px;color:var(--red);font-size:22px}
+  .box .story{font-size:16px;color:#5D6B75;margin:0 0 12px}
+  .qq{border-top:1px dashed #E1D6BE;padding:10px 0}
+  .qq .q{margin:0 0 6px}
+  .opts{display:flex;flex-wrap:wrap;gap:6px}
+  .ch{font:inherit;font-size:16px;border:2px solid #D4C9AE;background:#fff;border-radius:999px;padding:4px 14px;cursor:pointer;color:inherit}
+  .ch.on{border-color:var(--night2);background:#E9E4F7}
+  .ch.ok{border-color:var(--green);background:#E7F5EC}.ch.bad{border-color:var(--red);background:#FBE9E7}
+  .q input{font:inherit;font-size:17px;width:8.5em;max-width:55vw;border:0;border-bottom:3px solid #B9AE95;background:#FFF7E3;border-radius:6px 6px 0 0;padding:1px 6px;margin:0 2px}
+  .q input:focus{outline:none;border-bottom-color:var(--night2)}
+  .q input.ok{border-bottom-color:var(--green);background:#E7F5EC}.q input.bad{border-bottom-color:var(--red);background:#FBE9E7}
+  .sol{font-size:14px;color:var(--red)}
+  .hint{background:#FFF8E1;border:1px solid #F0D58C;border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:16px}
+  .why{background:#EEF4FA;border:1px solid #BFD3E8;border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:16px}
+  .yay{background:#E7F5EC;border:1px solid #9CCFB0;border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:17px}
+  .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .code{display:flex;gap:6px;justify-content:center;margin:12px 0}
+  .code input{width:46px;height:56px;font:inherit;font-size:28px;text-align:center;text-transform:uppercase;border:3px solid #D4C9AE;border-radius:10px}
+  .code input:focus{outline:none;border-color:var(--red)}
+  .fin img{width:100%;border-radius:12px}
+  .snow{position:fixed;top:-20px;color:#fff;opacity:.55;pointer-events:none;z-index:0;animation:fall linear infinite}
+  main{position:relative;z-index:1}
+  @keyframes fall{to{transform:translateY(110vh)}}
+  @media (prefers-reduced-motion: reduce){.snow{display:none}.hs .dot{animation:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
+<script>
+"use strict";
+// Räume mit Hotspots: Position in Prozent [links, oben, Breite, Höhe]
+const R1 = [
+ { id:"sack", icon:"✉️", name:"Der Briefsack", letter:"O", pos:[1,44,24,32],
+   story:"Der Briefsack ist voller Wunschzettel. Der Zeitkobold hat die Verben darin verhext. Setze sie ins Präsens – Achtung, manche Verben ändern ihren Vokal!",
+   tip:"Bei manchen starken Verben ändert sich im Präsens bei du und er/sie/es der Vokal: lesen → er liest, tragen → du trägst, nehmen → er nimmt.",
+   RS:[{t:"type", q:"Fridolin ___ jeden Brief genau. (lesen)", a:[["liest"]], why:"lesen → er liest (e → ie)."},
+       {t:"type", q:"Du ___ den schweren Sack. (tragen)", a:[["trägst"]], why:"tragen → du trägst (a → ä)."},
+       {t:"type", q:"Rudi ___ einen Brief ins Maul. (nehmen)", a:[["nimmt"]], why:"nehmen → er nimmt."}],
+   HS:[{t:"mc", q:"Fridolin ___ jeden Brief genau. (lesen)", o:["lest","liest","las"], ans:1, why:"lesen → er liest."},
+       {t:"mc", q:"Du ___ den schweren Sack. (tragen)", o:["tragst","trägst","trug"], ans:1, why:"tragen → du trägst."},
+       {t:"mc", q:"Rudi ___ einen Brief ins Maul. (nehmen)", o:["nimmt","nehmt","nahm"], ans:0, why:"nehmen → er nimmt."}] },
+ { id:"regal", icon:"🗂️", name:"Das Sortierregal", letter:"S", pos:[31,13,37,35],
+   story:"Im Sortierregal werden die Verben einsortiert: in das Fach für starke oder für schwache Verben.",
+   tip:"Bilde das Präteritum: Ändert sich der Vokal (schreiben → schrieb), ist das Verb stark. Kommt ein -te dazu (schicken → schickte), ist es schwach.",
+   RS:[{t:"mc", q:"schreiben", o:["stark","schwach"], ans:0, why:"schreiben – schrieb: stark."},
+       {t:"mc", q:"schicken", o:["stark","schwach"], ans:1, why:"schicken – schickte: schwach."},
+       {t:"mc", q:"lesen", o:["stark","schwach"], ans:0, why:"lesen – las: stark."},
+       {t:"mc", q:"stempeln", o:["stark","schwach"], ans:1, why:"stempeln – stempelte: schwach."}],
+   HS:[{t:"mc", q:"schreiben (schrieb)", o:["stark","schwach"], ans:0, why:"Der Vokal ändert sich: stark."},
+       {t:"mc", q:"schicken (schickte)", o:["stark","schwach"], ans:1, why:"-te: schwach."},
+       {t:"mc", q:"lesen (las)", o:["stark","schwach"], ans:0, why:"Der Vokal ändert sich: stark."}] },
+ { id:"rohr", icon:"🌀", name:"Die Rohrpost", letter:"P", pos:[73,2,25,50],
+   story:"Aus der Rohrpost flattern Briefe – die Verben darin stehen im Präteritum. Finde die Grundform (Infinitiv).",
+   tip:"Frage dich: Wie heißt das Verb im Wörterbuch? Die Grundform endet auf -en.",
+   RS:[{t:"type", q:"Der Brief flog durch das Rohr. → Infinitiv: ___", a:[["fliegen"]], why:"flog → fliegen."},
+       {t:"type", q:"Ein Kind dachte an einen Hund. → Infinitiv: ___", a:[["denken"]], why:"dachte → denken."},
+       {t:"type", q:"Die Kinder schrieben lange Briefe. → Infinitiv: ___", a:[["schreiben"]], why:"schrieben → schreiben."}],
+   HS:[{t:"mc", q:"„flog“ – Wie heißt die Grundform?", o:["flogen","fliegen","flügen"], ans:1, why:"flog → fliegen."},
+       {t:"mc", q:"„schrieben“ – Wie heißt die Grundform?", o:["schreiben","schrieben","schreibten"], ans:0, why:"schrieben → schreiben."},
+       {t:"type", q:"„fand“ → Infinitiv: ___", a:[["finden"]], why:"fand → finden."}] },
+ { id:"kugel", icon:"🔮", name:"Die Schneekugel", letter:"T", pos:[88,54,10,15],
+   story:"In der Schneekugel erscheinen Wünsche von letztem Jahr. Schreibe sie im Präteritum auf!",
+   tip:"Präteritum: schwach mit -te (wünschte, malte), stark mit Vokalwechsel (bitten → bat).",
+   RS:[{t:"type", q:"Ein Mädchen ___ sich einen Hund. (wünschen)", a:[["wünschte"]], why:"wünschen ist schwach: wünschte."},
+       {t:"type", q:"Lukas ___ um ein Buch. (bitten)", a:[["bat"]], why:"bitten ist stark: bat."},
+       {t:"type", q:"Mia ___ ein Bild für den Weihnachtsmann. (malen)", a:[["malte"]], why:"malen ist schwach: malte."}],
+   HS:[{t:"mc", q:"Ein Mädchen ___ sich einen Hund. (wünschen)", o:["wünschte","wunsch","wünscht"], ans:0, why:"wünschen ist schwach: wünschte."},
+       {t:"type", q:"Mia ___ ein Bild. (malen)", a:[["malte"]], why:"malen ist schwach: malte."},
+       {t:"mc", q:"Lukas ___ um ein Buch. (bitten)", o:["bittete","bat","bitt"], ans:1, why:"bitten ist stark: bat."}] }
+];
+const R2 = [
+ { id:"spregal", icon:"🧸", name:"Das Spielzeugregal", letter:"A", pos:[0,4,26,40],
+   story:"Fridolin räumt das Regal ein. Erzähle, was passiert ist – mündlich, also im Perfekt!",
+   tip:"Perfekt = haben/sein + Partizip II. Bei Bewegung oder Veränderung (fallen, laufen) nimmt man „sein“.",
+   RS:[{t:"type", q:"Fridolin ___ den Teddy ins Regal ___. (stellen)", a:[["hat"],["gestellt"]], why:"hat … gestellt."},
+       {t:"type", q:"Die Puppe ___ vom Regal ___. (fallen)", a:[["ist"],["gefallen"]], why:"fallen = Bewegung → ist gefallen."},
+       {t:"type", q:"Wir ___ den Nussknacker ___. (finden)", a:[["haben"],["gefunden"]], why:"finden – gefunden: haben gefunden."}],
+   HS:[{t:"mc", q:"Fridolin ___ den Teddy ins Regal gestellt.", o:["hat","ist"], ans:0, why:"stellen → hat gestellt."},
+       {t:"mc", q:"Die Puppe ___ vom Regal gefallen.", o:["hat","ist"], ans:1, why:"fallen = Bewegung → ist gefallen."},
+       {t:"mc", q:"Wir haben den Nussknacker ___.", o:["gefindet","gefunden","fanden"], ans:1, why:"finden – fand – gefunden."}] },
+ { id:"bank", icon:"🚂", name:"Die Werkbank mit dem Holzzug", letter:"B", pos:[2,60,30,32],
+   story:"Der Holzzug ist fast fertig. Für das Perfekt brauchst du das Partizip II – aber Vorsicht, nicht jedes hat ge-!",
+   tip:"Partizip II meist mit ge- (gebaut). Bei trennbaren Verben steht ge- in der Mitte (angemalt). Verben mit ver-, be-, er- und -ieren bekommen kein ge-.",
+   RS:[{t:"type", q:"bauen → Partizip II: ___", a:[["gebaut"]], why:"bauen – gebaut."},
+       {t:"type", q:"anmalen → Partizip II: ___", a:[["angemalt"]], why:"anmalen – angemalt (ge- in der Mitte)."},
+       {t:"type", q:"verpacken → Partizip II: ___", a:[["verpackt"]], why:"verpacken – verpackt (kein ge-!)."},
+       {t:"type", q:"reparieren → Partizip II: ___", a:[["repariert"]], why:"reparieren – repariert (kein ge-!)."}],
+   HS:[{t:"type", q:"bauen → Partizip II: ___", a:[["gebaut"]], why:"bauen – gebaut."},
+       {t:"mc", q:"anmalen → Partizip II?", o:["geanmalt","angemalt","angemalen"], ans:1, why:"ge- steht in der Mitte: angemalt."},
+       {t:"mc", q:"verpacken → Partizip II?", o:["geverpackt","verpackt","verpacken"], ans:1, why:"Verben mit ver- bekommen kein ge-: verpackt."}] },
+ { id:"bahn", icon:"🚃", name:"Die Eisenbahn", letter:"U", pos:[68,50,30,26],
+   story:"Die Spielzeugeisenbahn fährt bald los. Hier geht es um die Zukunft!",
+   tip:"Futur I = werden + Infinitiv. Futur II = werden + Partizip II + haben/sein. Passiv = werden + Partizip II.",
+   RS:[{t:"type", q:"Der Zug ___ die Geschenke ins Lager ___. (bringen, Futur I)", a:[["wird"],["bringen"]], why:"wird … bringen = Futur I."},
+       {t:"mc", q:"„Bis Mitternacht wird der Zug alle Runden gefahren sein.“", o:["Futur I","Futur II","Passiv"], ans:1, why:"wird … gefahren sein = Futur II."},
+       {t:"mc", q:"„Der Zug wird aufgezogen.“", o:["Futur I","Futur II","Passiv"], ans:2, why:"wird + Partizip II = Passiv."}],
+   HS:[{t:"mc", q:"Welcher Satz steht im Futur I?", o:["Der Zug fährt los.","Der Zug wird losfahren.","Der Zug fuhr los."], ans:1, why:"werden + Infinitiv = Futur I."},
+       {t:"type", q:"Der Zug ___ die Geschenke bringen. (werden)", a:[["wird"]], why:"der Zug wird … bringen."},
+       {t:"mc", q:"„Der Zug wird aufgezogen.“ – Was ist das?", o:["Futur I","Passiv"], ans:1, why:"wird + Partizip II = Passiv."}] },
+ { id:"stern", icon:"⭐", name:"Der Stern im Fenster", letter:"M", pos:[84,4,12,18],
+   story:"Der Stern im Fenster leuchtet schon lange. Was ist zuerst passiert? Das verrät das Plusquamperfekt.",
+   tip:"Plusquamperfekt = hatte/war + Partizip II. Es zeigt, was vor einer anderen Handlung in der Vergangenheit passiert ist.",
+   RS:[{t:"type", q:"Nachdem der Stern ___ ___, begannen die Wichtel mit der Arbeit. (aufgehen)", a:[["aufgegangen"],["war"]], why:"Nachdem der Stern aufgegangen war … (Hilfsverb am Ende des Nebensatzes)."},
+       {t:"mc", q:"„Nachdem Fridolin den Stern aufgehängt hatte, schaltete er das Licht aus.“ – Was passierte zuerst?", o:["Er schaltete das Licht aus.","Er hängte den Stern auf."], ans:1, why:"„aufgehängt hatte“ ist Plusquamperfekt – das passierte zuerst."},
+       {t:"type", q:"Wir ___ den Stern schon gestern ___. (basteln, Plusquamperfekt)", a:[["hatten"],["gebastelt"]], why:"hatten … gebastelt."}],
+   HS:[{t:"mc", q:"Nachdem der Stern aufgegangen ___, begannen die Wichtel.", o:["war","ist","hat"], ans:0, why:"Plusquamperfekt mit „sein“: war aufgegangen."},
+       {t:"mc", q:"Welcher Satz steht im Plusquamperfekt?", o:["Wir hatten den Stern gebastelt.","Wir haben den Stern gebastelt.","Wir bastelten den Stern."], ans:0, why:"hatten + Partizip II = Plusquamperfekt."},
+       {t:"mc", q:"„Nachdem Fridolin den Stern aufgehängt hatte, schaltete er das Licht aus.“ – Was passierte zuerst?", o:["Licht ausschalten","Stern aufhängen"], ans:1, why:"Das Plusquamperfekt zeigt, was zuerst passiert ist."}] }
+];
+const R3 = [
+ { id:"werkbank", icon:"🔨", name:"Die Werkbank", letter:"R", pos:[0,64,25,36],
+   story:"Das Holzpferd ist nur halb fertig. Auf der Werkbank liegt ein Zettel – der Zeitkobold hat alle Verben in die Gegenwart gezaubert. Erzähle, was gestern passiert ist (Präteritum)!",
+   tip:"Präteritum: schwache Verben bekommen ein -te, bei starken ändert sich der Vokal (nehmen → nahm).",
+   RS:[{t:"type", q:"Gestern ___ Fridolin das Holzpferd. (schnitzen)", a:[["schnitzte"]], why:"schnitzen ist schwach: schnitzte."},
+       {t:"type", q:"Dann ___ er den Hammer. (nehmen)", a:[["nahm"]], why:"nehmen ist stark: nahm."},
+       {t:"type", q:"Die rote Farbe ___ die ganze Nacht. (trocknen)", a:[["trocknete"]], why:"trocknen ist schwach: trocknete."},
+       {t:"type", q:"Alle Wichtel ___ laut. (singen)", a:[["sangen"]], why:"singen ist stark: sangen."}],
+   HS:[{t:"mc", q:"Gestern ___ Fridolin das Holzpferd. (schnitzen)", o:["schnitzt","schnitzte","schnatz"], ans:1, why:"schnitzen ist schwach: schnitzte."},
+       {t:"mc", q:"Dann ___ er den Hammer. (nehmen)", o:["nehmte","nahm","nimmt"], ans:1, why:"nehmen ist stark: nahm."},
+       {t:"type", q:"Alle Wichtel ___ laut. (singen)", a:[["sangen"]], why:"singen ist stark: sangen."}] },
+ { id:"geschenke", icon:"🎁", name:"Der Geschenkeberg", letter:"N", pos:[0,8,22,52],
+   story:"Der Geschenkeberg wackelt bedenklich! Fridolin erzählt Rudi, was passiert ist – mündlich, also im Perfekt.",
+   tip:"Perfekt = haben/sein + Partizip II. Bei Bewegung oder Veränderung (umfallen, laufen) nimmt man „sein“.",
+   RS:[{t:"type", q:"Ein Paket ___ ___. (umfallen)", a:[["ist"],["umgefallen"]], why:"umfallen = Veränderung → ist umgefallen."},
+       {t:"type", q:"Wir ___ alle Geschenke ___. (einpacken)", a:[["haben"],["eingepackt"]], why:"haben … eingepackt (ge- steht in der Mitte)."},
+       {t:"type", q:"Rudi ___ schnell in den Stall ___. (laufen)", a:[["ist"],["gelaufen"]], why:"laufen = Bewegung → ist gelaufen."}],
+   HS:[{t:"mc", q:"Ein Paket ___ umgefallen.", o:["hat","ist"], ans:1, why:"umfallen = Veränderung → ist umgefallen."},
+       {t:"mc", q:"Wir ___ alle Geschenke eingepackt.", o:["haben","sind"], ans:0, why:"einpacken → haben eingepackt."},
+       {t:"mc", q:"Rudi ist in den Stall ___.", o:["gelauft","gelaufen","lief"], ans:1, why:"laufen – lief – gelaufen."}] },
+ { id:"pinnwand", icon:"📌", name:"Die Wunschzettel-Pinnwand", letter:"S", pos:[39,13,22,26],
+   story:"An der Pinnwand hängen Wunschzettel. Der Zeitkobold hat die Zeitformen darauf durcheinandergebracht. Welche Zeitform steht in jedem Satz?",
+   tip:"Suche alle Verbteile: Gibt es haben/sein/werden? In welcher Form steht es? Steht am Ende ein Infinitiv oder ein Partizip II?",
+   RS:[{t:"mc", q:"„Ich wünsche mir ein Fahrrad.“", o:["Präsens","Präteritum","Perfekt","Futur I"], ans:0, why:"wünsche = Präsens."},
+       {t:"mc", q:"„Letztes Jahr hatte ich mir einen Schlitten gewünscht.“", o:["Perfekt","Präteritum","Plusquamperfekt","Futur II"], ans:2, why:"hatte … gewünscht = Plusquamperfekt."},
+       {t:"mc", q:"„Bis Weihnachten werde ich ganz brav gewesen sein.“", o:["Futur I","Futur II","Perfekt","Plusquamperfekt"], ans:1, why:"werde … gewesen sein = Futur II."},
+       {t:"mc", q:"„Meine Schwester schrieb einen langen Brief.“", o:["Präsens","Präteritum","Perfekt","Plusquamperfekt"], ans:1, why:"schrieb = Präteritum."}],
+   HS:[{t:"mc", q:"„Ich wünsche mir ein Fahrrad.“", o:["Präsens","Präteritum","Perfekt"], ans:0, why:"wünsche = Präsens."},
+       {t:"mc", q:"„Meine Schwester schrieb einen langen Brief.“", o:["Präsens","Präteritum","Futur I"], ans:1, why:"schrieb = Präteritum."},
+       {t:"mc", q:"„Ich habe dir ein Bild gemalt.“", o:["Perfekt","Präteritum","Futur I"], ans:0, why:"habe … gemalt = Perfekt."}] },
+ { id:"kamin", icon:"🧦", name:"Der Kamin", letter:"E", pos:[65,22,19,29],
+   story:"Am Kamin hängen die Strümpfe. Hier geht es um Vergangenes – und um die Zukunft!",
+   tip:"Plusquamperfekt = hatte/war + Partizip II. Futur I = werden + Infinitiv. Futur II = werden + Partizip II + haben/sein.",
+   RS:[{t:"type", q:"Nachdem das Feuer ___ ___, froren alle Wichtel. (ausgehen)", a:[["ausgegangen"],["war"]], why:"Nachdem das Feuer ausgegangen war … (Plusquamperfekt mit „sein“, Hilfsverb am Ende)."},
+       {t:"type", q:"Morgen früh ___ die Kinder die Strümpfe ___. (leeren, Futur I)", a:[["werden"],["leeren"]], why:"werden + Infinitiv: werden … leeren."},
+       {t:"mc", q:"„Bis Mitternacht wird Fridolin alle Strümpfe gefüllt haben.“", o:["Futur I","Futur II","Passiv"], ans:1, why:"wird … gefüllt haben = Futur II."}],
+   HS:[{t:"mc", q:"Nachdem das Feuer ausgegangen ___, froren alle.", o:["war","hat","ist"], ans:0, why:"Plusquamperfekt mit „sein“: war ausgegangen."},
+       {t:"mc", q:"Welcher Satz steht im Futur I?", o:["Die Kinder leeren die Strümpfe.","Die Kinder werden die Strümpfe leeren.","Die Kinder leerten die Strümpfe."], ans:1, why:"werden + Infinitiv = Futur I."},
+       {t:"type", q:"Morgen ___ die Kinder die Strümpfe leeren. (werden)", a:[["werden"]], why:"die Kinder werden … leeren."}] },
+ { id:"stall", icon:"🦌", name:"Rudis Stall", letter:"T", pos:[84,14,16,82],
+   story:"Rudi schaut aus dem Stall. Bevor er den Schlitten zieht, musst du Aktiv und Passiv auseinanderhalten.",
+   tip:"Passiv = werden + Partizip II. Futur I = werden + Infinitiv. Im Aktiv steht der Handelnde im Vordergrund.",
+   RS:[{t:"type", q:"Forme ins Passiv um: „Fridolin füttert Rudi.“ → Rudi ___ von Fridolin ___.", a:[["wird"],["gefüttert"]], why:"Rudi wird von Fridolin gefüttert."},
+       {t:"mc", q:"„Rudi wird den Schlitten ziehen.“ – Was ist das?", o:["Passiv","Futur I (Aktiv)","Perfekt"], ans:1, why:"wird + Infinitiv „ziehen“ = Futur I."},
+       {t:"mc", q:"„Der Schlitten wird gezogen.“ – Was ist das?", o:["Passiv","Futur I (Aktiv)","Präteritum"], ans:0, why:"wird + Partizip II „gezogen“ = Passiv."}],
+   HS:[{t:"mc", q:"„Rudi wird von Fridolin gefüttert.“", o:["Aktiv","Passiv"], ans:1, why:"wird + Partizip II = Passiv."},
+       {t:"mc", q:"„Fridolin füttert Rudi.“", o:["Aktiv","Passiv"], ans:0, why:"Fridolin handelt = Aktiv."},
+       {t:"type", q:"Forme ins Passiv: „Fridolin bürstet Rudi.“ → Rudi wird von Fridolin ___.", a:[["gebürstet"]], why:"Rudi wird von Fridolin gebürstet."}] }
+
+];
+const R4 = [
+ { id:"fernrohr", icon:"🔭", name:"Das Fernrohr", letter:"D", pos:[42,21,22,47],
+   story:"Durch das Fernrohr sieht Fridolin einen Kometen. Was wird bis morgen geschehen sein? Hier brauchst du das Futur II.",
+   tip:"Futur II = werden + Partizip II + haben/sein. Bei Bewegung (vorbeiziehen, fliegen) nimmt man „sein“, sonst meist „haben“.",
+   RS:[{t:"type", q:"Bis morgen früh ___ der Komet am Himmel ___ ___. (vorbeiziehen)", a:[["wird"],["vorbeigezogen"],["sein"]], why:"wird vorbeigezogen sein (Bewegung → sein)."},
+       {t:"type", q:"Bis Mitternacht ___ ich alle Sterne ___ ___. (zählen)", a:[["werde"],["gezählt"],["haben"]], why:"werde gezählt haben."},
+       {t:"mc", q:"Welcher Satz ist ein richtiges Futur II?", o:["Bis Weihnachten werden wir den Kometen gesehen sein.","Bis Weihnachten werden wir den Kometen gesehen haben.","Bis Weihnachten haben wir den Kometen sehen werden."], ans:1, why:"sehen → haben: werden … gesehen haben."}],
+   HS:[{t:"mc", q:"Bis morgen ___ der Komet vorbeigezogen sein.", o:["wird","ist","hat"], ans:0, why:"Futur II beginnt mit werden: wird … vorbeigezogen sein."},
+       {t:"type", q:"Bis Mitternacht werde ich alle Sterne gezählt ___. (haben/sein)", a:[["haben"]], why:"zählen → haben: werde gezählt haben."},
+       {t:"mc", q:"Welcher Satz ist ein richtiges Futur II?", o:["Wir werden den Kometen sehen.","Wir werden den Kometen gesehen haben.","Wir haben den Kometen gesehen."], ans:1, why:"werden + Partizip II + haben = Futur II."}] },
+ { id:"sphaere", icon:"🪐", name:"Die Himmelskugel", letter:"N", pos:[0,14,19,28],
+   story:"Die goldene Himmelskugel dreht sich wild. Auf jedem Ring steht ein Satz – welche Form ist es? Vorsicht, der Kobold hat Fallen eingebaut!",
+   tip:"Achte genau auf das Ende: Infinitiv (Futur I) oder Partizip II (Passiv)? hatte/war (Plusquamperfekt) oder habe/bin (Perfekt)?",
+   RS:[{t:"mc", q:"„Die Eule war schon weggeflogen.“", o:["Perfekt","Präteritum","Plusquamperfekt","Passiv"], ans:2, why:"war + Partizip II = Plusquamperfekt."},
+       {t:"mc", q:"„Der Komet wird beobachtet.“", o:["Futur I","Futur II","Passiv (Präsens)","Perfekt"], ans:2, why:"wird + Partizip II = Passiv. Futur I wäre: wird beobachten."},
+       {t:"mc", q:"„Wir werden den Stern finden.“", o:["Futur I","Futur II","Passiv (Präsens)","Präsens"], ans:0, why:"werden + Infinitiv = Futur I."},
+       {t:"mc", q:"„Der Brief ist geschrieben worden.“", o:["Perfekt (Aktiv)","Passiv im Perfekt","Plusquamperfekt","Futur II"], ans:1, why:"ist … worden + Partizip II = Passiv im Perfekt. Das ist eine Profi-Form!"}],
+   HS:[{t:"mc", q:"„Die Eule war schon weggeflogen.“", o:["Perfekt","Präteritum","Plusquamperfekt"], ans:2, why:"war + Partizip II = Plusquamperfekt."},
+       {t:"mc", q:"„Der Komet wird beobachtet.“", o:["Futur I","Passiv"], ans:1, why:"wird + Partizip II = Passiv."},
+       {t:"mc", q:"„Wir werden den Stern finden.“", o:["Futur I","Passiv"], ans:0, why:"werden + Infinitiv = Futur I."}] },
+ { id:"eule", icon:"🦉", name:"Die weise Eule", letter:"O", pos:[86,8,13,17],
+   story:"Die weise Eule stellt knifflige Fragen zu Aktiv und Passiv – auch in der Vergangenheit!",
+   tip:"Passiv im Präteritum: wurde/wurden + Partizip II. Beim Umformen ins Aktiv wird der Handelnde (von …) zum Subjekt – die Zeitform bleibt gleich!",
+   RS:[{t:"type", q:"Passiv im Präteritum: Die Eule ___ von allen ___. (bewundern)", a:[["wurde"],["bewundert"]], why:"wurde bewundert."},
+       {t:"type", q:"Forme ins Aktiv um: „Der Stern wurde von Fridolin entdeckt.“ → Fridolin ___ den Stern.", a:[["entdeckte"]], why:"Präteritum bleibt Präteritum: Fridolin entdeckte den Stern."},
+       {t:"type", q:"Forme ins Passiv um: „Die Eule weckt Fridolin.“ → Fridolin ___ von der Eule ___.", a:[["wird"],["geweckt"]], why:"Fridolin wird von der Eule geweckt."}],
+   HS:[{t:"mc", q:"„Die Eule wurde von allen bewundert.“ – Was ist das?", o:["Aktiv","Passiv"], ans:1, why:"wurde + Partizip II = Passiv."},
+       {t:"type", q:"Forme ins Passiv um: „Die Eule weckt Fridolin.“ → Fridolin wird von der Eule ___.", a:[["geweckt"]], why:"Fridolin wird von der Eule geweckt."},
+       {t:"mc", q:"„Der Stern wurde von Fridolin entdeckt.“ – Wer handelt?", o:["der Stern","Fridolin"], ans:1, why:"„von Fridolin“ nennt den Handelnden."}] },
+ { id:"sanduhr", icon:"⏳", name:"Die Sanduhr", letter:"R", pos:[70,58,9,20],
+   story:"Die Sanduhr dreht die Zeit! Setze denselben Satz in verschiedene Zeitformen.",
+   tip:"Perfekt: habe + Partizip II · Plusquamperfekt: hatte + Partizip II · Futur I: werde + Infinitiv. lesen – las – gelesen.",
+   RS:[{t:"type", q:"„Ich lese die Sternkarte.“ → Perfekt: Ich ___ die Sternkarte ___.", a:[["habe"],["gelesen"]], why:"Ich habe die Sternkarte gelesen."},
+       {t:"type", q:"→ Plusquamperfekt: Ich ___ die Sternkarte ___.", a:[["hatte"],["gelesen"]], why:"Ich hatte die Sternkarte gelesen."},
+       {t:"type", q:"→ Präteritum: Ich ___ die Sternkarte.", a:[["las"]], why:"lesen – las."},
+       {t:"type", q:"→ Futur I: Ich ___ die Sternkarte ___.", a:[["werde"],["lesen"]], why:"Ich werde die Sternkarte lesen."}],
+   HS:[{t:"type", q:"„Ich lese die Sternkarte.“ → Perfekt: Ich habe die Sternkarte ___.", a:[["gelesen"]], why:"Ich habe die Sternkarte gelesen."},
+       {t:"mc", q:"→ Präteritum: Ich ___ die Sternkarte.", o:["lesete","las","lies"], ans:1, why:"lesen ist stark: las."},
+       {t:"mc", q:"→ Futur I: Ich ___ die Sternkarte lesen.", o:["werde","wurde","habe"], ans:0, why:"Futur I: werde + Infinitiv."}] }
+];
+const R5 = [
+ { id:"buch", icon:"📖", name:"Das Zauberbuch", letter:"T", pos:[0,36,20,20],
+   story:"Im Zauberbuch des Kobolds stehen Sätze – aber nur einer ist jeweils richtig. Finde ihn!",
+   tip:"Prüfe: Stimmt das Hilfsverb (haben oder sein)? Ist die Präteritumform echt (rannte, nicht rennte)? Ist das Partizip richtig?",
+   RS:[{t:"mc", q:"Welcher Satz ist richtig?", o:["Gestern haben wir Schlitten gefahren.","Gestern sind wir Schlitten gefahren.","Gestern sind wir Schlitten gefuhren."], ans:1, why:"fahren = Bewegung → sind gefahren."},
+       {t:"mc", q:"Welcher Satz ist richtig?", o:["Der Hase rennte durch den Schnee.","Der Hase rannte durch den Schnee.","Der Hase runnte durch den Schnee."], ans:1, why:"rennen – rannte – gerannt."},
+       {t:"mc", q:"Welcher Satz ist richtig?", o:["Bis morgen werde ich das Buch gelesen sein.","Bis morgen werde ich das Buch lesen haben.","Bis morgen werde ich das Buch gelesen haben."], ans:2, why:"Futur II mit haben: werde … gelesen haben."},
+       {t:"mc", q:"Welcher Satz ist richtig?", o:["Nachdem es dunkel geworden hatte, …","Nachdem es dunkel geworden war, …","Nachdem es dunkel wurde gewesen, …"], ans:1, why:"werden → sein: war geworden."}],
+   HS:[{t:"mc", q:"Welcher Satz ist richtig?", o:["Gestern haben wir Schlitten gefahren.","Gestern sind wir Schlitten gefahren."], ans:1, why:"fahren = Bewegung → sind gefahren."},
+       {t:"mc", q:"Welcher Satz ist richtig?", o:["Der Hase rennte durch den Schnee.","Der Hase rannte durch den Schnee."], ans:1, why:"rennen – rannte."},
+       {t:"mc", q:"Welcher Satz ist richtig?", o:["Wir haben den Baum geschmückt.","Wir haben den Baum geschmückte."], ans:0, why:"Partizip II: geschmückt."}] },
+ { id:"glaeser", icon:"🫙", name:"Die Sternengläser", letter:"Z", pos:[0,8,20,27],
+   story:"In den Gläsern sind Sterne gefangen – und mit ihnen besonders gemeine Verben. Sie sind weder ganz stark noch ganz schwach!",
+   tip:"Diese Verben ändern den Vokal UND bekommen ein -te: bringen → brachte, denken → dachte, wissen → wusste, rennen → rannte.",
+   RS:[{t:"type", q:"Rudi ___ Fridolin eine Laterne. (bringen)", a:[["brachte"]], why:"bringen – brachte – gebracht."},
+       {t:"type", q:"Fridolin ___ an den Zeitkobold. (denken)", a:[["dachte"]], why:"denken – dachte – gedacht."},
+       {t:"type", q:"Niemand ___ den Code. (wissen)", a:[["wusste","wußte"]], why:"wissen – wusste – gewusst."},
+       {t:"type", q:"Die Sterne ___ hell. (brennen)", a:[["brannten"]], why:"brennen – brannte – gebrannt."}],
+   HS:[{t:"mc", q:"Rudi ___ Fridolin eine Laterne. (bringen)", o:["bringte","brachte","brang"], ans:1, why:"bringen – brachte."},
+       {t:"mc", q:"Fridolin ___ an den Zeitkobold. (denken)", o:["denkte","dachte","dank"], ans:1, why:"denken – dachte."},
+       {t:"type", q:"Niemand ___ den Code. (wissen → wusste)", a:[["wusste","wußte"]], why:"wissen – wusste."}] },
+ { id:"tiere", icon:"🦊", name:"Die Waldtiere", letter:"E", pos:[14,62,34,30],
+   story:"Fuchs, Hase und Igel kuscheln sich auf dem Teppich. Sie erzählen, was vorher passiert war – im Plusquamperfekt.",
+   tip:"Plusquamperfekt = hatte/war + Partizip II. Im Nebensatz mit „nachdem“ steht das Hilfsverb am Ende. einschlafen → sein!",
+   RS:[{t:"type", q:"Nachdem der Fuchs ___ ___, schnarchte er leise. (einschlafen)", a:[["eingeschlafen"],["war"]], why:"Nachdem der Fuchs eingeschlafen war …"},
+       {t:"type", q:"Nachdem der Hase eine Möhre ___ ___, war er satt. (fressen)", a:[["gefressen"],["hatte"]], why:"Nachdem der Hase eine Möhre gefressen hatte …"},
+       {t:"mc", q:"„Der Igel hatte sich im Laub versteckt, bevor es schneite.“ – Was passierte zuerst?", o:["Es schneite.","Der Igel versteckte sich."], ans:1, why:"hatte … versteckt = Plusquamperfekt → zuerst."}],
+   HS:[{t:"mc", q:"Nachdem der Fuchs eingeschlafen ___, schnarchte er.", o:["hatte","war"], ans:1, why:"einschlafen → sein: war eingeschlafen."},
+       {t:"mc", q:"Nachdem der Hase gefressen ___, war er satt.", o:["hatte","war"], ans:0, why:"fressen → haben: hatte gefressen."},
+       {t:"mc", q:"„Der Igel hatte sich versteckt, bevor es schneite.“ – Was passierte zuerst?", o:["Es schneite.","Der Igel versteckte sich."], ans:1, why:"Das Plusquamperfekt zeigt, was zuerst passierte."}] },
+ { id:"rudi", icon:"🦌", name:"Rudi", letter:"I", pos:[66,36,33,44],
+   story:"Rudi liegt gemütlich da und denkt an morgen. Kannst du die Zukunft richtig ausdrücken?",
+   tip:"Futur I = werden + Infinitiv. Futur II = werden + Partizip II + haben/sein. ziehen – zog – gezogen.",
+   RS:[{t:"type", q:"„Rudi wird den Schlitten ziehen.“ → Futur II: Rudi ___ den Schlitten ___ ___.", a:[["wird"],["gezogen"],["haben"]], why:"Rudi wird den Schlitten gezogen haben."},
+       {t:"type", q:"„Wir fliegen über das Dorf.“ → Futur I: Wir ___ über das Dorf ___.", a:[["werden"],["fliegen"]], why:"Wir werden über das Dorf fliegen."},
+       {t:"mc", q:"„Rudi wird gestreichelt.“ – Welche Form ist das?", o:["Futur I","Futur II","Passiv"], ans:2, why:"wird + Partizip II = Passiv."}],
+   HS:[{t:"mc", q:"„Rudi wird den Schlitten ziehen.“ – Welche Zeitform?", o:["Futur I","Futur II","Passiv"], ans:0, why:"werden + Infinitiv = Futur I."},
+       {t:"type", q:"„Wir fliegen über das Dorf.“ → Futur I: Wir ___ über das Dorf fliegen.", a:[["werden"]], why:"Wir werden über das Dorf fliegen."},
+       {t:"mc", q:"„Rudi wird gestreichelt.“ – Was ist das?", o:["Futur I","Passiv"], ans:1, why:"wird + Partizip II = Passiv."}] }
+];
+const ROOMS = [
+ { img:"bilder/postamt.jpg", title:"Raum 1: Das Wunschzettel-Postamt", alt:"Postamt mit Briefsack, Sortierregal, Rohrpost, Schneekugel und Schreibtisch",
+   story:"Fridolin sortiert die Wunschzettel – doch der Zeitkobold hat das Postamt verhext! Die Tür zur Spielzeugfabrik ist mit einem Zauberstempel versiegelt.",
+   stations:R1, lock:{pos:[47,64,10,18], icon:"🔏", name:"Der Zauberstempel", code:"POST", hint:"Wohin bringt man Briefe und Pakete?",
+   open:"Der Stempel leuchtet – die Tür zur Spielzeugfabrik springt auf!"} },
+ { img:"bilder/fabrik.jpg", title:"Raum 2: Die Spielzeugfabrik", alt:"Spielzeugfabrik mit Regal, Werkbank, Zaubermaschine, Eisenbahn und Stern im Fenster",
+   story:"In der Spielzeugfabrik steht die große Zaubermaschine still. Erst mit dem richtigen Code läuft sie wieder – und öffnet den Weg in die Werkstatt.",
+   stations:R2, lock:{pos:[48,14,26,44], icon:"⚙️", name:"Die Zaubermaschine", code:"BAUM", hint:"Er steht an Weihnachten geschmückt im Wohnzimmer.",
+   open:"Die Zahnräder drehen sich wieder – der Weg in die Werkstatt ist frei!"} },
+ { img:"bilder/sternwarte.jpg", title:"Raum 3: Die Sternwarte", alt:"Sternwarte mit Fernrohr, Himmelskugel, Eule, Sanduhr und Globus",
+   story:"Damit der Schlitten heute Nacht nicht vom Weg abkommt, muss Fridolin in der Sternwarte die Route finden. Doch der Globus ist verriegelt …",
+   stations:R4, lock:{pos:[79,51,19,35], icon:"🌍", name:"Der Globus", code:"NORD", hint:"Dort wohnt der Weihnachtsmann – am …pol.",
+   open:"Der Globus dreht sich und zeigt die Route! Eine geheime Tür führt in den Wintergarten."} },
+ { img:"bilder/wintergarten.jpg", title:"Raum 4: Der Wintergarten", alt:"Wintergarten mit Zauberbuch, Sternengläsern, Waldtieren, Rudi und Zauber-Schneekugel",
+   story:"Im Wintergarten steht die Zauber-Schneekugel des Kobolds. In ihr steckt seine ganze Macht. Brich den Zauber!",
+   stations:R5, lock:{pos:[42,38,16,26], icon:"🔮", name:"Die Zauber-Schneekugel", code:"ZEIT", hint:"Genau die hat der Kobold überall verhext!",
+   open:"Die Schneekugel leuchtet hell auf – der Zauber des Kobolds ist gebrochen! Jetzt schnell in die Werkstatt zum Schlitten."} },
+ { img:"bilder/werkstatt.jpg", title:"Raum 5: Die Werkstatt", alt:"Werkstatt mit Werkbank, Geschenkeberg, Pinnwand, Kamin, Stall und Schlitten",
+   story:"Endlich in der Werkstatt! Doch der Schlitten ist mit einem goldenen Schloss verriegelt.",
+   stations:R3, lock:{pos:[52,56,11,16], icon:"🔒", name:"Das Schloss am Schlitten", code:"STERN", hint:"Er leuchtet ganz oben auf dem Tannenbaum und am Himmel.", open:""} }
+];
+const LV = { RS: "Regelschule", HS: "Hauptschule" };
+let LVL = null, st = {};
+const app = document.getElementById("app");
+const $ = id => document.getElementById(id);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const norm = s => s.toLowerCase().replace(/[.!,„“"]/g, "").replace(/\s+/g, " ").trim();
+const KEY = () => "escape-weihnachten-v3-" + LVL;
+const R = () => ROOMS[st.room || 0];
+const save = () => { try { localStorage.setItem(KEY(), JSON.stringify(st)); } catch (e) {} };
+
+function start() {
+  app.innerHTML = "";
+  const b = el("div", "intro");
+  b.innerHTML = `<img src="bilder/werkstatt.jpg" alt="Die Werkstatt des Weihnachtsmanns"><h1 style="color:#B8322A">Das verhexte Weihnachtsdorf</h1>
+   <p>Heiligabend! Gleich soll der Schlitten losfliegen. Aber der <b>Zeitkobold</b> hat im Weihnachtsdorf alle Zeitformen durcheinandergezaubert und überall Schlösser verhext.</p>
+   <p>Hilf Fridolin und Rudi durch <b>5 Räume</b>: Postamt, Spielzeugfabrik, Sternwarte, Wintergarten und Werkstatt. Für jedes gelöste Rätsel bekommst du einen Buchstaben. Ordne die Buchstaben zu einem Wort – das ist der Code für den nächsten Raum.</p>`;
+  const lv = el("div"); Object.keys(LV).forEach(k => { const x = el("button", "b lvl", `${k}<small>${LV[k]}</small>`); x.onclick = () => go(k); lv.appendChild(x); });
+  b.appendChild(lv); app.appendChild(b);
+}
+
+function go(lvl) {
+  LVL = lvl; st = { solved: {}, tries: {}, room: 0 };
+  try { const raw = localStorage.getItem(KEY()); if (raw) st = JSON.parse(raw); } catch (e) {}
+  try { history.replaceState(null, "", "?n=" + lvl); } catch (e) {}
+  render();
+}
+
+function render() {
+  app.innerHTML = ""; const room = R(), ss = room.stations;
+  app.appendChild(el("h1", null, "🎄 " + room.title + " 🎄"));
+  app.appendChild(el("p", "sub", room.story));
+  const bar = el("div", "bar"); bar.appendChild(el("span", null, "Raum " + ((st.room || 0) + 1) + " von " + ROOMS.length + " · Deine Buchstaben:"));
+  const inv = el("div", "inv");
+  ss.forEach(x => inv.appendChild(el("div", "slot" + (st.solved[x.id] ? " on" : ""), st.solved[x.id] ? x.letter : "?")));
+  bar.appendChild(inv);
+  const lvb = el("button", "b sec", LVL + " · Niveau wechseln"); lvb.onclick = () => { try { history.replaceState(null, "", location.pathname); } catch (e) {} start(); };
+  bar.appendChild(lvb); app.appendChild(bar);
+  const rm = el("div", "room"); const img = el("img"); img.src = room.img; img.alt = room.alt; rm.appendChild(img);
+  ss.forEach(x => { const h = hotspot(x.pos, st.solved[x.id] ? "✓" : x.icon, x.name + (st.solved[x.id] ? " (gelöst)" : ""));
+    if (st.solved[x.id]) h.classList.add("done"); h.onclick = () => openStation(x); rm.appendChild(h); });
+  const lk = hotspot(room.lock.pos, room.lock.icon, room.lock.name); lk.classList.add("lock"); lk.onclick = openLock; rm.appendChild(lk);
+  app.appendChild(rm);
+  const n = ss.filter(x => st.solved[x.id]).length;
+  app.appendChild(el("p", "tipline", n < ss.length ? `Gelöst: ${n} von ${ss.length} Rätseln. Tippe auf die leuchtenden Punkte. ${room.lock.icon} ${room.lock.name} öffnest du mit dem Code.` :
+    `Alle ${ss.length} Buchstaben gefunden! Ordne sie zu einem Wort und tippe auf ${room.lock.icon} ${room.lock.name}.`));
+  const r = el("div"); r.style.textAlign = "center";
+  const rs = el("button", "b sec", "↺ Ganz von vorn beginnen"); rs.onclick = () => { if (!rs.dataset.arm) { rs.dataset.arm = 1; rs.textContent = "Wirklich alles löschen? Nochmal tippen"; return; }
+    st = { solved: {}, tries: {}, room: 0 }; save(); render(); };
+  r.appendChild(rs); app.appendChild(r);
+}
+function hotspot(p, icon, label) {
+  const h = el("button", "hs"); h.type = "button"; h.setAttribute("aria-label", label); h.title = label;
+  h.style.left = p[0] + "%"; h.style.top = p[1] + "%"; h.style.width = p[2] + "%"; h.style.height = p[3] + "%";
+  h.appendChild(el("span", "dot", icon)); return h;
+}
+
+function openStation(s) {
+  const box = $("box"); box.innerHTML = "";
+  box.appendChild(el("h2", null, s.icon + " " + s.name));
+  box.appendChild(el("p", "story", s.story));
+  const qs = s[LVL], items = [];
+  qs.forEach((q, qi) => {
+    const d = el("div", "qq"); const qp = el("div", "q"); const it = { q, d };
+    if (q.t === "mc") {
+      qp.textContent = (qi + 1) + ". " + q.q; d.appendChild(qp);
+      const o = el("div", "opts"); it.bs = [];
+      q.o.forEach((txt, oi) => { const b = el("button", "ch", txt); b.type = "button";
+        b.onclick = () => { it.bs.forEach(x => x.classList.remove("on", "ok", "bad")); b.classList.add("on"); it.sel = oi; };
+        if (st.solved[s.id] && oi === q.ans) b.classList.add("ok"); it.bs.push(b); o.appendChild(b); });
+      d.appendChild(o);
+    } else {
+      const parts = q.q.split("___"); it.ins = [];
+      qp.appendChild(document.createTextNode((qi + 1) + ". "));
+      parts.forEach((p, pi) => { qp.appendChild(document.createTextNode(p));
+        if (pi < parts.length - 1) { const i = el("input"); i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocapitalize", "none"); i.setAttribute("autocorrect", "off");
+          i.setAttribute("aria-label", "Lücke " + (pi + 1));
+          i.addEventListener("input", () => { if (/^[A-ZÄÖÜ]/.test(i.value) && i.value.length <= 2) i.value = i.value[0].toLowerCase() + i.value.slice(1); i.classList.remove("ok", "bad"); });
+          i.addEventListener("keydown", e => { if (e.key === "Enter") chk.click(); });
+          if (st.solved[s.id]) { i.value = q.a[pi][0]; i.classList.add("ok"); i.disabled = true; }
+          it.ins.push(i); qp.appendChild(i); } });
+      d.appendChild(qp);
+    }
+    items.push(it); box.appendChild(d);
+  });
+  const fb = el("div"); box.appendChild(fb);
+  const row = el("div", "row");
+  const chk = el("button", "b", "✓ Prüfen"); chk.type = "button";
+  if (st.solved[s.id]) { chk.style.display = "none"; fb.appendChild(el("div", "yay", `✅ Schon gelöst! Dein Buchstabe: <b style="font-size:24px;color:#B8322A">${s.letter}</b>`)); }
+  chk.onclick = () => {
+    st.tries[s.id] = (st.tries[s.id] || 0) + 1; let all = true;
+    items.forEach(it => {
+      let ok;
+      if (it.q.t === "mc") { ok = it.sel === it.q.ans; it.bs.forEach((b, oi) => { b.classList.remove("ok", "bad"); if (oi === it.sel) b.classList.add(ok ? "ok" : "bad"); }); if (it.sel == null) it.bs.forEach(b => b.classList.add("bad")); }
+      else { ok = true; it.ins.forEach((i, k) => { const g = it.q.a[k].some(a => norm(a) === norm(i.value)); i.classList.toggle("ok", g); i.classList.toggle("bad", !g); if (!g) ok = false; }); }
+      it.ok = ok; if (!ok) all = false;
+      const so = it.d.querySelector(".sol"); if (so && ok) so.remove();
+    });
+    fb.innerHTML = "";
+    if (all) { win(); return; }
+    if (st.tries[s.id] === 1) fb.appendChild(el("div", "hint", "🔐 Das Rätsel ist noch nicht gelöst. 💡 Tipp: " + s.tip));
+    else {
+      items.forEach(it => { if (!it.ok && !it.d.querySelector(".sol")) it.d.appendChild(el("div", "sol", "→ " + it.q.why)); });
+      fb.appendChild(el("div", "why", "📖 Unter den falschen Antworten steht jetzt die Lösung. Verbessere sie und prüfe noch einmal."));
+    }
+    save();
+  };
+  function win() {
+    st.solved[s.id] = true; save(); chk.style.display = "none";
+    fb.appendChild(el("div", "yay", `🎉 Geschafft! Der Zauber ist gebrochen. Dein Buchstabe: <b style="font-size:26px;color:#B8322A">${s.letter}</b>`));
+    render();
+  }
+  row.appendChild(chk);
+  const cl = el("button", "b gold", "Schließen"); cl.type = "button"; cl.onclick = close; row.appendChild(cl);
+  box.appendChild(row);
+  $("ov").classList.add("open");
+}
+
+function openLock() {
+  const box = $("box"); box.innerHTML = ""; const room = R(), ss = room.stations, L = room.lock, len = L.code.length;
+  const n = ss.filter(x => st.solved[x.id]).length;
+  box.appendChild(el("h2", null, L.icon + " " + L.name));
+  box.appendChild(el("p", "story", n < ss.length ? `Hier brauchst du einen Code aus ${len} Buchstaben. Du hast erst ${n} von ${ss.length} Buchstaben. Löse zuerst alle Rätsel in diesem Raum!`
+    : `Du hast alle Buchstaben. Ordne sie zu einem Wort und gib es ein. Tipp: ${L.hint}`));
+  const have = ss.filter(x => st.solved[x.id]).map(x => x.letter);
+  if (have.length) box.appendChild(el("p", null, "Deine Buchstaben: <b style='font-size:22px;letter-spacing:6px'>" + have.join(" ") + "</b>"));
+  const c = el("div", "code"); const ins = [];
+  for (let i = 0; i < len; i++) { const x = el("input"); x.maxLength = 1; x.setAttribute("aria-label", "Buchstabe " + (i + 1)); x.autocomplete = "off"; x.setAttribute("autocapitalize", "characters");
+    x.addEventListener("input", () => { x.value = x.value.toUpperCase(); if (x.value && ins[i + 1]) ins[i + 1].focus(); });
+    x.addEventListener("keydown", e => { if (e.key === "Backspace" && !x.value && ins[i - 1]) ins[i - 1].focus(); if (e.key === "Enter") go2.click(); });
+    ins.push(x); c.appendChild(x); }
+  box.appendChild(c); const fb = el("div"); box.appendChild(fb);
+  const row = el("div", "row");
+  const go2 = el("button", "b", "🔓 Öffnen"); go2.type = "button";
+  go2.onclick = () => { const v = ins.map(x => x.value).join("").toUpperCase(); fb.innerHTML = "";
+    if (v === L.code) { if ((st.room || 0) < ROOMS.length - 1) nextRoom(); else finale(); }
+    else fb.appendChild(el("div", "hint", n < ss.length ? "Es bleibt zu. Dir fehlen noch Buchstaben!" : "Es bleibt zu. Versuche eine andere Reihenfolge! Tipp: " + L.hint)); };
+  row.appendChild(go2); const cl = el("button", "b gold", "Schließen"); cl.type = "button"; cl.onclick = close; row.appendChild(cl);
+  box.appendChild(row); $("ov").classList.add("open"); setTimeout(() => ins[0].focus(), 50);
+}
+function nextRoom() {
+  const box = $("box"), L = R().lock; box.innerHTML = "";
+  box.appendChild(el("h2", null, "🎉 " + L.code + " – richtig!"));
+  box.appendChild(el("p", null, L.open));
+  const row = el("div", "row"); row.appendChild(el("span"));
+  const b = el("button", "b", "Weiter in Raum " + ((st.room || 0) + 2) + " →"); b.type = "button";
+  b.onclick = () => { st.room = (st.room || 0) + 1; save(); close(); render(); window.scrollTo(0, 0); };
+  row.appendChild(b); box.appendChild(row);
+}
+function finale() {
+  const box = $("box"); box.innerHTML = "";
+  const f = el("div", "fin");
+  f.innerHTML = `<img src="bilder/finale.jpg" alt="Fridolin und Rudi fliegen mit dem Schlitten über das Dorf"><h2 style="text-align:center;margin-top:10px">🎉 STERN – das Schloss springt auf! 🎉</h2><p style="text-align:center">Du hast alle 5 Räume geschafft!</p>
+   <p style="text-align:center">Der Zauber des Zeitkobolds ist gebrochen. Fridolin und Rudi fliegen los, und bis zum Morgen werden sie alle Geschenke verteilt haben.<br><b>Du bist ein echter Zeitheld! Frohe Weihnachten!</b></p>`;
+  box.appendChild(f); const row = el("div", "row"); row.appendChild(el("span"));
+  const cl = el("button", "b gold", "Schließen"); cl.type = "button"; cl.onclick = close; row.appendChild(cl); box.appendChild(row);
+}
+function close() { $("ov").classList.remove("open"); }
+$("ov").addEventListener("click", e => { if (e.target.id === "ov") close(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+for (let i = 0; i < 20; i++) { const s = el("div", "snow", "❄"); s.style.left = Math.random() * 100 + "vw"; s.style.fontSize = (8 + Math.random() * 12) + "px";
+  s.style.animationDuration = (9 + Math.random() * 10) + "s"; s.style.animationDelay = (-Math.random() * 18) + "s"; document.body.appendChild(s); }
+(function init() { let n = null; try { n = new URLSearchParams(location.search).get("n"); } catch (e) {}
+  if (n && LV[n.toUpperCase()]) go(n.toUpperCase()); else start(); })();
+</script>
+</body>
+</html>
