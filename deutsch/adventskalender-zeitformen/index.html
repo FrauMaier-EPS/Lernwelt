@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adventskalender Zeitformen</title>
+<style>
+  :root{--night:#14213D;--night2:#1F3160;--gold:#F2C14E;--red:#C0392B;--green:#2E7D4F;--ink:#22303A;--card:#FFFDF7}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:"Comic Sans MS","Comic Neue","Chalkboard SE",Verdana,sans-serif;color:#fff;
+       background:radial-gradient(ellipse at top,var(--night2),var(--night) 70%);font-size:18px;line-height:1.4;overflow-x:hidden}
+  main{max-width:960px;margin:0 auto;padding:16px 14px 50px;position:relative;z-index:1}
+  h1{margin:6px 0 2px;font-size:32px;color:var(--gold);text-align:center}
+  .sub{text-align:center;margin:0 0 14px;color:#DCE3F5}
+  .sol{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:8px 0 6px}
+  .word{display:flex;gap:4px}
+  .slot{width:30px;height:38px;border-radius:6px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);
+        display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;color:var(--gold)}
+  .slot small{position:absolute;font-size:9px;color:#AFC0E6;margin-top:46px}
+  .slot.on{background:rgba(242,193,78,.18);border-color:var(--gold)}
+  .stat{text-align:center;color:#DCE3F5;margin:4px 0 14px;font-size:16px}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  @media(max-width:640px){.grid{grid-template-columns:repeat(4,1fr)}.slot{width:22px;height:30px;font-size:16px}}
+  .door{position:relative;aspect-ratio:1/1;border:0;border-radius:12px;cursor:pointer;font:inherit;color:#fff;font-size:28px;font-weight:bold;
+        box-shadow:inset 0 0 0 3px rgba(255,255,255,.25),0 4px 10px rgba(0,0,0,.35);transition:transform .15s}
+  .door:hover,.door:focus{transform:translateY(-3px);outline:none;box-shadow:inset 0 0 0 3px var(--gold),0 6px 14px rgba(0,0,0,.4)}
+  .door .bow{position:absolute;top:6px;right:8px;font-size:16px}
+  .door.done{background:var(--card) !important;color:var(--ink)}
+  .door.done .num{position:absolute;top:4px;left:8px;font-size:13px;color:#7A869A}
+  .door.done .let{font-size:34px;color:var(--red)}
+  .door.done .star{position:absolute;bottom:4px;right:8px;font-size:14px}
+  .c0{background:#B03A2E}.c1{background:#2E7D4F}.c2{background:#2C5D8F}.c3{background:#8E5BA8}.c4{background:#C27C0E}.c5{background:#1E8C8C}
+  .tools{text-align:center;margin-top:16px}
+  button.b{font:inherit;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;background:var(--gold);color:var(--ink);margin:4px}
+  button.b.sec{background:#E6ECF5}
+  button.b:focus{outline:3px solid #fff}
+  /* Modal */
+  .ov{position:fixed;inset:0;background:rgba(5,10,25,.7);display:none;align-items:center;justify-content:center;padding:12px;z-index:5}
+  .ov.open{display:flex}
+  .box{background:var(--card);color:var(--ink);border-radius:16px;max-width:620px;width:100%;padding:18px 18px 14px;max-height:92vh;overflow:auto;
+       box-shadow:0 10px 40px rgba(0,0,0,.5);border:4px solid var(--gold)}
+  .box h2{margin:0 0 4px;color:var(--red);font-size:22px}
+  .box .topic{font-size:14px;color:#5D6B75;margin-bottom:8px}
+  .box .q{margin:0 0 12px;font-size:19px}
+  .opts{display:grid;gap:8px}
+  .opt{font:inherit;text-align:left;border:2px solid #D4DCE3;background:#fff;border-radius:10px;padding:9px 12px;cursor:pointer;color:inherit}
+  .opt:hover,.opt:focus{border-color:var(--night2);outline:none}
+  .opt.ok{border-color:var(--green);background:#E7F5EC}.opt.bad{border-color:var(--red);background:#FBE9E7}
+  .fl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;font-size:19px}
+  .fl input{font:inherit;font-size:18px;border:2px solid #C9D3CE;border-radius:8px;padding:6px 8px;width:170px;max-width:100%}
+  .fl input:focus{outline:none;border-color:var(--night2)}
+  .fl input.ok{border-color:var(--green);background:#E7F5EC}.fl input.bad{border-color:var(--red);background:#FBE9E7}
+  .hint{background:#FFF8E1;border:1px solid #F0D58C;border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:16px}
+  .why{background:#EEF4FA;border:1px solid #BFD3E8;border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:16px}
+  .yay{background:#E7F5EC;border:1px solid #9CCFB0;border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:17px}
+  .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:6px}
+  .final{background:var(--card);color:var(--ink);border-radius:16px;padding:16px;margin:16px 0;text-align:center;border:4px solid var(--gold);display:none}
+  .final .big{font-size:44px}
+  .snow{position:fixed;top:-20px;color:#fff;opacity:.7;pointer-events:none;z-index:0;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh)}}
+  @media (prefers-reduced-motion: reduce){.snow{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>🎄 Adventskalender der Zeitformen 🎄</h1>
+  <p class="sub">24 knifflige Türchen für echte Zeitprofis. Jede richtige Antwort verrät dir einen Buchstaben des Lösungssatzes.</p>
+  <div class="sol" id="sol"></div>
+  <div class="stat" id="stat"></div>
+  <div class="grid" id="grid"></div>
+  <div class="final" id="final"></div>
+  <div class="tools"><button class="b sec" id="reset">↺ Kalender neu starten</button></div>
+</main>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
+<script>
+"use strict";
+const SOLUTION = ["FROHE", "WEIHNACHTEN", "ZEITHELD"];
+const LETTERS = SOLUTION.join("").split("");   // 24 Buchstaben, Türchen n -> LETTERS[n-1]
+const T = [
+ {topic:"Präteritum", type:"type", q:"Wir ___ gestern Plätzchen. (backen)", fields:[{pre:"Wir",post:"gestern Plätzchen.",acc:["backten","buken"]}],
+  tip:"„backen“ wird heute meist schwach gebeugt: Endung mit t.", why:"Wir backten gestern Plätzchen. (Die alte starke Form „buken“ ist auch richtig.)"},
+ {topic:"Zeitform bestimmen", type:"mc", q:"„Bis Heiligabend wird Oma alle Geschenke eingepackt haben.“ – Welche Zeitform?", opts:["Futur I","Perfekt","Futur II","Plusquamperfekt"], ans:2,
+  tip:"Achte auf das Ende: Partizip II + haben.", why:"wird … eingepackt haben = werden + Partizip II + haben = Futur II."},
+ {topic:"Starke Verben", type:"type", q:"Die Kinder ___ beim Schlittenfahren. (frieren)", fields:[{pre:"Die Kinder",post:"beim Schlittenfahren.",acc:["froren"]}],
+  tip:"frieren ist ein starkes Verb: Der Vokal ändert sich (ie → o).", why:"frieren – fror – gefroren: Die Kinder froren."},
+ {topic:"Aktiv → Passiv", type:"type", q:"Forme ins Passiv um: „Papa schmückt den Baum.“", fields:[{pre:"Der Baum",post:"von Papa",acc:["wird"]},{pre:"",post:".",acc:["geschmückt"]}],
+  tip:"Passiv = wird/werden + Partizip II. „Der Baum“ ist Einzahl.", why:"Der Baum wird von Papa geschmückt."},
+ {topic:"Plusquamperfekt", type:"mc", q:"Welcher Satz steht im Plusquamperfekt?", opts:["Wir haben den Baum geschmückt.","Wir hatten den Baum geschmückt.","Wir werden den Baum schmücken.","Wir schmückten den Baum."], ans:1,
+  tip:"Plusquamperfekt = hatte/war + Partizip II.", why:"„hatten … geschmückt“ ist Plusquamperfekt."},
+ {topic:"Perfekt", type:"type", q:"Setze ins Perfekt: „Der Schnee schmilzt.“", fields:[{pre:"Der Schnee",post:"",acc:["ist"]},{pre:"",post:".",acc:["geschmolzen"]}],
+  tip:"schmelzen ist eine Veränderung → Perfekt mit „sein“. Das Partizip ist stark.", why:"schmelzen – schmolz – geschmolzen: Der Schnee ist geschmolzen."},
+ {topic:"Aktiv oder Passiv?", type:"mc", q:"„Der Wunschzettel wird geschrieben.“ – Was ist das?", opts:["Futur I (Aktiv)","Passiv","Perfekt","Futur II"], ans:1,
+  tip:"Steht am Ende ein Infinitiv oder ein Partizip II?", why:"wird + Partizip II „geschrieben“ = Passiv. (Futur I wäre: wird schreiben.)"},
+ {topic:"Infinitiv finden", type:"type", q:"„Die Kugeln hingen am Baum.“ – Wie heißt der Infinitiv von „hingen“?", fields:[{pre:"",post:"",acc:["hängen"]}],
+  tip:"Frag dich: Was tun die Kugeln jetzt? Sie …", why:"hängen – hing – gehangen."},
+ {topic:"Präteritum", type:"type", q:"Es ___ die ganze Nacht. (schneien)", fields:[{pre:"Es",post:"die ganze Nacht.",acc:["schneite"]}],
+  tip:"schneien ist schwach: Endung mit t.", why:"Es schneite die ganze Nacht."},
+ {topic:"Futur II", type:"type", q:"Setze ins Futur II: „Wir besuchen den Weihnachtsmarkt.“ (bis Sonntag)", fields:[{pre:"Bis Sonntag",post:"wir den Weihnachtsmarkt",acc:["werden"]},{pre:"",post:"",acc:["besucht"]},{pre:"",post:".",acc:["haben"]}],
+  tip:"Futur II = werden + Partizip II + haben/sein.", why:"Bis Sonntag werden wir den Weihnachtsmarkt besucht haben."},
+ {topic:"Starke Verben", type:"mc", q:"Welches Verb ist ein starkes Verb?", opts:["leuchten","schmücken","singen","basteln"], ans:2,
+  tip:"Bilde das Präteritum: Wo ändert sich der Vokal?", why:"singen – sang – gesungen: Der Vokal ändert sich. Die anderen: leuchtete, schmückte, bastelte."},
+ {topic:"Plusquamperfekt", type:"type", q:"Nachdem wir den Baum ___ ___, schmückten wir ihn. (aufstellen)", fields:[{pre:"Nachdem wir den Baum",post:"",acc:["aufgestellt"]},{pre:"",post:", schmückten wir ihn.",acc:["hatten"]}],
+  tip:"Was zuerst passiert ist, steht im Plusquamperfekt: Partizip II + hatte/hatten (im Nebensatz steht das Hilfsverb am Ende).", why:"Nachdem wir den Baum aufgestellt hatten, schmückten wir ihn."},
+ {topic:"Verbformen", type:"mc", q:"„Rudolf ist schnell gerannt.“ – Was für eine Form ist „gerannt“?", opts:["Infinitiv","Präteritum","Partizip II","Präsens"], ans:2,
+  tip:"Mit dieser Form bildet man Perfekt und Plusquamperfekt.", why:"„gerannt“ ist das Partizip II von „rennen“."},
+ {topic:"Passiv in der Vergangenheit", type:"type", q:"Passiv im Präteritum: „Die Lieder ___ laut ___.“ (singen)", fields:[{pre:"Die Lieder",post:"laut",acc:["wurden"]},{pre:"",post:".",acc:["gesungen"]}],
+  tip:"Passiv im Präteritum: wurde/wurden + Partizip II. „Die Lieder“ ist Mehrzahl.", why:"Die Lieder wurden laut gesungen."},
+ {topic:"Aktiv oder Passiv?", type:"mc", q:"Welcher Satz steht im Aktiv?", opts:["Der Braten wird gegessen.","Die Gans wird gebraten.","Die Familie isst den Braten.","Die Kerzen werden angezündet."], ans:2,
+  tip:"Im Aktiv steht der Handelnde im Vordergrund.", why:"„Die Familie isst …“ – die Familie handelt. Die anderen Sätze: werden + Partizip II = Passiv."},
+ {topic:"Starke Verben", type:"type", q:"Lena ___ Wachs in eine Kerzenform. (gießen)", fields:[{pre:"Lena",post:"Wachs in eine Kerzenform.",acc:["goss","goß"]}],
+  tip:"gießen ist stark: ie wird zu o.", why:"gießen – goss – gegossen: Lena goss Wachs in eine Kerzenform."},
+ {topic:"Zeitform bestimmen", type:"mc", q:"„Der Weihnachtsmann ist durch den Kamin gerutscht.“ – Welche Zeitform?", opts:["Präteritum","Perfekt","Plusquamperfekt","Passiv"], ans:1,
+  tip:"„ist“ steht im Präsens.", why:"ist + Partizip II = Perfekt."},
+ {topic:"Präsens", type:"type", q:"Du ___ die Weihnachtsgeschichte vor. (lesen)", fields:[{pre:"Du",post:"die Weihnachtsgeschichte vor.",acc:["liest"]}],
+  tip:"Achtung Vokalwechsel bei „du“: e → ie.", why:"lesen – du liest."},
+ {topic:"Futur I oder Passiv?", type:"mc", q:"Welcher Satz steht im Futur I?", opts:["Plätzchen werden gebacken.","Wir werden Plätzchen backen.","Plätzchen wurden gebacken.","Wir haben Plätzchen gebacken."], ans:1,
+  tip:"Futur I = werden + Infinitiv (Grundform).", why:"„werden … backen“ = Futur I. „werden gebacken“ wäre Passiv."},
+ {topic:"Starke Verben", type:"type", q:"Die Glocken ___ durch die Stadt. (klingen)", fields:[{pre:"Die Glocken",post:"durch die Stadt.",acc:["klangen"]}],
+  tip:"klingen ist stark wie singen.", why:"klingen – klang – geklungen: Die Glocken klangen."},
+ {topic:"Partizip II", type:"type", q:"Wie heißt das Partizip II von „verpacken“?", fields:[{pre:"",post:"",acc:["verpackt"]}],
+  tip:"Verben mit ver- bekommen kein ge-.", why:"verpacken – verpackt (ohne ge-!)."},
+ {topic:"Plusquamperfekt", type:"mc", q:"„Nachdem die Gäste gegangen ___, räumten wir auf.“", opts:["haben","hatten","waren","sind"], ans:2,
+  tip:"gehen ist eine Bewegung → Hilfsverb „sein“. Und es passierte vor dem Aufräumen.", why:"gegangen waren = Plusquamperfekt mit „sein“."},
+ {topic:"Passiv → Aktiv", type:"type", q:"Forme ins Aktiv um: „Die Geschenke werden vom Christkind gebracht.“", fields:[{pre:"Das Christkind",post:"die Geschenke.",acc:["bringt"]}],
+  tip:"Im Aktiv wird der Handelnde (das Christkind) zum Subjekt. Präsens!", why:"Das Christkind bringt die Geschenke."},
+ {topic:"Futur II – Profi-Türchen", type:"mc", q:"Welcher Satz ist ein richtiges Futur II?", opts:["Bis morgen werde ich die Karten schreiben haben.","Bis morgen habe ich die Karten geschrieben werden.","Bis morgen werde ich die Karten geschrieben haben.","Bis morgen werde ich die Karten geschrieben sein."], ans:2,
+  tip:"werden + Partizip II + haben/sein. Bei „schreiben“: haben.", why:"Bis morgen werde ich die Karten geschrieben haben."}
+];
+const COLORS = ["c0","c1","c2","c3","c4","c5"];
+const ORDER = [13,5,21,1,18,9, 24,11,3,16,7,20, 2,19,8,23,14,6, 10,4,22,15,12,17];   // Anordnung der Türchen
+const KEY = "adventskalender-zeitformen-v1";
+let st = { done: {}, tries: {} };
+try { const raw = localStorage.getItem(KEY); if (raw) st = JSON.parse(raw); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const norm = s => s.toLowerCase().replace(/[.!,]/g, "").replace(/\s+/g, " ").trim();
+
+function render() {
+  const sol = $("sol"); sol.innerHTML = ""; let k = 0;
+  SOLUTION.forEach(w => { const wd = el("div", "word");
+    w.split("").forEach(() => { k++; const n = k; const s = el("div", "slot" + (st.done[n] ? " on" : ""), st.done[n] ? LETTERS[n - 1] : "");
+      s.title = "Türchen " + n; wd.appendChild(s); }); sol.appendChild(wd); });
+  const g = $("grid"); g.innerHTML = "";
+  ORDER.forEach((n, i) => {
+    const d = el("button", "door " + COLORS[(i * 7 + n) % 6]); d.type = "button";
+    if (st.done[n]) { d.classList.add("done"); d.innerHTML = `<span class="num">${n}</span><span class="let">${LETTERS[n - 1]}</span><span class="star">${st.done[n] === 1 ? "⭐" : ""}</span>`; d.setAttribute("aria-label", "Türchen " + n + " geöffnet, Buchstabe " + LETTERS[n - 1]); }
+    else { d.innerHTML = `<span class="bow">🎀</span>${n}`; d.setAttribute("aria-label", "Türchen " + n); }
+    d.onclick = () => openDoor(n); g.appendChild(d);
+  });
+  const cnt = Object.keys(st.done).length, stars = Object.values(st.done).filter(v => v === 1).length;
+  $("stat").textContent = `Geöffnet: ${cnt} von 24 · ⭐ beim ersten Versuch richtig: ${stars}`;
+  const f = $("final");
+  if (cnt === 24) {
+    f.style.display = "block";
+    const msg = stars >= 20 ? "Unglaublich! Du bist ein echter Zeitheld!" : stars >= 14 ? "Stark! Die Zeitformen hast du richtig gut drauf." : "Geschafft! Schau dir die Türchen ohne Stern noch einmal an.";
+    f.innerHTML = `<div class="big">🎁</div><b>Lösungssatz: ${SOLUTION.join(" ")}!</b><br>${msg}<br>⭐ ${stars} von 24 Sternen`;
+  } else f.style.display = "none";
+}
+
+function openDoor(n) {
+  const t = T[n - 1], box = $("box"); box.innerHTML = "";
+  box.appendChild(el("h2", null, "Türchen " + n));
+  box.appendChild(el("div", "topic", "Thema: " + t.topic));
+  box.appendChild(el("p", "q", t.q));
+  const fb = el("div"); let check;
+  const solved = () => !!st.done[n];
+  if (t.type === "mc") {
+    const opts = el("div", "opts");
+    t.opts.forEach((o, i) => { const b = el("button", "opt", o); b.type = "button";
+      if (solved() && i === t.ans) b.classList.add("ok");
+      b.onclick = () => { if (solved()) return; const ok = i === t.ans; b.classList.add(ok ? "ok" : "bad"); result(n, ok, fb, () => opts.children[t.ans].classList.add("ok")); };
+      opts.appendChild(b); });
+    box.appendChild(opts);
+  } else {
+    const ins = [];
+    let line = null;
+    t.fields.forEach(f => {
+      if (f.hide) { if (f.post && line) line.appendChild(el("span", null, f.post)); return; }
+      if (!line || f.pre) { line = el("div", "fl"); box.appendChild(line); }
+      if (f.pre) line.appendChild(el("span", null, f.pre));
+      const i = el("input"); i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocapitalize", "none"); i.setAttribute("autocorrect", "off");
+      i.setAttribute("aria-label", "Antwort");
+      i.addEventListener("input", () => { if (/^[A-ZÄÖÜ]/.test(i.value) && i.value.length <= 2) i.value = i.value[0].toLowerCase() + i.value.slice(1); i.classList.remove("ok", "bad"); });
+      i.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+      if (solved()) { i.value = f.acc[0]; i.disabled = true; i.classList.add("ok"); }
+      line.appendChild(i); if (f.post) line.appendChild(el("span", null, f.post)); ins.push({ i, f });
+    });
+    check = () => {
+      if (solved()) return;
+      let all = true;
+      ins.forEach(o => { const ok = o.f.acc.some(a => norm(a) === norm(o.i.value)); o.i.classList.toggle("ok", ok); o.i.classList.toggle("bad", !ok); if (!ok) all = false; });
+      result(n, all, fb, () => ins.forEach(o => { o.i.value = o.f.acc[0]; o.i.classList.remove("bad"); o.i.classList.add("ok"); }));
+    };
+    if (!solved()) { const cb = el("button", "b", "Prüfen"); cb.type = "button"; cb.onclick = check; box.appendChild(cb); }
+    setTimeout(() => { const f0 = box.querySelector("input:not([disabled])"); if (f0) f0.focus(); }, 50);
+  }
+  box.appendChild(fb);
+  if (solved()) fb.appendChild(el("div", "yay", `✅ Schon gelöst! Dein Buchstabe: <b>${LETTERS[n - 1]}</b><br>${t.why}`));
+  const row = el("div", "row");
+  if (!solved() && t.tip) { const tb = el("button", "b sec", "💡 Tipp"); tb.type = "button"; tb.onclick = () => { if (!fb.querySelector(".hint")) fb.prepend(el("div", "hint", "💡 " + t.tip)); }; row.appendChild(tb); }
+  else row.appendChild(el("span"));
+  const close = el("button", "b", "Schließen"); close.type = "button"; close.onclick = closeDoor; row.appendChild(close);
+  box.appendChild(row);
+  $("ov").classList.add("open");
+}
+
+function result(n, ok, fb, reveal) {
+  const t = T[n - 1]; st.tries[n] = (st.tries[n] || 0) + 1;
+  fb.querySelectorAll(".why,.yay").forEach(e => e.remove());
+  if (ok) {
+    st.done[n] = st.tries[n] === 1 ? 1 : 2; save();
+    fb.appendChild(el("div", "yay", `🎉 Richtig! Dein Buchstabe: <b style="font-size:22px;color:#C0392B">${LETTERS[n - 1]}</b>${st.done[n] === 1 ? " ⭐" : ""}<br>${t.why}`));
+    render();
+  } else if (st.tries[n] === 1) {
+    if (!fb.querySelector(".hint")) fb.appendChild(el("div", "hint", "Noch nicht ganz. 💡 " + t.tip));
+  } else {
+    reveal(); st.done[n] = 2; save();
+    fb.appendChild(el("div", "why", `📖 So ist es richtig: ${t.why}<br>Dein Buchstabe: <b style="font-size:22px;color:#C0392B">${LETTERS[n - 1]}</b> (ohne Stern)`));
+    render();
+  }
+}
+function closeDoor() { $("ov").classList.remove("open"); }
+$("ov").addEventListener("click", e => { if (e.target.id === "ov") closeDoor(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDoor(); });
+$("reset").onclick = () => { if (Object.keys(st.done).length && !confirmReset()) return; st = { done: {}, tries: {} }; save(); render(); };
+let resetArmed = false;
+function confirmReset() { if (resetArmed) { resetArmed = false; $("reset").textContent = "↺ Kalender neu starten"; return true; }
+  resetArmed = true; $("reset").textContent = "Wirklich alles löschen? Nochmal tippen"; setTimeout(() => { resetArmed = false; $("reset").textContent = "↺ Kalender neu starten"; }, 4000); return false; }
+// Schnee
+for (let i = 0; i < 26; i++) { const s = el("div", "snow", "❄"); s.style.left = Math.random() * 100 + "vw"; s.style.fontSize = (8 + Math.random() * 14) + "px";
+  s.style.animationDuration = (8 + Math.random() * 10) + "s"; s.style.animationDelay = (-Math.random() * 18) + "s"; document.body.appendChild(s); }
+render();
+</script>
+</body>
+</html>
