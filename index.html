@@ -38,6 +38,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gbox p{color:var(--mute);margin:4px 0 18px}
 .gbox input{width:100%;font-size:18px;padding:12px;border-radius:4px;border:2px solid var(--line);background:#fff8e6;color:var(--ink);text-align:center}
 .gbox input:focus{border-color:var(--sea)}
+.pwrap{position:relative}
+.gbox .pwrap input{padding-left:52px;padding-right:52px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:var(--mute);border-radius:4px;padding:0}
+.eye:hover{color:var(--ink)}
+.eye svg{width:26px;height:26px;margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border:0;border-radius:4px;background:var(--ink);color:var(--paper2);font-weight:800;font-size:18px;box-shadow:3px 3px 0 var(--gold);text-decoration:none;transition:transform .12s}
 .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--gold)}
 .gbox .btn{margin-top:14px;width:100%}
@@ -50,7 +55,13 @@ button{font:inherit;color:inherit;cursor:pointer}
     <h1>Lernwelt</h1>
     <div class="byline">von Frau Maier</div>
     <p>Gib das geheime Passwort ein, das du von deiner Lehrerin bekommen hast.</p>
-    <input id="pw" type="password" aria-label="Passwort" autocomplete="current-password" placeholder="Passwort">
+    <div class="pwrap">
+      <input id="pw" type="password" aria-label="Passwort" autocomplete="current-password" placeholder="Passwort">
+      <button type="button" class="eye" id="eye" aria-label="Passwort anzeigen" aria-pressed="false" title="Passwort anzeigen">
+        <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg id="eyeShut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19c-7 0-11-7-11-7a19.8 19.8 0 0 1 5.1-5.9M9.9 5.2A9.7 9.7 0 0 1 12 5c7 0 11 7 11 7a19.9 19.9 0 0 1-2.4 3.4M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="M1 1l22 22"/></svg>
+      </button>
+    </div>
     <button type="submit" class="btn">Expedition starten →</button>
     <div class="err" id="err" aria-live="polite"></div>
   </form>
@@ -245,6 +256,15 @@ async function sha(t){
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
 }
+$('#eye').addEventListener('click', () => {
+  const show = $('#pw').type === 'password';
+  $('#pw').type = show ? 'text' : 'password';
+  $('#eye').setAttribute('aria-pressed', show);
+  $('#eye').setAttribute('aria-label', show ? 'Passwort verbergen' : 'Passwort anzeigen');
+  $('#eye').title = show ? 'Passwort verbergen' : 'Passwort anzeigen';
+  $('#eyeOpen').toggleAttribute('hidden', show); $('#eyeShut').toggleAttribute('hidden', !show);
+  $('#pw').focus();
+});
 function unlock(){ $('#gate').hidden = true; $('#app').hidden = false; route(); }
 $('#gform').addEventListener('submit', async e => {
   e.preventDefault();
