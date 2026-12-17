@@ -12,7 +12,7 @@
    PICTURE: Tag/Nacht-Erde, Zeitzonen-Band, Datumsgrenze, Abflugtafel, Bermuda-Skizze
    COLOUR and TYPE: Nachthimmel-Blau, Sonnengelb, Korallenrot; Fredoka (rund) + Nunito
    LAYOUT: Kopfband mit Route, darunter eine Station nach der anderen, eine Spalte */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1729);--ink:light-dark(#14233f,#eef2fb);--soft:light-dark(#eef3fb,#17233b);--line:light-dark(#d3dcea,#2c3b58);--night:#14233f;--sun:#ffc93c;--coral:#ff6b4a;--ok:light-dark(#1d8a4e,#5fd391);--bad:light-dark(#c4382a,#ff8a7a);--muted:light-dark(#53627d,#a9b6cf)}
+:root{color-scheme:light dark;--bg:light-dark(#F4F1EA,#0E1424);--ink:light-dark(#1B2433,#eef2fb);--soft:light-dark(#ffffff,#18223A);--line:light-dark(#E2DACB,#2E3B57);--night:#142343;--sun:#E8A33D;--coral:#E8A33D;--gold:#E8A33D;--green:light-dark(#2E7D5B,#5fc48a);--ok:light-dark(#1d8a4e,#5fd391);--bad:light-dark(#c4382a,#ff8a7a);--muted:light-dark(#6B6455,#a9b6cf)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -20,33 +20,41 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;t
 h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4.5vw,38px)}h3{font-size:21px}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:980px;margin:0 auto}
-header.band{background:radial-gradient(circle at calc(100% - 56px) 52px,#ffe08a 0 30px,#ffc93c 31px 34px,transparent 35px),linear-gradient(160deg,#14233f 0%,#203a66 60%,#2e5a8f 100%);color:#fff}
-header h1{padding-right:70px}header p{max-width:60ch;color:#dbe6fb;margin:.2em 0 1em}
+header.band{position:relative;overflow:hidden;background:#142343;color:#fff;padding-top:22px}
+header svg.gn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .wrap{position:relative}
+header svg.clk{position:absolute;top:18px;right:max(5vw,16px);width:clamp(60px,9vw,96px);height:auto}
+.tag8{display:inline-block;font-size:14px;font-weight:800;padding:3px 12px;border-radius:99px;background:#E8A33D;color:#142343;margin-bottom:8px}
+header h1{padding-right:clamp(70px,10vw,110px);margin-bottom:.15em}header p{max-width:60ch;color:#C9D4E8;margin:.2em 0 1em;font-weight:600}
 .levels{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px}
 .lv{font:700 16px Nunito,sans-serif;border:2px solid #ffffff66;background:transparent;color:#fff;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer}
-.lv[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#14233f}
-.route{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.pass{text-align:left;font:inherit;color:#14233f;background:#fff;border:0;border-radius:14px;padding:12px 14px;cursor:pointer;min-height:96px;position:relative;box-shadow:0 4px 0 #0003;display:flex;flex-direction:column;gap:2px}
+.lv[aria-pressed=true]{background:#E8A33D;border-color:#E8A33D;color:#142343}
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.pass{text-align:left;font:inherit;color:#1B2433;background:#fff;border:1.5px solid #E2DACB;border-radius:16px;padding:10px 14px;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px}
+.pass .nc{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#E9E4D8;color:#6B6455;font:600 19px Fredoka,sans-serif}
+.pass.done .nc{background:#2E7D5B;color:#fff}.pass.go .nc{background:#142343;color:#fff}
+.pass .tx{flex:1;display:flex;flex-direction:column}
+.pass:hover{border-color:#E8A33D}
 .pass small{font-weight:800;color:#53627d;font-size:13px}
 .pass b{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;line-height:1.15}
-.pass .st{margin-top:auto;color:#d9a400;letter-spacing:2px;font-size:18px}
-.pass.bonus{background:#ffe9e3}
+.pass .st{color:#E8A33D;letter-spacing:2px;font-size:17px;white-space:nowrap}
+.pass.bonus{border:2px dashed #E8A33D}.pass.bonus .nc{background:#FFF3D9;color:#8a5a10}
 .pass:focus-visible,.lv:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.tagx{display:inline-block;background:var(--coral);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:2px 10px}
+.tagx{display:inline-block;background:var(--gold);color:#142343;font-weight:800;font-size:13px;border-radius:999px;padding:2px 10px}
 main{min-height:60vh}
-.info{background:var(--soft);border-radius:16px;padding:18px 20px;margin:0 0 20px}
+.info{background:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 20px}
 .info ul{margin:.3em 0;padding-left:1.2em}
 .merke{border-left:6px solid var(--sun);background:light-dark(#fff8e1,#2a2716);border-radius:12px;padding:12px 16px;margin:12px 0}
 .merke b{font-family:Fredoka,sans-serif;font-weight:600}
-.fig{position:relative;background:var(--soft);border-radius:16px;padding:14px;margin:0 0 22px}
+.fig{position:relative;background:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:0 0 22px}
 .fig svg{display:block;width:100%;height:auto}
 .cap{font-size:14px;color:var(--muted);margin:6px 2px 0}
 .ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}
 input[type=range]{flex:1 1 220px;accent-color:var(--coral);height:44px}
-.btn{font:800 16px Nunito,sans-serif;border:0;border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--night);color:#fff}
+.btn{font:800 16px Nunito,sans-serif;border:0;border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--night);color:#fff}
 .btn.alt{background:var(--soft);color:var(--ink);border:2px solid var(--line)}
-.btn.sun{background:var(--sun);color:#14233f}
-.q{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.btn.sun{background:#E8A33D;color:#142343}
+.q{border:1.5px solid var(--line);background:var(--soft);border-radius:16px;padding:16px 18px;margin:0 0 14px}
 .q.done-ok{border-color:var(--ok)}.q.done-bad{border-color:var(--bad)}
 .qt{font-weight:800;margin:0 0 10px}
 .opts{display:grid;gap:8px}
@@ -80,12 +88,18 @@ label.chk input{width:22px;height:22px;accent-color:var(--coral)}
 .zc .city{background:#ffffffcc;color:#14233f;border-radius:8px;padding:3px 4px;font-weight:700;line-height:1.2}
 .zc.home{outline:3px solid var(--coral)}
 .dirs{display:flex;justify-content:space-between;font-weight:800;margin-top:8px;font-size:15px}
-.stars{font-size:30px;color:#d9a400;letter-spacing:4px}
-.endbox{text-align:center;background:var(--soft);border-radius:16px;padding:20px;margin:20px 0}
+.stars{font-size:30px;color:#E8A33D;letter-spacing:4px}
+.endbox{text-align:center;background:var(--soft);border:2px solid #E8A33D;border-radius:16px;padding:20px;margin:20px 0}
 .navrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:18px 0}
 .passport{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:14px 0}
 .stamp{border:3px dashed var(--line);border-radius:14px;padding:12px;text-align:center;font-weight:800;min-height:96px}
-.stamp.got{border-style:solid;border-color:var(--coral);color:var(--coral);transform:rotate(-3deg)}
+.stamp{background:var(--soft)}.stamp.got{border-style:solid;border-color:var(--green);color:var(--green);transform:rotate(-3deg)}
+
+.kbox{position:relative;overflow:auto;border-radius:12px;background:#fff;max-height:70vh;cursor:grab;touch-action:pan-x pan-y;border:2px solid var(--line)}
+.kbox.drag{cursor:grabbing}
+.kbox img{display:block;width:100%;height:auto;max-width:none;user-select:none;-webkit-user-drag:none}
+.zoom{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.zoom .btn{min-width:48px;font-size:20px;padding:6px 14px}
 footer{font-size:14px;color:var(--muted)}
 .hide{display:none!important}
 @media(max-width:600px){body{font-size:16px}.si{grid-template-columns:1fr}}
@@ -94,7 +108,9 @@ footer{font-size:14px;color:var(--muted)}
 </head>
 <body>
 <header class="band">
+  <svg class="gn" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g stroke="#2F4A78" stroke-width="1.2" fill="none"><path d="M-20 50 Q500 32 1020 50"/><path d="M-20 110 Q500 92 1020 110"/><path d="M-20 170 Q500 152 1020 170"/><path d="M-20 230 Q500 212 1020 230"/><path d="M60 -20 Q33.6 130 60 280"/><path d="M170 -20 Q150.2 130 170 280"/><path d="M280 -20 Q266.8 130 280 280"/><path d="M390 -20 Q383.4 130 390 280"/><path d="M500 -20 Q500.0 130 500 280"/><path d="M610 -20 Q616.6 130 610 280"/><path d="M720 -20 Q733.2 130 720 280"/><path d="M830 -20 Q849.8 130 830 280"/><path d="M940 -20 Q966.4 130 940 280"/></g></svg><svg class="clk" viewBox="-56 -56 112 112" aria-hidden="true"><clipPath id="gc"><circle r="50"/></clipPath><g clip-path="url(#gc)"><rect x="-50.0" y="-50" width="12.5" height="100" fill="#2F4A78"/><rect x="-37.5" y="-50" width="12.5" height="100" fill="#24416E"/><rect x="-25.0" y="-50" width="12.5" height="100" fill="#2F4A78"/><rect x="-12.5" y="-50" width="12.5" height="100" fill="#24416E"/><rect x="0.0" y="-50" width="12.5" height="100" fill="#2F4A78"/><rect x="12.5" y="-50" width="12.5" height="100" fill="#24416E"/><rect x="25.0" y="-50" width="12.5" height="100" fill="#2F4A78"/><rect x="37.5" y="-50" width="12.5" height="100" fill="#24416E"/></g><circle r="50" fill="none" stroke="#E8A33D" stroke-width="3"/><line x1="0" y1="0" x2="0" y2="-30" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="0" y1="0" x2="22" y2="10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle r="6" fill="#E8A33D"/></svg>
   <div class="wrap">
+    <span class="tag8">Klasse 8 · Gradnetz und Zeitzonen</span>
     <h1>Zeitzonen-Reise</h1>
     <p>Warum ist es in New York noch früh am Morgen, wenn bei uns Mittag ist? Reise Station für Station um die Welt und sammle Sterne für deinen Reisepass.</p>
     <div class="levels" role="group" aria-label="Niveau wählen">
@@ -125,6 +141,10 @@ function band(level){
   <p class="cap">Das Band lässt sich seitlich verschieben. ${level==='profi'?'Profi: Die Stundenangaben fehlen. Jede Spalte ist eine Zeitzone – zähle die Schritte von der MEZ-Spalte aus. (½ = halbe Stunde zusätzlich)':'Jede Spalte ist eine Zeitzone. Oben steht, wie viele Stunden die Uhr dort gegenüber Deutschland (MEZ) vor- oder nachgeht.'}</p>`;
 }
 
+const mapFig=(extra)=>`<div class="fig"><h3>Die echte Zeitzonenkarte</h3><div class="kbox" data-kbox><img src="zeitzonenkarte.jpg" alt="Karte der Zeitzonen der Erde" draggable="false"></div>
+<div class="zoom"><button class="btn alt" data-zoom="-1" aria-label="Verkleinern">−</button><button class="btn alt" data-zoom="1" aria-label="Vergrößern">+</button><span class="cap">Mit + vergrößern, dann mit Maus oder Finger verschieben.</span></div>
+<p class="cap">Die Zahlen auf der Karte zeigen den Unterschied zur Weltzeit (UTC) am Nullmeridian. <b>Deutschland hat +1.</b> Unterschied zu uns = Zahl auf der Karte minus 1. Die Grenzen folgen oft Ländergrenzen, deshalb sind sie nicht gerade.${extra||''}</p>
+<p class="cap" style="font-size:13px">Karte: Wikimedia Commons, „World Time Zones Map“, nach einer Karte der CIA, bearbeitet von Wikimedia-Nutzern. Englisch beschriftet, Normalzeit ohne Sommerzeit.</p></div>`;
 const earthSVG=`<svg viewBox="0 0 420 270" id="earth" role="img" aria-label="Die Erde von oben über dem Nordpol, rechts die Sonne">
 <defs><radialGradient id="sg"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffc93c"/></radialGradient></defs>
 <g stroke="#ffc93c" stroke-width="4" stroke-linecap="round">${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${375+Math.cos(a)*34}" y1="${135+Math.sin(a)*34}" x2="${375+Math.cos(a)*44}" y2="${135+Math.sin(a)*44}"/>`}).join('')}</g>
@@ -197,19 +217,26 @@ const S=[
   {t:'mc',q:'Warum war die wahre Ortszeit früher beim Reisen ein Problem?',o:['Schon auf kurzen Reisen musste man die Uhr ständig verstellen.','Die Sonne ging nicht überall jeden Tag auf.','Es gab noch keine Uhren.'],h:'Jeder Ort hatte seine eigene Zeit.'}]},
 {id:'zonen',name:'Zeitzonen der Erde',sub:'Station 2',
  info:`<p><b>Zeitzonen</b> = Gebiete der Erde, in denen die gleiche Uhrzeit gilt.</p><ul><li>Erde in 24 Zeitzonen eingeteilt</li><li>1 Zeitzone = ca. 15 Meridiane</li><li>Zeitunterschied zwischen 2 Zonen beträgt eine Stunde</li><li>Ausgangspunkt = Ortszeit des Nullmeridians (Greenwich Mean Time = GMT)</li><li>Deutschland = Mitteleuropäische Zeit (MEZ)</li></ul><div class="merke"><b>Info Sommerzeit:</b> Am letzten Sonntag im März werden die Uhren um 2 Uhr eine Stunde vorgestellt, am letzten Sonntag im Oktober wieder zurück auf Normalzeit.</div>`,
- fig:()=>`<div class="fig">${zonesSVG}</div>`,
+ fig:()=>`<div class="fig">${zonesSVG}</div>`+mapFig(),
  basis:[
   {t:'fill',p:['Die Erde ist in ',['24','12','360'],' Zeitzonen eingeteilt.']},
   {t:'fill',p:['Eine Zeitzone umfasst ungefähr ',['15','4','24'],' Meridiane.']},
   {t:'fill',p:['Zwischen zwei Zeitzonen beträgt der Zeitunterschied ',['eine Stunde','vier Minuten','einen Tag'],'.']},
   {t:'fill',p:['Ausgangspunkt ist die Ortszeit des ',['Nullmeridians','Äquators','180. Längenkreises'],' (GMT).']},
-  {t:'fill',p:['In Deutschland gilt die ',['Mitteleuropäische Zeit (MEZ)','Greenwich Mean Time (GMT)','Osteuropäische Zeit'],'.']}],
+  {t:'fill',p:['In Deutschland gilt die ',['Mitteleuropäische Zeit (MEZ)','Greenwich Mean Time (GMT)','Osteuropäische Zeit'],'.']},
+  {t:'mc',q:'Schau auf die Karte: Welche Zahl hat Deutschland (Germany)?',o:['+1','0','+2'],h:'Suche Germany in Europa. Die Zahl steht auch ganz oben über der Spalte.'},
+  {t:'mc',q:'China ist von West nach Ost riesig breit. Wie viele Zeitzonen hat China laut Karte?',o:['nur eine (+8)','fünf','drei'],h:'Schau, welche Farbe und Zahl ganz China hat.'},
+  {t:'mc',q:'Warum verlaufen die Grenzen der Zeitzonen auf der Karte oft nicht gerade?',o:['Man hat sie an Ländergrenzen angepasst.','Die Meridiane sind krumm.','Weil sich die Erde schief dreht.'],h:'Ein Land soll möglichst nicht zerschnitten werden.'}],
  profi:[
   {t:'fill',p:['Die Erde ist in ',['24','12','360','180'],' Zeitzonen eingeteilt, jede umfasst ungefähr ',['15','4','24','30'],' Meridiane.']},
   {t:'fill',p:['Zwischen zwei Zeitzonen beträgt der Zeitunterschied ',['eine Stunde','vier Minuten','15 Minuten'],'. Ausgangspunkt ist die Ortszeit des ',['Nullmeridians','Äquators','180. Längenkreises'],' (GMT).']},
   {t:'mc',q:'Warum umfasst eine Zeitzone gerade 15 Meridiane?',o:['360° : 24 Stunden = 15°','Weil Europa 15 Länder hat','Weil sich die Erde in 15 Stunden dreht'],h:'Ein Kreis hat 360°, ein Tag 24 Stunden.'},
   {t:'mc',q:'Warum verlaufen die Grenzen der Zeitzonen auf der Karte oft nicht gerade?',o:['Man hat sie an Ländergrenzen angepasst.','Die Meridiane sind krumm.','Weil sich die Erde schief dreht.'],h:'Ein Land soll möglichst nicht zerschnitten werden.'},
-  {t:'mc',q:'Was passiert am letzten Sonntag im März?',o:['Die Uhren werden von 2 auf 3 Uhr vorgestellt.','Die Uhren werden von 3 auf 2 Uhr zurückgestellt.','Deutschland wechselt in die GMT-Zone.'],h:'Lies die Info zur Sommerzeit.'}]},
+  {t:'mc',q:'Was passiert am letzten Sonntag im März?',o:['Die Uhren werden von 2 auf 3 Uhr vorgestellt.','Die Uhren werden von 3 auf 2 Uhr zurückgestellt.','Deutschland wechselt in die GMT-Zone.'],h:'Lies die Info zur Sommerzeit.'},
+  {t:'mc',q:'China ist von West nach Ost riesig breit. Wie viele Zeitzonen hat China laut Karte?',o:['nur eine (+8)','fünf','drei'],h:'Schau, welche Farbe und Zahl ganz China hat.'},
+  {t:'mc',q:'Russland reicht von Europa bis zum Pazifik. Wie viele Zeitzonen hat Russland?',o:['11','5','24'],h:'Zähle auf der Karte die Zahlen in Russland von +2 bis +12.'},
+  {t:'mc',q:'Welche Zeitzone hat Indien?',o:['+5½','+5','+6'],h:'Achtung: halbe Stunde! Schau genau auf die Zahl in Indien.'},
+  {t:'mc',q:'Spanien liegt größtenteils westlich des Nullmeridians. Welche Zone gilt dort trotzdem?',o:['+1 – wie in Deutschland','0 – wie in Großbritannien','−1'],h:'Suche Spain auf der Karte.'}]},
 {id:'richtung',name:'Vor oder zurück?',sub:'Station 3',
  info:`<div class="merke"><b>Merke:</b><br>Bei Reisen in Richtung <b>Osten</b>: Uhr <b>vorstellen</b>.<br>Bei Reisen in Richtung <b>Westen</b>: Uhr <b>zurückstellen</b>.</div><p>Eselsbrücke: Im Osten geht die Sonne auf – dort ist der Tag schon weiter, also ist es dort <b>später</b>.</p>`,
  fig:lv=>`<div class="fig">${band(lv)}</div>`,
@@ -221,12 +248,16 @@ const S=[
   {t:'mc',q:'Warum muss man bei einer Reise nach Osten die Uhr vorstellen?',o:['Weil die Sonne im Osten früher ihren Höchststand erreicht – dort ist es schon später.','Weil Flugzeuge nach Osten schneller fliegen.','Weil im Osten die Datumsgrenze liegt.'],h:'Denk an die Erddrehung aus Station 1.'}]},
 {id:'rechnen',name:'Wie spät ist es dort?',sub:'Station 4',
  info:`<p>Bei uns in Deutschland ist es <b>12:00 Uhr</b>. Wie spät ist es gleichzeitig in anderen Städten? Nutze das Zeitzonen-Band.</p><div class="merke"><b>So geht's:</b> Stadt liegt östlich → Stunden <b>dazurechnen</b>. Stadt liegt westlich → Stunden <b>abziehen</b>.</div>`,
- fig:lv=>`<div class="fig">${band(lv)}</div>`,
- basis:[['London','11:00','12:00','13:00'],['New York','6:00','18:00','5:00'],['Moskau','14:00','10:00','15:00'],['Tokio','20:00','4:00','19:00'],['Kairo','13:00','11:00','14:00'],['Rio de Janeiro','8:00','16:00','9:00']].map(d=>({t:'mc',q:`Bei uns ist es 12:00 Uhr. Wie spät ist es in ${d[0]}?`,o:d.slice(1).map(x=>x+' Uhr'),h:`Lies im Band ab, wie viele Stunden ${d[0]} von MEZ entfernt ist.`})),
+ fig:lv=>`<div class="fig">${band(lv)}</div>`+mapFig(' Beispiel Tokio: +9 − 1 = 8 Stunden vor uns.'),
+ basis:[['London','11:00','12:00','13:00'],['New York','6:00','18:00','5:00'],['Moskau','14:00','10:00','15:00'],['Tokio','20:00','4:00','19:00'],['Kairo','13:00','11:00','14:00'],['Rio de Janeiro','8:00','16:00','9:00']].map(d=>({t:'mc',q:`Bei uns ist es 12:00 Uhr. Wie spät ist es in ${d[0]}?`,o:d.slice(1).map(x=>x+' Uhr'),h:`Lies im Band ab, wie viele Stunden ${d[0]} von MEZ entfernt ist.`})).concat([
+  {t:'mc',q:'Auf der Karte hat Peking (Beijing) die Zahl +8, Deutschland +1. Wie viele Stunden ist Peking uns voraus?',o:['7 Stunden','8 Stunden','9 Stunden'],h:'Rechne: Zahl auf der Karte minus 1.'},
+  {t:'mc',q:'Schau auf die Karte: Wie viele Zeitzonen haben die USA (ohne Alaska und Hawaii)?',o:['4','1','8'],h:'Zähle die Zahlen im Gebiet UNITED STATES: −8, −7, …'}]),
  profi:[
   ...[['Hongkong','19:00'],['Los Angeles','03:00'],['Mexiko-Stadt','05:00'],['Sydney','21:00'],['Delhi','16:30']].map(d=>({t:'time',q:`Bei uns ist es 12:00 Uhr. Wie spät ist es in ${d[0]}?`,a:d[1],h:`Zähle die Spalten im Band von MEZ bis ${d[0]}.${d[0]==='Delhi'?' Achtung: halbe Stunde!':''}`})),
   {t:'mc',q:'Wie groß ist die Zeitverschiebung zwischen Zürich und Tokio?',o:['8 Stunden','9 Stunden','7 Stunden'],h:'Zürich liegt in der MEZ-Spalte.'},
-  {t:'mc',q:'Wie groß ist die Zeitverschiebung zwischen New York und Kairo?',o:['7 Stunden','5 Stunden','6 Stunden'],h:'Von New York (−6) bis Kairo (+1).'}]},
+  {t:'mc',q:'Wie groß ist die Zeitverschiebung zwischen New York und Kairo?',o:['7 Stunden','5 Stunden','6 Stunden'],h:'Von New York (−6) bis Kairo (+1).'},
+  {t:'time',q:'Nur mit der Karte: Bei uns ist es 12:00 Uhr. Wie spät ist es in Buenos Aires (Argentinien)?',a:'08:00',h:'Buenos Aires hat auf der Karte −3. Unterschied zu uns: −3 − 1 = −4 Stunden.'},
+  {t:'time',q:'Nur mit der Karte: Bei uns ist es 12:00 Uhr. Wie spät ist es in Teheran (Iran)?',a:'14:30',h:'Iran hat auf der Karte +3½. Unterschied zu uns: +3½ − 1 = +2½ Stunden.'}]},
 {id:'datum',name:'Die Datumsgrenze',sub:'Station 5',
  info:`<p><b>Datumsgrenze:</b> entlang des 180. Längenkreises durch den Pazifik – an dieser Stelle ändert sich das Datum vor oder zurück. Die Gebiete dort sind relativ unbewohnt.</p><div class="merke"><b>Merke:</b><br>Bei Überquerung von <b>West nach Ost</b>: Datum noch einen Tag beibehalten.<br>Bei Überquerung von <b>Ost nach West</b>: Datum einen Tag vorstellen.</div>`,
  fig:()=>`<div class="fig">${dateSVG}</div>`,
@@ -268,7 +299,7 @@ const tmin=s=>parseT(s);
 
 function renderRoute(){
   document.querySelectorAll('.lv').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===store.lv));
-  document.getElementById('route').innerHTML=S.map((s,i)=>{const r=store.res[store.lv+':'+s.id];return `<button class="pass${s.bonus?' bonus':''}" data-go="${i}"><small>${s.sub}</small><b>${s.name}</b><span class="st" aria-label="${r||0} von 3 Sternen">${r?starStr(r):'☆☆☆'}</span></button>`}).join('');
+  document.getElementById('route').innerHTML=S.map((s,i)=>{const r=store.res[store.lv+':'+s.id];const nx=S.findIndex(x=>!x.bonus&&!store.res[store.lv+':'+x.id]);return `<button class="pass${s.bonus?' bonus':''}${r?' done':i===nx?' go':''}" data-go="${i}"><span class="nc">${s.bonus?'?':i+1}</span><span class="tx"><small>${s.sub}</small><b>${s.name}</b></span><span class="st" aria-label="${r||0} von 3 Sternen">${r?starStr(r):'☆☆☆'}</span></button>`}).join('');
 }
 
 function renderHome(){
@@ -353,6 +384,14 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[type=text]')){check(+e.target.dataset.q)}});
 
+function setZoom(box,z){const img=box.querySelector('img');const cx=(box.scrollLeft+box.clientWidth/2)/box.scrollWidth,cy=(box.scrollTop+box.clientHeight/2)/Math.max(box.scrollHeight,1);
+  z=Math.min(5,Math.max(1,z));box.dataset.z=z;img.style.width=(z*100)+'%';
+  box.scrollLeft=cx*box.scrollWidth-box.clientWidth/2;box.scrollTop=cy*box.scrollHeight-box.clientHeight/2;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;const box=b.closest('.fig').querySelector('[data-kbox]');setZoom(box,(+box.dataset.z||1)+(+b.dataset.zoom))});
+let dragBox=null,dx=0,dy=0,sl=0,st=0;
+document.addEventListener('pointerdown',e=>{const box=e.target.closest('[data-kbox]');if(!box||e.pointerType==='touch')return;dragBox=box;dx=e.clientX;dy=e.clientY;sl=box.scrollLeft;st=box.scrollTop;box.classList.add('drag');e.preventDefault()});
+document.addEventListener('pointermove',e=>{if(!dragBox)return;dragBox.scrollLeft=sl-(e.clientX-dx);dragBox.scrollTop=st-(e.clientY-dy)});
+document.addEventListener('pointerup',()=>{if(dragBox)dragBox.classList.remove('drag');dragBox=null});
 renderRoute();renderHome();
 }
 </script>
