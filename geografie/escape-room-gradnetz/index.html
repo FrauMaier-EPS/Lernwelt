@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fridolin hat verschlafen</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Weihnachts-Abenteuer, spannend und warm, für 13-/14-Jährige
+   IDEA: ein Escape Room als Bilderbuch – jede Seite ein Raum, jeder Raum ein goldener Schlüssel
+   PICTURE: Fridolins Bilder groß oben in jedem Raum, Schlüsselleiste und Countdown bis Sonnenaufgang
+   COLOUR and TYPE: Nachtblau, Kerzengold, Weihnachtsrot; Fredoka (rund) + Nunito
+   LAYOUT: eine Spalte, Bild – Geschichte – Rätsel – Schlüssel */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#0d1830);--ink:light-dark(#1c2740,#f3efe6);--soft:light-dark(#f6eedc,#17264a);--line:light-dark(#e2d4b5,#2f4271);--night:#10203f;--gold:#f2b33d;--red:#c8102e;--ok:light-dark(#1d7a45,#6ad69a);--bad:light-dark(#b3261e,#ff8f84);--muted:light-dark(#5d6680,#b6bfd3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4.5vw,36px)}h3{font-size:20px}
+.top{position:sticky;top:0;z-index:5;background:var(--night);color:#fff;padding:10px max(4vw,14px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.keys{display:flex;gap:6px}
+.key{width:40px;height:44px;border-radius:10px;border:2px dashed #ffffff55;display:grid;place-items:center;font:600 22px Fredoka,sans-serif;color:#ffffff66}
+.key.got{border:2px solid var(--gold);background:var(--gold);color:var(--night)}
+.timer{font:600 20px Fredoka,sans-serif;color:var(--gold);white-space:nowrap}
+.timer small{font:700 13px Nunito,sans-serif;color:#c9d3ea;display:block}
+main{max-width:860px;margin:0 auto;padding:18px max(4vw,14px) 40px}
+.hero{border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0003;margin:0 0 18px;background:#0d1830}
+.hero img{display:block;width:100%;height:auto}
+.story{background:var(--soft);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.story p{margin:.3em 0}
+.lv{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.btn{font:800 17px Nunito,sans-serif;border:0;border-radius:12px;padding:12px 20px;min-height:48px;cursor:pointer;background:var(--night);color:#fff}
+:root[data-theme=dark] .btn{background:#2a3d6b}
+.btn.gold{background:var(--gold);color:var(--night)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn[aria-pressed=true]{background:var(--red);color:#fff}
+.q{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px;background:var(--bg)}
+.q.done{border-color:var(--ok)}
+.qn{font:700 13px Nunito,sans-serif;color:var(--muted);margin:0 0 2px}
+.qt{font-weight:800;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--gold);background:var(--soft);font-weight:800}
+.opt.right{border-color:var(--ok)}
+input[type=text]{font:17px Nunito,sans-serif;border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;background:var(--bg);color:var(--ink);width:min(100%,16em)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.fb{margin:10px 0 0;font-weight:700}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.fb span{display:block;font-weight:400;color:var(--ink)}
+.si{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px dashed var(--line);padding:6px 0}
+.si .bb{display:flex;gap:6px}.si .opt{padding:6px 10px;font-size:15px;min-height:40px}
+table.klima{border-collapse:collapse;font-size:14px;margin:6px 0 4px;width:100%}
+.klima th,.klima td{border:1px solid var(--line);padding:4px 3px;text-align:center}
+.klima th:first-child,.klima td:first-child{text-align:left;padding-left:6px}
+.scroll{overflow-x:auto}
+.fig{background:var(--soft);border-radius:16px;padding:14px;margin:0 0 18px}
+.fig svg{display:block;width:100%;height:auto}
+.cap{font-size:14px;color:var(--muted);margin:6px 2px 0}
+.kbox{overflow:auto;border-radius:12px;background:#fff;max-height:65vh;border:2px solid var(--line)}
+.kbox img{display:block;width:100%;max-width:none}
+.found{text-align:center;background:var(--night);color:#fff;border-radius:18px;padding:22px;margin:18px 0}
+.found .big{display:inline-grid;place-items:center;width:84px;height:96px;border-radius:16px;background:var(--gold);color:var(--night);font:600 52px Fredoka,sans-serif;margin:10px 0;box-shadow:0 0 0 6px #f2b33d44}
+.lock{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.lock input{width:64px;height:76px;text-align:center;font:600 38px Fredoka,sans-serif;border-radius:14px;border:3px solid var(--gold);background:var(--bg);color:var(--ink);padding:0}
+.atlas{display:inline-block;background:var(--gold);color:var(--night);font-weight:800;border-radius:999px;padding:2px 12px;font-size:14px}
+.sol td,.sol th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;font-size:15px}
+.sol{border-collapse:collapse;width:100%;margin:0 0 18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px;align-items:center;font-size:14px;margin:3px 0}
+.bar div{display:flex;align-items:center;gap:6px}.bar i{display:block;height:16px;border-radius:4px;min-width:2px}.bar b{font-size:13px;white-space:nowrap}
+.ul{margin:4px 0;padding-left:1.2em}.ul li{margin:3px 0}.ul li.r{color:var(--ok);font-weight:800}.ans{margin:4px 0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hide{display:none!important}
+@media(prefers-reduced-motion:no-preference){.found .big{animation:pop .5s ease-out}@keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}}}
+@media(max-width:560px){.si{grid-template-columns:1fr}.lock input{width:54px;height:66px;font-size:32px}}
+</style>
+</head>
+<body>
+<div class="top" id="top">
+  <div class="keys" id="keys" aria-label="Gefundene Schlüssel"></div>
+  <div class="timer" id="timer"></div>
+</div>
+<main id="view"></main>
+
+<script>
+{
+const RAEUME=[
+{id:'stern',name:'Die Sternwarte',bild:'sternwarte',ziffer:6,thema:'Gradnetz',
+ story:`<p>Fridolin klettert hinauf in die Sternwarte. Auf dem Tisch liegt seine Reisekarte – doch der Wind hat alle Ortsnamen davongeweht. Nur die Koordinaten im Gradnetz sind noch zu lesen.</p><p><b>Hilf Fridolin, die Karte wieder lesbar zu machen!</b> <span class="atlas">Atlas: Eurasien S. 96/97 · Register S. 194–207</span></p>`,
+ basis:[
+  {t:'mc',q:'Breitenkreise verlaufen …',o:['parallel zum Äquator, also von West nach Ost','von Pol zu Pol','schräg über die Erdkugel'],h:'Der Äquator ist selbst ein Breitenkreis.'},
+  {t:'mc',q:'Wo liegt der nördliche Polarkreis?',o:['bei etwa 66,5° nördlicher Breite','bei 23,5° nördlicher Breite','genau am Nordpol, bei 90°'],h:'Er liegt näher am Pol als am Äquator, aber nicht ganz oben.'},
+  {t:'mc',q:'Rudi hat auf der Karte einen Punkt markiert: 62° n.Br. / 130° ö.L. Welche Stadt liegt dort? Schau im Atlas nach!',o:['Jakutsk','Norilsk','Nowosibirsk'],h:'Suche den 130. Längenkreis östlich von Greenwich, ganz im Osten Russlands.'},
+  {t:'mc',q:'Jakutsk liegt …',o:['auf der Nordhalbkugel und östlich des Nullmeridians','auf der Südhalbkugel und östlich des Nullmeridians','auf der Nordhalbkugel und westlich des Nullmeridians'],h:'„n.Br.“ heißt nördliche Breite, „ö.L.“ heißt östliche Länge.'}],
+ profi:[
+  {t:'text',q:'Fridolins Karte zeigt einen Punkt bei 69° n.Br. / 88° ö.L. Welche Stadt liegt dort? Schau im Atlas nach!',a:['Norilsk','Noril\'sk','Norilskk'],h:'Eine Industriestadt weit im Norden Sibiriens, nördlich des Polarkreises.'},
+  {t:'mc',q:'Welche Lage hat Nowosibirsk?',o:['55° n.Br. / 83° ö.L.','55° s.Br. / 83° ö.L.','83° n.Br. / 55° ö.L.'],h:'Zuerst kommt immer die Breite, dann die Länge.'},
+  {t:'text',q:'Bei wie viel Grad nördlicher Breite liegt der nördliche Polarkreis? (eine Nachkommastelle)',a:['66,5','66.5','66,6','66.6','66,5°','66.5°'],num:1,h:'Er liegt etwa 23,5° vom Nordpol (90°) entfernt.'},
+  {t:'mc',q:'Wie weit sind zwei Breitenkreise mit einem Grad Abstand voneinander entfernt?',o:['immer etwa 111 km','je nach Lage zwischen 0 und 111 km','immer etwa 15 km'],h:'Breitenkreise verlaufen parallel – ihr Abstand ändert sich nicht.'}]},
+{id:'brief',name:'Die Briefwerkstatt',bild:'briefe',ziffer:8,thema:'Zeitzonen',
+ story:`<p>In der Briefwerkstatt stapeln sich Wunschzettel aus der ganzen Welt. Jedes Geschenk soll um Mitternacht ankommen – aber Mitternacht ist nicht überall gleichzeitig!</p><p><b>Hilf Fridolin, seine Route nach der Uhr zu planen.</b> Nutze die Zeitzonenkarte: Deutschland hat <b>+1</b>. Unterschied zu uns = Zahl auf der Karte minus 1.</p>`,
+ karte:1,
+ basis:[
+  {t:'mc',q:'Fridolin fliegt nach Osten. Was muss er mit seiner Uhr machen?',o:['vorstellen','zurückstellen','gar nichts'],h:'Im Osten geht die Sonne zuerst auf – dort ist es schon später.'},
+  {t:'mc',q:'Bei uns ist es 18 Uhr. Wie spät ist es in Tokio? (Karte: Japan +9)',o:['2 Uhr nachts','10 Uhr morgens','1 Uhr nachts'],h:'+9 − 1 = 8 Stunden vor uns. 18 + 8 = 26 Uhr …'},
+  {t:'mc',q:'Bei uns ist es 18 Uhr. Wie spät ist es in New York? (Karte: −5)',o:['12 Uhr mittags','24 Uhr','14 Uhr'],h:'−5 − 1 = 6 Stunden hinter uns.'},
+  {t:'mc',q:'In welcher Stadt ist am Heiligabend zuerst Mitternacht?',o:['Sydney','Berlin','New York'],h:'Je weiter östlich (bis zur Datumsgrenze), desto früher.'}],
+ profi:[
+  {t:'text',q:'Bei uns ist es 18:00 Uhr. Wie spät ist es in Jakutsk (Sibirien)? (Karte: +9)',a:['02:00','2:00','2','02','2.00','02.00','2 uhr','02:00 uhr','2:00 uhr'],h:'+9 − 1 = 8 Stunden vor uns. Achtung, Mitternacht wird überschritten!'},
+  {t:'text',q:'Bei uns ist es 18:00 Uhr. Wie spät ist es in Moskau? (Karte: +3)',a:['20:00','20','20.00','20 uhr','20:00 uhr'],h:'+3 − 1 = 2 Stunden vor uns.'},
+  {t:'text',q:'Fridolin will genau um Mitternacht in New York landen. Wie spät ist es dann bei uns? (Karte: −5)',a:['06:00','6:00','6','06','6.00','06.00','6 uhr','06:00 uhr','6:00 uhr'],h:'Bei uns ist es 6 Stunden später als in New York.'},
+  {t:'mc',q:'In welcher Reihenfolge schlägt es Mitternacht?',o:['Sydney → Jakutsk → Moskau → Berlin → New York','New York → Berlin → Moskau → Jakutsk → Sydney','Moskau → Sydney → Jakutsk → Berlin → New York'],h:'Mitternacht wandert von Osten nach Westen um die Erde.'}]},
+{id:'spur',name:'Die Spur im Winterwald',bild:'spuren',ziffer:5,thema:'Permafrost',
+ story:`<p>Plötzlich sind die Geschenke weg! Im Schnee führt eine Spur aus Geschenkpapier in den Wald. Fridolin folgt ihr mit der Laterne – bis hinauf in Rudis Heimat, die Tundra Nordsibiriens. Hier ist der Boden das ganze Jahr gefroren.</p><p><b>Nur wer den Permafrost versteht, findet den richtigen Weg.</b></p>`,
+ frost:1,
+ basis:[
+  {t:'mc',q:'Was versteht man unter Permafrost?',o:['Boden, der dauerhaft – also auch im Sommer – gefroren ist','Boden, der nur im Winter gefroren ist','Schnee, der im Sommer liegen bleibt'],h:'„Perma“ kommt von „permanent“ – dauerhaft.'},
+  {t:'mc',q:'Schau auf die Zeichnung: In welchem Monat ist die Auftauschicht am dicksten?',o:['August','Juni','Dezember'],h:'Such die Spalte mit der dicksten orangefarbenen Schicht.'},
+  {t:'mc',q:'Warum wird der Boden in der Tundra im Sommer zum Sumpf?',o:['Das Schmelzwasser kann nicht versickern, weil der Boden darunter gefroren bleibt.','Weil es im Sommer sehr viel regnet.','Weil die Flüsse über die Ufer treten.'],h:'Denk an die gefrorene Schicht unter der Auftauschicht.'},
+  {t:'mc',q:'Warum stehen viele Häuser in Sibirien auf Pfählen?',o:['Damit die Wärme des Hauses den gefrorenen Boden nicht auftaut.','Damit Tiere nicht ins Haus kommen.','Weil es dort oft Hochwasser gibt.'],h:'Ein beheiztes Haus gibt Wärme nach unten ab.'},
+  {t:'mc',q:'Schau in die Klimatabelle von Oimjakon: Welcher Monat ist am kältesten?',o:['Januar (−41 °C)','Dezember (−39 °C)','Juli (15 °C)'],h:'Suche die kleinste Zahl in der Zeile °C.'}],
+ profi:[
+  {t:'mc',q:'Was versteht man unter Permafrost?',o:['Boden, der dauerhaft – also auch im Sommer – gefroren ist; im Sommer taut nur die oberste Schicht auf','Boden, der nur im Winter gefroren ist','Schnee, der im Sommer liegen bleibt'],h:'„Perma“ kommt von „permanent“ – dauerhaft.'},
+  {t:'text',q:'Berechne mit der Klimatabelle die Jahresschwankung der Temperatur in Oimjakon (in Kelvin bzw. °C).',a:['56','56 k','56k','56 °c','56°c','56 grad'],h:'Wärmster Monat minus kältester Monat: 15 − (−41).'},
+  {t:'sort',q:'Bauen auf Permafrost: Ist das ein Problem oder eine Lösung? Ordne zu.',b:['Problem','Lösung'],items:[['Häuser sacken ab, weil der Boden unter ihnen auftaut.',0],['Straßen und Bahnlinien werden wellig und brechen.',0],['Erdölpipelines verbiegen sich und können lecken.',0],['Häuser auf Pfählen mit Luftraum darunter bauen',1],['Pipelines oberirdisch auf Stützen verlegen',1],['Unter Straßen eine dicke Kies- oder Schotterschicht als Schutz aufschütten',1]],h:'Probleme entstehen, wenn der Boden auftaut. Lösungen verhindern, dass Wärme in den Boden gelangt.'},
+  {t:'mc',q:'Was passiert, wenn der Permafrost durch den Klimawandel auftaut?',o:['Im Boden gespeichertes Methan und CO₂ werden frei und verstärken die Erderwärmung.','Der Boden wird fester und Bauen wird leichter.','Es passiert nichts, weil der Boden zu tief liegt.'],h:'Im gefrorenen Boden stecken uralte Pflanzenreste.'}]},
+{id:'kugel',name:'Die Zauber-Schneekugel',bild:'schneekugel',ziffer:2,thema:'Atlasarbeit Sibirien',
+ story:`<p>Die Spur endet im Wintergewächshaus. Die Tiere des Waldes haben die Geschenke nur in Sicherheit gebracht! In der Zauber-Schneekugel erscheint eine Karte von Sibirien. Der nächste Schlüssel zeigt sich erst, wenn Fridolin den Weg zurück nach Hause findet.</p><p><b>Arbeitet mit dem Atlas!</b> <span class="atlas">Atlas: Eurasien S. 96/97 · Register S. 194–207</span></p>`,
+ basis:[
+  {t:'mc',q:'Welches Gebirge bildet die Grenze zwischen Europa und Asien?',o:['der Ural','die Alpen','der Himalaya'],h:'Es verläuft von Nord nach Süd mitten durch Russland.'},
+  {t:'mc',q:'An welchem großen Fluss liegt Jakutsk?',o:['an der Lena','am Ob','an der Wolga'],h:'Suche Jakutsk im Atlas und folge dem Fluss.'},
+  {t:'mc',q:'Wohin fließen die großen sibirischen Flüsse Ob, Jenissej und Lena?',o:['nach Norden ins Nordpolarmeer','nach Süden in den Indischen Ozean','nach Westen in die Ostsee'],h:'Folge im Atlas einem der Flüsse bis zur Mündung.'},
+  {t:'mc',q:'Welche Stadt liegt nördlich des Polarkreises?',o:['Norilsk','Nowosibirsk','Moskau'],h:'Suche die gestrichelte Linie des Polarkreises bei etwa 66,5° n.Br.'}],
+ profi:[
+  {t:'text',q:'Welches Gebirge bildet die Grenze zwischen Europa und Asien?',a:['Ural','Uralgebirge','der Ural','das Uralgebirge'],h:'Es verläuft von Nord nach Süd mitten durch Russland.'},
+  {t:'text',q:'An welchem Fluss liegt Nowosibirsk?',a:['Ob','am Ob','der Ob'],h:'Ein sehr kurzer Name – nur zwei Buchstaben!'},
+  {t:'text',q:'Welcher Fluss bildet im Osten einen großen Teil der Grenze zwischen Russland und China?',a:['Amur','der Amur','am Amur'],h:'Suche die Grenze zwischen Russland und China ganz im Osten.'},
+  {t:'mc',q:'In welches Meer münden Ob, Jenissej und Lena?',o:['ins Nordpolarmeer','ins Japanische Meer','ins Kaspische Meer'],h:'Folge im Atlas einem der Flüsse bis zur Mündung.'}]},
+{id:'energie',name:'Die Geschenkmaschine',bild:'maschine',ziffer:7,thema:'Energieträger',
+ story:`<p>Endlich zurück in der Werkstatt! Doch die große Geschenkmaschine steht still – ihr ist die Energie ausgegangen. Die letzten Geschenke sind noch nicht fertig.</p><p><b>Fridolin muss herausfinden, welche Energie die Maschine bekommen soll – und woher die Energie der Welt eigentlich kommt.</b></p>`,
+ energie:1,
+ basis:[
+  {t:'sort',q:'Fridolin sortiert seine Energievorräte: regenerativ (erneuerbar) oder nicht regenerativ?',b:['regenerativ','nicht regenerativ'],items:[['Sonne',0],['Wind',0],['Wasserkraft',0],['Erdöl',1],['Erdgas',1],['Braunkohle',1]],h:'Regenerativ heißt: Die Energie kommt immer wieder nach und wird nicht aufgebraucht.'},
+  {t:'mc',q:'Woraus ist Steinkohle entstanden?',o:['aus Pflanzen riesiger Sumpfwälder, die unter Luftabschluss über Millionen Jahre zu Torf, Braunkohle und schließlich Steinkohle wurden','aus abgestorbenem Plankton im Meer','aus abgekühlter Lava von Vulkanen'],h:'Kohle entstand an Land, Erdöl im Meer.'},
+  {t:'mc',q:'Wie werden ehemalige Braunkohle-Tagebaue rekultiviert?',o:['Die Restlöcher werden mit Wasser zu Seen geflutet, und es werden Wälder und Felder angelegt.','Die Gruben bleiben einfach offen liegen.','Man baut dort neue Kohlekraftwerke.'],h:'Denk an die Seenlandschaften in ehemaligen Tagebaugebieten.'},
+  {t:'mc',q:'Schau in die Tabelle: Welches Land fördert am meisten Erdöl?',o:['USA','Saudi-Arabien','Russland'],h:'Suche die größte Zahl in der Zeile „Förderung“.'},
+  {t:'mc',q:'Vergleiche Förderung und Verbrauch: Welches Land verbraucht viel mehr Erdöl, als es selbst fördert?',o:['China','Saudi-Arabien','Kanada'],h:'Suche ein Land, bei dem der Verbrauch viel größer ist als die Förderung.'}],
+ profi:[
+  {t:'sort',q:'Fridolin sortiert seine Energievorräte: regenerativ oder nicht regenerativ?',b:['regenerativ','nicht regenerativ'],items:[['Sonnenenergie',0],['Windenergie',0],['Biomasse',0],['Erdwärme',0],['Erdöl',1],['Steinkohle',1],['Erdgas',1],['Uran (Kernenergie)',1]],h:'Regenerativ heißt: Die Energie kommt immer wieder nach und wird nicht aufgebraucht.'},
+  {t:'mc',q:'Wie ist Erdöl entstanden? Wähle die richtige Reihenfolge.',o:['Plankton stirbt ab und sinkt auf den Meeresboden → wird von Schlamm bedeckt (Luftabschluss) → unter Druck und Wärme entsteht über Millionen Jahre Erdöl → es sammelt sich im Speichergestein unter einer undurchlässigen Schicht','Bäume der Sumpfwälder sterben ab → werden zu Torf → unter Druck entsteht Erdöl → es fließt in die Flüsse','Plankton sinkt auf den Meeresboden → wird an der Luft zersetzt → das Wasser verdunstet und Erdöl bleibt zurück'],h:'Erdöl entstand im Meer aus Kleinstlebewesen – ohne Sauerstoff.'},
+  {t:'mc',q:'Welche Gefahren können bei der Gewinnung von Erdöl auftreten?',o:['Ölverschmutzung durch Lecks und Tankerunfälle sowie Brände oder Explosionen auf Bohrinseln','Das Grundwasser gefriert.','Es entstehen neue Seen in der Landschaft.'],h:'Denk an Bohrinseln und Öltanker auf dem Meer.'},
+  {t:'text',q:'China fördert 214 Mio. Tonnen Erdöl, verbraucht aber 847 Mio. Tonnen. Wie viele Mio. Tonnen muss China einführen (importieren)?',a:['633','633 mio','633 mio. tonnen','633 mio tonnen','633 millionen tonnen'],num:1,h:'Verbrauch minus Förderung.'},
+  {t:'text',q:'Wie heißt die Organisation der wichtigsten Erdöl-Exportländer? (Abkürzung)',a:['OPEC','opec'],h:'Organization of the Petroleum Exporting Countries'}]}
+];
+const CODE=RAEUME.map(r=>r.ziffer).join('');
+const KLIMA={m:['J','F','M','A','M','J','J','A','S','O','N','D'],t:[-41,-36,-22,-10,3,12,15,12,2,-13,-31,-39],n:[6,6,7,15,34,68,82,67,44,17,12,7]};
+const FOERD=[['USA',1135],['Saudi-Arabien',622],['Russland',558],['Kanada',314],['Irak',254],['V. A. Emirate',249],['China',214],['Iran',209],['Kuwait',159],['Mexiko',149]];
+const VERBR=[['USA',1028],['China',847],['Indien',294],['Russland',202],['Saudi-Arabien',197],['Japan',161],['Südkorea',143],['Brasilien',128],['Kanada',116],['Deutschland',102]];
+const balken=(arr,farbe)=>arr.map(([n,v])=>`<div class="bar"><span>${n}</span><div><i style="width:${v/1135*100}%;background:${farbe}"></i><b>${v}</b></div></div>`).join('');
+const energieFig=()=>`<div class="fig"><h3>Erdöl-Förderung und -Verbrauch (Mio. Tonnen pro Jahr, 2026)</h3><div class="two"><div><p class="qn">Die 10 größten Förderländer</p>${balken(FOERD,'#c8102e')}</div><div><p class="qn">Die 10 größten Verbraucherländer</p>${balken(VERBR,'#f2b33d')}</div></div></div>`;
+const AUFTAU=[0,0,0,0,0,14,30,42,20,0,0,0];
+const frostSVG=()=>{const w=56,g=6;let s=`<svg viewBox="0 0 ${12*(w+g)} 190" role="img" aria-label="Auftauschicht über das Jahr">`;
+ KLIMA.m.forEach((m,i)=>{const x=i*(w+g);s+=`<rect x="${x}" y="20" width="${w}" height="140" fill="#cfd8e3" stroke="#7b8797"/><rect x="${x}" y="20" width="${w}" height="10" fill="#7fb069"/>`;
+  if(AUFTAU[i])s+=`<rect x="${x}" y="30" width="${w}" height="${AUFTAU[i]*2.2}" fill="#f2a65a"/>`;
+  s+=`<text x="${x+w/2}" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'][i]}</text>`});
+ s+=`<text x="4" y="14" font-size="13" font-weight="700" fill="currentColor">orange = Auftauschicht · grau = Permafrost (dauerhaft gefroren)</text></svg>`;return s};
+const klimaTab=()=>`<div class="scroll"><table class="klima"><tr><th>Oimjakon (741 m)</th>${KLIMA.m.map(m=>`<th>${m}</th>`).join('')}<th>Jahr</th></tr><tr><td>°C</td>${KLIMA.t.map(v=>`<td>${v}</td>`).join('')}<td>−12</td></tr><tr><td>mm</td>${KLIMA.n.map(v=>`<td>${v}</td>`).join('')}<td>365</td></tr></table></div>`;
+
+let st={lv:null,raum:-1,done:[],start:null,offen:false};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('fridolin-escape')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('fridolin-escape',JSON.stringify(st))}catch(e){}};
+const V=document.getElementById('view');
+let qs=[];
+const shuffle=a=>a.map((v,i)=>[Math.random(),v,i]).sort((x,y)=>x[0]-y[0]);
+const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!]$/,'');
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+
+function renderTop(){
+ document.getElementById('keys').innerHTML=RAEUME.map((r,i)=>`<div class="key${st.done.includes(i)?' got':''}" title="${r.name}">${st.done.includes(i)?r.ziffer:'?'}</div>`).join('');
+}
+function tick(){const t=document.getElementById('timer');if(!st.start){t.innerHTML='<small>Bis Sonnenaufgang</small>35:00';return}
+ const left=Math.max(0,35*60-Math.floor((Date.now()-st.start)/1000));
+ t.innerHTML=left>0?`<small>Bis Sonnenaufgang</small>${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`:'<small>Die Sonne geht auf!</small>Schnell!';}
+setInterval(tick,1000);
+
+function start(){
+ V.innerHTML=`<div class="hero"><img src="bilder/start.jpg" alt="Fridolin und Rentier Rudi im Schnee"></div>
+ <h1>Fridolin hat verschlafen!</h1>
+ <div class="story"><p>Es ist Heiligabend. Wichtel Fridolin und sein Rentier Rudi sollen heute Nacht die Geschenke in alle Welt bringen. Doch Fridolin hat sich nach der Arbeit nur kurz in seine Hängematte gelegt …</p></div>
+ <div class="hero"><img src="bilder/schlaf.jpg" alt="Fridolin schläft in der Hängematte"></div>
+ <div class="story"><p>… und als er aufwacht, ist es schon dunkel! Der Wecker hat nicht geklingelt.</p></div>
+ <div class="hero"><img src="bilder/wach.jpg" alt="Fridolin wacht erschrocken auf"></div>
+ <div class="story"><p>In der Werkstatt der nächste Schreck: Der Zauberschlitten ist mit einem <b>goldenen Zahlenschloss</b> verriegelt und die Zeituhren fliegen wild durcheinander. Das Schloss hat <b>fünf Ziffern</b>. Jede Ziffer ist in einem anderen Raum versteckt.</p><p><b>Euer Auftrag:</b> Löst in jedem Raum alle Rätsel, sammelt die fünf goldenen Schlüssel und öffnet den Schlitten, bevor die Sonne aufgeht. Ihr habt 35 Minuten!</p></div>
+ <div class="hero"><img src="bilder/werkstatt.jpg" alt="Werkstatt mit verschlossenem Schlitten und fliegenden Uhren"></div>
+ <h3>Wählt euer Niveau:</h3>
+ <div class="lv"><button class="btn" data-lv="basis" aria-pressed="${st.lv==='basis'}">Basis</button><button class="btn" data-lv="profi" aria-pressed="${st.lv==='profi'}">Profi</button></div>
+ <p class="cap">Ihr braucht: den Atlas (Heimat und Welt) und dieses Tablet.</p>
+ <div class="row"><button class="btn gold" id="los" ${st.lv?'':'disabled'}>${st.start?'Weiterspielen':'Los geht’s!'}</button>${st.start?'<button class="btn alt" id="neu">Von vorn beginnen</button>':''}</div>`;
+}
+
+function raum(i){
+ const r=RAEUME[i];st.raum=i;save();
+ const list=r[st.lv];
+ qs=list.map(q=>({...q,tries:0,ok:false,ord:q.o?shuffle(q.o):null}));
+ const solved=st.done.includes(i);
+ V.innerHTML=`<p class="qn">Raum ${i+1} von ${RAEUME.length} · ${r.thema} · ${st.lv==='basis'?'Basis':'Profi'}</p><h2>${r.name}</h2>
+ <div class="hero"><img src="bilder/${r.bild}.jpg" alt="${r.name}"></div>
+ <div class="story">${r.story}</div>
+ ${r.karte?`<div class="fig"><div class="kbox"><img src="bilder/zeitzonenkarte.jpg" alt="Zeitzonenkarte der Erde"></div><div class="row"><button class="btn alt" data-zoom="-1" aria-label="Karte verkleinern">−</button><button class="btn alt" data-zoom="1" aria-label="Karte vergrößern">+</button><span class="cap">Vergrößern und verschieben</span></div><p class="cap" style="font-size:13px">Karte: Wikimedia Commons, „World Time Zones Map“, nach einer Karte der CIA. Normalzeit ohne Sommerzeit.</p></div>`:''}
+ ${r.energie?energieFig():''}${r.frost?`<div class="fig">${frostSVG()}<p class="cap">Die Auftauschicht im Laufe eines Jahres in Nordsibirien (vereinfacht)</p></div><div class="fig"><h3>Klimatabelle Oimjakon</h3>${klimaTab()}</div>`:''}
+ ${solved?'':qs.map(qHTML).join('')}
+ <div id="key">${solved?keyHTML(i):''}</div>`;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function qHTML(q,k){
+ let b=`<p class="qn">Rätsel ${k+1}</p><p class="qt">${q.q}</p>`;
+ if(q.t==='mc')b+=`<div class="opts">${q.ord.map(o=>`<button class="opt" data-q="${k}" data-o="${o[2]}" aria-pressed="false">${o[1]}</button>`).join('')}</div>`;
+ if(q.t==='text')b+=`<div class="row"><input type="text" data-q="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwort"></div>`;
+ if(q.t==='sort')b+=`<div>${q.items.map((it,j)=>`<div class="si"><span>${it[0]}</span><span class="bb">${q.b.map((x,bi)=>`<button class="opt" data-q="${k}" data-s="${j}" data-b="${bi}" aria-pressed="false">${x}</button>`).join('')}</span></div>`).join('')}</div>`;
+ return `<div class="q" id="q${k}">${b}<div class="row"><button class="btn" data-check="${k}">Prüfen</button></div><div class="fb" id="fb${k}" aria-live="polite"></div></div>`;
+}
+const keyHTML=i=>`<div class="found"><h3>Goldener Schlüssel gefunden!</h3><div class="big">${RAEUME[i].ziffer}</div><p>Merkt euch die Ziffer: <b>${RAEUME[i].ziffer}</b> – sie gehört an Stelle ${i+1} des Schlosses.</p><div class="row" style="justify-content:center">${i<RAEUME.length-1?`<button class="btn gold" data-raum="${i+1}">Weiter in Raum ${i+2}</button>`:`<button class="btn gold" id="schloss">Zum Schlitten-Schloss</button>`}</div></div>`;
+const loesung=q=>q.t==='mc'?q.o[0]:q.t==='text'?q.a[0]:q.b.map((b,bi)=>b+': '+q.items.filter(x=>x[1]===bi).map(x=>x[0].replace(/\.$/,'')).join('; ')).join(' – ');
+
+function check(k){
+ const q=qs[k],el=document.getElementById('q'+k),fb=document.getElementById('fb'+k);if(q.ok)return;
+ let ok=false,miss=false;
+ if(q.t==='mc'){const s=el.querySelector('.opt[aria-pressed=true]');if(!s)miss=true;else ok=s.dataset.o==='0'}
+ if(q.t==='text'){const v=norm(el.querySelector('input').value);if(!v)miss=true;else ok=q.a.some(a=>{a=norm(a);return v===a||(!q.num&&a.length>=4&&!/\d/.test(a)&&lev(v,a)<=1)})}
+ if(q.t==='sort'){const n=q.items.map((_,j)=>el.querySelector(`.opt[data-s="${j}"][aria-pressed=true]`));if(n.some(x=>!x))miss=true;else ok=n.every((x,j)=>+x.dataset.b===q.items[j][1])}
+ if(miss){fb.className='fb bad';fb.textContent='Bitte zuerst eine Antwort eingeben oder auswählen.';return}
+ q.tries++;
+ if(ok){q.ok=true;fb.className='fb ok';fb.textContent='Richtig!';lock(el)}
+ else if(q.tries<3){fb.className='fb bad';fb.innerHTML=q.tries===1?'Das stimmt noch nicht. Versucht es noch einmal!':`Immer noch nicht richtig.<span>Tipp: ${q.h}</span>`}
+ else{q.ok=true;fb.className='fb bad';fb.innerHTML=`Fridolin verrät euch die Lösung:<span>${loesung(q)}</span>`;lock(el);el.querySelectorAll('.opt').forEach(b=>{if(q.t==='mc'&&b.dataset.o==='0')b.classList.add('right')})}
+ if(qs.every(x=>x.ok)){if(!st.done.includes(st.raum))st.done.push(st.raum);save();renderTop();document.getElementById('key').innerHTML=keyHTML(st.raum);setTimeout(()=>document.getElementById('key').scrollIntoView({behavior:'smooth',block:'center'}),300)}
+}
+function lock(el){el.classList.add('done');el.querySelectorAll('button,input').forEach(x=>x.disabled=true)}
+
+function schloss(){
+ if(st.offen){ende();return}
+ V.innerHTML=`<h2>Das Schlitten-Schloss</h2><div class="hero"><img src="bilder/werkstatt.jpg" alt="Der verschlossene Schlitten"></div>
+ <div class="story"><p>Fridolin rennt zurück in die Werkstatt. Rudi wartet schon ungeduldig an der Stalltür. Jetzt kommt es darauf an: Gebt die fünf Ziffern eurer goldenen Schlüssel in der richtigen Reihenfolge ein – von Raum 1 bis Raum 5.</p></div>
+ <form id="lockf"><div class="lock">${RAEUME.map((_,i)=>`<input inputmode="numeric" maxlength="1" aria-label="Ziffer ${i+1}" data-d="${i}">`).join('')}</div>
+ <div class="row" style="justify-content:center"><button class="btn gold" type="submit">Schloss öffnen</button></div></form><p class="fb" id="lockfb" style="text-align:center" aria-live="polite"></p>
+ ${st.done.length<RAEUME.length?`<p class="cap" style="text-align:center">Euch fehlen noch Schlüssel. Schaut oben in der Leiste nach!</p><div class="row" style="justify-content:center">${RAEUME.map((r,i)=>st.done.includes(i)?'':`<button class="btn alt" data-raum="${i}">Zurück zu Raum ${i+1}</button>`).join('')}</div>`:''}`;
+ const ins=[...V.querySelectorAll('.lock input')];
+ ins.forEach((inp,i)=>inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(-1);if(inp.value&&ins[i+1])ins[i+1].focus()}));
+ document.getElementById('lockf').addEventListener('submit',e=>{e.preventDefault();const c=ins.map(x=>x.value).join('');const fb=document.getElementById('lockfb');
+  if(c===CODE){st.offen=true;st.ende=Date.now();save();ende()}else{fb.className='fb bad';fb.textContent='Klack … das Schloss bleibt zu. Prüft eure Ziffern und die Reihenfolge!'}});
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function ende(){
+ const min=st.start&&st.ende?Math.max(1,Math.round((st.ende-st.start)/60000)):null;
+ V.innerHTML=`<h1>Geschafft!</h1><div class="hero"><img src="bilder/flug.jpg" alt="Fridolin fliegt mit Rudi und dem Schlitten über das Winterdorf"></div>
+ <div class="story"><p>Das Schloss springt auf! Fridolin spannt Rudi vor den Schlitten, und mit Rudis leuchtender Nase fliegen sie los – nach Osten zuerst, denn dort ist zuerst Mitternacht.</p>${min?`<p><b>Ihr habt ${min} Minuten gebraucht.</b> Zeigt diesen Bildschirm eurer Lehrerin!</p>`:''}</div>
+ <div class="hero"><img src="bilder/geschenke.jpg" alt="Fridolin, Rudi und die Waldtiere mit den Geschenken"></div>
+ <div class="story"><p>Und die Tiere des Waldes? Die helfen beim Verteilen. <b>Frohe Weihnachten und schöne Ferien!</b></p></div>`;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function lehrer(){
+ const opt=q=>q.t==='mc'?`<ul class="ul">${q.o.map((o,i)=>`<li${i===0?' class="r"':''}>${o}${i===0?' ✔':''}</li>`).join('')}</ul>`
+  :q.t==='text'?`<p class="ans">Eingabe – richtig: <b>${q.a[0]}</b>${q.a.length>1?` <span class="cap">(auch akzeptiert: ${q.a.slice(1).join(', ')})</span>`:''}</p>`
+  :`<ul class="ul">${q.items.map(it=>`<li>${it[0]} → <b>${q.b[it[1]]}</b></li>`).join('')}</ul>`;
+ const block=(r,lv)=>`<h3>${lv==='basis'?'Basis':'Profi'}</h3>`+r[lv].map((q,k)=>`<div class="q"><p class="qn">Rätsel ${k+1}</p><p class="qt">${q.q}</p>${opt(q)}<p class="cap">Tipp nach 2 Fehlversuchen: ${q.h}</p></div>`).join('');
+ V.innerHTML=`<h1>Übersicht für die Lehrkraft</h1><div class="story"><p>Code für das Schlitten-Schloss: <b style="font-size:26px">${CODE}</b></p><p>Die Antwortmöglichkeiten erscheinen im Spiel in zufälliger Reihenfolge. Nach dem 3. Fehlversuch zeigt das Spiel die Lösung an.</p><p class="row">${RAEUME.map((r,i)=>`<a class="btn alt" href="#r${i+1}" style="text-decoration:none">Raum ${i+1}</a>`).join('')}</p></div>`+
+ RAEUME.map((r,i)=>`<section id="r${i+1}" style="padding-top:20px"><p class="qn">Raum ${i+1} · ${r.thema} · Schlüssel-Ziffer ${r.ziffer}</p><h2>${r.name}</h2><div class="hero"><img src="bilder/${r.bild}.jpg" alt="${r.name}"></div><div class="story">${r.story}</div>${r.frost?`<div class="fig">${frostSVG()}</div><div class="fig">${klimaTab()}</div>`:''}${r.energie?energieFig():''}${r.karte?'<p class="cap">Im Spiel steht hier die Zeitzonenkarte zum Vergrößern.</p>':''}${block(r,'basis')}${block(r,'profi')}</section>`).join('');
+ window.scrollTo(0,0);
+}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.lv){st.lv=t.dataset.lv;save();start();return}
+ if(t.id==='los'){if(!st.start){st.start=Date.now();save()}const nx=RAEUME.map((_,i)=>i).find(i=>!st.done.includes(i));if(nx===undefined)schloss();else raum(nx);return}
+ if(t.id==='neu'){st={lv:st.lv,raum:-1,done:[],start:null,offen:false};save();renderTop();start();return}
+ if(t.dataset.raum!==undefined){raum(+t.dataset.raum);return}
+ if(t.id==='schloss'){schloss();return}
+ if(t.dataset.check!==undefined){check(+t.dataset.check);return}
+ if(t.dataset.zoom){const box=t.closest('.fig').querySelector('.kbox'),img=box.querySelector('img');const z=Math.min(5,Math.max(1,(+box.dataset.z||1)+(+t.dataset.zoom)));const cx=(box.scrollLeft+box.clientWidth/2)/box.scrollWidth;box.dataset.z=z;img.style.width=z*100+'%';box.scrollLeft=cx*box.scrollWidth-box.clientWidth/2;return}
+ if(t.classList.contains('opt')&&!t.disabled){const q=qs[+t.dataset.q];t.parentNode.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b===t))}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.q input')){check(+e.target.dataset.q)}});
+
+renderTop();tick();
+if(location.hash==='#loesung')lehrer();else start();
+window.addEventListener('hashchange',()=>{if(location.hash==='#loesung')lehrer();else if(!/^#r\d$/.test(location.hash))start()});
+}
+</script>
+</body>
+</html>
