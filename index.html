@@ -15,7 +15,7 @@
 :root{color-scheme:light;--paper:#f1e2bf;--paper2:#fbf3dc;--ink:#3a2817;--mute:#6e5638;--sea:#2c6a8a;--red:#b2372a;--gold:#c8963a;--green:#4d7a3a;--line:#c9b28a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:var(--paper)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(hintergrund.jpg) center/cover no-repeat,url(background.jpg) center/cover no-repeat,var(--paper)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(hintergrund.jpg) center/cover no-repeat,var(--paper)}
 @media(max-aspect-ratio:1/1){body::before{background-position:center top}}
 h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:.005em}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -124,6 +124,10 @@ header p{font-size:clamp(18px,4.4vw,22px);margin:4px 0 0;font-weight:700;color:v
 .card.esc{border:2px solid var(--gold);background:linear-gradient(#fbf3dc,#f6e6bd)}
 .card.esc::before{background:radial-gradient(circle at 35% 35%,#f2cf7d,var(--gold) 60%,#7d5a1c)}
 .tag{align-self:flex-start;font-size:14px;font-weight:800;padding:1px 10px;border-radius:3px;background:var(--gold);color:#2a1c08}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag.xmas{display:inline-flex;align-items:center;gap:4px;background:#2f6b3f;color:#fff8e6}
+.tag.xmas svg{width:12px;height:15px}.tag.xmas svg path{fill:#fff8e6}.tag.xmas svg rect{fill:#fff8e6}
+.card .tree{position:absolute;top:8px;right:10px;width:30px;height:38px;transform:rotate(6deg)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
 .btns .btn{flex:1 1 auto;min-height:46px;font-size:17px;padding:0 16px}
 .empty{color:var(--mute);border:2px dashed var(--line);border-radius:6px;padding:22px;text-align:center;font-family:Kalam,cursive;font-size:19px}
@@ -144,6 +148,7 @@ footer div:first-child{font-size:19px;margin-bottom:10px}footer .copy{font-famil
 // Jede Übung liegt in einem eigenen Ordner, z. B. geografie/mittelgebirge/
 // Einfache Übung: {n:'Name', d:'kurze Beschreibung', url:'ordner/name/'}
 // Escape Room (goldener Zettel): zusätzlich esc:true
+// Saisonal (Tannenbaum + „Weihnachten“ auf dem Zettel): zusätzlich saison:'weihnachten'
 // Mit Niveaustufen: {n:'Name', d:'…', levels:[{l:'RS', url:'…'}, {l:'HS', url:'…'}]}
 const DATA = {
   deutsch: {name:'Deutsch', kicker:'Die Bibliothek', sub:'Wähle deine Klasse.', color:'--de', classes:[
@@ -158,12 +163,12 @@ const DATA = {
         {n:'Lernpfad Zeitformen und Aktiv/Passiv', d:'Alle Zeitformen (auch Futur II) und Aktiv/Passiv: Erklärung, Beispiel, Übungen und ein Probetest.', url:'deutsch/lernpfad-zeitformen-passiv/'},
         {n:'Übung Zeitformen', d:'Zeitformen-Tabelle, Zeitform bestimmen, starke und schwache Verben.', levels:[
           {l:'RS', url:'deutsch/uebung-zeitformen/?n=RS'}, {l:'HS', url:'deutsch/uebung-zeitformen/?n=HS'}, {l:'LF', url:'deutsch/uebung-zeitformen/?n=LF'}]},
-        {n:'Adventskalender Zeitformen', d:'24 knifflige Weihnachtstürchen für Zeitprofis – wer knackt den Lösungssatz?', url:'deutsch/adventskalender-zeitformen/'},
-        {n:'Bildergeschichte: Die Nacht vor Heiligabend', d:'Erzähle die Geschichte von Wichtel Fridolin und Rentier Rudi im Präteritum.', levels:[
+        {n:'Adventskalender Zeitformen', saison:'weihnachten', d:'24 knifflige Weihnachtstürchen für Zeitprofis – wer knackt den Lösungssatz?', url:'deutsch/adventskalender-zeitformen/'},
+        {n:'Bildergeschichte: Die Nacht vor Heiligabend', saison:'weihnachten', d:'Erzähle die Geschichte von Wichtel Fridolin und Rentier Rudi im Präteritum.', levels:[
           {l:'RS', url:'deutsch/bildergeschichte-weihnachten/?n=RS'}, {l:'HS', url:'deutsch/bildergeschichte-weihnachten/?n=HS'}, {l:'LF', url:'deutsch/bildergeschichte-weihnachten/?n=LF'}]},
         {n:'Escape Room Zeitformen', d:'Reise mit der Zeitmaschine durch alle Zeitformen!', esc:true, levels:[
           {l:'RS', url:'deutsch/escape-room-zeitformen-rs/'}, {l:'HS', url:'deutsch/escape-room-zeitformen-hs/'}]},
-        {n:'Escape Room: Das verhexte Weihnachtsdorf', d:'5 Räume, 5 Codes: Postamt, Spielzeugfabrik, Sternwarte, Wintergarten und Werkstatt – rettet Heiligabend!', esc:true, levels:[
+        {n:'Escape Room: Das verhexte Weihnachtsdorf', saison:'weihnachten', d:'5 Räume, 5 Codes: Postamt, Spielzeugfabrik, Sternwarte, Wintergarten und Werkstatt – rettet Heiligabend!', esc:true, levels:[
           {l:'RS', url:'deutsch/escape-room-weihnachten/?n=RS'}, {l:'HS', url:'deutsch/escape-room-weihnachten/?n=HS'}]}
       ]}
     ]}
@@ -197,8 +202,8 @@ const DATA = {
         {n:'Zeitzonen-Reise', d:'Reise durch die Zeitzonen der Welt.', url:'geografie/zeitzonen-reise/'}
       ]},
       {t:'Wiederholung vor den Ferien', items:[
-        {n:'Escape Room: Fridolin hat verschlafen', d:'5 Räume, 5 goldene Schlüssel: Gradnetz, Zeitzonen, Permafrost, Sibirien im Atlas und Energieträger – öffnet den Zauberschlitten! (Basis und Profi)', esc:true, url:'geografie/escape-room-gradnetz/'},
-        {n:'Fridolins Atlas-Expedition', d:'Teil 1: Geschenke rund um die Welt verteilen, Teil 2: Heimreise quer durch Russland – nur mit Atlas und Register lösbar, Raten kostet Strafminuten! (Basis und Profi)', esc:true, url:'geografie/atlas-expedition-weihnachten-klasse-8/'}
+        {n:'Escape Room: Fridolin hat verschlafen', saison:'weihnachten', d:'5 Räume, 5 goldene Schlüssel: Gradnetz, Zeitzonen, Permafrost, Sibirien im Atlas und Energieträger – öffnet den Zauberschlitten! (Basis und Profi)', esc:true, url:'geografie/escape-room-gradnetz/'},
+        {n:'Fridolins Atlas-Expedition', saison:'weihnachten', d:'Teil 1: Geschenke rund um die Welt verteilen, Teil 2: Heimreise quer durch Russland – nur mit Atlas und Register lösbar, Raten kostet Strafminuten! (Basis und Profi)', esc:true, url:'geografie/atlas-expedition-weihnachten-klasse-8/'}
       ]}
     ]},
     {k:'Klasse 9', topics:[
@@ -278,12 +283,16 @@ $('#gform').addEventListener('submit', async e => {
   }catch(err){ $('#err').textContent = 'Das hat nicht geklappt. Bitte lade die Seite neu.'; }
 });
 
+const TREE = '<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1 L19 11 H15.5 L21 19 H16.5 L23 27 H1 L7.5 19 H3 L8.5 11 H5Z" fill="#2f6b3f"/><rect x="10" y="26" width="4" height="4" fill="#7a4d24"/><circle cx="12" cy="2.5" r="2.2" fill="#e8b33a"/><circle cx="9" cy="15" r="1.4" fill="#c0392b"/><circle cx="15" cy="22" r="1.4" fill="#c0392b"/><circle cx="14" cy="9.5" r="1.1" fill="#e8b33a"/></svg>';
 function card(it){
-  const tag = it.tag ? `<span class="tag">${esc(it.tag)}</span>` : (it.esc ? '<span class="tag">Rätsel</span>' : '');
+  const xmas = it.saison === 'weihnachten';
+  const tags = (it.tag ? `<span class="tag">${esc(it.tag)}</span>` : (it.esc ? '<span class="tag">Rätsel</span>' : ''))
+    + (xmas ? `<span class="tag xmas">${TREE}Weihnachten</span>` : '');
+  const tag = tags ? `<div class="tags">${tags}</div>` : '';
   const btns = it.levels
     ? it.levels.map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.l)}</a>`).join('')
     : `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${it.esc?'Code knacken →':'Los geht’s →'}</a>`;
-  return `<article class="card${it.esc?' esc':''}">${tag}<h4>${esc(it.n)}</h4><p>${esc(it.d||'')}</p><div class="btns">${btns}</div></article>`;
+  return `<article class="card${it.esc?' esc':''}">${xmas ? `<span class="tree">${TREE}</span>` : ''}${tag}<h4>${esc(it.n)}</h4><p>${esc(it.d||'')}</p><div class="btns">${btns}</div></article>`;
 }
 const LOOK = {geografie:{kicker:'Der Kartenraum', fc:'var(--sea)'}, deutsch:{kicker:'Die Schreibstube', fc:'var(--red)'}};
 function showSubject(key){
