@@ -1,35 +1,40 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Gradnetz-Trainer</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gradnetz-Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"></head><body>
 <style>
-:root{--bg:#F4F7FB;--card:#fff;--fg:#1B2433;--mut:#5C6677;--navy:#1F3556;--red:#C8102E;--blue:#2E86C1;--green:#2E8B57;--amber:#E8A317;--line:#D5DCE6;--okbg:#E3F4EA;--badbg:#FBE5E8;--hi:#FFF3D1;--chip:#EAF1F8;--btn:#1F3556;--btnfg:#fff;--sea:#CFE5F5;--land:#E6EFC8;--coast:#6E9A5C;--grid:#7B8794}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161F;--card:#1A2331;--fg:#E8EDF4;--mut:#9AA6B8;--navy:#A9C4EA;--line:#33425A;--okbg:#17382A;--badbg:#44202A;--hi:#43391A;--chip:#223149;--btn:#A9C4EA;--btnfg:#10161F;--sea:#1B3550;--land:#3A4A33;--coast:#7FA06A;--grid:#9AA6B8;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10161F;--card:#1A2331;--fg:#E8EDF4;--mut:#9AA6B8;--navy:#A9C4EA;--line:#33425A;--okbg:#17382A;--badbg:#44202A;--hi:#43391A;--chip:#223149;--btn:#A9C4EA;--btnfg:#10161F;--sea:#1B3550;--land:#3A4A33;--coast:#7FA06A;--grid:#9AA6B8;color-scheme:dark}
+:root{--bg:#F4F1EA;--card:#fff;--fg:#1B2433;--mut:#6B6455;--navy:#142343;--red:#C8102E;--blue:#2E6FB5;--green:#2E7D5B;--amber:#E8A33D;--gold:#E8A33D;--line:#E2DACB;--okbg:#E3F4EA;--badbg:#FBE5E8;--hi:#FFF3D9;--chip:#F1ECE1;--btn:#142343;--btnfg:#fff;--sea:#CFE5F5;--land:#E6EFC8;--coast:#6E9A5C;--grid:#7B8794}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1424;--card:#18223A;--fg:#E8EDF4;--mut:#9AA6B8;--navy:#A9C4EA;--line:#2E3B57;--okbg:#17382A;--badbg:#44202A;--hi:#3A3018;--chip:#232F4A;--btn:#A9C4EA;--btnfg:#10161F;--sea:#1B3550;--land:#3A4A33;--coast:#7FA06A;--grid:#9AA6B8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1424;--card:#18223A;--fg:#E8EDF4;--mut:#9AA6B8;--navy:#A9C4EA;--line:#2E3B57;--okbg:#17382A;--badbg:#44202A;--hi:#3A3018;--chip:#232F4A;--btn:#A9C4EA;--btnfg:#10161F;--sea:#1B3550;--land:#3A4A33;--coast:#7FA06A;--grid:#9AA6B8;color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:12px 40px}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--fg);font:17px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:12px 40px}
 main{max-width:980px;margin:0 auto}
-h1{font-size:1.9rem;line-height:1.15;color:var(--navy);margin:.2em 0}
-h2{font-size:1.3rem;color:var(--navy);margin:.2em 0 .5em;text-wrap:balance}
+h1{font:600 clamp(2rem,6vw,2.9rem)/1.08 Fredoka,Nunito,sans-serif;color:#fff;margin:.15em 0}
+h2{font:600 1.4rem/1.2 Fredoka,Nunito,sans-serif;color:var(--navy);margin:.2em 0 .5em;text-wrap:balance}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:#E8EDF4}}:root[data-theme="dark"] h2{color:#E8EDF4}
 p{margin:.5em 0}
 .top{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:44px;flex-wrap:wrap}
-.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 20px;background:var(--btn);color:var(--btnfg);cursor:pointer;min-height:44px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:99px;padding:12px 20px;background:var(--btn);color:var(--btnfg);cursor:pointer;min-height:44px}
 .btn.sec{background:var(--chip);color:var(--navy)}
-.btn.red{background:var(--red);color:#fff}
+.btn.red{background:var(--gold);color:#142343}
 .btn:disabled{opacity:.4;cursor:default}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
-.st{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;text-align:left;cursor:pointer;font:inherit;color:var(--fg);display:flex;flex-direction:column;gap:4px}
-.st:hover{border-color:var(--blue)}
-.st .n{font-size:.8rem;font-weight:800;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
-.st b{font-size:1.15rem;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px;margin-top:18px}
+.st{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left;cursor:pointer;font:inherit;color:var(--fg);display:flex;align-items:center;gap:14px}
+.st .nc{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#E9E4D8;color:#6B6455;font:600 20px Fredoka,sans-serif}
+.st.done .nc{background:var(--green);color:#fff}.st.go .nc{background:#142343;color:#fff}
+.st .tx{flex:1;display:flex;flex-direction:column;gap:1px}
+.st.fin{border:2px solid var(--gold)}.st.fin .nc{background:var(--gold);color:#142343}
+.st:hover{border-color:var(--gold)}
+.st .n{font-size:.8rem;font-weight:800;color:var(--mut)}
+.st b{font-size:1.12rem;color:var(--fg)}
 .st small{color:var(--mut)}
 .stars{font-size:1.2rem;letter-spacing:2px;color:var(--amber)}
 .card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
 .bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0}
-.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
-.tag{display:inline-block;font-size:.8rem;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff;letter-spacing:.05em;text-transform:uppercase}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.tag{display:inline-block;font-size:.85rem;font-weight:800;padding:3px 12px;border-radius:99px;background:var(--gold);color:#142343}
 .key{background:var(--hi);border-left:5px solid var(--amber);padding:10px 14px;border-radius:8px;margin:12px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chip{font:inherit;border:2px solid var(--line);background:var(--chip);color:var(--fg);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:44px}
-.chip.sel{border-color:var(--blue);background:var(--blue);color:#fff}
+.chip.sel{border-color:#142343;background:#142343;color:#fff}
 .opt{display:block;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--fg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;min-height:44px}
 .opt:hover:not(:disabled){border-color:var(--blue)}
 .opt.ok{background:var(--okbg);border-color:var(--green)}
@@ -44,9 +49,19 @@ svg text{font-family:inherit}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:480px){.two{grid-template-columns:1fr}}
-.big{font-size:3rem;text-align:center}
+.big{text-align:center}.big svg{width:96px;height:96px;margin:0 auto}
+.hero{position:relative;overflow:hidden;background:#142343;color:#fff;margin:-12px calc(50% - 50vw) 0;padding:22px max(16px,calc(50vw - 490px)) 24px}
+.hero svg.gn{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.hero .in{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.hero p{color:#C9D4E8;margin:.2em 0 0;font-weight:700}
+.hero .tot{display:inline-block;margin-top:8px;font:600 1.2rem Fredoka,sans-serif;color:var(--gold)}
+.intro{margin:16px 0 0;color:var(--mut)}
+.lvcard{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:14px}
+.sbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;background:#142343;color:#fff;margin:-12px calc(50% - 50vw) 12px;padding:10px max(16px,calc(50vw - 490px))}
+.sbar .btn.sec{background:rgba(255,255,255,.12);color:#fff}
+.sbar .t{font:600 1.1rem Fredoka,sans-serif;color:var(--gold)}
 .step{display:flex;gap:12px;margin:8px 0;align-items:flex-start}
-.step .b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+.step .b{flex:none;width:34px;height:34px;border-radius:50%;background:#142343;color:#fff;font-weight:800;display:grid;place-items:center}
 .sub{color:var(--mut)}
 .coord{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .coord input,.coord select{font:inherit;font-size:1.1rem;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--fg);min-height:44px}
@@ -164,15 +179,15 @@ const FINAL=[
 
 /* ---------- App ---------- */
 const app=$('#app');let cur=null,idx=0,mist=0,STEP=null;
+const MEDAL=(on)=>`<svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-18 26 L-28 48 L-12 42 L-4 52 L4 30Z M18 26 L28 48 L12 42 L4 52 L-4 30Z" fill="#C8102E"/><circle r="34" fill="${on?'#E8A33D':'#9AA6B8'}" stroke="#142343" stroke-width="4"/><g stroke="#142343" stroke-width="2.5" fill="none"><circle r="20"/><ellipse rx="8" ry="20"/><line x1="-20" y1="0" x2="20" y2="0"/></g></svg>`;
 const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 function home(){cur=null;
  const total=ST.reduce((a,s)=>a+(SAVE[s.id]||0),0);
- app.innerHTML=`<div class="top"><span class="tag">Geografie · Gradnetz</span><span class="stars">${total} / ${ST.length*3} ★</span></div>
- <h1>Gradnetz-Trainer</h1>
- <p class="sub">Von den Linien bis zu den Koordinaten im Atlas. Du kannst jede Station beliebig oft wiederholen. In den Karten kannst du mit + und − hineinzoomen, so wie du im Atlas von der Weltkarte zur Detailkarte gehst. Dann werden die Gradnetzlinien dichter.</p>
- <div class="card"><b>Schwierigkeit</b><div class="lvl">${[1,2,3].map(k=>`<button class="chip ${LV===k?'sel':''}" data-lv="${k}">${LVS[k].n}: ${LVS[k].t}, ±${LVS[k].tol}° erlaubt</button>`).join('')}</div></div>
- <div class="grid">${ST.map((s,i)=>`<button class="st" data-i="${i}"><span class="n">${s.nr}</span><b>${s.title}</b><small>${s.sub}</small><span class="stars">${stars(SAVE[s.id]||0)}</span></button>`).join('')}
- <button class="st" data-i="final" style="border-color:var(--red)"><span class="n">Abschluss</span><b>Quiz</b><small>10 Fragen zum Gradnetz</small><span class="stars">${stars(SAVE.final||0)}</span></button></div>`;
+ app.innerHTML=`<header class="hero"><svg class="gn" viewBox="0 0 1000 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#2F4A78" stroke-width="1.2" fill="none"><path d="M-20 40 Q500 22 1020 40"/><path d="M-20 90 Q500 72 1020 90"/><path d="M-20 140 Q500 122 1020 140"/><path d="M-20 190 Q500 172 1020 190"/><path d="M60 -20 Q33.6 100 60 220"/><path d="M170 -20 Q150.2 100 170 220"/><path d="M280 -20 Q266.8 100 280 220"/><path d="M390 -20 Q383.4 100 390 220"/><path d="M500 -20 Q500.0 100 500 220"/><path d="M610 -20 Q616.6 100 610 220"/><path d="M720 -20 Q733.2 100 720 220"/><path d="M830 -20 Q849.8 100 830 220"/><path d="M940 -20 Q966.4 100 940 220"/></g><g transform="translate(880 80)"><circle r="52" fill="none" stroke="#E8A33D" stroke-width="2.5"/><ellipse rx="22" ry="52" fill="none" stroke="#E8A33D" stroke-width="2"/><line x1="-52" y1="0" x2="52" y2="0" stroke="#D9534F" stroke-width="3"/><line x1="0" y1="-52" x2="0" y2="52" stroke="#2E7D5B" stroke-width="3"/></g></svg><div class="in"><div><span class="tag">Klasse 8 · Gradnetz und Zeitzonen</span><h1>Gradnetz-Trainer</h1><p>Von den Linien bis zu den Koordinaten im Atlas</p><span class="tot">★ ${total} / ${ST.length*3} Sterne</span></div></div></header>
+ <p class="intro">Du kannst jede Station beliebig oft wiederholen. In den Karten kannst du mit + und − hineinzoomen, so wie du im Atlas von der Weltkarte zur Detailkarte gehst. Dann werden die Gradnetzlinien dichter.</p>
+ <div class="lvcard"><b>Schwierigkeit</b><div class="lvl">${[1,2,3].map(k=>`<button class="chip ${LV===k?'sel':''}" data-lv="${k}">${LVS[k].n}: ${LVS[k].t}, ±${LVS[k].tol}° erlaubt</button>`).join('')}</div></div>
+ <div class="grid">${ST.map((s,i)=>{const k=SAVE[s.id]||0,nx=ST.findIndex(x=>!SAVE[x.id]);return `<button class="st ${k?'done':i===nx?'go':''}" data-i="${i}"><span class="nc">${i+1}</span><span class="tx"><span class="n">${s.nr}</span><b>${s.title}</b><small>${s.sub}</small></span><span class="stars">${stars(k)}</span></button>`}).join('')}
+ <button class="st fin" data-i="final"><span class="nc">★</span><span class="tx"><span class="n">Abschluss</span><b>Quiz</b><small>10 Fragen zum Gradnetz</small></span><span class="stars">${stars(SAVE.final||0)}</span></button></div>`;
  app.querySelectorAll('.st').forEach(b=>b.onclick=()=>start(b.dataset.i));
  app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{LV=+b.dataset.lv;SAVE.lv=LV;save();home()});}
 function start(i){cur=i==='final'?{id:'final',title:'Quiz',steps:sh(FINAL).slice(0,10)}:expand(ST[i]);idx=0;mist=0;ZOOM=1;draw()}
@@ -183,15 +198,15 @@ function expand(st){ // Zufallsaufgaben je Durchgang erzeugen
   else steps.push(s)}
  return Object.assign({},st,{steps})}
 function frame(inner,canNext,label){const n=cur.steps.length;
- return `<div class="top"><button class="btn sec" id="back">← Übersicht</button><span class="sub">${cur.title}</span></div><div class="bar"><i style="width:${idx/n*100}%"></i></div>${inner}<div class="row"><button class="btn" id="next" ${canNext?'':'disabled'}>${label||'Weiter'}</button></div>`}
+ return `<div class="sbar"><button class="btn sec" id="back">← Übersicht</button><span class="t">${cur.title}</span></div><div class="bar"><i style="width:${idx/n*100}%"></i></div>${inner}<div class="row"><button class="btn" id="next" ${canNext?'':'disabled'}>${label||'Weiter'}</button></div>`}
 function bind(){$('#back').onclick=home;$('#next').onclick=()=>{idx++;draw()}}
 function draw(){if(idx>=cur.steps.length)return done();STEP=cur.steps[idx];({card:rCard,mc:rMC,tap:rTap,locate:rLocate,read:rRead})[STEP.type]()}
 function done(){
  const n=cur.steps.filter(s=>s.type!=='card').length;
  if(cur.id==='final'){const ok=Math.max(0,n-mist),st=ok>=9?3:ok>=7?2:ok>=5?1:0;SAVE.final=Math.max(SAVE.final||0,st);save();
-  app.innerHTML=`<div class="top"><span class="tag">Abschluss</span></div><div class="card"><div class="big">${st>=2?'🏆':'📚'}</div><h2 style="text-align:center">${ok} von ${n} Fragen richtig</h2><p style="text-align:center" class="stars">${stars(st)}</p><p style="text-align:center">${st===3?'Spitze! Du hast das Gradnetz verstanden.':st===2?'Gut gemacht! Wiederhole noch die Stationen mit Fehlern.':'Das wird noch! Gehe die Stationen noch einmal durch.'}</p></div><div class="row"><button class="btn" id="again">Nochmal versuchen</button><button class="btn sec" id="h">Zur Übersicht</button></div>`;$('#again').onclick=()=>start('final');$('#h').onclick=home;return}
+  app.innerHTML=`<div class="sbar"><span class="t">Abschluss-Quiz</span></div><div class="card"><div class="big">${MEDAL(st>=2)}</div><h2 style="text-align:center">${ok} von ${n} Fragen richtig</h2><p style="text-align:center" class="stars">${stars(st)}</p><p style="text-align:center">${st===3?'Spitze! Du hast das Gradnetz verstanden.':st===2?'Gut gemacht! Wiederhole noch die Stationen mit Fehlern.':'Das wird noch! Gehe die Stationen noch einmal durch.'}</p></div><div class="row"><button class="btn" id="again">Nochmal versuchen</button><button class="btn sec" id="h">Zur Übersicht</button></div>`;$('#again').onclick=()=>start('final');$('#h').onclick=home;return}
  const s=mist===0?3:mist<=2?2:1;SAVE[cur.id]=Math.max(SAVE[cur.id]||0,s);save();
- app.innerHTML=`<div class="top"><span class="tag">${cur.nr}</span></div><div class="card"><div class="big">${s===3?'🌟':'👍'}</div><h2 style="text-align:center">Station geschafft!</h2><p style="text-align:center" class="stars">${stars(s)}</p><p style="text-align:center">${mist===0?'Fehlerfrei!':mist+' Fehler. Wiederhole die Station für mehr Sterne.'}</p></div><div class="row"><button class="btn" id="h">Zur Übersicht</button><button class="btn sec" id="again">Station wiederholen</button></div>`;
+ app.innerHTML=`<div class="sbar"><span class="t">${cur.nr}: ${cur.title}</span></div><div class="card"><div class="big">${MEDAL(s===3)}</div><h2 style="text-align:center">Station geschafft!</h2><p style="text-align:center" class="stars">${stars(s)}</p><p style="text-align:center">${mist===0?'Fehlerfrei!':mist+' Fehler. Wiederhole die Station für mehr Sterne.'}</p></div><div class="row"><button class="btn" id="h">Zur Übersicht</button><button class="btn sec" id="again">Station wiederholen</button></div>`;
  $('#h').onclick=home;$('#again').onclick=()=>{cur=expand(ST.find(x=>x.id===cur.id));idx=0;mist=0;draw()}}
 function rCard(){app.innerHTML=frame(`<div class="card"><h2>${STEP.title}</h2>${STEP.html}${STEP.map?`<div class="mapbox">${mapSVG({grid:STEP.map.grid,z:1,hl:[{t:'lat',v:0},{t:'lon',v:0}]})}</div>`:''}</div>`,true);bind()}
 function rMC(){const ids=sh(STEP.opts.map((_,k)=>k));let dn=false;
