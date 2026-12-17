@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fridolins Atlas-Expedition</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Atlas-Expedition, knifflig und spannend – Raten lohnt sich nicht
+   IDEA: eine Reiseroute quer durch Russland wie eine Bahnfahrkarte mit Stationen; jede gelöste Aufgabe deckt einen Buchstaben der Geheimbotschaft auf
+   PICTURE: Fridolins Bilder je Etappe, die Routenleiste und die Geheimbotschaft oben
+   COLOUR and TYPE: Nachtblau, Kerzengold, Weihnachtsrot; Fredoka + Nunito
+   LAYOUT: eine Spalte, Etappe für Etappe */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#0d1830);--ink:light-dark(#1c2740,#f3efe6);--soft:light-dark(#f6eedc,#17264a);--line:light-dark(#e2d4b5,#2f4271);--night:#10203f;--gold:#f2b33d;--red:#c8102e;--ok:light-dark(#1d7a45,#6ad69a);--bad:light-dark(#b3261e,#ff8f84);--muted:light-dark(#5d6680,#b6bfd3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,50px)}h2{font-size:clamp(26px,4.5vw,36px)}h3{font-size:20px}
+.top{position:sticky;top:0;z-index:5;background:var(--night);color:#fff;padding:8px max(4vw,14px)}
+.msg{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.ch{width:28px;height:36px;border-radius:6px;display:grid;place-items:center;font:600 20px Fredoka,sans-serif;background:#ffffff14;color:#ffffff55;border-bottom:3px solid #ffffff44}
+.ch.got{background:var(--gold);color:var(--night);border-color:#b8801c}
+.ch.sp{width:12px;background:none;border:0}
+.stat{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#c9d3ea;margin-top:6px;flex-wrap:wrap}
+.stat b{color:var(--gold);font:600 17px Fredoka,sans-serif}
+main{max-width:860px;margin:0 auto;padding:18px max(4vw,14px) 40px}
+.hero{border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0003;margin:0 0 18px;background:#0d1830}
+.hero img{display:block;width:100%;height:auto}
+.story{background:var(--soft);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.story p{margin:.35em 0}
+.route{display:flex;gap:4px;margin:0 0 16px;flex-wrap:wrap}
+.stop{flex:1 1 110px;font:700 13px Nunito,sans-serif;text-align:center;padding:6px 4px;border-radius:8px;border:2px solid var(--line);color:var(--muted)}
+.stop.now{border-color:var(--gold);color:var(--ink);background:var(--soft)}
+.stop.done{border-color:var(--ok);color:var(--ok)}
+.btn{font:800 17px Nunito,sans-serif;border:0;border-radius:12px;padding:12px 20px;min-height:48px;cursor:pointer;background:var(--night);color:#fff}
+:root[data-theme=dark] .btn{background:#2a3d6b}
+.btn.gold{background:var(--gold);color:var(--night)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn[aria-pressed=true]{background:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.lv{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.q{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.q.done{border-color:var(--ok)}
+.qn{font:700 13px Nunito,sans-serif;color:var(--muted);margin:0 0 2px}
+.qt{font-weight:800;margin:0 0 10px}
+input[type=text]{font:17px Nunito,sans-serif;border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;background:var(--bg);color:var(--ink);width:min(100%,15em)}
+input.short{width:5.5em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.fb{margin:10px 0 0;font-weight:700}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.tip{color:var(--ink);font-weight:400}
+.atlas{display:inline-block;background:var(--gold);color:var(--night);font-weight:800;border-radius:999px;padding:2px 12px;font-size:14px}
+.rules{border-left:6px solid var(--red);background:var(--soft);border-radius:12px;padding:12px 16px;margin:0 0 18px}
+.rules li{margin:3px 0}
+table.klima{border-collapse:collapse;font-size:14px;width:100%}
+.klima th,.klima td{border:1px solid var(--line);padding:4px 3px;text-align:center}
+.klima th:first-child,.klima td:first-child{text-align:left;padding-left:6px}
+.scroll{overflow-x:auto}
+.fig{background:var(--soft);border-radius:16px;padding:14px;margin:0 0 18px}
+.kbox{overflow:auto;border-radius:12px;background:#fff;max-height:65vh;border:2px solid var(--line)}
+.kbox img{display:block;width:100%;max-width:none}
+.cap{font-size:14px;color:var(--muted);margin:6px 2px 0}
+.done-box{text-align:center;background:var(--night);color:#fff;border-radius:18px;padding:20px;margin:18px 0}
+.sol td,.sol th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;font-size:15px}
+.sol{border-collapse:collapse;width:100%;margin:0 0 18px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hide{display:none!important}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.part{border:3px solid var(--line);border-radius:16px;padding:16px;background:var(--soft);display:flex;flex-direction:column;gap:8px}
+.part.ok{border-color:var(--ok)}.part.locked{opacity:.6}
+.part h3{margin:0}.part p{margin:0;font-size:15px}
+@media(max-width:560px){.ch{width:22px;height:30px;font-size:16px}}
+</style>
+</head>
+<body>
+<div class="top hide" id="top"><div class="msg" id="msg"></div><div class="stat"><span id="ptitle">Geheimbotschaft</span><span>Zeit <b id="zeit">0:00</b></span><span>Strafminuten <b id="strafe">0</b></span></div></div>
+<main id="view"></main>
+<script>
+{
+const MSG1='FROHE FESTTAGE KLASSE ACHT!';
+const REG='<span class="atlas">Atlas: Register S. 194–207 – sucht die passende Karte selbst!</span>';
+const E1=[
+{name:'Australien',bild:'flug',karte:1,
+ story:`<p>Heiligabend! Die Mitternacht wandert von Osten nach Westen um die Erde – und Fridolin muss ihr folgen, damit jedes Geschenk genau um Mitternacht ankommt. Rudi startet dort, wo es zuerst Mitternacht wird: in Australien.</p><p>${REG}</p>`,
+ q:[
+ {q:'Die erste Stadt liegt bei <b>34° s.Br. / 151° ö.L.</b> an der Ostküste Australiens. Wie heißt sie?',a:['Sydney','Sidney'],h:'Suche im Register eine Karte von Australien. Achtung: s.Br. heißt südlich des Äquators!'},
+ {q:'Entlang der ganzen Ostküste Australiens zieht sich ein langes Gebirge. Wie heißt es?',a:['Great Dividing Range','Australische Kordilleren','Große Wasserscheide','Dividing Range','Great Dividing Ranges'],h:'Auf Englisch heißt es „Große Wasserscheide“.'},
+ {q:'Vor der Nordostküste liegt das größte Korallenriff der Erde. Wie heißt es?',a:['Great Barrier Reef','Großes Barriereriff','Barrier Reef','Großes Barrier Riff','Great Barrier Riff'],h:'Auf Deutsch: das Große Barriere…'},
+ {q:'Sydney hat auf der Zeitzonenkarte <b>+10</b>. Fridolin liefert dort genau um <b>0:00 Uhr</b>. Wie spät ist es in diesem Moment in Arnstadt? (z. B. 09:00)',a:['15:00','15','15.00','15 uhr','15:00 uhr'],time:1,h:'Unterschied zu uns: +10 − 1 = 9 Stunden. In Arnstadt ist es 9 Stunden früher.'}]},
+{name:'Asien',bild:'sternwarte',karte:1,
+ story:`<p>Rudi fliegt nach Norden über den Pazifik. Die nächsten Wunschzettel kommen aus Japan und Indien. Dazwischen liegt das höchste Gebirge der Welt – Rudi muss sehr hoch fliegen!</p><p>${REG}</p>`,
+ q:[
+ {q:'Die Hauptstadt Japans liegt bei <b>36° n.Br. / 140° ö.L.</b> Wie heißt sie?',a:['Tokio','Tokyo','Tokjo'],h:'Sie liegt an der Ostküste der Hauptinsel Honshu.'},
+ {q:'Wie heißt der höchste Berg der Erde?',a:['Mount Everest','Mt. Everest','Mt Everest','Everest','Tschomolungma','Qomolangma','Sagarmatha'],h:'Er liegt an der Grenze zwischen Nepal und China.'},
+ {q:'In welchem Gebirge liegt dieser Berg?',a:['Himalaya','Himalaja','Himalája'],h:'Das Gebirge trennt Indien von Tibet.'},
+ {q:'Welcher heilige Fluss Indiens fließt am Südrand dieses Gebirges entlang und mündet in den Golf von Bengalen?',a:['Ganges','Ganga'],h:'Er fließt an Varanasi vorbei.'},
+ {q:'Indien hat auf der Zeitzonenkarte <b>+5½</b>. Bei uns ist es 18:00 Uhr. Wie spät ist es in Delhi? (z. B. 09:00)',a:['22:30','22.30','22:30 uhr','22.30 uhr'],time:1,h:'Unterschied zu uns: +5½ − 1 = 4½ Stunden. Achtung, halbe Stunde!'}]},
+{name:'Afrika',bild:'geschenke',
+ story:`<p>Über den Indischen Ozean geht es nach Afrika. Hier warten Kinder von Kairo bis Kapstadt auf ihre Geschenke.</p><p>${REG}</p>`,
+ q:[
+ {q:'Wie heißt der längste Fluss Afrikas, der ins Mittelmeer mündet?',a:['Nil'],h:'Er fließt durch die Wüste nach Norden.'},
+ {q:'Durch welches Land fließt er, bevor er ins Mittelmeer mündet?',a:['Ägypten','Aegypten','Agypten'],h:'Die Hauptstadt dieses Landes ist Kairo.'},
+ {q:'Wie heißt der höchste Berg Afrikas?',a:['Kilimandscharo','Kilimanjaro','Kilimandjaro','Kibo'],h:'Er liegt in Tansania, kurz südlich des Äquators.'},
+ {q:'Die letzte Stadt in Afrika liegt bei <b>34° s.Br. / 18° ö.L.</b> ganz im Süden. Wie heißt sie?',a:['Kapstadt','Cape Town','Kaapstad'],h:'Sie liegt am Kap der Guten Hoffnung.'}]},
+{name:'Südamerika',bild:'briefe',karte:1,
+ story:`<p>Über den Atlantik fliegt Rudi nach Südamerika. In der Briefwerkstatt hat Fridolin dafür besonders viele Wunschzettel einsortiert.</p><p>${REG}</p>`,
+ q:[
+ {q:'Eine Stadt am Atlantik liegt bei <b>23° s.Br. / 43° w.L.</b> Wie heißt sie?',a:['Rio de Janeiro','Rio','Rio de Janiero'],h:'Achtung: w.L. heißt westlich des Nullmeridians. Die Stadt liegt in Brasilien.'},
+ {q:'Wie heißt der wasserreichste Fluss der Erde, der durch den Regenwald Südamerikas fließt?',a:['Amazonas','Amazon'],h:'Er mündet am Äquator in den Atlantik.'},
+ {q:'Wie heißt das lange Gebirge an der Westküste Südamerikas?',a:['Anden','Andes','Kordilleren'],h:'Es ist das längste Gebirge der Erde über dem Meeresspiegel.'},
+ {q:'Rio hat auf der Zeitzonenkarte <b>−3</b>. Dort ist es genau 0:00 Uhr. Wie spät ist es in Arnstadt? (z. B. 09:00)',a:['04:00','4:00','4','04','4.00','04.00','4 uhr','04:00 uhr'],time:1,h:'Unterschied zu uns: −3 − 1 = −4. In Arnstadt ist es 4 Stunden später.'}]},
+{name:'Nordamerika',bild:'werkstatt',
+ story:`<p>Weiter nach Norden! In Nordamerika warten die größten Geschenkberge. Rudi braucht eine genaue Route über den ganzen Kontinent.</p><p>${REG}</p>`,
+ q:[
+ {q:'Eine riesige Stadt an der Ostküste liegt bei <b>41° n.Br. / 74° w.L.</b> Wie heißt sie?',a:['New York','New York City','NYC','Newyork'],h:'Sie liegt an der Mündung des Hudson.'},
+ {q:'Wie heißt der größte Fluss der USA, der in den Golf von Mexiko mündet?',a:['Mississippi','Missisippi','Mississipi'],h:'Er fließt von Norden nach Süden mitten durch die USA.'},
+ {q:'Wie heißt das große Gebirge im Westen Nordamerikas?',a:['Rocky Mountains','Rockies','Felsengebirge','Rocky Mountain'],h:'Auf Deutsch: Felsengebirge.'},
+ {t:'coord',q:'Bestimme die Lage von <b>Los Angeles</b> im Gradnetz (auf ganze Grad gerundet).',lat:[33,34,35],lon:[117,118,119],sol:'34° n.Br. / 118° w.L. (±1° gilt)',h:'Los Angeles liegt an der Pazifikküste im Süden Kaliforniens.',labels:['n.Br.','w.L.']}]},
+{name:'Beringstraße',bild:'rudi',
+ story:`<p>Alle Geschenke sind verteilt! Über Alaska fliegen Fridolin und Rudi nach Westen Richtung Heimat. Doch dabei überqueren sie eine unsichtbare Linie, die alles durcheinanderbringt …</p><p>${REG}</p>`,
+ q:[
+ {q:'Wie heißt die Meeresstraße zwischen Alaska und Russland?',a:['Beringstraße','Beringstrasse','Bering-Straße','Bering Straße','Beringstrase'],h:'Sie ist nach einem dänischen Seefahrer benannt: Vitus …'},
+ {q:'Entlang welches Längenkreises verläuft ungefähr die Datumsgrenze? (nur die Zahl)',a:['180','180°','180 grad'],num:1,h:'Er liegt genau gegenüber vom Nullmeridian.'},
+ {q:'Fridolin überquert die Datumsgrenze am <b>25. Dezember</b> von Osten nach Westen. Welches Datum ist danach? (z. B. 1. Januar)',a:['26. Dezember','26.12.','26.12','26 dezember','26','26.','26. dez','26.dezember'],num:1,h:'Bei Ost → West wird das Datum einen Tag vorgestellt.'}]}
+];
+
+const MSG2='FROHES NEUES JAHR!';
+const ATLAS='<span class="atlas">Atlas: Register S. 194–207 – sucht die passende Karte selbst!</span>';
+const E2=[
+{name:'Wladiwostok',bild:'flug',karte:1,
+ story:`<p>Geschafft – alle Geschenke sind verteilt! Fridolin und Rudi landen am frühen Morgen ganz im Osten Russlands, am Pazifik. Jetzt wollen sie nur noch nach Hause nach Finnland. Doch Rudi ist erschöpft: Er fliegt nur weiter, wenn Fridolin jede Etappe genau kennt.</p><p>${ATLAS}</p>`,
+ q:[
+ {q:'Fridolin landet in einer Hafenstadt bei <b>43° n.Br. / 132° ö.L.</b> am Japanischen Meer. Wie heißt sie?',a:['Wladiwostok','Vladivostok','Wladiwostock'],h:'Suche den 132. Längenkreis östlich von Greenwich ganz im Süden der russischen Pazifikküste.'},
+ {q:'Auf dem Weg nach Norden folgt Rudi einem großen Fluss, der über weite Strecken die Grenze zwischen Russland und China bildet. Wie heißt er?',a:['Amur'],h:'Folge der Grenze zwischen Russland und China nach Norden.'},
+ {q:'Die Zeitzonenkarte zeigt für Wladiwostok <b>+10</b>. Bei der Landung ist es dort <b>8:00 Uhr</b> morgens. Wie spät ist es in diesem Moment in Arnstadt? (z. B. 14:00)',a:['23:00','23','23.00','23 uhr','23:00 uhr'],time:1,h:'Unterschied zu uns: +10 − 1 = 9 Stunden. In Arnstadt ist es also früher – sogar noch der Vortag!'}]},
+{name:'Kältepol Oimjakon',bild:'spuren',klima:1,
+ story:`<p>Ein Schneesturm zwingt Rudi zu einem Umweg weit nach Norden – nach Oimjakon, einem der kältesten bewohnten Orte der Erde. Hier steht nur eine alte Wetterstation. Fridolin muss die Klimatabelle genau lesen, sonst friert Rudi fest.</p>`,
+ q:[
+ {q:'In wie vielen Monaten liegt die Durchschnittstemperatur in Oimjakon <b>über 0 °C</b>?',a:['5','fünf','5 monate'],num:1,h:'Zähle die Monate mit einer Zahl ohne Minus in der Zeile °C.'},
+ {q:'Berechne die Jahresschwankung der Temperatur (wärmster minus kältester Monat). Gib nur die Zahl an.',a:['56','56 k','56k','56 °c','56°c','56 grad'],num:1,h:'Wärmster Monat: Juli. Kältester Monat: Januar. Achtung beim Minus!'},
+ {q:'Wie viele Millimeter Niederschlag fallen in den drei Sommermonaten Juni, Juli und August zusammen?',a:['217','217 mm','217mm'],num:1,h:'Addiere die drei Werte in der Zeile mm.'}]},
+{name:'Baikalsee',bild:'sternwarte',
+ story:`<p>Der Sturm ist vorbei. Rudi fliegt nach Südwesten über die verschneite Taiga. Unter ihnen glitzert ein riesiger, langgestreckter See – der tiefste See der Erde.</p><p>${ATLAS}</p>`,
+ q:[
+ {q:'Wie heißt der tiefste See der Erde in Sibirien?',a:['Baikalsee','Baikal','Bajkalsee','Baikal-See','Baikal See'],h:'Ein sichelförmiger See nördlich der Mongolei.'},
+ {q:'Am Südwestende des Sees liegt eine Großstadt bei <b>52° n.Br. / 104° ö.L.</b> Wie heißt sie?',a:['Irkutsk','Irkutzk'],h:'Suche den Schnittpunkt von 52° n.Br. und 104° ö.L. in der Nähe des Sees.'},
+ {q:'Nur ein einziger Fluss fließt aus dem See heraus – nach Norden, später in den Jenissej. Wie heißt er?',a:['Angara'],h:'Er fließt an Irkutsk vorbei.'}]},
+{name:'Ural',bild:'rudi',
+ story:`<p>Weiter geht’s nach Westen. Vor Rudi taucht eine lange Gebirgskette auf, die von Norden nach Süden verläuft. Dahinter beginnt Europa!</p><p>${ATLAS}</p>`,
+ q:[
+ {q:'Wie heißt das Gebirge, das Europa und Asien trennt?',a:['Ural','Uralgebirge','Ural-Gebirge'],h:'Es verläuft etwa entlang des 60. Längenkreises.'},
+ {q:'Am Osthang dieses Gebirges liegt eine Millionenstadt bei <b>57° n.Br. / 61° ö.L.</b> Wie heißt sie?',a:['Jekaterinburg','Ekaterinburg','Yekaterinburg','Jekatarinburg'],h:'Der Name beginnt mit J (oder E).'},
+ {q:'Rudi überfliegt nun den längsten Fluss Europas. Er mündet ins Kaspische Meer. Wie heißt er?',a:['Wolga','Volga'],h:'Folge dem Kaspischen Meer nach Norden.'}]},
+{name:'Moskau & Sankt Petersburg',bild:'schneekugel',karte:1,
+ story:`<p>Fast zu Hause! Rudi braucht eine letzte Pause in Russlands Hauptstadt. Danach geht es an die Ostsee und von dort nach Hause.</p><p>${ATLAS}</p>`,
+ q:[
+ {t:'coord',q:'Bestimme die Lage von <b>Moskau</b> im Gradnetz (auf ganze Grad gerundet).',lat:[55,56],lon:[37,38],sol:'56° n.Br. / 38° ö.L. (55–56 / 37–38 gelten)',h:'Moskau liegt etwas südlich des 56. Breitenkreises und östlich des 37. Längenkreises.'},
+ {q:'Rudi fliegt weiter zu einer Stadt an der Ostsee bei <b>60° n.Br. / 30° ö.L.</b> Wie heißt sie?',a:['Sankt Petersburg','St. Petersburg','St Petersburg','Petersburg','Sankt-Petersburg','St.Petersburg','Sankt Peterburg'],h:'Sie liegt am Finnischen Meerbusen.'},
+ {q:'In Moskau zeigen die Uhren <b>14:00 Uhr</b> (Karte: <b>+3</b>). Wie spät ist es gleichzeitig in Arnstadt? (z. B. 09:00)',a:['12:00','12','12.00','12 uhr','12:00 uhr'],time:1,h:'Unterschied zu uns: +3 − 1 = 2 Stunden.'},
+ {q:'Von Sankt Petersburg fliegt Rudi nach Nordwesten nach Hause – in das Land der tausend Seen, durch das der nördliche Polarkreis verläuft. Welches Land ist das?',a:['Finnland','Finland'],h:'Es grenzt im Westen an Russland und liegt am Bottnischen Meerbusen.'}]}
+];
+
+const KLIMA={m:['J','F','M','A','M','J','J','A','S','O','N','D'],t:[-41,-36,-22,-10,3,12,15,12,2,-13,-31,-39],n:[6,6,7,15,34,68,82,67,44,17,12,7]};
+const PARTS=[
+ {id:'welt',titel:'Teil 1: Die Weltreise',kurz:'Geschenke auf allen Kontinenten verteilen – der Mitternacht hinterher um die Erde.',MSG:MSG1,E:E1,bild:'flug',
+  ende:`<p>Geschafft! Auf allen Kontinenten liegen die Geschenke unter den Bäumen. Erschöpft landen Fridolin und Rudi im äußersten Osten Russlands – weit weg von zu Hause …</p>`},
+ {id:'heim',titel:'Teil 2: Die Heimreise',kurz:'Von Wladiwostok quer durch Russland zurück nach Finnland.',MSG:MSG2,E:E2,bild:'rudi',
+  ende:`<p>Rudi landet sanft im Schnee vor der Werkstatt. Die Tiere des Waldes haben schon gewartet. Fridolin ist endlich zu Hause!</p>`}
+];
+const SPERRE={basis:15,profi:30}, STRAF_FALSCH=1, STRAF_TIPP={basis:0,profi:2};
+const leer=()=>({start:null,solved:[],strafe:0,ende:null,tips:[]});
+let st={lv:null,p:{welt:leer(),heim:leer()}};
+try{const x=JSON.parse(localStorage.getItem('fridolin-expedition')||'null');if(x&&x.p)st=x}catch(e){}
+const save=()=>{try{localStorage.setItem('fridolin-expedition',JSON.stringify(st))}catch(e){}};
+const V=document.getElementById('view');
+let P=null,E=null,MSG='',ALLQ=[],S=null,locks={};
+function setPart(i){P=PARTS[i];E=P.E;MSG=P.MSG;S=st.p[P.id];ALLQ=E.flatMap((e,ei)=>e.q.map((q,qi)=>({...q,ei,qi})));locks={}}
+const gi=(ei,qi)=>ALLQ.findIndex(x=>x.ei===ei&&x.qi===qi);
+const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!]$/,'').replace(/ß/g,'ss');
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+const mins=s=>s&&s.start&&s.ende?Math.max(1,Math.round((s.ende-s.start)/60000)):0;
+
+function renderTop(show){
+ const top=document.getElementById('top');top.classList.toggle('hide',!show);if(!show)return;
+ const n=S.solved.length;let k=0;
+ document.getElementById('msg').innerHTML=[...MSG].map(c=>c===' '?'<span class="ch sp"></span>':`<span class="ch${k++<n?' got':''}">${k<=n?c:'?'}</span>`).join('');
+ document.getElementById('strafe').textContent=S.strafe;document.getElementById('ptitle').textContent=P.titel;
+}
+setInterval(()=>{if(S){const z=document.getElementById('zeit');const s=S.start?Math.floor(((S.ende||Date.now())-S.start)/1000):0;z.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+ Object.keys(locks).forEach(k=>{const left=Math.ceil((locks[k]-Date.now())/1000);const b=document.querySelector(`[data-check="${k}"]`);if(!b)return;if(left<=0){delete locks[k];b.disabled=false;b.textContent='Prüfen';document.querySelectorAll(`[data-q="${k}"]`).forEach(x=>x.disabled=false)}else b.textContent=`Rudi verschnauft … ${left} s`})},500);
+
+function home(){
+ S=null;renderTop(false);
+ const w=st.p.welt,h=st.p.heim,t1=!!w.ende,t2=!!h.ende;
+ V.innerHTML=`<div class="hero"><img src="bilder/start.jpg" alt="Fridolin und Rudi"></div>
+ <h1>Fridolins Atlas-Expedition</h1>
+ <div class="story"><p>Heiligabend! Wichtel Fridolin und Rentier Rudi müssen in einer Nacht Geschenke auf allen Kontinenten verteilen – und danach den weiten Weg nach Hause finden. Die Routenkarte haben sie verloren. Nur mit eurem <b>Atlas</b> findet ihr jeden Ort. Sucht die richtige Karte über das <b>Register</b>.</p><p>Jede richtige Antwort deckt einen Buchstaben einer <b>Geheimbotschaft</b> auf.</p></div>
+ <div class="rules"><b>Die Expeditionsregeln</b><ul>
+ <li>Es gibt <b>keine Auswahlantworten</b> – ihr müsst alles selbst im Atlas, in der Karte oder in der Tabelle herausfinden.</li>
+ <li><b>Falsche Antwort:</b> Rudi muss verschnaufen (Pause von ${SPERRE.basis} bzw. ${SPERRE.profi} Sekunden) und ihr bekommt <b>${STRAF_FALSCH} Strafminute</b>. Raten lohnt sich also nicht!</li>
+ <li><b>Tipps</b> gibt es auf Knopfdruck – im Profi-Niveau kostet jeder Tipp ${STRAF_TIPP.profi} Strafminuten.</li>
+ <li>Teil 2 öffnet sich, wenn Teil 1 geschafft ist. Am Ende zählt eure Gesamtzeit plus Strafminuten.</li></ul></div>
+ <h3>Wählt euer Niveau:</h3>
+ <div class="lv"><button class="btn" data-lv="basis" aria-pressed="${st.lv==='basis'}">Basis</button><button class="btn" data-lv="profi" aria-pressed="${st.lv==='profi'}">Profi</button></div>
+ <div class="parts">${PARTS.map((p,i)=>{const s=st.p[p.id],locked=i===1&&!t1,done=!!s.ende;
+  return `<div class="part${done?' ok':''}${locked?' locked':''}"><h3>${p.titel}</h3><p>${p.kurz}</p><p>${done?`<b>Geschafft:</b> ${mins(s)} min + ${s.strafe} Strafminuten`:locked?'Gesperrt – erst Teil 1 schaffen':s.start?`${s.solved.length} von ${p.E.reduce((a,e)=>a+e.q.length,0)} Aufgaben gelöst`:'Noch nicht gestartet'}</p>
+  <button class="btn ${done?'alt':'gold'}" data-part="${i}" ${locked||!st.lv?'disabled':''}>${done?'Ergebnis ansehen':s.start?'Weiterspielen':'Starten'}</button></div>`}).join('')}</div>
+ ${t1&&t2?`<div class="done-box"><h3>Gesamtergebnis</h3><p style="font-size:22px"><b>${mins(w)+mins(h)} min</b> + <b>${w.strafe+h.strafe}</b> Strafminuten = <b style="font-size:30px">${mins(w)+mins(h)+w.strafe+h.strafe} min</b></p></div>`:''}
+ ${!st.lv?'<p class="cap">Wählt zuerst euer Niveau.</p>':''}
+ ${w.start?'<div class="row"><button class="btn alt" id="neu">Alles von vorn beginnen</button></div>':''}`;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function openPart(i){setPart(i);if(!S.start){S.start=Date.now();save()}renderTop(true);if(S.ende){ziel();return}
+ const nx=E.findIndex((e,ei)=>!e.q.every((_,qi)=>S.solved.includes(gi(ei,qi))));etappe(nx<0?E.length-1:nx)}
+function etappe(ei){
+ const e=E[ei];
+ V.innerHTML=`<div class="row" style="margin:0 0 10px"><button class="btn alt" id="home">← Übersicht</button></div><div class="route">${E.map((x,i)=>`<span class="stop${i===ei?' now':''}${x.q.every((_,qi)=>S.solved.includes(gi(i,qi)))?' done':''}">${i+1}. ${x.name}</span>`).join('')}</div>
+ <p class="qn">${P.titel} · Etappe ${ei+1} von ${E.length} · ${st.lv==='basis'?'Basis':'Profi'}</p><h2>${e.name}</h2>
+ <div class="hero"><img src="bilder/${e.bild}.jpg" alt=""></div><div class="story">${e.story}</div>
+ ${e.karte?`<div class="fig"><div class="kbox"><img src="bilder/zeitzonenkarte.jpg" alt="Zeitzonenkarte"></div><div class="row"><button class="btn alt" data-zoom="-1" aria-label="Verkleinern">−</button><button class="btn alt" data-zoom="1" aria-label="Vergrößern">+</button><span class="cap">Deutschland hat +1. Unterschied zu uns = Zahl auf der Karte minus 1.</span></div><p class="cap" style="font-size:13px">Karte: Wikimedia Commons, „World Time Zones Map“, nach einer Karte der CIA. Normalzeit.</p></div>`:''}
+ ${e.klima?`<div class="fig"><h3>Klimatabelle Oimjakon (741 m)</h3><div class="scroll"><table class="klima"><tr><th></th>${KLIMA.m.map(m=>`<th>${m}</th>`).join('')}</tr><tr><td>°C</td>${KLIMA.t.map(v=>`<td>${v}</td>`).join('')}</tr><tr><td>mm</td>${KLIMA.n.map(v=>`<td>${v}</td>`).join('')}</tr></table></div></div>`:''}
+ ${e.q.map((q,qi)=>qHTML(q,gi(ei,qi),qi)).join('')}
+ <div id="next"></div>`;
+ nextBtn(ei);window.scrollTo({top:0,behavior:'smooth'});
+}
+function qHTML(q,k,qi){
+ const done=S.solved.includes(k);const lb=q.labels||['n.Br.','ö.L.'];
+ const inp=q.t==='coord'?`<label><input type="text" class="short" inputmode="numeric" data-q="${k}" data-c="lat" aria-label="Breite"> ° ${lb[0]}</label><label><input type="text" class="short" inputmode="numeric" data-q="${k}" data-c="lon" aria-label="Länge"> ° ${lb[1]}</label>`
+  :`<input type="text" data-q="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwort">`;
+ return `<div class="q${done?' done':''}" id="q${k}"><p class="qn">Aufgabe ${qi+1}</p><p class="qt">${q.q}</p>
+ ${done?`<p class="fb ok">Gelöst! Antwort: ${q.t==='coord'?q.sol:q.a[0]}</p>`:`<div class="row">${inp}</div><div class="row"><button class="btn" data-check="${k}">Prüfen</button><button class="btn alt" data-tip="${k}">${st.lv==='profi'?`Tipp (+${STRAF_TIPP.profi} min)`:'Tipp'}</button></div><div class="fb" id="fb${k}" aria-live="polite"></div>`}</div>`;
+}
+function nextBtn(ei){
+ const all=E[ei].q.every((_,qi)=>S.solved.includes(gi(ei,qi)));
+ document.getElementById('next').innerHTML=all?`<div class="done-box"><h3>Etappe ${ei+1} geschafft!</h3><p>Rudi fliegt weiter …</p>${ei<E.length-1?`<button class="btn gold" data-e="${ei+1}">Weiter: ${E[ei+1].name}</button>`:`<button class="btn gold" id="ziel">${P.id==='welt'?'Alle Geschenke verteilt!':'Ankunft zu Hause'}</button>`}</div>`:'';
+}
+function check(k){
+ if(locks[k])return;
+ const q=ALLQ[k],fb=document.getElementById('fb'+k);let ok=false;
+ if(q.t==='coord'){const la=parseInt(document.querySelector(`[data-q="${k}"][data-c="lat"]`).value),lo=parseInt(document.querySelector(`[data-q="${k}"][data-c="lon"]`).value);if(isNaN(la)||isNaN(lo)){fb.className='fb bad';fb.textContent='Bitte beide Werte eintragen.';return}ok=q.lat.includes(la)&&q.lon.includes(lo)}
+ else{const v=norm(document.querySelector(`[data-q="${k}"]`).value);if(!v){fb.className='fb bad';fb.textContent='Bitte zuerst eine Antwort eingeben.';return}
+  ok=q.a.some(a=>{a=norm(a);if(v===a)return true;if(q.num||q.time||/\d/.test(a))return false;return a.length>=5&&lev(v,a)<=1})}
+ if(ok){S.solved.push(k);if(S.solved.length===ALLQ.length)S.ende=Date.now();save();renderTop(true);document.getElementById('q'+k).outerHTML=qHTML(q,k,q.qi);nextBtn(q.ei)}
+ else{S.strafe+=STRAF_FALSCH;save();renderTop(true);fb.className='fb bad';fb.textContent=`Falsch! +${STRAF_FALSCH} Strafminute. Rudi muss kurz verschnaufen.`;locks[k]=Date.now()+SPERRE[st.lv]*1000;
+  document.querySelector(`[data-check="${k}"]`).disabled=true;document.querySelectorAll(`[data-q="${k}"]`).forEach(x=>x.disabled=true)}
+}
+function tip(k){const q=ALLQ[k],fb=document.getElementById('fb'+k);
+ if(!S.tips.includes(k)){S.tips.push(k);if(STRAF_TIPP[st.lv])S.strafe+=STRAF_TIPP[st.lv];save();renderTop(true)}
+ fb.className='fb tip';fb.innerHTML=`<b>Tipp:</b> ${q.h}`}
+function ziel(){
+ const m=mins(S),last=P.id==='heim',w=st.p.welt,h=st.p.heim;
+ V.innerHTML=`<h1>${last?'Zu Hause!':'Alle Geschenke verteilt!'}</h1><div class="hero"><img src="bilder/${last?'geschenke':'schneekugel'}.jpg" alt=""></div>
+ <div class="story">${P.ende}<p>Die Geheimbotschaft ist vollständig:</p><p style="font:600 clamp(24px,6vw,38px) Fredoka,sans-serif;text-align:center;color:var(--red)">${MSG}</p>
+ <p style="text-align:center;font-size:19px">${P.titel}: <b>${m} min</b> + <b>${S.strafe}</b> Strafminuten</p>
+ ${last?`<p style="text-align:center;font-size:21px">Gesamtergebnis beider Teile: <b style="font-size:30px">${mins(w)+mins(h)+w.strafe+h.strafe} min</b></p><p style="text-align:center">Zeigt diesen Bildschirm eurer Lehrerin!</p>`:''}</div>
+ <div class="row" style="justify-content:center">${last?'<button class="btn alt" id="home">Zur Übersicht</button>':'<button class="btn gold" data-part="1">Weiter mit Teil 2: Die Heimreise</button>'}</div>`;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function lehrer(){
+ document.getElementById('top').classList.add('hide');
+ V.innerHTML=`<h1>Lösungen für die Lehrkraft</h1><p>Falsche Antwort: Sperre ${SPERRE.basis} s (Basis) / ${SPERRE.profi} s (Profi) und +${STRAF_FALSCH} Strafminute · Tipp im Profi-Niveau +${STRAF_TIPP.profi} min</p>`+
+ PARTS.map(p=>`<h2>${p.titel}</h2><p>Geheimbotschaft: <b>${p.MSG}</b></p>`+p.E.map((e,ei)=>`<h3>Etappe ${ei+1}: ${e.name}</h3><table class="sol">${e.q.map((q,qi)=>`<tr><td>${qi+1}. ${q.q}</td><td><b>${q.t==='coord'?q.sol:q.a[0]}</b>${q.a&&q.a.length>1?`<br><span class="cap">auch richtig: ${q.a.slice(1).join(', ')}</span>`:''}<br><span class="cap">Tipp: ${q.h}</span></td></tr>`).join('')}</table>`).join('')).join('');
+}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.lv){st.lv=t.dataset.lv;save();home();return}
+ if(t.dataset.part!==undefined){openPart(+t.dataset.part);return}
+ if(t.id==='home'){home();return}
+ if(t.id==='neu'){if(t.dataset.sure){st={lv:st.lv,p:{welt:leer(),heim:leer()}};save();home()}else{t.dataset.sure='1';t.textContent='Wirklich alles löschen? Nochmal tippen'}return}
+ if(t.dataset.e!==undefined){etappe(+t.dataset.e);return}
+ if(t.id==='ziel'){ziel();return}
+ if(t.dataset.check!==undefined){check(+t.dataset.check);return}
+ if(t.dataset.tip!==undefined){tip(+t.dataset.tip);return}
+ if(t.dataset.zoom){const box=t.closest('.fig').querySelector('.kbox'),img=box.querySelector('img');const z=Math.min(5,Math.max(1,(+box.dataset.z||1)+(+t.dataset.zoom)));const cx=(box.scrollLeft+box.clientWidth/2)/box.scrollWidth;box.dataset.z=z;img.style.width=z*100+'%';box.scrollLeft=cx*box.scrollWidth-box.clientWidth/2;return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.q input'))check(+e.target.dataset.q)});
+if(location.hash==='#loesung')lehrer();else home();
+window.addEventListener('hashchange',()=>{if(location.hash==='#loesung')lehrer()});
+}
+</script>
+</body>
+</html>
