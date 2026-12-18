@@ -166,6 +166,8 @@ const PARTS=[
  {id:'heim',titel:'Teil 2: Die Heimreise',kurz:'Von Wladiwostok quer durch Russland zurück nach Finnland.',MSG:MSG2,E:E2,bild:'rudi',
   ende:`<p>Rudi landet sanft im Schnee vor der Werkstatt. Die Tiere des Waldes haben schon gewartet. Fridolin ist endlich zu Hause!</p>`}
 ];
+const CW={"welt": {"basis": "RUtDT0xGRUVOSENT", "profi": "TkVGUEFaU0lF"}, "heim": {"basis": "TkVGUEFaTkVOTkFU", "profi": "VEhDSUxEUk9O"}};
+const cw=(id,lv)=>atob(CW[id][lv]).split('').reverse().join('');
 const SPERRE={basis:15,profi:30}, STRAF_FALSCH=1, STRAF_TIPP={basis:0,profi:2};
 const leer=()=>({start:null,solved:[],strafe:0,ende:null,tips:[]});
 let st={lv:null,p:{welt:leer(),heim:leer()}};
@@ -251,6 +253,7 @@ function ziel(){
  V.innerHTML=`<h1>${last?'Zu Hause!':'Alle Geschenke verteilt!'}</h1><div class="hero"><img src="bilder/${last?'geschenke':'schneekugel'}.jpg" alt=""></div>
  <div class="story">${P.ende}<p>Die Geheimbotschaft ist vollständig:</p><p style="font:600 clamp(24px,6vw,38px) Fredoka,sans-serif;text-align:center;color:var(--red)">${MSG}</p>
  <p style="text-align:center;font-size:19px">${P.titel}: <b>${m} min</b> + <b>${S.strafe}</b> Strafminuten</p>
+ <div class="done-box" style="text-align:center"><p style="margin:0">Euer Codewort für die Lehrerin:</p><p style="font:600 clamp(30px,8vw,48px) Fredoka,sans-serif;letter-spacing:4px;margin:6px 0;color:var(--red)">${cw(P.id,st.lv)}</p><p class="cap" style="margin:0">Sagt es eurer Lehrerin – erst dann zählt euer Ergebnis!</p></div>
  ${last?`<p style="text-align:center;font-size:21px">Gesamtergebnis beider Teile: <b style="font-size:30px">${mins(w)+mins(h)+w.strafe+h.strafe} min</b></p><p style="text-align:center">Zeigt diesen Bildschirm eurer Lehrerin!</p>`:''}</div>
  <div class="row" style="justify-content:center">${last?'<button class="btn alt" id="home">Zur Übersicht</button>':'<button class="btn gold" data-part="1">Weiter mit Teil 2: Die Heimreise</button>'}</div>`;
  window.scrollTo({top:0,behavior:'smooth'});
@@ -258,7 +261,7 @@ function ziel(){
 function lehrer(){
  document.getElementById('top').classList.add('hide');
  V.innerHTML=`<h1>Lösungen für die Lehrkraft</h1><p>Falsche Antwort: Sperre ${SPERRE.basis} s (Basis) / ${SPERRE.profi} s (Profi) und +${STRAF_FALSCH} Strafminute · Tipp im Profi-Niveau +${STRAF_TIPP.profi} min</p>`+
- PARTS.map(p=>`<h2>${p.titel}</h2><p>Geheimbotschaft: <b>${p.MSG}</b></p>`+p.E.map((e,ei)=>`<h3>Etappe ${ei+1}: ${e.name}</h3><table class="sol">${e.q.map((q,qi)=>`<tr><td>${qi+1}. ${q.q}</td><td><b>${q.t==='coord'?q.sol:q.a[0]}</b>${q.a&&q.a.length>1?`<br><span class="cap">auch richtig: ${q.a.slice(1).join(', ')}</span>`:''}<br><span class="cap">Tipp: ${q.h}</span></td></tr>`).join('')}</table>`).join('')).join('');
+ PARTS.map(p=>`<h2>${p.titel}</h2><p>Geheimbotschaft: <b>${p.MSG}</b></p><p>Codewort am Ende: <b>${cw(p.id,'basis')}</b> (Basis) · <b>${cw(p.id,'profi')}</b> (Profi)</p>`+p.E.map((e,ei)=>`<h3>Etappe ${ei+1}: ${e.name}</h3><table class="sol">${e.q.map((q,qi)=>`<tr><td>${qi+1}. ${q.q}</td><td><b>${q.t==='coord'?q.sol:q.a[0]}</b>${q.a&&q.a.length>1?`<br><span class="cap">auch richtig: ${q.a.slice(1).join(', ')}</span>`:''}<br><span class="cap">Tipp: ${q.h}</span></td></tr>`).join('')}</table>`).join('')).join('');
 }
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
