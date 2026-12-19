@@ -112,7 +112,12 @@ header p{font-size:clamp(18px,4.4vw,22px);margin:4px 0 0;font-weight:700;color:v
 .classes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 34px}
 .cls{min-height:50px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--paper2);font-weight:800;font-size:18px}
 .cls[aria-pressed=true]{background:var(--fc);border-color:var(--fc);color:#fff8e6;box-shadow:0 0 0 4px rgb(255 248 230/.7),0 0 0 6px var(--fc)}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;align-items:start}
 .topic{margin:0 0 40px}
+.topic.wide{grid-column:1/-1}
+.topics .topic:not(.wide) .cards{grid-template-columns:minmax(0,300px)}
+.topics .topic:not(.wide) h3{font-size:clamp(26px,4.4vw,36px)}
+@media(max-width:700px){.topics{grid-template-columns:1fr}}
 .topic h3{font-size:clamp(30px,7vw,40px);color:var(--fc);display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .topic h3::after{content:"";flex:1;border-top:3px dashed var(--line)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px 20px}
@@ -317,7 +322,7 @@ function showSubject(key){
   $('#classes').innerHTML = s.classes.map((c,i) => `<button class="cls" data-i="${i}" aria-pressed="${i===idx}">${esc(c.k)}</button>`).join('');
   const c = s.classes[idx];
   $('#topics').innerHTML = c.topics.length
-    ? c.topics.map(t => `<section class="topic"><h3>${esc(t.t)}</h3><div class="cards">${t.items.map(card).join('')}</div></section>`).join('')
+    ? `<div class="topics">${c.topics.map(t => `<section class="topic${t.items.length>1?' wide':''}"><h3>${esc(t.t)}</h3><div class="cards">${t.items.map(card).join('')}</div></section>`).join('')}</div>`
     : `<p class="empty">Hier kommen bald Übungen für ${esc(c.k)} dazu.</p>`;
   $('#classes').onclick = e => { const b = e.target.closest('.cls'); if(!b) return; chosen[key] = +b.dataset.i; showSubject(key); };
 }
