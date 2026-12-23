@@ -207,6 +207,35 @@ R2.multi = function (t, c) {
 };
 
 
+/* ================= Wer bin ich? (Tier-Rätsel) ================= */
+R2.raten = function (t, c) {
+  let k = 0, h = 0, pts = 0, wrong = [];
+  c.insertAdjacentHTML('beforeend', `<div class="fmq rq"></div>`);
+  const box = () => $('.rq', c);
+  const ask = () => {
+    const it = t.items[k];
+    box().innerHTML = `<div class="fmnr">Rätsel ${k + 1} von ${t.items.length} · ${'🔍'.repeat(h + 1)}</div>
+    <ul class="rqclues">${it.clues.slice(0, h + 1).map(x => `<li>${x}</li>`).join('')}</ul>
+    <div class="ctrl rqopts">${it.o.map(o => `<button data-o="${o}" ${wrong.includes(o) ? 'disabled class="no"' : ''}>${o}</button>`).join('')}</div>
+    ${h + 1 < it.clues.length ? '<button class="btn sec rqmore">Noch ein Hinweis</button>' : ''}`;
+    $$('.rqopts button', c).forEach(b => b.onclick = () => {
+      if (b.dataset.o !== it.n) { wrong.push(b.dataset.o); if (h + 1 < it.clues.length) h++; ask(); return; }
+      if (h === 0) pts++;
+      box().innerHTML = `<div class="fmres ok"><b>Richtig: ${it.n}!</b><div class="picw rqpic"><img class="pic" src="${it.img}" alt="${it.alt}" onerror="this.parentNode.classList.add('noimg')"><span class="ph">Bild folgt</span><span class="cr">KI-Bild</span></div><p>${it.fact}</p><button class="btn go">${k + 1 < t.items.length ? 'Nächstes Tier' : 'Fertig'}</button></div>`;
+      $('.go', c).onclick = () => { k++; h = 0; wrong = []; if (k < t.items.length) ask(); else end(); };
+    });
+    const m = $('.rqmore', c); if (m) m.onclick = () => { h++; ask(); };
+  };
+  const end = () => {
+    box().innerHTML = `<div class="fmres ok"><b>Alle ${t.items.length} Tiere erkannt!</b><p>${pts} davon schon beim ersten Hinweis – ${pts >= t.items.length - 1 ? 'du bist ein echter Regenwald-Profi!' : 'stark!'}</p><button class="btn go">Noch einmal raten</button></div>`;
+    $('.go', c).onclick = () => { k = 0; h = 0; pts = 0; wrong = []; ask(); };
+    fb(c, { ok: true, msg: 'Super gemacht!' });
+  };
+  actions(c, () => ({ ok: false, msg: 'Löse alle Rätsel.' }), () => '');
+  $('.acts', c).style.display = 'none';
+  ask();
+};
+
 /* ================= Stationen ================= */
 const ST = [
  { id: 'st1', short: 'Der grüne Gürtel', title: 'Der grüne Gürtel', sub: 'Wo wächst der Regenwald?', tag: 'Amazonien',
@@ -335,6 +364,82 @@ const ST = [
     { type: 'mc', q: 'Wie funktioniert der neue Regenwald-Fonds, der 2025 in Belém gestartet wurde?', o: ['Länder bekommen Geld, wenn sie ihren Wald stehen lassen.', 'Länder müssen Strafe zahlen, wenn es regnet.', 'Jeder Mensch bekommt einen Baum geschenkt.', 'Der Fonds kauft Holz aus dem Regenwald.'], a: 0 },
     { type: 'multi', q: 'Was soll das EU-Gesetz gegen Entwaldung verhindern? Es sind mehrere Antworten richtig.', o: [['dass Palmöl von gerodeten Flächen in der EU verkauft wird', 1], ['dass Kakao und Kaffee von gerodeten Flächen verkauft werden', 1], ['dass Rindfleisch und Soja von gerodeten Flächen verkauft werden', 1], ['dass in Deutschland Bäume gepflanzt werden', 0], ['dass Menschen in den Urlaub fliegen', 0]] },
     { type: 'gap', lv: 'p', q: 'Was kannst du selbst tun? Ergänze den Text.', text: 'Ich kann Produkte mit {{Palmöl}} meiden oder auf Siegel für nachhaltigen Anbau achten. Ich kann {{Papier}} sparen und Recyclingpapier nutzen. Beim Kauf von Möbeln achte ich auf Holz mit {{Siegel|FSC}}.' }
+   ] },
+ { id: 'bonus1', short: 'Bonus: Wer bin ich?', title: 'Bonus: Wer bin ich?', sub: 'Tier-Rätsel aus drei Regenwäldern', bonus: 1, tag: 'Bonus',
+   auftrag: 'Tico hat Steckbriefe von Regenwaldtieren gesammelt. Lies die Hinweise und errate, welches Tier gemeint ist. Je weniger Hinweise du brauchst, desto besser!',
+   notiz: `<p>„Ich kenne viele Tiere im Regenwald“, prahlt Tico. „Aber kennst du sie auch?“ Jeder Steckbrief verrät dir zuerst nur wenig. Wenn du unsicher bist, hol dir noch einen Hinweis.</p>`,
+   result: `<ul><li>Jeder Regenwald hat seine eigenen Tiere: der <b>Jaguar</b> lebt in Amerika, der <b>Gorilla</b> in Afrika, der <b>Orang-Utan</b> in Asien.</li><li>Viele Regenwaldtiere sind stark bedroht, weil ihr Lebensraum verschwindet.</li></ul>`,
+   figs: [],
+   tasks: [
+    { type: 'raten', q: 'Wer bin ich? Tippe auf das richtige Tier.', items: [
+      { n: 'Jaguar', img: 'img/jaguar.jpg', alt: 'Ein Jaguar liegt auf einem Ast im Regenwald', o: ['Leopard', 'Jaguar', 'Tiger', 'Gorilla'], clues: ['Ich lebe in den Regenwäldern Amerikas, die meisten von uns in Amazonien.', 'Ich bin nach Tiger und Löwe die drittgrößte Raubkatze der Welt.', 'Mein Fell hat schwarze Ringe – in ihrer Mitte sitzen oft kleine Punkte.'], fact: 'Der Jaguar lauert seiner Beute gern auf Bäumen auf und ist ein guter Schwimmer. Den Leopard erkennst du daran, dass seinen Fellringen die Punkte in der Mitte fehlen – und er lebt nicht in Amerika, sondern in Afrika und Asien.' },
+      { n: 'Orang-Utan', img: 'img/orangutan.jpg', alt: 'Ein Orang-Utan mit rotbraunem Fell hängt in den Baumkronen', o: ['Gorilla', 'Faultier', 'Orang-Utan', 'Okapi'], clues: ['Ich lebe hoch oben in den Baumkronen von Borneo und Sumatra.', 'Ich bin ein Menschenaffe mit rotbraunem Fell und sehr langen Armen.', 'Mein Name bedeutet auf Indonesisch „Waldmensch“.'], fact: 'Orang-Utans benutzen Werkzeuge und halten sich bei Regen manchmal große Blätter wie einen Schirm über den Kopf. Weil für Palmöl-Plantagen ihr Wald gerodet wird, sind sie vom Aussterben bedroht.' },
+      { n: 'Gorilla', img: 'img/gorilla.jpg', alt: 'Ein Gorilla sitzt im Regenwald und frisst Blätter', o: ['Orang-Utan', 'Gorilla', 'Jaguar', 'Flughund'], clues: ['Ich lebe in den Regenwäldern Afrikas.', 'Ich bin ein Menschenaffe, aber ich klettere nur selten – ich lebe meist am Boden.', 'Ich bin sehr stark, aber friedlich und fresse vor allem Blätter.'], fact: 'Gorillas verbringen einen großen Teil des Tages mit Fressen. Ihre Erbanlagen stimmen zu etwa 98 Prozent mit denen des Menschen überein – sie sind also eng mit uns verwandt.' },
+      { n: 'Kolibri', img: 'img/kolibri.jpg', alt: 'Ein schillernder Kolibri trinkt im Flug Nektar aus einer Blüte', o: ['Tukan', 'Kolibri', 'Ara', 'Nashornvogel'], clues: ['Ich lebe in Amerika, die meisten Arten in Südamerika.', 'Ich bin einer der kleinsten Vögel der Welt und schimmere metallisch.', 'Ich kann in der Luft auf der Stelle stehen und sogar rückwärts fliegen.'], fact: 'Kolibris schlagen so schnell mit den Flügeln, dass es summt. Mit ihrer langen Zunge trinken sie Nektar aus Blüten – und bestäuben sie dabei.' },
+      { n: 'Sumatra-Tiger', img: 'img/tiger.jpg', alt: 'Ein Tiger schleicht durch das dichte Grün des Regenwaldes', o: ['Jaguar', 'Leopard', 'Sumatra-Tiger', 'Okapi'], clues: ['Ich lebe in Asien, auf der Insel Sumatra.', 'Ich jage am liebsten in der Dämmerung und in der Nacht.', 'Meine schwarzen Streifen tarnen mich perfekt im Dickicht.'], fact: 'Vom Sumatra-Tiger gibt es nur noch wenige Hundert Tiere in freier Wildbahn. Die Zerstörung seines Waldes ist die größte Gefahr für ihn.' },
+      { n: 'Flughund', img: 'img/flughund.jpg', alt: 'Ein Flughund hängt kopfüber an einem Ast und frisst eine Frucht', o: ['Kolibri', 'Flughund', 'Ara', 'Faultier'], clues: ['Ich lebe in den Tropen Afrikas und Asiens.', 'Ich kann fliegen – aber ich bin kein Vogel.', 'Tagsüber hänge ich kopfüber im Baum, nachts suche ich Früchte.'], fact: 'Flughunde sind Säugetiere und mit den Fledermäusen verwandt. Weil sie Früchte fressen und die Samen weit verteilen, helfen sie dem Regenwald beim Wachsen.' }
+    ] }
+   ] },
+ { id: 'bonus2', short: 'Bonus: Einkaufswagen', title: 'Bonus: Regenwald im Einkaufswagen', sub: 'Was hat mein Einkauf mit dem Regenwald zu tun?', bonus: 1, tag: 'Bonus',
+   auftrag: 'Tico begleitet dich in den Supermarkt. Finde heraus, welche Produkte aus den Tropen kommen – und wo der Regenwald versteckt drinsteckt.',
+   notiz: `<p>„Hier riecht es ja wie zu Hause!“, ruft Tico in der Obstabteilung. Viele Lebensmittel kommen aus den Tropen: <b>Bananen, Ananas, Mango, Kokosnuss, Kaffee, Kakao, Vanille, Zimt, Pfeffer und Ingwer</b>.</p>
+   <p>Manches steckt aber versteckt in unseren Produkten. <b>Palmöl</b> ist in etwa jedem zweiten Supermarktprodukt enthalten, zum Beispiel in Schokocreme, Margarine, Keksen, Fertigpizza, Seife oder Kerzen. Auf der Packung steht es oft als „pflanzliches Fett“. Über 80 Prozent des Palmöls kommen aus <b>Indonesien und Malaysia</b>, wo dafür Regenwald gerodet wird. Für <b>Aluminium</b> (zum Beispiel Alufolie und Getränkedosen) wird Bauxit abgebaut, oft im Regenwald. Und für <b>Rindfleisch</b> werden in Südamerika Weiden angelegt und Soja als Tierfutter angebaut.</p>`,
+   result: `<ul><li>Viele Lebensmittel stammen aus den Tropen, zum Beispiel Bananen, Kakao, Kaffee und Vanille.</li><li><b>Palmöl</b> steckt in etwa jedem zweiten Supermarktprodukt – meist aus Indonesien und Malaysia.</li><li>Auch für <b>Aluminium</b> und <b>Rindfleisch</b> wird Regenwald zerstört.</li></ul>`,
+   figs: [picFig('img/einkaufswagen.jpg', 'Gemalter Einkaufswagen voller Bananen, Ananas, Schokolade, Kaffee und einer Dose', 'Was in diesem Einkaufswagen hat mit dem Regenwald zu tun?', 'ki')],
+   tasks: [
+    { type: 'sort', q: 'Wo wachsen diese Pflanzen? Sortiere.', cats: ['nur in den Tropen', 'auch bei uns in Deutschland'], items: [['Banane', 0], ['Kakao', 0], ['Vanille', 0], ['Ananas', 0], ['Kaffee', 0], ['Zimt', 0], ['Apfel', 1], ['Birne', 1], ['Raps', 1], ['Pflaume', 1]] },
+    { type: 'match', q: 'Wo steckt der Regenwald drin? Ordne zu.', rows: [['Schokocreme und Margarine', 'Palmöl'], ['Alufolie und Getränkedose', 'Bauxit (Aluminium)'], ['Rindfleisch aus Südamerika', 'Weideland und Sojafutter'], ['Gartenmöbel aus Teak', 'Tropenholz']], opts: ['Bauxit (Aluminium)', 'Palmöl', 'Tropenholz', 'Weideland und Sojafutter'] },
+    { type: 'tf', q: 'Richtig oder falsch?', items: [['Palmöl ist in etwa jedem zweiten Supermarktprodukt enthalten.', true], ['Auf der Packung steht Palmöl manchmal als „pflanzliches Fett“.', true], ['Der größte Teil des Palmöls kommt aus Deutschland.', false]] },
+    { type: 'gap', lv: 'p', q: 'Was kannst du beim Einkaufen tun? Ergänze.', text: 'Ich achte auf Produkte ohne {{Palmöl}} oder mit Siegel für nachhaltigen Anbau. Statt Alufolie nehme ich eine {{Brotdose|Dose}}. Ich esse {{weniger}} Fleisch.' }
+   ] },
+ { id: 'bonus3', short: 'Bonus: Kakao', title: 'Bonus: Vom Kakaobaum zur Schokolade', sub: 'Die Reise der Kakaobohne', bonus: 1, tag: 'Bonus',
+   auftrag: 'Wie kommt die Schokolade in den Supermarkt? Begleite die Kakaobohne auf ihrer Reise und lerne Joelma kennen.',
+   notiz: `<p>Kakaobäume wachsen nur in den Tropen, im Schatten des Regenwaldes. Ihre Früchte wachsen direkt am Stamm. Darin stecken die Kakaobohnen, aus denen Schokolade gemacht wird. Rund <b>70 Prozent</b> der Kakaobohnen der Welt kommen aus <b>Ghana und der Elfenbeinküste</b> in Westafrika.</p>
+   <p>Auf vielen Plantagen arbeiten Kinder. <b>Joelma</b> ist 13 Jahre alt. Sie steht jeden Morgen um 5 Uhr auf – nicht um zur Schule zu gehen, sondern um auf der Plantage Kakaofrüchte zu ernten. Sie trägt schwere Körbe und arbeitet mit scharfen Messern. Lesen und schreiben kann sie nicht. Eine Studie hat gezeigt: Allein in Ghana und der Elfenbeinküste müssen etwa <b>1,5 Millionen Kinder</b> im Kakaoanbau arbeiten, fast alle unter gefährlichen Bedingungen.</p>
+   <p>Schokolade mit einem <b>Fairtrade-Siegel</b> garantiert den Bauern einen Mindestpreis. Kinderarbeit ist dort verboten und wird kontrolliert.</p>`,
+   result: `<ul><li>Kakao wächst in den Tropen, vor allem in <b>Ghana und der Elfenbeinküste</b>.</li><li>Viele Kinder müssen auf Kakaoplantagen arbeiten, statt zur Schule zu gehen.</li><li><b>Faire Schokolade</b> hilft den Bauernfamilien.</li></ul>`,
+   figs: [picFig('img/kakao.jpg', 'Gelbe und rote Kakaofrüchte wachsen direkt am Stamm eines Kakaobaums', 'Kakaofrüchte wachsen direkt am Stamm.', 'ki')],
+   tasks: [
+    { type: 'order', q: 'Bringe die Reise der Kakaobohne in die richtige Reihenfolge.', items: ['Jose besitzt eine Plantage mit Kakaobäumen.', 'Joelma erntet die gelben Kakaofrüchte.', 'Ana löst die weißen Kakaobohnen aus der Frucht.', 'Carlos legt die Bohnen zum Trocknen aus – sie werden braun.', 'David verpackt die getrockneten Bohnen in Säcke.', 'Adriano bringt die Bohnen per Schiff nach Europa.', 'Tim stellt aus den Bohnen Schokolade her.', 'Peter verkauft die Schokolade im Supermarkt.'] },
+    { type: 'mc', q: 'Aus welchen Ländern kommt der größte Teil der Kakaobohnen?', o: ['Ghana und Elfenbeinküste', 'Deutschland und Schweiz', 'Brasilien und Peru', 'Indonesien und Malaysia'], a: 0 },
+    { type: 'tf', q: 'Richtig oder falsch?', items: [['Joelma geht morgens zur Schule.', false], ['In Ghana und der Elfenbeinküste arbeiten etwa 1,5 Millionen Kinder im Kakaoanbau.', true], ['Das Fairtrade-Siegel garantiert den Bauern einen Mindestpreis.', true], ['Kakaofrüchte wachsen an den Zweigspitzen ganz oben im Baum.', false]] },
+    { type: 'gap', lv: 'p', q: 'Erkläre, wie faire Schokolade hilft.', text: 'Mit dem {{Fairtrade}}-Siegel bekommen die Bauern einen {{Mindestpreis}} für ihren Kakao. Dann können die Familien davon leben, und die Kinder können zur {{Schule}} gehen statt zu arbeiten.' }
+   ] },
+ { id: 'bonus4', short: 'Bonus: Holz und Papier', title: 'Bonus: Holz und Papier', sub: 'Tropenholz oder nicht?', bonus: 1, tag: 'Bonus',
+   auftrag: 'Steckt im Gartenstuhl Regenwald? Und wie viel Papier verbrauchen wir eigentlich? Werde Holz- und Papier-Detektiv.',
+   notiz: `<p>Tropenholz ist oft schön gemustert, sehr hart und hält lange. Deshalb wird es zum Beispiel für Gartenmöbel, Fensterrahmen, Terrassen und im Schiffsbau verwendet. Bekannte Tropenhölzer sind <b>Teak, Mahagoni, Meranti und Bangkirai</b>. Dabei gibt es gute <b>Hölzer aus Europa</b>: Eiche, Buche, Lärche, Robinie oder Nussbaum. Wer trotzdem Tropenholz kauft, sollte auf das <b>FSC-Siegel</b> achten – es steht für Holz aus verantwortungsvoller Waldwirtschaft.</p>
+   <p>Auch für <b>Papier</b> werden Bäume gefällt, zum Beispiel auf riesigen Eukalyptus-Plantagen, für die Regenwald gerodet wurde. In Deutschland wurden 2024 pro Person rund <b>190 Kilogramm Papier, Pappe und Karton</b> verbraucht – das ist etwa ein dickes Taschenbuch pro Tag. Am meisten davon sind Verpackungen. <b>Recyclingpapier</b> mit dem Blauen Engel wird aus Altpapier gemacht und schont die Wälder.</p>`,
+   result: `<ul><li>Tropenhölzer: <b>Teak, Mahagoni, Meranti, Bangkirai</b>. Gute Alternativen aus Europa: Eiche, Buche, Lärche.</li><li>Pro Person werden in Deutschland rund <b>190 kg Papier</b> im Jahr verbraucht.</li><li><b>Recyclingpapier</b> (Blauer Engel) und das <b>FSC-Siegel</b> schützen die Wälder.</li></ul>`,
+   figs: [picFig('img/holz.jpg', 'Holzstapel mit verschiedenen Holzarten, rötliches Tropenholz neben hellem heimischem Holz', 'Tropenholz oder heimisches Holz?', 'ki')],
+   tasks: [
+    { type: 'sort', q: 'Tropenholz oder Holz aus Europa? Sortiere.', cats: ['Tropenholz', 'Holz aus Europa'], items: [['Teak', 0], ['Mahagoni', 0], ['Meranti', 0], ['Bangkirai', 0], ['Eiche', 1], ['Buche', 1], ['Lärche', 1], ['Nussbaum', 1]] },
+    { type: 'mc', q: 'Wie viel Papier, Pappe und Karton wurde 2024 in Deutschland pro Person verbraucht?', o: ['etwa 19 kg', 'etwa 190 kg', 'etwa 1900 kg', 'etwa 1 kg'], a: 1 },
+    { type: 'match', q: 'Welches Siegel hilft wobei?', rows: [['Blauer Engel', 'Recyclingpapier aus Altpapier'], ['FSC', 'Holz aus verantwortungsvoller Waldwirtschaft'], ['Fairtrade', 'fairer Preis für Kakao- und Kaffeebauern']], opts: ['fairer Preis für Kakao- und Kaffeebauern', 'Holz aus verantwortungsvoller Waldwirtschaft', 'Recyclingpapier aus Altpapier'] },
+    { type: 'tf', q: 'Richtig oder falsch?', items: [['Den größten Teil unseres Papiers verbrauchen wir für Verpackungen.', true], ['Recyclingpapier wird aus Altpapier hergestellt.', true], ['Für Papier werden auch im Regenwald Bäume gefällt.', true]] }
+   ] },
+ { id: 'bonus5', short: 'Bonus: Wasserkreislauf', title: 'Bonus: Der Regenwald macht seinen Regen selbst', sub: 'Der kleine Wasserkreislauf', bonus: 1, tag: 'Bonus',
+   auftrag: 'Woher kommt der viele Regen? Und was passiert, wenn der Wald fehlt? Entdecke den kleinen Wasserkreislauf – mit Experimenten, die du nachmachen kannst.',
+   notiz: `<p>„Weißt du, dass mein Wald seinen Regen zum großen Teil selbst macht?“, fragt Tico. Die Bäume nehmen mit ihren Wurzeln Wasser auf und geben es über ihre Blätter wieder als Wasserdampf an die Luft ab. Auch vom nassen Boden und den Blättern <b>verdunstet</b> viel Wasser. Die feuchte, warme Luft <b>steigt auf</b>, kühlt ab, der Wasserdampf <b>kondensiert</b> zu Wolken – und am Nachmittag regnet es wieder. Das ist der <b>kleine Wasserkreislauf</b>. Fachleute schätzen: Im Amazonasgebiet stammt ein Viertel bis die Hälfte des Regens aus dem Wald selbst.</p>
+   <p>Wird der Wald gerodet, ist der Kreislauf <b>unterbrochen</b>: Das Regenwasser fließt schnell oberflächlich ab und spült den Boden weg. Es verdunstet weniger Wasser, es bilden sich weniger Wolken, es regnet weniger. Der Boden trocknet aus, und auf großen Flächen kann der Regenwald nicht mehr nachwachsen.</p>`,
+   result: `<ul><li><b>Kleiner Wasserkreislauf:</b> Verdunstung → aufsteigende Luft → Kondensation, Wolken → Regen → Aufnahme durch die Pflanzen.</li><li>Der Regenwald erzeugt einen großen Teil seines Regens selbst.</li><li>Nach einer Rodung ist der Kreislauf <b>unterbrochen</b>: Bodenabtragung, weniger Regen, Austrocknung.</li></ul>`,
+   figs: [picFig('img/wasserkreislauf.jpg', 'Gemaltes Bild in zwei Hälften: links Regenwald mit Verdunstung, Wolken und Regen, rechts gerodete Fläche mit abfließendem Wasser und trockenem Boden', 'Links der geschlossene Wasserkreislauf, rechts nach der Rodung.', 'ki')],
+   tasks: [
+    { type: 'order', q: 'Bringe den kleinen Wasserkreislauf in die richtige Reihenfolge.', items: ['Die Sonne erwärmt den Wald, Wasser verdunstet.', 'Die feuchte, warme Luft steigt auf.', 'Die Luft kühlt ab, Wolken bilden sich.', 'Am Nachmittag regnet es.', 'Die Pflanzen nehmen das Wasser mit ihren Wurzeln auf.'] },
+    { type: 'match', q: 'Welches Experiment zeigt welchen Vorgang?', rows: [['Glasschüssel umgedreht auf feuchte Wiese in die Sonne stellen', 'Verdunstung'], ['Weckglas mit heißem Wasser, Eiswürfel auf dem Deckel', 'Kondensation'], ['Mit dem Fön warme Luft blasen, darüber und darunter messen', 'Warme Luft steigt auf'], ['Moos und Erde im verschlossenen Marmeladenglas', 'ganzer kleiner Wasserkreislauf']], opts: ['Kondensation', 'Verdunstung', 'Warme Luft steigt auf', 'ganzer kleiner Wasserkreislauf'] },
+    { type: 'multi', q: 'Was passiert, wenn der Regenwald gerodet wird? Es sind mehrere Antworten richtig.', o: [['Das Regenwasser fließt schnell ab und spült den Boden weg.', 1], ['Es verdunstet weniger Wasser.', 1], ['Es bilden sich weniger Wolken, es regnet weniger.', 1], ['Es regnet danach mehr als vorher.', 0], ['Der Boden wird fruchtbarer.', 0]] },
+    { type: 'gap', lv: 'p', q: 'Erkläre den unterbrochenen Wasserkreislauf.', text: 'Ohne Bäume {{verdunstet}} weniger Wasser. Es bilden sich weniger {{Wolken}}, und es fällt weniger {{Regen}}. Das Wasser fließt schnell ab und trägt den {{Boden}} weg.' }
+   ] },
+ { id: 'bonus6', short: 'Bonus: Schützen', title: 'Bonus: Den Regenwald schützen', sub: 'Die größte Apotheke der Welt – und was ich tun kann', bonus: 1, tag: 'Bonus',
+   auftrag: 'Zum Schluss geht es um die wichtigste Frage: Warum müssen wir den Regenwald schützen – und was kannst du selbst tun?',
+   notiz: `<p>Viele Heilmittel kommen ursprünglich aus der Natur – und der Regenwald ist so etwas wie die <b>größte Apotheke der Welt</b>. Aus der Rinde des <b>Chinarindenbaums</b> wird <b>Chinin</b> gewonnen, ein Mittel gegen Malaria und Fieber. Aus dem <b>Madagaskar-Immergrün</b> werden Medikamente gegen <b>Blutkrebs</b> (Leukämie) hergestellt. Forscherinnen und Forscher untersuchen sogar das Gift von <b>Pfeilgiftfröschen</b>, um neue Schmerzmittel zu finden. Viele Pflanzen und Tiere sind noch gar nicht erforscht.</p>
+   <p>Außerdem speichert der Regenwald riesige Mengen Kohlenstoff und bremst den <b>Klimawandel</b>. Er ist Heimat für unzählige Tiere und Pflanzen und für indigene Völker. Jeder kann etwas zum Schutz beitragen – auch du!</p>`,
+   result: `<ul><li>Der Regenwald liefert <b>Heilmittel</b> wie Chinin und Mittel gegen Krebs.</li><li>Er speichert Kohlenstoff und bremst den <b>Klimawandel</b>.</li><li>Ich kann helfen: Recyclingpapier, faire Schokolade, weniger Fleisch, Palmöl und Alufolie vermeiden, FSC-Holz kaufen.</li></ul>`,
+   figs: [picFig('img/heilpflanzen.jpg', 'Gemalte Heilpflanzen aus dem Regenwald: rosa Madagaskar-Immergrün, ein Stück Chinarinde, daneben ein kleiner bunter Pfeilgiftfrosch', 'Die Apotheke Regenwald.', 'ki')],
+   tasks: [
+    { type: 'match', q: 'Welches Heilmittel kommt woher?', rows: [['Chinin gegen Malaria', 'Chinarindenbaum'], ['Mittel gegen Blutkrebs', 'Madagaskar-Immergrün'], ['Forschung für neue Schmerzmittel', 'Pfeilgiftfrosch']], opts: ['Chinarindenbaum', 'Madagaskar-Immergrün', 'Pfeilgiftfrosch'] },
+    { type: 'multi', q: 'Was kannst du selbst für den Regenwald tun? Es sind mehrere Antworten richtig.', o: [['Hefte und Blöcke aus Recyclingpapier kaufen', 1], ['Schokolade mit Fairtrade-Siegel wählen', 1], ['weniger Fleisch essen', 1], ['Brotdose statt Alufolie benutzen', 1], ['Gartenmöbel aus Teak ohne Siegel kaufen', 0], ['Pausenbrot jeden Tag neu in Alufolie wickeln', 0]] },
+    { type: 'tf', q: 'Richtig oder falsch?', items: [['Im Regenwald gibt es viele Pflanzen und Tiere, die noch gar nicht erforscht sind.', true], ['Der Regenwald speichert viel Kohlenstoff und bremst so den Klimawandel.', true], ['Was wir in Deutschland einkaufen, hat nichts mit dem Regenwald zu tun.', false]] },
+    { type: 'gap', lv: 'p', q: 'Schreibe einen Grund auf, warum wir den Regenwald schützen müssen. Ergänze den Satz.', text: 'Wir müssen den Regenwald schützen, weil er die größte {{Apotheke}} der Welt ist, das {{Klima}} schützt und Heimat für unzählige {{Tiere|Arten|Pflanzen}} ist.' }
    ] },
  { id: 'final', short: 'Regenwald-Prüfung', title: 'Regenwald-Prüfung', sub: 'Zeig, was du gelernt hast', final: 1, tag: 'Abschluss',
    auftrag: 'Zum Schluss stellt dir Tico die Fragen der Regenwald-Prüfung. Wenn du alle Stationen erforscht und die Prüfung bestanden hast, bekommst du dein Regenwald-Diplom.',
