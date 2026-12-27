@@ -193,12 +193,13 @@ const ST = [
    <li><b>Zentralafrika</b> – rund um den Äquator und das Kongobecken</li>
    <li><b>Ostafrika</b> – vom Horn von Afrika bis zum Indischen Ozean</li>
    <li><b>Südliches Afrika</b> – die Südspitze des Kontinents</li></ul>
-   <p>Achtung: Nicht jedes Buch teilt genau gleich ein. Manche Atlanten zählen zum Beispiel Sambia, Simbabwe oder Mosambik zum südlichen Afrika – bei den Vereinten Nationen gehören sie zu Ostafrika.</p>`,
+   <p>Achtung: Nicht jedes Buch teilt genau gleich ein. Manche Atlanten zählen zum Beispiel Sambia, Simbabwe oder Mosambik zum südlichen Afrika – bei den Vereinten Nationen gehören sie zu Ostafrika.</p>
+   <p><b>Und die Kulturerdteile?</b> Nordafrika gehört zum Kulturerdteil <b>Orient</b>. West-, Zentral-, Ost- und das südliche Afrika bilden zusammen <b>Subsahara-Afrika</b> – das Afrika südlich der Sahara.</p>`,
    result: `<ul><li>Afrika hat <b>54 Staaten</b>.</li><li>Fünf Regionen: <b>Nord-, West-, Zentral-, Ost-</b> und <b>südliches Afrika</b>.</li></ul>`,
    figs: [ayanaFig('Hallo, ich bin Ayana! Ich bin Pilotin und fliege mit meinem kleinen Flugzeug Menschen und Waren durch ganz Afrika. Heute nehme ich dich mit!'), regFig(false)],
    tasks: [
     { type: 'match', q: 'Welcher Buchstabe auf der Karte gehört zu welcher Region?', rows: [['A', 'Nordafrika'], ['B', 'Westafrika'], ['C', 'Zentralafrika'], ['D', 'Ostafrika'], ['E', 'Südliches Afrika']], opts: ['Nordafrika', 'Ostafrika', 'Südliches Afrika', 'Westafrika', 'Zentralafrika'] },
-    { type: 'tf', q: 'Richtig oder falsch?', items: [['Afrika hat 54 Staaten.', true], ['Afrika ist ungefähr doppelt so groß wie Deutschland.', false], ['Nicht jedes Buch teilt Afrika genau gleich in Regionen ein.', true]] }
+    { type: 'tf', q: 'Richtig oder falsch?', items: [['Afrika hat 54 Staaten.', true], ['Afrika ist ungefähr doppelt so groß wie Deutschland.', false], ['Nicht jedes Buch teilt Afrika genau gleich in Regionen ein.', true], ['Nordafrika gehört zum Kulturerdteil Subsahara-Afrika.', false]] }
    ] },
 
  { id: 'st2', short: 'Nordafrika', title: 'Nordafrika: Wüste, Nil und Pyramiden', sub: 'Landung in Kairo', tag: 'Nord',
