@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="Nunito, Arial, sans-serif">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9eefc"/><stop offset="1" stop-color="#f4fbff"/></linearGradient>
+<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f9a5a"/><stop offset="1" stop-color="#3f6b3a"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6f9f"/></marker>
+</defs>
+<rect width="760" height="320" fill="url(#sky)"/>
+<path d="M0 262 Q40 255 80 262 T160 262 L160 320 L0 320Z" fill="#5aa7d6"/>
+<path d="M0 270 Q40 264 80 270 T160 270" stroke="#bfe3f7" stroke-width="3" fill="none"/>
+<text x="80" y="300" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">Meer</text>
+<path d="M150 266 L250 262 C320 250 340 140 400 100 C440 75 470 90 500 130 C540 185 560 250 640 260 L760 264 L760 320 L150 320Z" fill="url(#mt)"/>
+<path d="M150 266 L250 262 C320 250 340 140 400 100 C440 75 470 90 500 130 C540 185 560 250 640 260 L760 264" fill="none" stroke="#2f5a2c" stroke-width="3"/>
+<g fill="none" stroke="#2f6f9f" stroke-width="4" stroke-linecap="round" marker-end="url(#ar)">
+<path d="M30 220 L120 220"/><path d="M150 225 C230 222 280 200 315 160"/><path d="M335 120 C360 80 390 62 430 58"/><path d="M500 75 C560 85 610 120 650 175"/>
+</g>
+<text x="20" y="205" font-size="15" font-weight="800" fill="#1f4e73">feuchte Luft</text>
+<g fill="#8b98a6"><ellipse cx="330" cy="72" rx="52" ry="24"/><ellipse cx="370" cy="58" rx="44" ry="26"/><ellipse cx="292" cy="84" rx="34" ry="18"/><ellipse cx="400" cy="74" rx="40" ry="20"/></g>
+<g stroke="#3f88c5" stroke-width="3" stroke-linecap="round"><path d="M290 108 l-8 22"/><path d="M310 112 l-8 22"/><path d="M330 102 l-8 22"/><path d="M350 112 l-8 22"/><path d="M372 100 l-8 22"/><path d="M300 140 l-8 22"/><path d="M325 136 l-8 22"/></g>
+<g fill="#ffffff" stroke="#c8d3dd" stroke-width="2"><ellipse cx="560" cy="62" rx="30" ry="13" opacity=".9"/><ellipse cx="620" cy="52" rx="20" ry="9" opacity=".7"/></g>
+<g fill="#f5b301"><circle cx="700" cy="60" r="20"/></g>
+<g stroke="#f5b301" stroke-width="3" stroke-linecap="round"><path d="M700 30v-10M700 100v-10M670 60h-10M740 60h-10M679 39l-7-7M721 81l7 7M721 39l7-7M679 81l-7 7"/></g>
+<rect x="210" y="170" width="98" height="30" rx="15" fill="#fff" stroke="#2f6f9f" stroke-width="2"/>
+<text x="259" y="191" text-anchor="middle" font-size="18" font-weight="800" fill="#1f4e73">Luv</text>
+<rect x="560" y="170" width="98" height="30" rx="15" fill="#fff" stroke="#c99a1e" stroke-width="2"/>
+<text x="609" y="191" text-anchor="middle" font-size="18" font-weight="800" fill="#8a6a10">Lee</text>
+<text x="259" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b36">viel Regen</text>
+<text x="609" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2b36">wenig Regen</text>
+</svg>
