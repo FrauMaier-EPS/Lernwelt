@@ -598,8 +598,9 @@ const DREI = [
   { t: 'Kieswüste', src: 'img/foto_kies.jpg', cr: 'ki', alt: 'Endlose Ebene aus Kies mit Fahrspur', h: 'Kieswüste (arabisch: Serir)', x: 'Der Wind weht das feine Material aus, große ebene Kiesflächen bleiben übrig. Wadis, also Trockentäler, die nur manchmal Wasser führen, lagern Geröll und Schutt auf weiten Ebenen ab. Etwa 10 % der Sahara.' },
   { t: 'Salzwüste', src: 'img/foto_salz.jpg', cr: 'ki', alt: 'Weiße, rissige Salzkruste', h: 'Salzwüste (arabisch: Sebcha)', x: 'Sie entsteht, wenn ein sehr salzhaltiger See austrocknet. Zurück bleibt eine weiße Salzkruste. Salz- und Eiswüsten zusammen: weitere 5 %.' }
 ];
+const BX = {"st1": "<div class=\"bx rekord\"><b>Rekord</b>Die größte Wüste der Welt ist gar nicht heiß: Es ist die <b>Antarktis</b>, eine Kältewüste. Die größte <b>heiße</b> Wüste ist die Sahara.</div>", "st3": "<div class=\"bx rekord\"><b>Rekord</b>Die höchsten Dünen des Erg Chebbi sind rund 150 m hoch – so hoch wie ein Hochhaus mit 50 Stockwerken.</div>", "st8": "<div class=\"bx achtung\"><b>Achtung, nicht verwechseln!</b>Der Nil fließt von Süden nach <b>Norden</b>. Auf der Karte fließt er also „nach oben“ bis ins Mittelmeer. Deshalb nennt man den Süden Ägyptens Oberägypten.</div>", "st9": "<div class=\"bx rekord\"><b>Rekord</b>Der Nassersee ist rund 500 km lang. Sein südlicher Teil reicht bis in den Sudan.</div>"};
 const ST = [
- { id: 'st1', short: 'Wüsten der Erde', title: 'Wüsten der Erde', sub: 'Start in Marrakesch', tag: 'Tag 1 · Marrakesch',
+ { id: 'st1', bx: BX['st1'], short: 'Wüsten der Erde', title: 'Wüsten der Erde', sub: 'Start in Marrakesch', tag: 'Tag 1 · Marrakesch',
    auftrag: 'Bevor die Karawane aufbricht, verschaffst du dir einen Überblick: Wo auf der Erde gibt es Wüsten? Und was ist eigentlich eine Wüste? Untersuche die Weltkarte und lies das Reisetagebuch.',
    notiz: `<p>In Marrakesch packen wir die letzten Vorräte. Morgen geht es los – quer durch die <b>Sahara</b> bis an den Nil! Am Abend erklärt uns unser Karawanenführer, was eine Wüste ist: Wüsten sind Gebiete mit <b>sehr wenig oder gar keinem Pflanzenwuchs</b>. Es regnet fast nie, und das wenige Wasser <b>verdunstet</b> sofort.</p>
    <p>Am Tag kann es über 50 °C heiß werden. Wenn die Sonne untergeht, wird es schnell kalt – nachts manchmal sogar unter 0 °C. Diese <b>großen Temperaturunterschiede zwischen Tag und Nacht</b> sind typisch. Trockenwüsten bedecken etwa ein Fünftel unserer Erde. Es gibt aber auch <b>Kältewüsten</b> in den Polargebieten, wo es fast immer unter 0 °C ist und kaum Niederschlag fällt.</p>`,
@@ -622,7 +623,7 @@ const ST = [
     { type: 'tf', q: 'Was passt zum Passatklima?', items: [['sehr hohe Temperaturen am Tag', true], ['niedrige Temperaturen in der Nacht', true], ['teilweise jahrelang kein Niederschlag', true], ['tagelange Sandstürme', true], ['jeden Nachmittag ein Gewitter', false]] },
     { type: 'mc', lv: 'p', q: 'Warum regnet es an den Wendekreisen nicht?', o: ['Die Luft sinkt ab und erwärmt sich, deshalb lösen sich die Wolken auf.', 'Die Luft steigt auf und kühlt ab.', 'An den Wendekreisen gibt es keine Luft.', 'Die Sonne scheint dort nie senkrecht.'], a: 0 }
    ] },
- { id: 'st3', short: 'Fels, Kies, Sand', title: 'Fels, Kies, Sand', sub: 'Wüstenarten und ihre Entstehung', tag: 'Tag 3 · Von der Hamada zum Erg Chebbi',
+ { id: 'st3', bx: BX['st3'], short: 'Fels, Kies, Sand', title: 'Fels, Kies, Sand', sub: 'Wüstenarten und ihre Entstehung', tag: 'Tag 3 · Von der Hamada zum Erg Chebbi',
    auftrag: 'Die Sahara ist nicht nur Sand! Schau dir die Fotos der Wüstenarten an und lies, wie sie entstehen. Finde heraus: Was haben Wind und Wasser damit zu tun?',
    notiz: `<p>Den ganzen Vormittag ging es durch eine Landschaft aus dunklen, zersprungenen Felsbrocken – die <b>Hamada</b>. Mittags war der Boden so heiß, dass man darauf kaum barfuß stehen könnte, nachts wird es empfindlich kalt. Durch diesen ständigen Wechsel <b>zerspringen</b> sogar harte Felsen.</p>
    <p>Am Nachmittag wurde der Boden flach und kiesig: die <b>Serir</b>. Wir kreuzten ein <b>Wadi</b>, ein Trockental, das nur nach seltenen Regenfällen Wasser führt. Am Abend dann endlich die großen orangen Dünen des <b>Erg Chebbi</b>. Der Wind hat den Sand über viele Kilometer hierher geweht. Unterwegs kamen wir an seltsamen <b>Pilzfelsen</b> vorbei: Der Wind schleift mit dem Sand wie ein Sandstrahlgebläse den Fuß der Felsen ab, der Kopf bleibt stehen.</p>
@@ -689,7 +690,7 @@ const ST = [
     { type: 'mc', q: 'Warum lohnt sich der Anbau in vielen Oasen kaum noch?', o: ['Lkws bringen billige Lebensmittel, die Preise sind sehr niedrig.', 'In den Oasen gibt es kein Wasser mehr.', 'Die Dattelpalmen sind alle gefällt worden.', 'Die Bauern dürfen nichts mehr verkaufen.'], a: 0 },
     { type: 'match', lv: 'p', q: 'Wohnen in der Wüste heute: Wer lebt wo?', rows: [['Batgerel – Nomadenfamilie mit Jurte, Kinder im Internat, Fernseher mit Solarzellen', 'Mongolei, Wüste Gobi'], ['Amir – Oase Douz, Bruder Gärtner, Schwester Zimmermädchen im Hotel', 'Tunesien, Sahara'], ['Ahmed – Familie lebte als Beduinen, heute Hochhäuser, Meerwasserentsalzung', 'Vereinigte Arabische Emirate, Dubai']], opts: ['Mongolei, Wüste Gobi', 'Tunesien, Sahara', 'Vereinigte Arabische Emirate, Dubai'] }
    ] },
- { id: 'st8', short: 'Der Nil', title: 'Ägypten und der Nil', sub: 'Die längste Flussoase der Welt', tag: 'Tag 8 · Am Nil bei Luxor',
+ { id: 'st8', bx: BX['st8'], short: 'Der Nil', title: 'Ägypten und der Nil', sub: 'Die längste Flussoase der Welt', tag: 'Tag 8 · Am Nil bei Luxor',
    auftrag: 'Ihr erreicht den Nil! Vergleiche die echten Fotos: Was fällt dir auf? Färbe dann den Querschnitt der Niloase und finde heraus, warum der Nil ein „Fremdlingsfluss“ ist.',
    notiz: `<p>Von einem Hügel aus sehen wir es ganz deutlich: Links und rechts des Nils ein schmales, sattgrünes Band aus Feldern und Dattelpalmen – und direkt dahinter beginnt die Wüste, wie mit dem Lineal gezogen. Der Nil ist die <b>längste Flussoase der Welt</b>.</p>
    <p>Er ist mehr als 6600 km lang und gilt als einer der längsten Flüsse der Erde. Seine Quellen liegen weit im Süden in <b>niederschlagsreichen</b> Gebieten. Von dort fließt er „fremd“ durch eines der trockensten Gebiete der Erde. Deshalb heißt er <b>Fremdlingsfluss</b>. Fast alle Menschen Ägyptens leben an seinen Ufern oder an der Küste. Ohne den Nil wäre das Leben in Kairo und Alexandria nicht möglich. Mit seinem Wasser werden die Felder bewässert (<b>Bewässerungsfeldbau</b>) und die Menschen versorgt.</p>`,
@@ -701,7 +702,7 @@ const ST = [
     { type: 'mc', q: 'Was haben fast alle großen Städte Ägyptens gemeinsam?', o: ['Sie liegen am Nil oder am Meer – dort gibt es Wasser.', 'Sie liegen mitten in der Wüste.', 'Sie liegen alle im Gebirge.', 'Sie liegen alle an der Grenze zu Libyen.'], a: 0, why: 'Das Nachtfoto zeigt es: Die Lichter folgen genau dem Nil und der Küste.' },
     { type: 'order', lv: 'p', q: '„Der Nil ist die Lebensader Ägyptens.“ Bringe die Begründung in eine sinnvolle Reihenfolge.', items: ['Ägypten liegt in einem der trockensten Gebiete der Erde.', 'Der Nil bringt Wasser aus niederschlagsreichen Gebieten mit.', 'Mit dem Nilwasser werden Felder bewässert und Menschen versorgt.', 'Deshalb leben fast alle Ägypter am Nil – ohne ihn gäbe es kein Leben.'] }
    ] },
- { id: 'st9', short: 'Assuan-Staudamm', title: 'Der Assuan-Staudamm', sub: 'Dammbau mit Vor- und Nachteilen', tag: 'Tag 9 · Assuan',
+ { id: 'st9', bx: BX['st9'], short: 'Assuan-Staudamm', title: 'Der Assuan-Staudamm', sub: 'Dammbau mit Vor- und Nachteilen', tag: 'Tag 9 · Assuan',
    auftrag: 'Letzte Etappe: der Assuan-Staudamm. Untersuche das Foto aus dem All und die Kurve des Wasserstands. Finde heraus, was der Damm gebracht hat – und welche Probleme er verursacht.',
    notiz: `<p>Von Assuan aus fahren wir zum <b>Hochdamm Sadd el-Ali</b>. Nach elf Jahren Bauzeit wurde er 1971 fertig. Dahinter staut sich der Nil zum riesigen <b>Nassersee</b>. Ein Ingenieur erklärt: „Die Bevölkerung Ägyptens wuchs immer schneller. Wir brauchten mehr Nahrung. <b>Ziel des Dammbaus war es, die landwirtschaftlichen Erträge zu steigern.</b>“</p>
    <p>Früher trat der Nil jedes Jahr im Spätsommer über die Ufer. Heute gibt es keine Dürren und keine Überschwemmungen mehr. Die Felder können das ganze Jahr bewässert werden, die Bauern ernten <b>zwei- bis dreimal im Jahr</b>. Das Kraftwerk am Damm liefert <b>Strom</b>, und neue Industrie hat sich angesiedelt.</p>
@@ -929,6 +930,7 @@ function stationView(s) {
   ${s.notiz && s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   ${s.notiz && !s.notizFirst ? `<div class="notiz"><b>Aus dem Reisetagebuch · ${s.tag}</b>${s.notiz}</div>` : ''}
+  ${s.bx || ''}
   <div id="tasks"></div>
   <div id="result"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
@@ -946,6 +948,7 @@ function route() {
   ANIMS = [];
   const h = location.hash.slice(1); const s = ST.find(x => x.id === h);
   s ? stationView(s) : startView();
+  if (s && window.QX7) QX7(app);
   updateNav();
 }
 $$('.lv button').forEach(b => b.onclick = () => setLV(b.dataset.lv));
