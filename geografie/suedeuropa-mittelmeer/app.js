@@ -165,8 +165,9 @@ function vergleichFig(a, b, txt) {
 }
 
 /* ================= Stationen ================= */
+const BX = {"st1": "<div class=\"bx achtung\"><b>Achtung, nicht verwechseln!</b><b>Subtropen</b> sind nicht die <b>Tropen</b>. Die subtropische Zone liegt <b>zwischen</b> der tropischen Zone im Süden und der gemäßigten Zone, in der Deutschland liegt.</div>", "st2": "<div class=\"zv\" style=\"--zc:#2f7fd8\"><div class=\"zt\">Regen im Vergleich (Jahr und Juli)</div><div class=\"zr\"><span>Málaga im Jahr</span><i style=\"--w:95.3%\"></i><b>512 mm</b></div><div class=\"zr\"><span>Erfurt im Jahr</span><i style=\"--w:100.0%\"></i><b>537 mm</b></div><div class=\"zr\"><span>Málaga im Juli</span><i style=\"--w:1.5%\"></i><b>0 mm</b></div><div class=\"zr\"><span>Erfurt im Juli</span><i style=\"--w:15.1%\"></i><b>81 mm</b></div><p class=\"zn\">Werte aus den Klimadiagrammen dieser Station.</p></div>", "st3": "<div class=\"bx tipp\"><b>Tipp</b>Merkhilfe: <b>hart wie Leder</b> = wenig Verdunstung. Ölbaum, Steineiche und Lorbeer sind typische <b>Hartlaubgewächse</b>.</div><div class=\"fig nk\"><div class=\"kidcard\"><span class=\"kid big\"><b>N</b><img src=\"img/nikos.jpg\" alt=\"\" onerror=\"this.remove()\"></span><div><b>Nikos</b><span>sagt:</span><p>Schau dir bei jeder Pflanze an, wo sie Wasser holt (Wurzeln) und wo sie Wasser spart (Blätter, Borke). Dann findest du die Anpassung schnell.</p></div></div></div>", "st4": "<div class=\"bx besser\"><b>Besserwisser</b>Die Agave blüht nur einmal in ihrem Leben. Ihr Blütenstand wird mehrere Meter hoch. Danach stirbt die Pflanze ab, aber an ihrem Fuß wachsen schon junge Agaven nach.</div>", "st5": "<div class=\"bx achtung\"><b>Achtung, nicht verwechseln!</b><b>Kulturpflanze</b> heißt: Der Mensch baut sie zur Ernährung an. <b>Dauerkultur</b> heißt: Sie wird einmal gepflanzt und viele Jahre geerntet. Die Olive ist beides.</div>", "st6": "<div class=\"bx rekord\"><b>Rekord</b>Stell dir das „Plastikmeer“ bei Almería so vor: <b>30 000 Hektar</b> Gewächshäuser sind ungefähr so viel Fläche wie <b>42 000 Fußballfelder</b>.</div>", "st7": "<div class=\"fig nk\"><div class=\"kidcard\"><span class=\"kid big\"><b>N</b><img src=\"img/nikos.jpg\" alt=\"\" onerror=\"this.remove()\"></span><div><b>Nikos</b><span>sagt:</span><p>Eine Brache ist kein vergessenes Feld. Der Boden macht ein Jahr Pause und sammelt wieder Wasser und Nährstoffe.</p></div></div></div>", "bonus2": "<div class=\"bx tipp\"><b>Tipp</b>Prüfe wie mit einer Checkliste: Liegt die Jahresmitteltemperatur zwischen 15 und 20 °C? Liegt der Jahresniederschlag zwischen 400 und 700 mm? Zweimal ja heißt: geeignet.</div>"};
 const ST = [
- { id: 'st1', short: 'Das Klima am Mittelmeer', title: 'Kalimera! Das Klima am Mittelmeer', sub: 'Erster Halt: Málaga', tag: 'Málaga',
+ { id: 'st1', bx: BX.st1, short: 'Das Klima am Mittelmeer', title: 'Kalimera! Das Klima am Mittelmeer', sub: 'Erster Halt: Málaga', tag: 'Málaga',
    album: ['img/malaga_foto.jpg', 'Die Küste bei Málaga'],
    auftrag: 'Nikos holt dich in Málaga in Südspanien ab. „Bevor ich dir meine Oliven zeige, musst du das Klima hier verstehen“, sagt er. Werte das Klimadiagramm von Málaga aus.',
    notiz: `<p>„Kalimera – guten Morgen auf Griechisch!“, ruft Nikos. „Ich bin Olivenbauer auf Kreta. Aber zuerst reisen wir nach Málaga an die Südküste Spaniens. Hier ist das Klima so wie überall rund ums Mittelmeer.“</p>
@@ -183,7 +184,7 @@ const ST = [
     { type: 'gap', q: 'Werte das Klimadiagramm aus. Ergänze den Text.', text: 'Die Jahresmitteltemperatur in Málaga beträgt {{18,7}} °C, der Jahresniederschlag {{512}} mm. Die Sommer sind heiß und {{trocken}}, die Winter mild und {{feucht}}. Das Klima heißt {{Mittelmeerklima|Winterregenklima}}.' }
    ] },
 
- { id: 'st2', short: 'Málaga und Erfurt', title: 'Málaga und Erfurt im Vergleich', sub: 'Wie anders ist es bei uns?', tag: 'Vergleich',
+ { id: 'st2', bx: BX.st2, short: 'Málaga und Erfurt', title: 'Málaga und Erfurt im Vergleich', sub: 'Wie anders ist es bei uns?', tag: 'Vergleich',
    album: ['img/chania.jpg', 'Der Hafen von Chania auf Kreta'],
    auftrag: '„Und wie ist das Wetter bei dir zu Hause in Thüringen?“, fragt Nikos. Vergleiche das Klima von Málaga mit dem von Erfurt.',
    notiz: `<p>Tippe oben auf „beide“, dann siehst du die Klimadiagramme nebeneinander.</p>
@@ -198,7 +199,7 @@ const ST = [
     { type: 'gap', lv: 'p', q: 'Erkläre den wichtigsten Unterschied. Ergänze den Text.', text: 'In Málaga fällt der meiste Regen im {{Winter}}. In Erfurt regnet es im {{Sommer}} am meisten. Deshalb haben die Pflanzen am Mittelmeer im Sommer zu wenig {{Wasser}}.' }
    ] },
 
- { id: 'st3', short: 'Pflanzen passen sich an', title: 'Pflanzen passen sich an', sub: 'Unterwegs in der Macchie', tag: 'Kreta',
+ { id: 'st3', bx: BX.st3, short: 'Pflanzen passen sich an', title: 'Pflanzen passen sich an', sub: 'Unterwegs in der Macchie', tag: 'Kreta',
    album: ['img/macchia_foto.jpg', 'Macchie an einem Hang auf Kreta'],
    auftrag: 'Auf Kreta wandert Nikos mit dir durch die Hügel hinter seinem Dorf. „Schau dir die Pflanzen genau an“, sagt er. „Wie überleben sie den trockenen Sommer?“',
    notiz: `<p>„Im Sommer regnet es bei uns monatelang nicht“, erzählt Nikos. „Die Pflanzen hier haben sich daran <b>angepasst</b>.“</p>
@@ -214,7 +215,7 @@ const ST = [
     { type: 'gap', q: 'Ergänze den Text.', text: 'Im Mittelmeerraum sind in der Regel die {{Sommer}} trocken und heiß. Im Herbst und {{Winter}} regnet es häufiger. Die Pflanzen haben sich der {{Trockenheit}} angepasst. Viele Pflanzen sind {{Hartlaubgewächse}}. Ihr Kennzeichen sind immergrüne Blätter mit harter, ledriger {{Oberfläche}}.' }
    ] },
 
- { id: 'st4', short: 'Die Agave', title: 'Die Agave – eine Überlebenskünstlerin', sub: 'Am Wegrand bei Nikos', tag: 'Agave',
+ { id: 'st4', bx: BX.st4, short: 'Die Agave', title: 'Die Agave – eine Überlebenskünstlerin', sub: 'Am Wegrand bei Nikos', tag: 'Agave',
    album: ['img/agave.jpg', 'Eine Agave am Mittelmeer'],
    auftrag: 'Am Wegrand wächst eine riesige Pflanze mit spitzen Blättern. „Vorsicht, die sticht!“, warnt Nikos. Finde heraus, wie sich die Agave vor der Trockenheit schützt.',
    notiz: `<p>Die <b>Agave</b> stammt ursprünglich aus Amerika, wächst heute aber überall am Mittelmeer. Sie übersteht den trockenen Sommer besonders gut.</p>
@@ -231,7 +232,7 @@ const ST = [
     { type: 'gap', lv: 'p', q: 'Beschreibe die Anpassung der Agave. Ergänze den Text.', text: 'Die Agave speichert Wasser in ihren {{fleischigen}} Blättern. Die lederartige Blatthaut verringert die {{Verdunstung}}. {{Dornen}} schützen sie vor Tieren.' }
    ] },
 
- { id: 'st5', short: 'Die Olive', title: 'In Nikos’ Olivenhain', sub: 'Der Ölbaum – ein Baum fürs Mittelmeer', tag: 'Olivenhain',
+ { id: 'st5', bx: BX.st5, short: 'Die Olive', title: 'In Nikos’ Olivenhain', sub: 'Der Ölbaum – ein Baum fürs Mittelmeer', tag: 'Olivenhain',
    album: ['img/olivenhain.jpg', 'Nikos’ Olivenhain auf Kreta'],
    auftrag: 'Endlich: Nikos zeigt dir seinen Olivenhain. Manche seiner Bäume sind älter als 300 Jahre! Finde heraus, warum der Ölbaum so gut ans Mittelmeer passt.',
    notiz: `<p>„Mein Urgroßvater hat diese Bäume gepflanzt“, erzählt Nikos stolz. „Wir ernten sie bis heute.“</p>
@@ -249,7 +250,7 @@ const ST = [
     { type: 'mc', q: 'Welches Land erntet das meiste Olivenöl der Welt?', o: ['Spanien', 'Italien', 'Griechenland', 'Deutschland'], a: 0 }
    ] },
 
- { id: 'st6', short: 'Bewässerungsfeldbau', title: 'Die Huerta – Gärten mit Wasser', sub: 'Bewässerungsfeldbau an der Küste', tag: 'Valencia',
+ { id: 'st6', bx: BX.st6, short: 'Bewässerungsfeldbau', title: 'Die Huerta – Gärten mit Wasser', sub: 'Bewässerungsfeldbau an der Küste', tag: 'Valencia',
    album: ['img/huerta.jpg', 'Orangenhaine in der Huerta von Valencia'],
    auftrag: 'Nikos fliegt mit dir nach Valencia an der Ostküste Spaniens. Hier wachsen Orangen, Gemüse und sogar Reis – trotz des trockenen Sommers. Finde heraus, wie das geht.',
    notiz: `<p>In den Küstenebenen Spaniens liegen die <b>Huertas</b> – das spanische Wort heißt „Garten“. Hier wird das Land <b>bewässert</b>. So können Orangen, Zitronen, Gemüse und Reis wachsen, die im trockenen Sommer sonst vertrocknen würden. Diese Landwirtschaftsform heißt <b>Bewässerungsfeldbau</b>. Oft gibt es mehrere Ernten im Jahr.</p>
@@ -269,7 +270,7 @@ const ST = [
     { type: 'gap', lv: 'p', q: 'Ergänze den Text.', text: 'Die Landwirtschaftsform in der Huerta nennt man {{Bewässerungsfeldbau}}. Sie wird vor allem in den {{Küstenebenen}} betrieben. Es gibt verschiedene Bewässerungsarten, z. B. die {{Tröpfchenbewässerung}} und die Furchenbewässerung. Das {{Wasser}} wird zum Teil über weite Strecken transportiert.' }
    ] },
 
- { id: 'st7', short: 'Trockenfeldbau', title: 'Trockenfeldbau auf der Meseta', sub: 'Im Inneren Spaniens', tag: 'Meseta',
+ { id: 'st7', bx: BX.st7, short: 'Trockenfeldbau', title: 'Trockenfeldbau auf der Meseta', sub: 'Im Inneren Spaniens', tag: 'Meseta',
    album: ['img/meseta_foto.jpg', 'Getreidefelder auf der Meseta'],
    auftrag: 'Mit dem Zug fahrt ihr ins Innere Spaniens. Hier gibt es kaum Kanäle – trotzdem wächst Getreide bis zum Horizont. Finde heraus, wie die Bauern auf der Meseta ohne Bewässerung auskommen.',
    notiz: `<p>Die <b>Meseta</b> ist ein großes Hochland im Inneren Spaniens. Die Sommer sind hier sehr heiß und trocken, die Winter kalt. Für Bewässerung fehlt oft das Wasser.</p>
@@ -295,7 +296,7 @@ const ST = [
     { type: 'mc', q: 'Warum wachsen Zitronen bei uns nicht im Freien?', o: ['Unsere Winter sind zu kalt.', 'Bei uns regnet es zu wenig.', 'Unsere Sommer sind zu heiß.', 'Bei uns gibt es keine Bienen.'], a: 0 }
    ] },
 
- { id: 'bonus2', short: 'Bonus: Oliven auf Mallorca?', title: 'Bonus: Oliven auf Mallorca?', sub: 'Prüfe mit dem Klimadiagramm', bonus: 1, tag: 'Bonus',
+ { id: 'bonus2', bx: BX.bonus2, short: 'Bonus: Oliven auf Mallorca?', title: 'Bonus: Oliven auf Mallorca?', sub: 'Prüfe mit dem Klimadiagramm', bonus: 1, tag: 'Bonus',
    album: ['img/mallorca.jpg', 'Olivenbäume auf Mallorca'],
    auftrag: 'Nikos’ Cousin möchte auf Mallorca einen Olivenhain anlegen. Ist das Klima dort geeignet? Prüfe es mit dem Klimadiagramm.',
    notiz: `<p>Zur Erinnerung: Der Ölbaum braucht eine <b>Jahresmitteltemperatur</b> von etwa <b>15–20 °C</b> und <b>400–700 mm</b> Niederschlag im Jahr.</p><p>Lies im Klimadiagramm von Palma die Jahresmitteltemperatur (T) und den Jahresniederschlag (N) ab und vergleiche.</p>`,
@@ -485,6 +486,7 @@ function stationView(s) {
   ${s.notiz && s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   ${s.notiz && !s.notizFirst ? `<div class="notiz"><b>Aus dem Reisetagebuch · ${s.tag}</b>${s.notiz}</div>` : ''}
+  ${s.bx || ''}
   <div id="tasks"></div>
   <div id="result"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
@@ -502,6 +504,7 @@ function route() {
   ANIMS = [];
   const h = location.hash.slice(1); const s = ST.find(x => x.id === h);
   s ? stationView(s) : startView();
+  if (s && window.QX7) QX7(app);
   updateNav();
 }
 $$('.lv button').forEach(b => b.onclick = () => setLV(b.dataset.lv));
