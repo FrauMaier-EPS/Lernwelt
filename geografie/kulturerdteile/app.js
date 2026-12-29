@@ -175,8 +175,9 @@ function vglFig(head, rows, note) {
 
 /* ================= Stationen ================= */
 const WN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const BX = {"st1": "<div class=\"bx achtung\"><b>Achtung, nicht verwechseln!</b>Kontinent und Kulturerdteil sind nicht dasselbe. <b>Ägypten</b> liegt zum Beispiel auf dem Kontinent Afrika, gehört aber zum Kulturerdteil <b>Orient</b>.</div>", "st3": "<div class=\"bx besser\"><b>Besserwisser</b>Das Gegenstück zum Orient ist der <b>Okzident</b>, ein anderer Name für Europa. Das Wort bedeutet „Abendland“: das Land, in dem die Sonne untergeht.</div>"};
 const ST = [
- { id: 'st1', short: 'Kulturerdteile', title: 'Was ist ein Kulturerdteil?', sub: 'Ayanas Weltkarte', tag: 'Begriff',
+ { id: 'st1', bx: BX['st1'], short: 'Kulturerdteile', title: 'Was ist ein Kulturerdteil?', sub: 'Ayanas Weltkarte', tag: 'Begriff',
    album: ['img/flugzeug.jpg', 'Ayanas Flugzeug'],
    auftrag: 'Ayana breitet im Hangar eine riesige Weltkarte aus. „Bevor wir nach Afrika fliegen, schauen wir uns die ganze Welt an“, sagt sie. „Die Erde kann man nicht nur in Kontinente einteilen, sondern auch in Kulturerdteile.“ Finde heraus, was das ist.',
    notiz: `<p>Die <b>Kontinente</b> werden nach dem Land und den Meeren eingeteilt. Ein <b>Kulturerdteil</b> ist dagegen ein großer Raum, in dem die Menschen viel <b>gemeinsam</b> haben, zum Beispiel:</p>
@@ -204,7 +205,7 @@ const ST = [
     { type: 'match', lv: 'p', q: 'Zu welchem Kulturerdteil gehört das Land?', rows: [['Deutschland', 'Europa (Okzident)'], ['Brasilien', 'Lateinamerika'], ['Japan', 'Ostasien'], ['Indien', 'Südasien'], ['Thailand', 'Südostasien'], ['Kanada', 'Angloamerika']], opts: ['Angloamerika', 'Europa (Okzident)', 'Lateinamerika', 'Ostasien', 'Südasien', 'Südostasien'] }
    ] },
 
- { id: 'st3', short: 'Orient und Subsahara', title: 'Orient und Subsahara-Afrika', sub: 'Zwei Kulturerdteile in Afrika', tag: 'Afrika',
+ { id: 'st3', bx: BX['st3'], short: 'Orient und Subsahara', title: 'Orient und Subsahara-Afrika', sub: 'Zwei Kulturerdteile in Afrika', tag: 'Afrika',
    album: ['img/djenne.jpg', 'Lehmmoschee am Südrand der Sahara'],
    auftrag: 'Ayana tippt auf Afrika. „Auf meinem Kontinent treffen sich zwei Kulturerdteile“, erklärt sie. „Und genau dazwischen liegt die größte Wüste der Welt.“ Finde heraus, wie sich Orient und Subsahara-Afrika unterscheiden.',
    notiz: `<p>Afrika gehört zu <b>zwei Kulturerdteilen</b>. Dazwischen liegt die <b>Sahara</b>.</p>
@@ -407,6 +408,7 @@ function stationView(s) {
   ${s.notiz && s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   ${s.notiz && !s.notizFirst ? `<div class="notiz"><b>Aus dem Reisetagebuch · ${s.tag}</b>${s.notiz}</div>` : ''}
+  ${s.bx || ''}
   <div id="tasks"></div>
   <div id="result"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
@@ -424,6 +426,7 @@ function route() {
   ANIMS = [];
   const h = location.hash.slice(1); const s = ST.find(x => x.id === h);
   s ? stationView(s) : startView();
+  if (s && window.QX7) QX7(app);
   updateNav();
 }
 $$('.lv button').forEach(b => b.onclick = () => setLV(b.dataset.lv));
