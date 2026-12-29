@@ -267,6 +267,62 @@ input.name{font:inherit;font-weight:700;padding:10px 14px;border-radius:12px;bor
   .phases{grid-template-columns:1fr}
   .hero{min-height:200px}
 }
+.merk,.bx{position:relative;border-radius:14px;padding:10px 16px 10px 58px;margin:12px 0;border:2px solid;min-height:44px}
+.merk::before,.bx::before{position:absolute;left:14px;top:10px;font-size:30px;line-height:1}
+.merk,.bx.merke{background:#fff6d6;border-color:#f2cf63}.merk::before,.bx.merke::before{content:"💡";animation:xglow 1.8s ease-in-out infinite}
+.bx.achtung{background:#fde8e6;border-color:#ee9b93}.bx.achtung::before{content:"⚠️";animation:xwob 1.6s ease-in-out infinite}
+.bx.tipp{background:#e4f0fb;border-color:#93bde8}.bx.tipp::before{content:"🔍";animation:xlook 2s ease-in-out infinite}
+.bx.besser{background:#f0e8fb;border-color:#c3a6ea}.bx.besser::before{content:"✨";animation:xspark 2.2s ease-in-out infinite}
+.bx.atlas{background:#e5f5e8;border-color:#93cf9f}.bx.atlas::before{content:"🌍";animation:xspin 6s linear infinite}
+.bx.rekord{background:#f1f1ee;border-color:#c9c7bd}.bx.rekord::before{content:"🏆";animation:xhop 1.4s ease-in-out infinite}
+.bx>b:first-child,.merk>b:first-child{display:block;font-family:Fredoka,Nunito,sans-serif;font-size:17px;margin-bottom:2px}
+.bx ul,.merk ul{margin:6px 0 0}
+@keyframes xglow{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.18);filter:brightness(1.35) drop-shadow(0 0 6px #ffd24a)}}
+@keyframes xwob{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes xlook{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes xspark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(18deg) scale(1.15)}}
+@keyframes xspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes xhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.fig{display:flex;gap:12px;align-items:flex-start;margin:14px 0}
+.fig .av{flex:none;width:64px;height:64px;border-radius:50%;background:#fff center/cover no-repeat;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:34px;animation:xhop 2.4s ease-in-out infinite}
+.fig .sp{position:relative;background:#fff;border:2px solid #d6dee6;border-radius:16px;padding:8px 14px;flex:1}
+.fig .sp::before{content:"";position:absolute;left:-10px;top:20px;border:8px solid transparent;border-right-color:#d6dee6;border-left:0}
+.fig .sp b.nm{display:block;font-family:Fredoka,Nunito,sans-serif;color:#2f6fa3}
+.gl{border-bottom:2px dotted #2f6fa3;cursor:help;color:inherit}
+.gl::after{content:" 📖";font-size:.75em}
+#glpop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:#fff;border:2px solid #2f6fa3;border-radius:16px;padding:12px 16px 14px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:999;animation:xup .25s ease-out}
+#glpop img{width:100%;border-radius:10px;margin-top:8px;display:block}
+#glpop .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:22px;cursor:pointer}
+#glpop h4{margin:0 26px 4px 0;font-family:Fredoka,Nunito,sans-serif;font-size:19px;color:#2f6fa3}
+@keyframes xup{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.zv{background:#f7f9fb;border:2px solid #dbe3ea;border-radius:14px;padding:10px 16px;margin:12px 0}
+.zv .zt{font-family:Fredoka,Nunito,sans-serif;font-size:17px;margin-bottom:6px}.zv .zt::before{content:"📏 "}
+.zr{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.zr i{display:block;height:18px;border-radius:9px;background:var(--zc,#2f6fa3);width:var(--w);animation:xbar 1.4s ease-out}
+.zr b{white-space:nowrap}
+@keyframes xbar{from{width:0}}
+.vn{position:relative;margin:12px 0;border-radius:14px;overflow:hidden;user-select:none;touch-action:none}
+.vn img{display:block;width:100%}
+.vn .top{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.vn .top img{width:100%;height:100%;object-fit:cover}
+.vn .ln{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4)}
+.vn .ln::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.vn .la,.vn .lb{position:absolute;top:10px;background:rgba(0,0,0,.6);color:#fff;padding:3px 10px;border-radius:10px;font-weight:700;font-size:14px}
+.vn .la{left:10px}.vn .lb{right:10px}
+.vn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.vncap{font-size:13px;color:#667;margin:-6px 0 12px;text-align:center}
+.bf{margin:12px 0}.bf .stage{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:var(--ar,1)}
+.bf .fr{position:absolute;inset:0;background-repeat:no-repeat;opacity:0;transition:opacity .7s}
+.bf .fr.on{opacity:1}
+.bf .cap{margin-top:8px;font-size:16px;min-height:44px;display:flex;gap:10px;align-items:center}
+.bf .cap .n{flex:none;width:34px;height:34px;border-radius:50%;background:#2f6fa3;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.bf .ctl{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.bf .dots{display:flex;gap:6px;align-items:center;margin-left:auto}.bf .dots span{width:12px;height:12px;border-radius:50%;background:#cdd6df}.bf .dots span.on{background:#2f6fa3}
+.weg{background:#fff;border-radius:18px;padding:10px 12px 6px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow-x:auto}
+.weg svg{display:block;width:100%;height:auto}
+.weg .wt{font-family:Fredoka,Nunito,sans-serif;font-size:16px;color:#2f6fa3;margin:0 4px 2px}
+.weg .me{animation:xhop 1.6s ease-in-out infinite}
+
 </style>
 </head>
 <body>
@@ -406,7 +462,10 @@ const IMG = {
   wald: "img/wald.jpg",
   hoehen: "img/hoehen.jpg",
   see: "img/see.jpg",
-  kuh: "img/kuh.jpg"
+  kuh: "img/kuh.jpg",
+  gl_1900: "img/gl_1900.jpg",
+  gl_heute: "img/gl_heute.jpg",
+  ki_moritz: "img/ki_moritz.jpg"
 };
 const STATIONS = [
   {
@@ -415,6 +474,7 @@ const STATIONS = [
     title: "Hochgebirge oder Mittelgebirge?",
     photo: "hoch",
     info: `<span class="kicker">Station 1</span><h2>Mittelgebirge und Hochgebirge im Vergleich</h2>
+ <div class="fig">Hallo, ich bin Murmeltier Moritz! Ich wohne hoch oben in den Alpen, in einem Bau unter der Erde. Ich begleite dich auf deiner Expedition. Tippe auf Wörter mit 📖, wenn du sie nicht kennst!</div>
  <table><tr><th>Hochgebirge</th><th>Mittelgebirge</th></tr>
  <tr><td>Höhe über 1500 m</td><td>Höhe bis 1500 m</td></tr>
  <tr><td>Gletscher</td><td>abgerundete Berge</td></tr>
@@ -422,7 +482,9 @@ const STATIONS = [
  <tr><td>steile spitze Gipfel</td><td>Hochflächen</td></tr>
  <tr><td>tief eingeschnittene V-Täler</td><td></td></tr>
  <tr><td>ausgeprägte Höhenstufen der Vegetation</td><td></td></tr></table>
- <p>Die Alpen sind ein <b>Hochgebirge</b>.</p>`,
+ <p>Die Alpen sind ein <b>Hochgebirge</b>.</p>
+ <div class="zv"><div class="zt">Wie hoch sind die Berge?</div><div class="zr"><span>Großer Beerberg (Thüringer Wald)</span><i style="--w:20.5%"></i><b>983 m</b></div><div class="zr"><span>Brocken (Harz)</span><i style="--w:23.8%"></i><b>1141 m</b></div><div class="zr"><span>Feldberg (Schwarzwald)</span><i style="--w:31.1%"></i><b>1493 m</b></div><div class="zr"><span>Zugspitze (Alpen)</span><i style="--w:61.7%"></i><b>2962 m</b></div><div class="zr"><span>Mont Blanc (Alpen)</span><i style="--w:100.0%"></i><b>rund 4800 m</b></div></div>
+ <div class="bx achtung"><b>Achtung, knapp!</b>Die Grenze liegt bei <b>1500 m</b>. Der Feldberg ist mit 1493 m der höchste Berg der deutschen Mittelgebirge – aber er bleibt knapp darunter. Er ist also noch ein Mittelgebirge.</div>`,
     etappen: [
       {
         id: "s1a",
@@ -543,7 +605,9 @@ const STATIONS = [
  <div class="phases">
  <div><img src="${IMG.e170}" alt=""><b>vor ca. 170 Mio Jahren</b><br>Ablagerung von toten Meerestieren, Geröll und Sand in einem riesigen Meer; Verfestigung durch Hitze und Druck zu Gestein</div>
  <div><img src="${IMG.e110}" alt=""><b>vor ca. 110 Mio Jahren</b><br>Afrikanische Platte bewegt sich auf Eurasische Platte zu; Ablagerungen werden gefaltet und emporgehoben; ein Faltengebirge entsteht; das Meer fließt ab</div>
- <div><img src="${IMG.eheute}" alt=""><b>heute</b><br>Abtragung durch erdäußere Kräfte (Wind, Wasser, Eis); weitere Hebung</div></div>`,
+ <div><img src="${IMG.eheute}" alt=""><b>heute</b><br>Abtragung durch erdäußere Kräfte (Wind, Wasser, Eis); weitere Hebung</div></div>
+ <div class="bx besser"><b>Besserwisser</b>Auf manchen Alpengipfeln findet man versteinerte Meerestiere, zum Beispiel Muscheln und Schnecken. Sie haben vor langer Zeit am Meeresboden gelebt – heute liegen sie auf über 2000 m Höhe.</div>
+ <div class="bx merke"><b>Merke!</b>Die Alpen sind ein <b>Faltengebirge</b>. Die Afrikanische Platte schiebt sich auf die Eurasische Platte zu. Dabei werden die Gesteinsschichten zusammengeschoben, gefaltet und hochgedrückt.</div>`,
     etappen: [
       {
         id: "s3a",
@@ -589,7 +653,10 @@ const STATIONS = [
  <li>Wird es steiler, reißen <b>Gletscherspalten</b> auf.</li>
  <li>Unterhalb der Schneegrenze schmilzt mehr Eis ab, als Schnee fällt: das <b>Zehrgebiet</b>.</li>
  <li>Das Schmelzwasser tritt als <b>Gletscherbach</b> aus dem <b>Gletschertor</b> aus.</li>
- <li>Der Gletscher lagert Schutt ab: <b>Grundmoräne</b> (unten), <b>Seitenmoräne</b> (an den Seiten), <b>Endmoräne</b> (vor dem Ende).</li></ul>`,
+ <li>Der Gletscher lagert Schutt ab: <b>Grundmoräne</b> (unten), <b>Seitenmoräne</b> (an den Seiten), <b>Endmoräne</b> (vor dem Ende).</li></ul>
+ <div class="bx achtung"><b>Achtung, nicht verwechseln!</b><b>Nährgebiet</b> = oben, über der Schneegrenze: Der Gletscher bekommt Schnee dazu. <b>Zehrgebiet</b> = unten, unter der Schneegrenze: Der Gletscher schmilzt. „Zehren“ heißt so viel wie „aufbrauchen“.</div>
+ <div class="bx rekord"><b>Rekord</b>Der größte Gletscher der Alpen ist der Große Aletschgletscher in der Schweiz. Er ist rund 20 km lang.</div>
+ <div class="fig">Tipp von mir: Merk dir die Reihenfolge wie eine Treppe: Neuschnee → Firn → Firneis → Gletschereis. Mit jeder Stufe wird das Eis fester.</div>`,
     etappen: [
       {
         id: "s4a",
@@ -644,7 +711,8 @@ const STATIONS = [
  <ul><li>In der Eiszeit schmolz der Schnee im Sommer nicht weg. Durch Druck wurde er zu Eis.</li>
  <li>Riesige Gletscher schoben sich bis ins Alpenvorland und zwängten sich durch enge Flusstäler.</li>
  <li>Sie schürften den Untergrund ab, verbreiterten und vertieften die Täler: Aus dem V-Tal wurde ein U-Tal.</li>
- <li>Nach dem Abschmelzen füllten sich Täler mit Wasser: Alpenseen entstanden. Gletscher gibt es heute nur noch weit oben.</li></ul>`,
+ <li>Nach dem Abschmelzen füllten sich Täler mit Wasser: Alpenseen entstanden. Gletscher gibt es heute nur noch weit oben.</li></ul>
+ <div class="bx achtung"><b>Achtung, nicht verwechseln!</b>Das <b>V-Tal</b> hat ein <b>Fluss</b> gegraben. Das <b>U-Tal</b> hat ein <b>Gletscher</b> ausgehobelt. Merke: <b>V</b> wie „Wasser fließt“, <b>U</b> wie ein breiter Eis-Hobel.</div>`,
     etappen: [
       {
         id: "s5a",
@@ -698,7 +766,10 @@ const STATIONS = [
  <tr><td>Laub- und Mischwaldstufe</td><td>Buche, Birke</td></tr>
  <tr><th colspan="2" style="font-size:14px">Rebengrenze (800 m)</th></tr>
  <tr><td>Obst- und Weinstufe</td><td>Obstbäume, Feigen, Gemüse, Wein</td></tr></table>
- <p>Mit zunehmender Höhe nehmen die Temperaturen ab und die Niederschläge zu.</p>`,
+ <p>Mit zunehmender Höhe nehmen die Temperaturen ab und die Niederschläge zu.</p>
+ <div class="zv"><div class="zt">Wo liegen die Grenzen?</div><div class="zr"><span>Schneegrenze</span><i style="--w:100.0%"></i><b>2800 m</b></div><div class="zr"><span>Nadelwaldgrenze</span><i style="--w:71.4%"></i><b>2000 m</b></div><div class="zr"><span>Laubwaldgrenze</span><i style="--w:53.6%"></i><b>1500 m</b></div><div class="zr"><span>Rebengrenze</span><i style="--w:28.6%"></i><b>800 m</b></div></div>
+ <div class="bx merke"><b>Merke!</b>Pro <b>100 Höhenmeter</b> wird es etwa <b>0,5 °C</b> kälter. Sind es unten im Tal auf 500 m Höhe 20 °C, dann sind es auf 2500 m nur noch etwa 10 °C. Deshalb wachsen oben ganz andere Pflanzen.</div>
+ <div class="fig">Ich wohne in der Mattenstufe, über der Waldgrenze. Dort finde ich im Sommer Gräser und Kräuter – und im Winter schlafe ich tief in meinem Bau.</div>`,
     etappen: [
       {
         id: "s6a",
@@ -751,7 +822,8 @@ const STATIONS = [
  <tr><td>Bau von Parkplätzen, Parkhäusern, Supermärkten</td><td>Entwicklung der Dörfer</td><td>Zerstörung der Landschaft, Verlust des dörflichen Charakters</td></tr>
  <tr><td>Bau von Sportanlagen, Schwimmbädern, …</td><td>mehr Freizeitmöglichkeiten</td><td>abhängig von Jahreszeiten</td></tr></table>
  <p><b>Massentourismus:</b> negativ besetzter Begriff für den Tourismus als Massenerscheinung und seine Auswirkungen.<br>
- <b>Sanfter Tourismus:</b> eine Idee, mit der man die negativen Auswirkungen des Tourismus verhindern will (z. B. naturorientierte Freizeitaktivitäten).</p>`,
+ <b>Sanfter Tourismus:</b> eine Idee, mit der man die negativen Auswirkungen des Tourismus verhindern will (z. B. naturorientierte Freizeitaktivitäten).</p>
+ <div class="bx tipp"><b>Tipp</b>So geht sanfter Tourismus: mit Bahn oder Bus anreisen, auf den Wegen bleiben, keinen Müll liegen lassen, in kleinen Gasthöfen übernachten und Essen aus der Region probieren.</div>`,
     etappen: [
       {
         id: "s7w",
@@ -1030,7 +1102,7 @@ const STATIONS = [
  <tr><td><img src="${IMG.pf_polster}" alt="" class="thumb">Polsterpflanzen</td><td>Wachsen als dichtes Polster. Innen bleibt es wärmer, und der Wind kann ihnen wenig anhaben.</td></tr>
  <tr><td><img src="${IMG.pf_latsche}" alt="" class="thumb">Latschenkiefer</td><td>Wächst niedrig am Boden entlang und hält sich mit langen Wurzeln am steilen Hang fest.</td></tr>
  <tr><td><img src="${IMG.pf_gloeckchen}" alt="" class="thumb">Alpenglöckchen</td><td>Wächst schon unter dem Schnee. Die Knospen durchstoßen die Schneedecke.</td></tr>
- <tr><td><img src="${IMG.pf_wollgras}" alt="" class="thumb">Wollgras</td><td>Die Samen haben weiße Haare und fliegen mit the Wind davon.</td></tr>
+ <tr><td><img src="${IMG.pf_wollgras}" alt="" class="thumb">Wollgras</td><td>Die Samen haben weiße Haare und fliegen mit dem Wind davon.</td></tr>
  <tr class="kr"><td><img src="${IMG.pf_laerche}" alt="" class="thumb">Lärche <span class="kl">🧗 Klettersteig</span></td><td>Ein Nadelbaum, der im Herbst seine Nadeln abwirft. Vorher werden sie goldgelb. So verliert die Lärche im Winter kaum Wasser und übersteht die Kälte.</td></tr>
  <tr class="kr"><td><img src="${IMG.pf_heidel}" alt="" class="thumb">Heidelbeere <span class="kl">🧗 Klettersteig</span></td><td>Ein kniehoher Zwergstrauch mit essbaren blauen Beeren. Er wächst so niedrig, dass ihn im Winter der Schnee wie eine Decke vor dem Frost schützt.</td></tr>
  <tr class="kr"><td><img src="${IMG.pf_flechten}" alt="" class="thumb">Flechten <span class="kl">🧗 Klettersteig</span></td><td>Eine Lebensgemeinschaft aus Pilz und Alge. Sie wachsen auf Fels und an Ästen, ganz langsam, und halten Kälte und Trockenheit aus wie kaum eine andere Pflanze.</td></tr>
@@ -1165,7 +1237,8 @@ const STATIONS = [
  <img src="${IMG.klima}" alt="" style="width:100%;border-radius:10px;margin:4px 0 6px;border:1px solid #e1e8ee">
  <p>München liegt im Alpenvorland, Garmisch-Partenkirchen am Fuß der Alpen und die Zugspitze ist der höchste Berg Deutschlands. Je höher der Ort, desto <b>kälter</b> ist es und desto <b>mehr Niederschlag</b> fällt.</p>
  <h3 class="round" style="color:var(--blue-d);margin:10px 0 4px">Der Klimawandel in den Alpen</h3>
- <img src="${IMG.gl_wandel}" alt="" style="width:100%;border-radius:10px;margin:4px 0 6px">
+ <div class="vn" data-a="gl_1900" data-b="gl_heute" data-la="1900" data-lb="heute"></div>
+ <p style="font-size:14px;margin:2px 0 8px">Schiebe den Regler hin und her: So hat sich ein Gletscher verändert. <span class="kitag">KI-Bild</span></p>
  <ul><li>Die Erde wird wärmer – die Alpen erwärmen sich sogar stärker als der weltweite Durchschnitt.</li>
  <li>Die Gletscher schmelzen und werden immer kleiner. Viele kleine Gletscher sind schon ganz verschwunden.</li>
  <li>In tiefer gelegenen Skigebieten fällt weniger Schnee.</li>
@@ -1385,7 +1458,8 @@ const STATIONS = [
  <div class="scard"><div class="kiw"><img src="${IMG.g_zugspitze}" alt=""><span class="kitag">KI-Bild</span></div><b>Zugspitze</b><span class="land">Deutschland · 2962 m</span>Auf der Grenze zu Österreich. Seilbahnen fahren bis auf den Gipfel.<i>🔍 Gebäude und Seilbahnstation auf dem Gipfel</i></div>
  <div class="scard"><div class="kiw"><img src="${IMG.g_triglav}" alt=""><span class="kitag">KI-Bild</span></div><b>Triglav</b><span class="land">Slowenien · 2864 m</span>Das Wahrzeichen Sloweniens – er ist sogar im Landeswappen abgebildet.<i>🔍 Heller Kalkfels, rot-weiße Kreis-Markierung wie in Slowenien üblich</i></div>
  <div class="scard"><div class="kiw"><img src="${IMG.g_grauspitz}" alt=""><span class="kitag">KI-Bild</span></div><b>Grauspitz</b><span class="land">Liechtenstein · 2599 m</span>Auf der Grenze zur Schweiz.<i>🔍 Grüne Grashänge, kein Gletscher</i></div></div>
- <p>💡 <b>Wusstest du?</b> Der Mont Blanc ist nicht jedes Jahr gleich hoch! Auf seinem Felsgipfel liegt eine dicke Kappe aus Schnee und Eis. Je nach Wetter wächst oder schrumpft sie um einige Meter. Deshalb wird er regelmäßig neu vermessen.</p>`,
+ <p>💡 <b>Wusstest du?</b> Der Mont Blanc ist nicht jedes Jahr gleich hoch! Auf seinem Felsgipfel liegt eine dicke Kappe aus Schnee und Eis. Je nach Wetter wächst oder schrumpft sie um einige Meter. Deshalb wird er regelmäßig neu vermessen.</p>
+ <div class="zv"><div class="zt">Die Gipfel im Vergleich</div><div class="zr"><span>Mont Blanc</span><i style="--w:100.0%"></i><b>rund 4800 m</b></div><div class="zr"><span>Dufourspitze</span><i style="--w:96.5%"></i><b>4634 m</b></div><div class="zr"><span>Gran Paradiso</span><i style="--w:84.6%"></i><b>4061 m</b></div><div class="zr"><span>Großglockner</span><i style="--w:79.1%"></i><b>3798 m</b></div><div class="zr"><span>Zugspitze</span><i style="--w:61.7%"></i><b>2962 m</b></div><div class="zr"><span>Triglav</span><i style="--w:59.7%"></i><b>2864 m</b></div><div class="zr"><span>Grauspitz</span><i style="--w:54.1%"></i><b>2599 m</b></div><div class="zr"><span>Brocken (zum Vergleich)</span><i style="--w:23.8%"></i><b>1141 m</b></div></div>`,
     etappen: [
       {
         id: "b8a",
@@ -3127,6 +3201,112 @@ function finishSave(blob, kind, msg) {
     }
   });
 }
+const QX = {"fig": {"name": "Murmeltier Moritz", "img": "ki_moritz", "pos": "53% 0%", "size": "260%", "svgW": 140, "svgX": -3, "svgY": 45, "emoji": "🐾"}, "gloss": {"Hochgebirge": {"t": "Ein Gebirge mit Bergen über 1500 m, schroffen Felsen, spitzen Gipfeln und Gletschern."}, "Mittelgebirge": {"t": "Ein Gebirge mit Bergen bis 1500 m und abgerundeten Kuppen, zum Beispiel der Harz oder der Thüringer Wald."}, "Gletscher": {"t": "Ein großer Eisstrom, der aus Schnee entsteht und langsam talabwärts fließt.", "f": ["Gletscher", "Gletschern"], "img": "glphoto"}, "Faltengebirge": {"t": "Ein Gebirge, das entsteht, wenn Gesteinsschichten zusammengeschoben, gefaltet und emporgehoben werden."}, "Platte": {"t": "Die Erdkruste besteht aus großen Stücken, den Platten. Sie bewegen sich ganz langsam.", "f": ["Afrikanische Platte", "Eurasische Platte", "Platten"]}, "Abtragung": {"t": "Wind, Wasser und Eis tragen Gestein ab. Ein anderes Wort dafür ist Erosion."}, "Schneegrenze": {"t": "Die Höhe, oberhalb der der Schnee auch im Sommer liegen bleibt. In den Alpen etwa bei 2800 m."}, "Nährgebiet": {"t": "Der obere Teil des Gletschers. Hier fällt mehr Schnee, als schmilzt – der Gletscher wird „gefüttert“."}, "Zehrgebiet": {"t": "Der untere Teil des Gletschers. Hier schmilzt mehr Eis, als Schnee fällt."}, "Firn": {"t": "Körniger, alter Schnee, der mindestens einen Sommer überstanden hat. Aus Firn wird später Gletschereis."}, "Gletscherspalte": {"t": "Ein tiefer Riss im Gletschereis. Er entsteht, wenn der Gletscher über steiles Gelände fließt.", "f": ["Gletscherspalten", "Gletscherspalte"]}, "Gletschertor": {"t": "Die Öffnung am Ende des Gletschers, aus der der Gletscherbach herausfließt."}, "Moräne": {"t": "Schutt aus Steinen, Sand und Lehm, den ein Gletscher mitnimmt und ablagert.", "f": ["Grundmoräne", "Seitenmoräne", "Endmoräne", "Moräne"]}, "Kerbtal": {"t": "Ein Tal mit steilen Hängen und schmaler Sohle, geformt von einem Fluss. Es sieht aus wie ein V.", "f": ["Kerbtal", "V-Tal"]}, "Trogtal": {"t": "Ein Tal mit steilen Wänden und breitem, flachem Boden, geformt von einem Gletscher. Es sieht aus wie ein U.", "f": ["Trogtal", "U-Tal"]}, "Eiszeit": {"t": "Eine sehr lange, kalte Zeit, in der große Teile des Landes von Eis bedeckt waren.", "f": ["Eiszeit", "Eiszeiten"]}, "Alpenvorland": {"t": "Das hügelige Land am Rand der Alpen, zum Beispiel rund um München."}, "Höhenstufe": {"t": "Ein Höhenbereich am Berg mit typischen Pflanzen. Je höher, desto kälter – und desto weniger wächst.", "f": ["Höhenstufe", "Höhenstufen"], "img": "hoehen"}, "Matten": {"t": "Wiesen hoch oben im Gebirge, über der Waldgrenze, mit Gräsern, Moosen und niedrigen Sträuchern.", "f": ["Mattenstufe"]}, "Massentourismus": {"t": "Sehr viele Urlauber kommen gleichzeitig an einen Ort. Das bringt Geld, aber auch Lärm, Verkehr und Schäden an der Natur."}, "Sanfter Tourismus": {"t": "Urlaub, der die Natur und die Menschen vor Ort schont, zum Beispiel Wandern statt neue Skipisten.", "f": ["Sanfter Tourismus", "sanften Tourismus", "sanfte Tourismus"]}, "Alm": {"t": "Eine Bergweide, auf der die Kühe im Sommer grasen.", "f": ["Almen", "Alm"], "img": "kuh"}, "Almabtrieb": {"t": "Im Herbst werden die geschmückten Kühe von der Alm zurück ins Tal getrieben."}, "Klima": {"t": "Das durchschnittliche Wetter an einem Ort über viele Jahre, meist 30 Jahre."}, "Klimawandel": {"t": "Die Erde wird wärmer. Dadurch schmelzen zum Beispiel die Gletscher."}, "Polsterpflanze": {"t": "Eine Pflanze, die als dichtes, niedriges Polster wächst. Innen bleibt es wärmer.", "f": ["Polsterpflanzen"]}}};
+(function(){
+const QXc = (typeof QX !== "undefined") ? QX : {fig:null, gloss:{}};
+function figAv(){const f=QXc.fig;if(!f)return '<div class="av">🙂</div>';return f.img&&IMG[f.img]?`<div class="av" style="background-image:url(${IMG[f.img]});background-position:${f.pos||"center"};background-size:${f.size||"cover"}"></div>`:`<div class="av">${f.emoji||"🙂"}</div>`;}
+function decorFig(root){root.querySelectorAll(".fig:not([data-ok])").forEach(el=>{el.dataset.ok=1;const nm=QXc.fig?QXc.fig.name:"";el.innerHTML=figAv()+`<div class="sp">${nm?`<b class="nm">${nm} sagt:</b>`:""}${el.innerHTML}</div>`;});}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function glossify(root){
+  const G=QXc.gloss||{};const keys=Object.keys(G).sort((a,b)=>b.length-a.length);if(!keys.length)return;
+  const used=new Set();
+  const forms=[];keys.forEach(k=>{(G[k].f||[k]).forEach(f=>forms.push([f,k]));});
+  forms.sort((a,b)=>b[0].length-a[0].length);
+  const re=new RegExp("(^|[^A-Za-zÄÖÜäöüß])("+forms.map(x=>esc(x[0])).join("|")+")(?![A-Za-zÄÖÜäöüß])");
+  const fmap=Object.fromEntries(forms);
+  const walk=(n)=>{
+    if(n.nodeType===3){
+      let txt=n.nodeValue,m;
+      while((m=re.exec(txt))){
+        const w=m[2],k=fmap[w];
+        if(used.has(k)){ const idx=m.index+m[1].length+w.length; const rest=txt.slice(idx); const before=document.createTextNode(txt.slice(0,idx)); n.parentNode.insertBefore(before,n); txt=rest; n.nodeValue=txt; continue;}
+        used.add(k);
+        const s=m.index+m[1].length;
+        const pre=document.createTextNode(txt.slice(0,s));
+        const sp=document.createElement("span");sp.className="gl";sp.textContent=w;sp.dataset.k=k;sp.tabIndex=0;sp.setAttribute("role","button");
+        n.parentNode.insertBefore(pre,n);n.parentNode.insertBefore(sp,n);
+        txt=txt.slice(s+w.length);n.nodeValue=txt;
+      }
+      return;
+    }
+    if(n.nodeType!==1)return;
+    if(n.namespaceURI==="http://www.w3.org/2000/svg")return;const t=n.tagName;if(/^(H1|H2|H3|H4|BUTTON|SCRIPT|STYLE|FIGCAPTION)$/.test(t)||n.classList.contains("gl")||n.classList.contains("kitag")||n.classList.contains("kicker")||n.classList.contains("nm"))return;
+    Array.from(n.childNodes).forEach(walk);
+  };
+  walk(root);
+  root.querySelectorAll(".gl").forEach(el=>{const f=()=>showGl(el.dataset.k);el.onclick=f;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}};});
+}
+function showGl(k){const g=QXc.gloss[k];if(!g)return;closeGl();const d=document.createElement("div");d.id="glpop";d.setAttribute("role","dialog");
+  d.innerHTML=`<button class="x" aria-label="Schließen">×</button><h4>📖 ${k}</h4><div>${g.t}</div>${g.img&&IMG[g.img]?`<img src="${IMG[g.img]}" alt="">`:""}`;
+  document.body.appendChild(d);d.querySelector(".x").onclick=closeGl;}
+function closeGl(){const o=document.getElementById("glpop");if(o)o.remove();}
+window.closeGl=closeGl;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeGl();});
+function initVN(root){root.querySelectorAll(".vn:not([data-ok])").forEach(el=>{el.dataset.ok=1;const a=IMG[el.dataset.a],b=IMG[el.dataset.b];
+  el.innerHTML=`<img src="${b}" alt=""><div class="top"><img src="${a}" alt=""></div><div class="ln"></div><span class="la">${el.dataset.la||"vorher"}</span><span class="lb">${el.dataset.lb||"nachher"}</span><input type="range" min="0" max="100" value="50" aria-label="Regler: vorher und nachher vergleichen">`;
+  const inp=el.querySelector("input"),top=el.querySelector(".top"),ln=el.querySelector(".ln");
+  const set=v=>{top.style.clipPath=`inset(0 ${100-v}% 0 0)`;ln.style.left=v+"%";};inp.oninput=()=>set(inp.value);set(50);});}
+let bfTimers=[];
+function initBF(root){bfTimers.forEach(clearInterval);bfTimers=[];root.querySelectorAll(".bf:not([data-ok])").forEach(el=>{el.dataset.ok=1;
+  const caps=JSON.parse(el.dataset.caps);const n=caps.length;const img=IMG[el.dataset.img];const frames=el.dataset.frames?JSON.parse(el.dataset.frames):null;
+  let st=`<div class="stage" style="--ar:${el.dataset.ar||"0.6"}">`;
+  caps.forEach((c,i)=>{const fr=frames?frames[i]:null;st+=frames?`<div class="fr" style="background-image:url(${IMG[fr]});background-size:cover;background-position:center"></div>`:`<div class="fr" style="background-image:url(${img});background-size:${n*100}% 100%;background-position:${n>1?i/(n-1)*100:0}% 0"></div>`;});
+  st+=`</div><div class="cap" aria-live="polite"><span class="n">1</span><span class="tx"></span></div><div class="ctl"><button class="btn light small pv">◀ zurück</button><button class="btn light small pl">⏸ Pause</button><button class="btn light small nx">weiter ▶</button><span class="dots">${caps.map(()=>"<span></span>").join("")}</span></div>`;
+  el.innerHTML=st;let cur=0,run=true;const frs=el.querySelectorAll(".fr"),dots=el.querySelectorAll(".dots span");
+  const show=i=>{cur=(i+n)%n;frs.forEach((f,j)=>f.classList.toggle("on",j===cur));dots.forEach((d,j)=>d.classList.toggle("on",j===cur));el.querySelector(".n").textContent=cur+1;el.querySelector(".tx").innerHTML=caps[cur];};
+  show(0);const t=setInterval(()=>{if(run&&document.body.contains(el))show(cur+1);},Number(el.dataset.ms||3500));bfTimers.push(t);
+  el.querySelector(".pv").onclick=()=>{run=false;el.querySelector(".pl").textContent="▶ Abspielen";show(cur-1);};
+  el.querySelector(".nx").onclick=()=>{run=false;el.querySelector(".pl").textContent="▶ Abspielen";show(cur+1);};
+  el.querySelector(".pl").onclick=()=>{run=!run;el.querySelector(".pl").textContent=run?"⏸ Pause":"▶ Abspielen";};
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){run=false;el.querySelector(".pl").textContent="▶ Abspielen";}
+});}
+function enrich(root){if(!root)return;decorFig(root);root.querySelectorAll(".info").forEach(glossify);initVN(root);initBF(root);if(window.QXanim)window.QXanim(root);}
+window.QXenrich=enrich;window.QXgloss=glossify;
+function wegweiser(){
+  const mains=STATIONS.map((s,i)=>[s,i]).filter(([s])=>!s.bonus&&!s.train);if(!mains.length)return;
+  const st=mains.map(([s,i])=>{const r=stStars(s);return {i,done:r.m>0&&r.g===r.m,part:r.g>0};});
+  let cur=st.findIndex(x=>!x.done);const fin=cur<0;if(fin)cur=st.length-1;
+  const W=760,H=150,n=st.length,x=k=>40+k*(W-80)/(n-1||1),y=k=>k%2?118:68;
+  let d=`M${x(0)},${y(0)}`;for(let k=1;k<n;k++){const mx=(x(k-1)+x(k))/2;d+=` C${mx},${y(k-1)} ${mx},${y(k)} ${x(k)},${y(k)}`;}
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Wegweiser: Station ${cur+1} von ${n}"><path d="${d}" fill="none" stroke="#e3d7b8" stroke-width="16" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/>`;
+  st.forEach((o,k)=>{const c=o.done?"#4caf50":k===cur?"#2f6fa3":"#b8c2cc";s+=`<g style="cursor:pointer" onclick="openStation(${o.i})"><circle cx="${x(k)}" cy="${y(k)}" r="17" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x(k)}" y="${y(k)+6}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">${o.done?"✓":k+1}</text></g>`;});
+  const fx=x(cur),fy=y(cur)-38;const f=QXc.fig;
+  const figSvg=f&&f.img&&IMG[f.img]?`<clipPath id="wgc"><circle cx="${fx}" cy="${fy}" r="20"/></clipPath><circle cx="${fx}" cy="${fy}" r="22" fill="#fff"/><image href="${IMG[f.img]}" x="${fx-(f.svgW||60)/2+(f.svgX||0)}" y="${fy-(f.svgW||60)/2+(f.svgY||0)}" width="${f.svgW||60}" height="${f.svgW||60}" preserveAspectRatio="xMidYMid slice" clip-path="url(#wgc)"/>`:`<text x="${fx}" y="${fy+10}" text-anchor="middle" font-size="30">${(f&&f.emoji)||(K()?"🥾":"🚶")}</text>`;
+  s+=`<g class="me">${figSvg}</g>`;
+  s+=`<text x="${W-30}" y="${H-6}" text-anchor="end" font-size="22">${fin?"🏅":"🏁"}</text></svg>`;
+  const box=document.createElement("div");box.className="weg";box.innerHTML=`<div class="wt">🧭 Dein Weg: ${fin?"Alle Stationen geschafft!":"Weiter mit Station "+(cur+1)}</div>`+s;
+  const m=document.querySelector(".modes");if(m)m.after(box);
+}
+if(typeof home==='function'&&typeof openStation==='function'){const _home=home;window.home=home=function(){_home.apply(this,arguments);wegweiser();};
+const _os=openStation;window.openStation=openStation=function(){_os.apply(this,arguments);enrich(document.getElementById("app")||document.body);};
+const _play=play;window.play=play=function(){closeGl();_play.apply(this,arguments);enrich(document.getElementById("app")||document.body);};}
+})();
+(function(){
+const STEPS=["Das Schiff fährt in die Schleusenkammer.","Das Tor hinter dem Schiff wird geschlossen.","Wasser wird eingelassen, bis es so hoch steht wie auf der anderen Seite.","Das vordere Tor öffnet sich.","Das Schiff fährt aus der Schleuse hinaus."];
+const BOAT=[60,250,250,250,250,450];const WL=[150,150,150,90,90,90];const G1=[0,0,1,1,1,1];const G2=[1,1,1,1,0,0];
+function svg(){return `<svg viewBox="0 0 560 200" style="width:100%;display:block;border-radius:14px;background:#dff0fb">
+<rect x="0" y="150" width="190" height="50" fill="#5aa9e0"/><rect x="370" y="90" width="190" height="110" fill="#5aa9e0"/>
+<rect x="0" y="180" width="190" height="20" fill="#8a7355"/><rect x="370" y="180" width="190" height="20" fill="#8a7355"/><rect x="190" y="180" width="180" height="20" fill="#8a7355"/>
+<rect class="wl" x="190" y="150" width="180" height="50" fill="#5aa9e0" style="transition:all 1.6s ease-in-out"/>
+<rect x="183" y="60" width="9" height="140" fill="#6b6b6b"/><rect x="368" y="60" width="9" height="140" fill="#6b6b6b"/>
+<rect class="g1" x="186" y="60" width="8" height="120" fill="#c0392b" style="transition:transform 1s;transform-box:fill-box;transform-origin:center top"/>
+<rect class="g2" x="366" y="60" width="8" height="120" fill="#c0392b" style="transition:transform 1s;transform-box:fill-box;transform-origin:center top"/>
+<g class="bt" style="transition:transform 1.6s ease-in-out"><path d="M0,0 h70 l-10,16 h-50 z" fill="#fff" stroke="#2b3a4a" stroke-width="2"/><rect x="18" y="-16" width="26" height="16" fill="#e8a33d" stroke="#2b3a4a" stroke-width="2"/></g>
+<text x="95" y="30" text-anchor="middle" font-size="15" font-family="Nunito,sans-serif" fill="#2b3a4a">unten</text><text x="465" y="30" text-anchor="middle" font-size="15" font-family="Nunito,sans-serif" fill="#2b3a4a">oben</text><text x="280" y="30" text-anchor="middle" font-size="15" font-weight="700" font-family="Nunito,sans-serif" fill="#2b3a4a">Schleusenkammer</text>
+</svg>`;}
+window.QXanim=function(root){root.querySelectorAll(".schleuse:not([data-ok])").forEach(el=>{el.dataset.ok=1;
+ el.innerHTML=svg()+`<div class="bf"><div class="cap" aria-live="polite"><span class="n">1</span><span class="tx"></span></div><div class="ctl"><button class="btn light small pv">◀ zurück</button><button class="btn light small pl">⏸ Pause</button><button class="btn light small nx">weiter ▶</button></div></div>`;
+ let k=0,run=!matchMedia("(prefers-reduced-motion: reduce)").matches;const q=s=>el.querySelector(s);
+ const show=i=>{k=(i+6)%6;const s=Math.min(k,5);q(".wl").setAttribute("y",WL[k]);q(".wl").setAttribute("height",200-WL[k]);
+  q(".g1").style.transform=G1[k]?"scaleY(1)":"scaleY(0.05)";q(".g2").style.transform=G2[k]?"scaleY(1)":"scaleY(0.05)";
+  const by=(k>=3?WL[k]:150)-8;q(".bt").style.transform=`translate(${BOAT[k]}px,${by}px)`;
+  q(".n").textContent=k===0?"▶":k;q(".tx").textContent=k===0?"Ein Schiff will von unten nach oben fahren.":STEPS[k-1];};
+ show(0);const t=setInterval(()=>{if(!document.body.contains(el)){clearInterval(t);return;}if(run)show(k+1);},2600);
+ q(".pv").onclick=()=>{run=false;q(".pl").textContent="▶ Abspielen";show(k-1);};q(".nx").onclick=()=>{run=false;q(".pl").textContent="▶ Abspielen";show(k+1);};
+ q(".pl").onclick=()=>{run=!run;q(".pl").textContent=run?"⏸ Pause":"▶ Abspielen";};
+ if(!run)q(".pl").textContent="▶ Abspielen";});};
+})();
+
 home();
 </script>
 </body>
