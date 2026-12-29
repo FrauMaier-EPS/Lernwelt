@@ -199,6 +199,7 @@ function tickerFig(title, rows, note) {
 }
 
 /* ================= Stationen ================= */
+const BX = {"st2": "<div class=\"bx besser\"><b>Besserwisser</b>Die Platten sind ungefähr so schnell, wie deine Fingernägel wachsen. Das merkt man nicht – aber in Millionen Jahren wird daraus ein ganzes Gebirge.</div>", "st3": "<div class=\"fig\" style=\"padding:14px 16px\"><div class=\"kidcard\"><span class=\"kid big\"><b>G</b><img src=\"img/giulia.jpg\" alt=\"\" onerror=\"this.remove()\"></span><div><b>Giulia</b><span>Vulkanologin in Catania</span><p>Merk dir den Weg des Magmas von unten nach oben: <strong>Vulkanherd → Schlot → Krater</strong>. Draußen heißt es dann <strong>Lava</strong>.</p></div></div></div>", "st4": "<div class=\"bx besser\"><b>Besserwisser</b>Eine Glutlawine kann schneller als 100 km/h den Berg hinabrasen – schneller als ein Auto auf der Landstraße. Davonlaufen ist unmöglich.</div>", "st5": "<div class=\"bx besser\"><b>Besserwisser</b>Der Ätna ist nicht immer gleich hoch. Bei Ausbrüchen wächst sein Gipfel durch neue Lava, oder ein Stück des Kraterrands bricht ab. Deshalb ändert sich seine Höhe immer wieder ein wenig.</div>", "st6": "<div class=\"bx besser\"><b>Besserwisser</b>Wo in der Asche Menschen verschüttet wurden, blieben später Hohlräume zurück. Forscher gossen sie mit Gips aus. So entstanden die berühmten Gipsabgüsse von Pompeji.</div>", "st9": "<div class=\"bx besser\"><b>Besserwisser</b>Schon eine Stufe mehr macht viel aus: Ein Beben der Stärke 6 setzt etwa 30-mal so viel Energie frei wie ein Beben der Stärke 5.</div>", "bonus1": "<div class=\"bx besser\"><b>Besserwisser</b>Bricht ein Vulkan unter dem Meer aus, treiben manchmal riesige Teppiche aus Bimsstein auf dem Wasser – so groß, dass man sie aus dem Weltall sehen kann.</div>"};
 const ST = [
  { id: 'st1', short: 'Italiens Feuerberge', title: 'Benvenuti! Italiens Feuerberge', sub: 'Erster Halt: Catania am Ätna', tag: 'Karte',
    album: ['img/aetna.jpg', 'Der Ätna über Catania'],
@@ -220,7 +221,7 @@ const ST = [
     { type: 'gap', lv: 'p', q: 'Beschreibe die Lage. Ergänze den Text.', text: 'Der Ätna liegt auf der Insel {{Sizilien}}, nördlich der Stadt {{Catania}}. Der Vesuv liegt am Golf von {{Neapel}} am {{Tyrrhenischen}} Meer.' }
    ] },
 
- { id: 'st2', short: 'Warum es brodelt', title: 'Warum es unter Italien brodelt', sub: 'Die Erde ist in Bewegung', tag: 'Platten',
+ { id: 'st2', bx: BX.st2, short: 'Warum es brodelt', title: 'Warum es unter Italien brodelt', sub: 'Die Erde ist in Bewegung', tag: 'Platten',
    album: ['img/stromboli.jpg', 'Der Stromboli bei Nacht'],
    auftrag: 'Im Observatorium zeigt Giulia dir eine Karte mit dicken Pfeilen. „Hier steckt der Grund für unsere Vulkane und Erdbeben“, sagt sie. Finde heraus, was unter Italien passiert.',
    notiz: `<p>Unsere <b>Erdkruste</b> ist nicht aus einem Stück. Sie besteht aus verschieden großen <b>Platten</b>. Die Platten bewegen sich auf der <b>zähflüssigen Fließzone</b> darunter – in unterschiedliche Richtungen und unterschiedlich schnell, meist nur wenige Zentimeter im Jahr.</p>
@@ -236,7 +237,7 @@ const ST = [
     { type: 'tf', q: 'Richtig oder falsch?', items: [['Die Adriatische Platte ist eine kleine Platte zwischen den großen Platten.', true], ['Die Platten bewegen sich mehrere Meter am Tag.', false], ['Auch die Alpen sind durch Plattenbewegungen entstanden.', true]] }
    ] },
 
- { id: 'st3', short: 'Aufbau eines Vulkans', title: 'Ein Blick in den Vulkan', sub: 'Aufbau eines Schichtvulkans', tag: 'Querschnitt',
+ { id: 'st3', bx: BX.st3, short: 'Aufbau eines Vulkans', title: 'Ein Blick in den Vulkan', sub: 'Aufbau eines Schichtvulkans', tag: 'Querschnitt',
    album: ['img/vulcano.jpg', 'Der Krater der Insel Vulcano'],
    auftrag: 'Giulia legt dir einen Querschnitt durch den Ätna hin. „So sieht ein Vulkan von innen aus“, erklärt sie. Beschrifte den Vulkan.',
    notiz: `<p>Ätna, Vesuv und Stromboli sind <b>Schichtvulkane</b>. Sie sind kegelförmig und steil.</p>
@@ -251,7 +252,7 @@ const ST = [
     { type: 'mc', lv: 'p', q: 'Warum heißt dieser Vulkan Schichtvulkan?', o: ['Lava- und Ascheschichten wechseln sich ab.', 'Er bricht nur in einer Schicht der Erde aus.', 'Er ist aus Schichten von Eis aufgebaut.', 'Er hat mehrere Krater übereinander.'], a: 0 }
    ] },
 
- { id: 'st4', short: 'Gefahren', title: 'Gefahr am Vulkan', sub: 'Was ein Vulkan alles ausspuckt', tag: 'Gefahren',
+ { id: 'st4', bx: BX.st4, short: 'Gefahren', title: 'Gefahr am Vulkan', sub: 'Was ein Vulkan alles ausspuckt', tag: 'Gefahren',
    album: ['img/campiflegrei.jpg', 'Dampfende Erde in den Campi Flegrei'],
    auftrag: '„Ein Ausbruch ist wunderschön – aber auch lebensgefährlich“, sagt Giulia. Finde heraus, welche Gefahren bei einem explosiven Ausbruch drohen.',
    notiz: `<p>Ist das Magma <b>zähflüssig</b> und enthält viel <b>Gas</b>, staut sich der Druck im Vulkan. Dann kommt es zu einem <b>explosiven Ausbruch</b>. Diese Ausbrüche sind für die Menschen besonders gefährlich, weil sie sehr schnell gehen und weite Gebiete treffen.</p>
@@ -270,7 +271,7 @@ const ST = [
     { type: 'gap', lv: 'p', q: 'Erkläre den explosiven Ausbruch. Ergänze den Text.', text: 'Das Magma ist {{zähflüssig}} und enthält viel {{Gas}}. Im Vulkan staut sich der {{Druck}}. Plötzlich kommt es zu einer {{Explosion}}. Solche Ausbrüche sind gefährlich, weil sie sehr {{schnell}} gehen.' }
    ] },
 
- { id: 'st5', short: 'Der Ätna', title: 'Der Ätna – Fluch und Segen', sub: 'Unterwegs am Feuerberg', tag: 'Ätna',
+ { id: 'st5', bx: BX.st5, short: 'Der Ätna', title: 'Der Ätna – Fluch und Segen', sub: 'Unterwegs am Feuerberg', tag: 'Ätna',
    album: ['img/aetna_wein.jpg', 'Weinberge am Hang des Ätna'],
    auftrag: 'Mit dem Geländewagen fahrt ihr den Ätna hinauf, vorbei an Weinbergen und alten Lavafeldern. „Viele Menschen hier lieben und fürchten den Berg zugleich“, sagt Giulia. Finde heraus, warum.',
    notiz: `<p>Der Ätna ist rund <b>600 000 Jahre</b> alt und noch immer sehr aktiv. An seinen Hängen leben rund <b>eine Million Menschen</b>.</p>
@@ -287,7 +288,7 @@ const ST = [
     { type: 'mc', lv: 'p', q: 'Beurteile: Viele Anwohner machen sich wenig Sorgen. Welche Aussage passt am besten?', o: ['Die Überwachung gibt Sicherheit, aber die Gefahr darf man nie unterschätzen.', 'Die Sorglosigkeit ist richtig, denn der Ätna bricht nie mehr aus.', 'Alle Menschen sollten sofort wegziehen.', 'Die Gefahr ist nur für Touristen groß.'], a: 0 }
    ] },
 
- { id: 'st6', short: 'Pompeji 79 n. Chr.', title: 'Pompeji – die Stadt unter der Asche', sub: 'Eine Zeitreise ins Jahr 79', tag: 'Pompeji',
+ { id: 'st6', bx: BX.st6, short: 'Pompeji 79 n. Chr.', title: 'Pompeji – die Stadt unter der Asche', sub: 'Eine Zeitreise ins Jahr 79', tag: 'Pompeji',
    album: ['img/pompeji.jpg', 'Die Ruinen von Pompeji vor dem Vesuv'],
    auftrag: 'Ihr fliegt nach Neapel und wandert durch die Ruinen von Pompeji. Über euch erhebt sich der Vesuv. „Hier ist vor fast 2000 Jahren etwas Schreckliches passiert“, sagt Giulia. Bringe die Ereignisse in die richtige Reihenfolge.',
    notiz: `<p>In der Antike hielt man den Vesuv für <b>erloschen</b>. An seinen Hängen wuchsen Weinreben, an seinem Fuß lagen reiche Städte wie <b>Pompeji</b> und <b>Herculaneum</b>.</p>
@@ -339,7 +340,7 @@ const ST = [
     { type: 'mc', q: 'Wo wurde 1904 zum ersten Mal Strom aus Erdwärme erzeugt?', o: ['in Larderello in Italien', 'in Erfurt in Deutschland', 'auf Island', 'in Neapel'], a: 0 }
    ] },
 
- { id: 'st9', short: 'Erdbeben in Italien', title: 'Wenn die Erde bebt', sub: 'Erdbeben in den Apenninen', tag: 'Erdbeben',
+ { id: 'st9', bx: BX.st9, short: 'Erdbeben in Italien', title: 'Wenn die Erde bebt', sub: 'Erdbeben in den Apenninen', tag: 'Erdbeben',
    album: ['img/erdbeben.jpg', 'Ein zerstörtes Bergdorf in den Apenninen'],
    auftrag: 'Giulia nimmt dich mit in die Berge Mittelitaliens. In Amatrice stehen noch immer Baukräne. „Hier hat die Erde 2016 gebebt“, erzählt sie. Finde heraus, wie Erdbeben entstehen.',
    notiz: `<p><b>Wie entstehen Erdbeben?</b> Die Erdplatten bewegen sich ständig. Dabei können sie sich ineinander <b>verhaken</b>. Es baut sich eine große <b>Spannung</b> auf, sogar Gesteine werden verformt. Wird der <b>Druck</b> größer als der Widerstand des Gesteins, kommt es plötzlich zu <b>ruckartigen Bewegungen</b> – einem <b>Erdbeben</b>.</p>
@@ -371,7 +372,7 @@ const ST = [
     { type: 'mc', q: 'Du sitzt im Klassenraum, plötzlich bebt die Erde. Was tust du?', o: ['unter den Tisch kriechen, Kopf schützen, festhalten', 'sofort aus dem Fenster schauen', 'schnell die Treppe hinunterrennen', 'den Aufzug nehmen'], a: 0 }
    ] },
 
- { id: 'bonus1', short: 'Bonus: Vulkangesteine', title: 'Bonus: Was ein Vulkan ausspuckt', sub: 'Giulias Gesteinssammlung', bonus: 1, tag: 'Bonus',
+ { id: 'bonus1', bx: BX.bonus1, short: 'Bonus: Vulkangesteine', title: 'Bonus: Was ein Vulkan ausspuckt', sub: 'Giulias Gesteinssammlung', bonus: 1, tag: 'Bonus',
    album: ['img/gesteine.jpg', 'Vulkangesteine: Bims, Obsidian, Schwefel, Lava'],
    auftrag: 'Im Observatorium zeigt dir Giulia ihre Gesteinssammlung. „Ein Stein schwimmt sogar!“, sagt sie. Finde heraus, welcher.',
    notiz: `<ul><li><b>Bimsstein</b> ist hell und hat viele <b>Bläschen</b>. Sein Name bedeutet „Schaum“. Er ist so leicht, dass er auf dem <b>Wasser schwimmt</b>.</li>
@@ -578,6 +579,7 @@ function stationView(s) {
   ${s.notiz && s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   ${s.notiz && !s.notizFirst ? `<div class="notiz"><b>Aus dem Reisetagebuch · ${s.tag}</b>${s.notiz}</div>` : ''}
+  ${s.bx || ''}
   <div id="tasks"></div>
   <div id="result"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
@@ -595,6 +597,7 @@ function route() {
   ANIMS = [];
   const h = location.hash.slice(1); const s = ST.find(x => x.id === h);
   s ? stationView(s) : startView();
+  if (s && window.QX7) QX7(app);
   updateNav();
 }
 $$('.lv button').forEach(b => b.onclick = () => setLV(b.dataset.lv));
