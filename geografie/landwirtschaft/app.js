@@ -182,6 +182,7 @@ function deFig(sel, first, cap) {
 }
 
 /* ================= Stationen ================= */
+const BX = {"st4": "<div class=\"bx besser\"><b>Besserwisser</b>Die Kühe bleiben nur den Sommer über auf der Alm. Im Herbst ziehen sie wieder ins Tal. Beim <b>Almabtrieb</b> werden sie oft mit Blumen und Glocken geschmückt – in vielen Orten ist das ein großes Fest.</div>"};
 const ST = [
  { id: 'st1', short: 'Landwirtschaft weltweit', title: 'Landwirtschaft weltweit', sub: 'Was wächst wo auf der Erde?', tag: 'Start auf dem Hof',
    album: ['img/plantage_foto.jpg', 'Kakaoplantage in den Tropen'],
@@ -235,7 +236,7 @@ const ST = [
     { type: 'gap', lv: 'p', q: 'Erkläre, warum in Deutschland nicht überall dasselbe wächst. Ergänze den Text.', text: 'Was in einer Region angebaut wird, hängt vom {{Klima}}, vom {{Boden}} und vom {{Relief}} ab. Auf besonders fruchtbaren Böden wie in der Börde wächst vor allem {{Weizen}}.' }
    ] },
 
- { id: 'st4', short: 'Weide statt Acker', title: 'Weide statt Acker', sub: 'Alm und Hallig', tag: 'Quer durch Deutschland',
+ { id: 'st4', bx: BX['st4'], short: 'Weide statt Acker', title: 'Weide statt Acker', sub: 'Alm und Hallig', tag: 'Quer durch Deutschland',
    album: ['img/alm.jpg', 'Kühe auf der Alm'],
    auftrag: 'Bodo will in die Berge und ans Meer. Finde heraus, warum dort fast nur Viehwirtschaft betrieben wird.',
    notiz: `<p>Erst geht es in den Süden, auf eine <b>Alm</b> in den Bayerischen Alpen. Bodo staunt: „So steil – da kippt ja jeder Traktor um!“ In den Alpen sind die Hänge sehr <b>steil</b>, große Maschinen können dort nicht fahren. Die <b>Bodenschicht ist dünn</b>, und es regnet relativ viel. Deshalb gibt es hier vor allem <b>Grünland</b>: Im Sommer treiben die Sennerinnen und Senner die Kühe auf die Bergwiesen, die Almen. Sie stehen früh auf, melken, machen Käse und mähen die Wiesen oft von Hand.</p>
@@ -541,6 +542,7 @@ function stationView(s) {
   ${s.notiz && s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   ${s.notiz && !s.notizFirst ? `<div class="notiz"><b>Aus dem Reisetagebuch · ${s.tag}</b>${s.notiz}</div>` : ''}
+  ${s.bx || ''}
   <div id="tasks"></div>
   <div id="result"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
@@ -558,6 +560,7 @@ function route() {
   ANIMS = [];
   const h = location.hash.slice(1); const s = ST.find(x => x.id === h);
   s ? stationView(s) : startView();
+  if (s && window.QX7) QX7(app);
   updateNav();
 }
 $$('.lv button').forEach(b => b.onclick = () => setLV(b.dataset.lv));
