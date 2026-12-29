@@ -464,8 +464,9 @@ function monsunFig(root) {
 }
 
 /* ================= Stationen ================= */
+const BX = {"station-1": "<div class=\"bx tipp\"><b>Tipp</b>Merkhilfe zum Namen <b>Wendekreis</b>: Hier „wendet“ die Sonne scheinbar und wandert wieder zurück Richtung Äquator.</div>", "station-2": "<div class=\"bx rekord\"><b>Rekord</b>2000 mm Regen im Jahr bedeuten: Würde kein Wasser abfließen oder verdunsten, stünde es am Jahresende <b>2 Meter</b> hoch – höher als ein Erwachsener. In Erfurt wären es nur etwa 0,5 Meter.</div>", "station-5": "<div class=\"bx tipp\"><b>Tipp</b>So kannst du dir <b>spiegelbildlich</b> vorstellen: Klappst du Afrika am Äquator zusammen wie ein Buch, liegen gleiche Klimazonen aufeinander.</div>", "station-6": "<div class=\"bx tipp\"><b>Tipp</b>Merkhilfe: <b>a</b>rid – wie <b>a</b>usgetrocknet. Bei <b>humid</b> ist es feucht.</div>", "monsun": "<div class=\"bx besser\"><b>Besserwisser</b>Das Wort <b>Monsun</b> kommt aus dem Arabischen: <i>mausim</i> bedeutet „Jahreszeit“.</div>"};
 const ST = [
- { id: 'station-1', short: 'Sonne & Erde', title: 'Die Sonne erwärmt die Erde unterschiedlich', ab: 'Folien: Erwärmung und Zenitstand',
+ { id: 'station-1', bx: BX['station-1'], short: 'Sonne & Erde', title: 'Die Sonne erwärmt die Erde unterschiedlich', ab: 'Folien: Erwärmung und Zenitstand',
    merke: `<p>Aufgrund der Wölbung unserer Erde wird diese durch die Sonne unterschiedlich stark erwärmt. Der Einfallswinkel der Sonne beträgt im Bereich des Äquators nahezu 90° und ist an den Polen wesentlich geringer. Dadurch wird der Bereich der Tropen am stärksten erwärmt.</p>
    <ul><li><b>Zenitstand:</b> Die Sonne steht mittags senkrecht (90°) über einem Ort.</li><li>Die <b>Tropen</b> liegen zwischen dem nördlichen und dem südlichen <b>Wendekreis</b> (23,5° N und 23,5° S).</li><li>Der Zenitstand wandert im Laufe des Jahres zwischen den Wendekreisen hin und her. Ursache: die Bewegung der Erde um die Sonne (<b>Revolution</b>) und die Neigung der Erdachse um 23,5°.</li></ul>`,
    figs: [einstrahlung, zenitFig],
@@ -477,7 +478,7 @@ const ST = [
     { type: 'mc', lv: 'p', q: 'Warum wandert der Zenitstand im Laufe des Jahres?', o: ['Die Erde bewegt sich um die Sonne und ihre Achse ist um 23,5° geneigt.', 'Die Sonne wandert um die Erde.', 'Die Erde dreht sich einmal am Tag um sich selbst.', 'Der Mond schiebt die Sonne weiter.'], a: 0, why: 'Revolution der Erde + geneigte Erdachse → der Zenitstand pendelt zwischen den Wendekreisen.' },
     { type: 'mc', q: 'Am 21. Juni steht die Sonne am nördlichsten. Welche Jahreszeit beginnt dann bei uns?', o: ['Sommer', 'Winter', 'Frühling', 'Herbst'], a: 0 }
    ] },
- { id: 'station-2', short: 'Zenitalregen', title: 'Zenitalregen', ab: 'AB 1',
+ { id: 'station-2', bx: BX['station-2'], short: 'Zenitalregen', title: 'Zenitalregen', ab: 'AB 1',
    merke: `<p>In den Tropen regnet es fast jeden Tag – meist am Nachmittag mit kräftigen Gewittern. Diese Niederschläge heißen <b>Zenitalregen</b>.</p><ul><li>Die Sonne steht (fast) senkrecht, also im <b>Zenit</b>. Dort ist die <b>Verdunstung</b> am stärksten.</li><li>Ablauf: Die Sonne erwärmt den Regenwald → Wasser verdunstet, es wird heiß und schwül → früh am Tag bilden sich Wolken → am Nachmittag Gewitter → große Wassermassen stürzen vom Himmel.</li><li>Im tropischen Regenwald fallen meist über 1500 mm Regen im Jahr, oft 2000 bis 2500 mm.</li></ul>`,
    figs: [zenitalFig],
    tasks: [
@@ -506,7 +507,7 @@ const ST = [
     { type: 'tf', lv: 'p', q: 'Richtig oder falsch?', items: [['Am 21. Dezember ist südlich des Äquators Regenzeit.', true], ['Am Äquator gibt es eine lange Trockenzeit.', false], ['Nordost- und Südostpassat treffen am Äquator zusammen.', true], ['Die Regenzeit wandert mit dem Zenitstand der Sonne.', true]] },
     { type: 'gap', lv: 'p', q: 'Ergänze.', text: 'Die Gebiete, in denen sich Regen- und Trockenzeit abwechseln, haben ein {{Wechselklima}}. Am Äquator stehen die Gebiete ganzjährig unter dem Einfluss des Zenitstandes. Es ist das ganze Jahr warm und feucht. Man spricht von einem {{stetigen Klima|stetiges Klima|stetigen}}.' }
    ] },
- { id: 'station-5', short: 'Klimazonen', title: 'Die Klimazonen Afrikas', ab: 'AB 4',
+ { id: 'station-5', bx: BX['station-5'], short: 'Klimazonen', title: 'Die Klimazonen Afrikas', ab: 'AB 4',
    merke: `<ul><li>Afrika liegt beiderseits des Äquators. Deshalb wiederholen sich die Klimazonen nördlich und südlich des Äquators <b>spiegelbildlich</b>.</li><li>Vom Äquator aus: <b>Äquatoriale Klimazone</b> → <b>Zone des tropischen Wechselklimas</b> → <b>Passatklimazone</b> → <b>Subtropische Klimazone</b>.</li><li><b>Wechselklimate:</b> Regen- und Trockenzeit wechseln sich ab. <b>Stetige Klimate:</b> das ganze Jahr ähnlich (immer feucht oder immer trocken).</li></ul>`,
    figs: [zonenFig],
    tasks: [
@@ -514,7 +515,7 @@ const ST = [
     { type: 'sort', q: 'Wechselklima oder stetiges Klima?', cats: ['Wechselklima', 'stetiges Klima'], items: [[ZNAME[0], 1], [ZNAME[1], 0], [ZNAME[2], 1], [ZNAME[3], 0]] },
     { type: 'mc', q: 'Warum gibt es die Klimazonen nördlich und südlich des Äquators zweimal?', o: ['Der Passatkreislauf läuft auf beiden Seiten des Äquators gleich ab.', 'Weil Afrika so groß ist.', 'Weil es im Süden mehr Berge gibt.', 'Weil die Sonne im Süden nie scheint.'], a: 0 }
    ] },
- { id: 'station-6', short: 'Klimadiagramme', title: 'Klimadiagramme lesen', ab: 'AB 5 und 5.1',
+ { id: 'station-6', bx: BX['station-6'], short: 'Klimadiagramme', title: 'Klimadiagramme lesen', ab: 'AB 5 und 5.1',
    merke: `<ul><li>Ein Klimadiagramm zeigt die <b>Temperatur</b> (rote Kurve, °C) und den <b>Niederschlag</b> (blaue Säulen, mm) für jeden Monat.</li><li>Oben stehen: Name der Klimastation, Staat, Höhe über dem Meeresspiegel, Jahresmitteltemperatur und Jahressumme der Niederschläge.</li><li><b>arid</b> (trocken): Die Niederschlagssäule endet unterhalb der Temperaturkurve – Niederschlag geringer als Verdunstung (N &lt; V).</li><li><b>humid</b> (feucht): Die Säule ragt über die Kurve – Niederschlag größer als Verdunstung (N &gt; V).</li></ul>`,
    figs: [klimaFig],
    tasks: [
@@ -552,7 +553,7 @@ const ST = [
    tasks: [
     { type: 'raetsel', q: 'Begriffe-Rätsel', words: [['Linie, über der die Sonne nur einmal im Jahr im Zenit steht.', 'WENDEKREIS', 5], ['Riesige Mengen Luft nennt man …', 'LUFTMASSEN', 0], ['Ein anderes Wort für trocken.', 'ARID', 2], ['Jahreszeit, die bei uns beginnt, wenn die Sonne am nördlichsten steht.', 'SOMMER', 2], ['Davon fällt in Äquatornähe besonders viel.', 'NIEDERSCHLAG', 10], ['Kreislauf, der das Wetter in den Tropen bestimmt.', 'PASSATZIRKULATION', 6], ['Ein anderes Wort für die Drehung der Erde um sich selbst.', 'ROTATION', 1], ['So heißt der Passatwind auf der Nordhalbkugel.', 'NORDOSTPASSAT', 0], ['Bezeichnung für die Bewegung der Erde um die Sonne.', 'REVOLUTION', 1]] }
    ] },
- { id: 'monsun', zus: 1, short: 'Zusatz: Monsun', title: 'Zusatz: Der Monsun', ab: 'freiwillig',
+ { id: 'monsun', bx: BX.monsun, zus: 1, short: 'Zusatz: Monsun', title: 'Zusatz: Der Monsun', ab: 'freiwillig',
    merke: `<ul><li>Der <b>Monsun</b> ist ein Wind, der im Laufe des Jahres seine Richtung wechselt. In Indien gliedert er das Jahr in zwei Zeiten.</li><li><b>Sommermonsun (Südwestmonsun, Juni bis Oktober):</b> Er kommt vom Indischen Ozean und bringt sehr feuchte Luft. Es gibt Gewitter und heftige Regenfälle. An Gebirgen (Westghats, Himalaya) regnet es besonders stark: Stauregen.</li><li><b>Wintermonsun (Nordostmonsun, November bis Februar):</b> Er kommt aus dem Inneren Asiens und ist trocken.</li><li>Viele Menschen in Indien leben von der Landwirtschaft. Kommt der Sommermonsun zu früh oder zu heftig → Überschwemmungen. Kommt er zu spät oder zu schwach → Dürre und Hunger. Deshalb heißt er auch „Schicksalswind“.</li></ul>`,
    figs: [monsunFig],
    tasks: [
@@ -734,6 +735,7 @@ function stationView(s) {
   const i = ST.indexOf(s);
   app.innerHTML = `<div class="shead"><h2>${s.title}</h2><span class="badge ${s.zus ? 'zus' : ''}">${s.zus ? 'Zusatz – freiwillig' : 'passt zu ' + s.ab}</span><span id="skstars" style="display:flex;align-items:center;gap:2px"></span></div>
   <details class="merke" open><summary>Merke</summary>${s.merke}</details>
+  ${s.bx || ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   <div id="tasks"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
