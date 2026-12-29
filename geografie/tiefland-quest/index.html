@@ -381,24 +381,57 @@ const IMG = {
   gs_neu_lsg: "img/gs_neu_lsg.jpg",
   ki_eis: "img/ki_eis.jpg",
   ki_landschaft: "img/ki_landschaft.jpg",
+  ki_kanal: "img/ki_kanal.jpg",
+  ki_boerde: "img/ki_boerde.jpg",
+  ki_geest: "img/ki_geest.jpg",
+  ki_heide: "img/ki_heide.jpg",
+  ki_hof: "img/ki_hof.jpg",
   titel: "img/f_waren_blick.jpg",
   karte: "img/karte_tiefland.svg",
   karte_liste: "img/karte_liste.svg",
   eiszeit: "img/eiszeit.svg"
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const KI = new Set(["ki_eis", "ki_landschaft", "gs_neu_lsg"]);
+const KI = new Set(["ki_eis", "ki_landschaft", "gs_neu_lsg", "ki_kanal", "ki_boerde", "ki_geest", "ki_heide", "ki_hof"]);
 const kiTag = (k) => KI.has(k) ? '<span class="kitag">KI-Bild</span>' : "";
 const TL_ZONES = [{"l": "Mecklenburgische Seenplatte", "x": 60.1, "y": 29.4, "w": 16.4, "h": 11.6}, {"l": "Emsland", "x": 16.4, "y": 42.8, "w": 6.3, "h": 13.7}, {"l": "Lüneburger Heide", "x": 39.1, "y": 37.7, "w": 10.0, "h": 11.6}, {"l": "Altmark", "x": 53.2, "y": 46.1, "w": 7.3, "h": 8.3}, {"l": "Münsterland", "x": 16.8, "y": 61.2, "w": 10.0, "h": 9.9}, {"l": "Magdeburger Börde", "x": 52.4, "y": 59.7, "w": 6.3, "h": 7.6}, {"l": "Fläming", "x": 62.8, "y": 62.0, "w": 8.2, "h": 7.6}, {"l": "Uckermark", "x": 75.6, "y": 34.3, "w": 6.3, "h": 9.9}, {"l": "Oderbruch", "x": 79.7, "y": 47.6, "w": 6.3, "h": 8.3}, {"l": "Spreewald", "x": 76.9, "y": 63.9, "w": 6.3, "h": 7.6}, {"l": "Niederlausitz", "x": 78.7, "y": 70.1, "w": 8.2, "h": 7.6}, {"l": "Leipziger Tieflandsbucht", "x": 61.0, "y": 74.9, "w": 8.2, "h": 8.3}];
 const TL_LIST = [{"l": "Mecklenburgische Seenplatte", "x": 6.7, "y": 60.0, "w": 41.8, "h": 5.6}, {"l": "Emsland", "x": 6.7, "y": 66.4, "w": 41.8, "h": 5.6}, {"l": "Lüneburger Heide", "x": 6.7, "y": 72.8, "w": 41.8, "h": 5.6}, {"l": "Altmark", "x": 6.7, "y": 79.2, "w": 41.8, "h": 5.6}, {"l": "Münsterland", "x": 6.7, "y": 85.6, "w": 41.8, "h": 5.6}, {"l": "Magdeburger Börde", "x": 6.7, "y": 92.0, "w": 41.8, "h": 5.6}, {"l": "Fläming", "x": 56.7, "y": 60.0, "w": 41.8, "h": 5.6}, {"l": "Uckermark", "x": 56.7, "y": 66.4, "w": 41.8, "h": 5.6}, {"l": "Oderbruch", "x": 56.7, "y": 72.8, "w": 41.8, "h": 5.6}, {"l": "Spreewald", "x": 56.7, "y": 79.2, "w": 41.8, "h": 5.6}, {"l": "Niederlausitz", "x": 56.7, "y": 85.6, "w": 41.8, "h": 5.6}, {"l": "Leipziger Tieflandsbucht", "x": 56.7, "y": 92.0, "w": 41.8, "h": 5.6}];
 const STATIONS = [
+  {
+    id: "t0",
+    title: "Zum Start: An der Küste",
+    photo: "s_strand",
+    info: `<span class="kicker">Station 1</span><h2>Hast du dir alles gemerkt?</h2>
+ <p>Das Norddeutsche Tiefland reicht bis an die Küste von Nord- und Ostsee. Weißt du noch, was ihr über die Küste gelernt habt? Löse das Rätsel – das Lösungswort verrät dir unser neues Thema!</p>`,
+    etappen: [
+      {
+        id: "b1a",
+        type: "xword",
+        icon: "🧩",
+        title: "Kreuzworträtsel",
+        sub: "Rund um die Küste",
+        task: "Trage die Wörter ein. Die markierten Kästchen ergeben das Lösungswort.",
+        sol: "TIEFLAND",
+        rows: [
+          { q: "Gebiet ganz im Norden Deutschlands.", a: "KÜSTE", k: 3 },
+          { q: "Kleine Wasserläufe im Watt.", a: "PRIELE", k: 2 },
+          { q: "Phänomen an der Nordseeküste.", a: "GEZEITEN", k: 1 },
+          { q: "Ansteigen des Meeresspiegels.", a: "FLUT", k: 0 },
+          { q: "Küstenform mit feinem Sandstrand.", a: "FLACHKÜSTE", k: 1 },
+          { q: "Bundesland an der Nordsee.", a: "NIEDERSACHSEN", k: 7 },
+          { q: "Hier kann man sich im Sommer am Meer entspannen.", a: "STRAND", k: 4 },
+          { q: "Meer, welches an Deutschland grenzt.", a: "NORDSEE", k: 3 }
+        ]
+      }
+    ]
+  },
   {
     id: "t1",
     wide: true,
     nophoto: true,
     title: "Willkommen im Tiefland",
     photo: "f_waren_blick",
-    info: `<span class="kicker">Station 1</span><h2>Willkommen im Norddeutschen Tiefland</h2>
+    info: `<span class="kicker">Station 2</span><h2>Willkommen im Norddeutschen Tiefland</h2>
  <p>Diese Fotos hat deine Lehrerin an der <b>Mecklenburgischen Seenplatte</b> gemacht. Sie liegt im <b>Norddeutschen Tiefland</b>. Schau genau hin: Wie sieht die Landschaft aus?</p>
  <div class="pgrid">
  <figure class="cap"><img src="${IMG.f_waren_blick}" alt=""><figcaption>Blick vom Kirchturm in Waren (Müritz)</figcaption></figure>
@@ -447,7 +480,7 @@ const STATIONS = [
     nophoto: true,
     title: "Landschaften im Tiefland",
     photo: "karte",
-    info: `<span class="kicker">Station 2</span><h2>Landschaften im Norddeutschen Tiefland</h2>
+    info: `<span class="kicker">Station 3</span><h2>Landschaften im Norddeutschen Tiefland</h2>
  <p>Das Norddeutsche Tiefland besteht aus vielen verschiedenen Landschaften. Auf der Karte sind 12 davon mit Nummern markiert.</p>
  <img src="${IMG.karte}" alt="" class="svgi wide">
  <ol class="mlist"><li>Mecklenburgische Seenplatte</li><li>Emsland</li><li>Lüneburger Heide</li><li>Altmark</li><li>Münsterland</li><li>Magdeburger Börde</li><li>Fläming</li><li>Uckermark</li><li>Oderbruch</li><li>Spreewald</li><li>Niederlausitz</li><li>Leipziger Tieflandsbucht</li></ol>
@@ -495,7 +528,7 @@ const STATIONS = [
     id: "t3",
     title: "Eis formte das Tiefland",
     photo: "ki_eis",
-    info: `<span class="kicker">Station 3</span><h2>Eis formte das Norddeutsche Tiefland</h2>
+    info: `<span class="kicker">Station 4</span><h2>Eis formte das Norddeutsche Tiefland</h2>
  <div class="kiw"><img src="${IMG.ki_eis}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
  <ul>
  <li>vor rund <b>1,5 Millionen Jahren</b></li>
@@ -542,13 +575,17 @@ const STATIONS = [
     nophoto: true,
     title: "Die glaziale Serie",
     photo: "gs_neu_lsg",
-    info: `<span class="kicker">Station 4</span><h2>Die glaziale Serie</h2>
+    info: `<span class="kicker">Station 5</span><h2>Die glaziale Serie</h2>
  <div class="kiw"><img src="${IMG.gs_neu_lsg}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
  <table class="gtab"><tr><th>Form</th><th>Aussehen</th><th>Entstehung</th></tr>
  <tr><td><b>Grundmoräne</b></td><td>flachwellig, hügelig; Vertiefungen bilden Seen</td><td>Gletscher schürft die Oberfläche ab; beim Abschmelzen bleiben Gesteine liegen</td></tr>
  <tr><td><b>Endmoräne</b></td><td>Hügel aus Kiesen, Sanden und Gesteinen; steile Hänge</td><td>Gletscher schiebt einen Gesteinswall auf; beim Abschmelzen des Eises bleiben Gesteine liegen</td></tr>
  <tr><td><b>Sander</b></td><td>eben bis flachwellig</td><td>Schmelzwasser transportiert Sand aus der Endmoräne nach Süden und lagert ihn ab</td></tr>
- <tr><td><b>Urstromtal</b></td><td>eben mit Vertiefungen, Flussläufen und Seen</td><td>Sammelbecken für Schmelzwasser</td></tr></table>`,
+ <tr><td><b>Urstromtal</b></td><td>eben mit Vertiefungen, Flussläufen und Seen</td><td>Sammelbecken für Schmelzwasser</td></tr></table>
+ <div class="merk"><b>💨 Auch der Wind formte mit</b>
+ <p style="margin:6px 0">Das <b>Schmelzwasser</b> transportierte Sand und Kies aus der Endmoräne nach Süden. Aber auch der <b>Wind</b> half mit: In den Kaltzeiten wuchsen vor dem Eis kaum Pflanzen, der Boden lag frei.</p>
+ <ul><li><b>Sand</b> trug der Wind nur ein Stück weit und häufte ihn zu <b>Dünen</b> auf (Binnendünen).</li>
+ <li><b>Feinen Staub</b> trug er sehr weit, bis an den Rand der Mittelgebirge. Dort lagerte er sich als <b>Löss</b> ab. Auf dem Löss entstanden die fruchtbaren <b>Börden</b>.</li></ul></div>`,
     etappen: [
       {
         id: "t4a",
@@ -593,6 +630,22 @@ const STATIONS = [
         sub: "Die Reihenfolge der glazialen Serie",
         task: "Das Eis kam aus dem Norden. Tippe die Formen in der Reihenfolge an, wie sie von Norden nach Süden aufeinander folgen.",
         steps: ["Grundmoräne", "Endmoräne", "Sander", "Urstromtal"]
+      },
+      {
+        id: "t4w",
+        type: "tf",
+        icon: "💨",
+        title: "Richtig oder falsch?",
+        sub: "Wasser und Wind",
+        task: "Ist die Aussage richtig oder falsch?",
+        qs: [
+          { t: "In den Kaltzeiten wuchsen vor dem Eis kaum Pflanzen.", a: true, why: "Richtig – deshalb lag der Boden frei.", w: 1 },
+          { t: "Der Wind häufte Sand zu Dünen auf.", a: true, why: "Richtig – im Binnenland heißen sie Binnendünen.", w: 1 },
+          { t: "Löss ist grober Kies.", a: false, why: "Falsch – Löss ist ein feiner, gelblicher Staub.", w: 1 },
+          { t: "Sand trug der Wind weiter als feinen Staub.", a: false, why: "Falsch – feiner Staub ist leichter und wurde viel weiter getragen.", w: 1 },
+          { t: "Der Löss lagerte sich am Rand der Mittelgebirge ab.", a: true, why: "Richtig – dort liegen heute die Börden." },
+          { t: "Dünen gibt es nur am Meer.", a: false, why: "Falsch – es gibt auch Binnendünen im Tiefland." }
+        ]
       }
     ]
   },
@@ -602,7 +655,7 @@ const STATIONS = [
     nophoto: true,
     title: "Landschaften des Eiszeitalters heute",
     photo: "ki_landschaft",
-    info: `<span class="kicker">Station 5</span><h2>Landschaften des Eiszeitalters heute</h2>
+    info: `<span class="kicker">Station 6</span><h2>Landschaften des Eiszeitalters heute</h2>
  <div class="kiw"><img src="${IMG.ki_landschaft}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
  <p>Wie sieht die Landschaft der glazialen Serie heute aus, und wie wird sie genutzt?</p>
  <table class="gtab"><tr><th></th><th>Urstromtal</th><th>Sander</th><th>Endmoräne</th><th>Grundmoräne</th></tr>
@@ -654,7 +707,7 @@ const STATIONS = [
     nophoto: true,
     title: "Flüsse, Kanäle und Seen",
     photo: "s_hubbruecke",
-    info: `<span class="kicker">Station 6</span><h2>Das Gewässernetz im Norddeutschen Tiefland</h2>
+    info: `<span class="kicker">Station 7</span><h2>Das Gewässernetz im Norddeutschen Tiefland</h2>
  <p>Im Norddeutschen Tiefland gibt es zahlreiche <b>Flüsse</b>, <b>Seen</b> und <b>Kanäle</b>.</p>
  <div class="gw3">
  <div class="bcard"><b class="tt">Fluss</b><ul><li>natürlicher Wasserlauf</li><li>Quelle in Gebirgen</li><li>mündet in einen anderen Fluss oder ins Meer</li></ul><p>Rhein und Elbe sind die größten Flüsse im Norddeutschen Tiefland.</p></div>
@@ -714,7 +767,7 @@ const STATIONS = [
     nophoto: true,
     title: "Wo kommt der See bloß her?",
     photo: "f_waren_turm",
-    info: `<span class="kicker">Station 7</span><h2>Wo kommt der See bloß her?</h2>
+    info: `<span class="kicker">Station 8</span><h2>Wo kommt der See bloß her?</h2>
  <p>Julia, Jan und Anne erzählen von ihren Urlaubszielen in Deutschland. Dabei berichten sie von ganz unterschiedlichen Seen. Aber wie sind die überhaupt mitten in der Landschaft entstanden?</p>
  <div class="gw3">
  <div class="bcard"><b class="tt">Die Müritz</b><span class="land">natürlich entstanden</span><p>Die Müritz ist ein See im Bundesland Mecklenburg-Vorpommern. Riesige Gletscher schürften während der letzten Eiszeit die Erdoberfläche aus. Es entstand ein Becken. Als das Eis taute, blieb das Schmelzwasser zurück.</p></div>
@@ -761,7 +814,7 @@ const STATIONS = [
     id: "t8",
     title: "Abschlussprüfung",
     photo: "titel",
-    info: `<span class="kicker">Station 8</span><h2>Die große Abschlussprüfung</h2>
+    info: `<span class="kicker">Station 9</span><h2>Die große Abschlussprüfung</h2>
  <p>Jetzt zeigst du, was du über das Norddeutsche Tiefland weißt: Merkmale, Landschaften, glaziale Serie und Gewässer. Viel Erfolg!</p>`,
     etappen: [
       {
@@ -788,42 +841,13 @@ const STATIONS = [
   },
   /* ================= BONUS ================= */
   {
-    id: "b1",
-    bonus: true,
-    title: "Rätsel: An der Küste",
-    photo: "s_strand",
-    info: `<span class="kicker">Bonus 1</span><h2>Hast du dir alles gemerkt?</h2>
- <p>Das Norddeutsche Tiefland reicht bis an die Küste von Nord- und Ostsee. Weißt du noch, was ihr über die Küste gelernt habt? Löse das Rätsel – das Lösungswort kennst du schon!</p>`,
-    etappen: [
-      {
-        id: "b1a",
-        type: "xword",
-        icon: "🧩",
-        title: "Kreuzworträtsel",
-        sub: "Rund um die Küste",
-        task: "Trage die Wörter ein. Die markierten Kästchen ergeben das Lösungswort.",
-        sol: "TIEFLAND",
-        rows: [
-          { q: "Gebiet ganz im Norden Deutschlands.", a: "KÜSTE", k: 3 },
-          { q: "Kleine Wasserläufe im Watt.", a: "PRIELE", k: 2 },
-          { q: "Phänomen an der Nordseeküste.", a: "GEZEITEN", k: 1 },
-          { q: "Ansteigen des Meeresspiegels.", a: "FLUT", k: 0 },
-          { q: "Küstenform mit feinem Sandstrand.", a: "FLACHKÜSTE", k: 1 },
-          { q: "Bundesland an der Nordsee.", a: "NIEDERSACHSEN", k: 7 },
-          { q: "Hier kann man sich im Sommer am Meer entspannen.", a: "STRAND", k: 4 },
-          { q: "Meer, welches an Deutschland grenzt.", a: "NORDSEE", k: 3 }
-        ]
-      }
-    ]
-  },
-  {
     id: "b2",
     bonus: true,
     wide: true,
     nophoto: true,
     title: "Unterwegs an der Seenplatte",
     photo: "s_malchow",
-    info: `<span class="kicker">Bonus 2</span><h2>Unterwegs an der Mecklenburgischen Seenplatte</h2>
+    info: `<span class="kicker">Bonus 1</span><h2>Unterwegs an der Mecklenburgischen Seenplatte</h2>
  <p>Deine Lehrerin war im Sommer und im Herbst an der Mecklenburgischen Seenplatte. Hier sind ein paar ihrer Fotos – und viele <b>Besserwisser-Fakten</b>.</p>
  <ul>
  <li>Die Mecklenburgische Seenplatte wird auch „Land der 1000 Seen“ genannt – es gibt dort über 1000 Seen.</li>
@@ -897,6 +921,292 @@ const STATIONS = [
           { q: "Aus welchem Baustoff sind viele alte Kirchen in Mecklenburg?", a: "aus roten Backsteinen", o: ["aus Sandstein", "aus Holz", "aus Granitblöcken"] },
           { q: "Durch welche Form der glazialen Serie entstand eine Landschaft mit vielen Seen, Wäldern und Wiesen wie an der Seenplatte?", a: "Grundmoräne", o: ["Sander", "Urstromtal", "Endmoräne"] },
           { q: "Ist die Müritz ein natürlicher oder ein künstlicher See?", a: "ein natürlicher See", o: ["ein Stausee", "ein Tagebausee", "ein Kanal"] }
+        ]
+      }
+    ]
+  },
+  {
+    id: "b3",
+    bonus: true,
+    wide: true,
+    nophoto: true,
+    title: "Nicht nur eine Eiszeit",
+    photo: "ki_eis",
+    info: `<span class="kicker">Bonus 2</span><h2>Nicht nur eine Eiszeit: die Kaltzeiten</h2>
+ <p>Das Eis kam nicht nur einmal aus Skandinavien. In Norddeutschland gab es <b>drei große Kaltzeiten</b>. Dazwischen lagen <b>Warmzeiten</b>, in denen das Eis wieder abschmolz.</p>
+ <table class="gtab"><tr><th>Zeit</th><th>Was geschah?</th></tr>
+ <tr><td><b>Elster-Kaltzeit</b></td><td>die älteste Kaltzeit; das Eis kam am weitesten nach Süden, bis nach Thüringen und Sachsen</td></tr>
+ <tr><td>Holstein-Warmzeit</td><td>das Eis schmolz ab</td></tr>
+ <tr><td><b>Saale-Kaltzeit</b></td><td>das Eis reichte bis etwa Düsseldorf, Goslar und Meißen; dabei entstanden zum Beispiel die Lüneburger Heide und die Geest</td></tr>
+ <tr><td>Eem-Warmzeit</td><td>das Eis schmolz wieder ab</td></tr>
+ <tr><td><b>Weichsel-Kaltzeit</b></td><td>die jüngste Kaltzeit; vor etwa 20 000 Jahren reichte das Eis bis über Berlin hinaus; dabei entstand die Mecklenburgische Seenplatte</td></tr></table>
+ <p>Vor rund 10 000 Jahren war die letzte Kaltzeit vorbei. Seitdem leben wir in einer Warmzeit.</p>
+ <p class="small">Die Landschaften aus der letzten Kaltzeit sind noch frisch: viele Seen und Hügel. Die Landschaften aus den älteren Kaltzeiten sind flacher, weil Wind und Wasser sie lange abgetragen haben.</p>`,
+    etappen: [
+      {
+        id: "b3a",
+        type: "order",
+        icon: "🧊",
+        title: "Kalt und warm im Wechsel",
+        sub: "Von der ältesten bis zur jüngsten Zeit",
+        task: "Tippe die Zeiten in der richtigen Reihenfolge an – die älteste zuerst.",
+        steps: ["Elster-Kaltzeit", "Holstein-Warmzeit", "Saale-Kaltzeit", "Eem-Warmzeit", "Weichsel-Kaltzeit"],
+        w: [0, 2, 4]
+      },
+      {
+        id: "b3b",
+        type: "mc",
+        icon: "❓",
+        title: "Quiz: Kaltzeiten",
+        sub: "Welche Kaltzeit war das?",
+        task: "Wähle die richtige Antwort.",
+        qs: [
+          { q: "Wie viele große Kaltzeiten gab es in Norddeutschland?", a: "drei", o: ["eine", "zehn", "zwei"] },
+          { q: "Welche Kaltzeit war die jüngste?", a: "die Weichsel-Kaltzeit", o: ["die Elster-Kaltzeit", "die Saale-Kaltzeit", "die Holstein-Warmzeit"] },
+          { q: "In welcher Kaltzeit kam das Eis am weitesten nach Süden?", a: "in der Elster-Kaltzeit", o: ["in der Weichsel-Kaltzeit", "in der Saale-Kaltzeit", "in der Eem-Warmzeit"] },
+          { q: "In welcher Kaltzeit entstand die Mecklenburgische Seenplatte?", a: "in der Weichsel-Kaltzeit", o: ["in der Elster-Kaltzeit", "in der Saale-Kaltzeit", "in der Holstein-Warmzeit"], k: true },
+          { q: "Was passierte in den Warmzeiten?", a: "Das Eis schmolz ab.", o: ["Das Eis wurde dicker.", "Es entstanden neue Gletscher.", "Das Meer fror zu."], k: true }
+        ]
+      }
+    ]
+  },
+  {
+    id: "b5",
+    bonus: true,
+    wide: true,
+    nophoto: true,
+    title: "Die Lüneburger Heide",
+    photo: "ki_heide",
+    info: `<span class="kicker">Bonus 3</span><h2>Die Lüneburger Heide</h2>
+ <div class="kiw"><img src="${IMG.ki_heide}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
+ <p>Die <b>Lüneburger Heide</b> liegt in Niedersachsen, südlich von Hamburg. Ihre Hügel und Sandflächen hat das Eis der <b>Saale-Kaltzeit</b> hinterlassen. Die Böden sind <b>trocken und sandig</b>.</p>
+ <p><b>Wie entstand die Heide?</b> Früher wuchsen hier vor allem Eichen- und Birkenwälder. Die Menschen rodeten den Wald für Äcker, Weiden und Brennholz. Viel Holz brauchte auch die Saline in Lüneburg, um Salz zu sieden. Auf den kargen Sandböden wuchs danach die <b>Besenheide</b>. Die Heide ist also eine <b>Kulturlandschaft</b>: Ohne den Menschen gäbe es sie nicht.</p>
+ <ul>
+ <li><b>Heidschnucken</b> sind Schafe, die die Heide abfressen. So wachsen dort keine Bäume nach.</li>
+ <li>Im <b>August und September</b> blüht die Heide lila.</li>
+ <li>Der höchste Berg ist der <b>Wilseder Berg</b> mit 169 m.</li>
+ <li>Schon seit <b>1921</b> ist ein Teil der Heide <b>Naturschutzgebiet</b>.</li>
+ </ul>`,
+    etappen: [
+      {
+        id: "b5a",
+        type: "mc",
+        icon: "🐑",
+        title: "Quiz: Lüneburger Heide",
+        sub: "Heide, Schafe und Sand",
+        task: "Wähle die richtige Antwort.",
+        qs: [
+          { q: "In welchem Bundesland liegt die Lüneburger Heide?", a: "Niedersachsen", o: ["Thüringen", "Bayern", "Sachsen"] },
+          { q: "Wie sind die Böden in der Heide?", a: "trocken und sandig", o: ["feucht und fruchtbar", "steinig wie im Gebirge", "schwarz und sehr fruchtbar"] },
+          { q: "Wie heißen die Schafe der Heide?", a: "Heidschnucken", o: ["Heidekühe", "Moorschafe", "Bördeschafe"] },
+          { q: "Wann blüht die Heide?", a: "im August und September", o: ["im Januar", "im April", "im Dezember"] },
+          { q: "Warum gibt es die Heide? Was haben die Menschen getan?", a: "Sie haben den Wald gerodet.", o: ["Sie haben Heide gepflanzt.", "Sie haben Seen angelegt.", "Sie haben Kohle abgebaut."], k: true },
+          { q: "In welcher Kaltzeit entstanden die Hügel der Lüneburger Heide?", a: "in der Saale-Kaltzeit", o: ["in der Weichsel-Kaltzeit", "in der Elster-Kaltzeit", "in der Eem-Warmzeit"], k: true },
+          { q: "Wie hoch ist der Wilseder Berg?", a: "169 m", o: ["1690 m", "16 m", "690 m"], k: true }
+        ]
+      }
+    ]
+  },
+  {
+    id: "b6",
+    bonus: true,
+    wide: true,
+    nophoto: true,
+    title: "Die Geest",
+    photo: "ki_geest",
+    info: `<span class="kicker">Bonus 4</span><h2>Die Geest</h2>
+ <div class="kiw"><img src="${IMG.ki_geest}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
+ <p><b>Geest</b> nennt man im Nordwesten Deutschlands das etwas höher gelegene, <b>sandige</b> Land. Es entstand aus Sand und Moränen der älteren Kaltzeiten, vor allem der Saale-Kaltzeit. Auch die Lüneburger Heide ist ein Teil der Geest.</p>
+ <p>Das Wort kommt aus dem Plattdeutschen: <b>„gest“</b> bedeutet <b>trocken</b> und <b>unfruchtbar</b>. Denn auf dem Sand versickert das Wasser schnell.</p>
+ <p>Das Gegenteil ist die <b>Marsch</b>: flaches, sehr fruchtbares Land an der Küste und an den Flussmündungen. Sie entstand erst nach der letzten Kaltzeit aus Schlick. Mehr über die Marsch lernst du beim Thema Küste.</p>
+ <p class="small">Weil die Geest höher liegt, war sie früher vor Sturmfluten sicher. Darum haben die Menschen dort schon sehr früh gesiedelt.</p>`,
+    etappen: [
+      {
+        id: "b6a",
+        type: "sort",
+        icon: "⚖️",
+        title: "Geest oder Marsch?",
+        sub: "Ordne die Merkmale zu",
+        task: "Tippe ein Kärtchen an und dann das passende Feld.",
+        buckets: [{ id: "g", label: "🟨 Geest" }, { id: "m", label: "🟩 Marsch" }],
+        cols: 2,
+        items: [
+          { t: "sandig und trocken", b: "g" }, { t: "liegt höher", b: "g" }, { t: "eher unfruchtbar", b: "g" },
+          { t: "flach an der Küste", b: "m" }, { t: "sehr fruchtbar", b: "m" }, { t: "aus Schlick entstanden", b: "m" },
+          { t: "aus den Kaltzeiten", b: "g", k: true }, { t: "nach der letzten Kaltzeit entstanden", b: "m", k: true }
+        ]
+      },
+      {
+        id: "b6b",
+        type: "mc",
+        icon: "❓",
+        title: "Quiz: Geest",
+        sub: "Was bedeutet Geest?",
+        task: "Wähle die richtige Antwort.",
+        qs: [
+          { q: "Was bedeutet das plattdeutsche Wort „gest“?", a: "trocken und unfruchtbar", o: ["nass und sumpfig", "hoch und felsig", "grün und fruchtbar"] },
+          { q: "Woraus besteht die Geest vor allem?", a: "aus Sand", o: ["aus Schlick", "aus Löss", "aus Granit"] },
+          { q: "Welche bekannte Landschaft gehört zur Geest?", a: "die Lüneburger Heide", o: ["die Magdeburger Börde", "der Harz", "das Wattenmeer"] },
+          { q: "Warum siedelten die Menschen früh auf der Geest?", a: "Sie lag höher und war vor Sturmfluten sicher.", o: ["Dort gab es die besten Böden.", "Dort gab es viel Kohle.", "Dort war es am wärmsten."], k: true }
+        ]
+      }
+    ]
+  },
+  {
+    id: "b7",
+    bonus: true,
+    wide: true,
+    nophoto: true,
+    title: "Börde und Löss",
+    photo: "ki_boerde",
+    info: `<span class="kicker">Bonus 5</span><h2>Börde und Löss</h2>
+ <div class="kiw"><img src="${IMG.ki_boerde}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
+ <p>Am Südrand des Tieflands, kurz vor den Mittelgebirgen, liegen die <b>Börden</b>. Hier hat der Wind in den Kaltzeiten feinen Staub abgelagert: den <b>Löss</b>.</p>
+ <p>Auf dem Löss entstanden sehr <b>fruchtbare Böden</b>, zum Beispiel die <b>Schwarzerde</b>. Darum gibt es in den Börden fast nur Äcker. Angebaut werden vor allem <b>Weizen</b> und <b>Zuckerrüben</b>.</p>
+ <ul>
+ <li>Bekannte Börden: die <b>Magdeburger Börde</b> (Sachsen-Anhalt), die <b>Hildesheimer Börde</b> (Niedersachsen) und die <b>Soester Börde</b> (Nordrhein-Westfalen).</li>
+ <li>In der Magdeburger Börde, im Ort Eickendorf, liegt ein Boden, der die Bestnote <b>100 Punkte</b> bekam. Er gilt als einer der besten Ackerböden Deutschlands.</li>
+ </ul>`,
+    etappen: [
+      {
+        id: "b7a",
+        type: "cloze",
+        typeK: true,
+        icon: "🌾",
+        title: "Lückentext Börde",
+        sub: "Vom Staub zum besten Boden",
+        task: "Tippe ein Wort an und dann die passende Lücke. Auf dem Moränenweg tippst du die Wörter selbst ein.",
+        text: "In den Kaltzeiten trug der [Wind] feinen Staub weit fort. Am Rand der [Mittelgebirge] lagerte er sich ab. Diesen Staub nennt man [Löss]. Daraus entstanden sehr [fruchtbare] Böden. Diese Landschaften heißen [Börden]. Dort baut man vor allem Weizen und [Zuckerrüben] an."
+      },
+      {
+        id: "b7b",
+        type: "mc",
+        icon: "❓",
+        title: "Quiz: Börde",
+        sub: "Die besten Böden",
+        task: "Wähle die richtige Antwort.",
+        qs: [
+          { q: "Wer hat den Löss gebracht?", a: "der Wind", o: ["das Meer", "die Flüsse aus den Alpen", "die Menschen"] },
+          { q: "Wie sind die Böden in der Börde?", a: "sehr fruchtbar", o: ["trocken und sandig", "steinig", "sumpfig"] },
+          { q: "Was wird in der Börde vor allem angebaut?", a: "Weizen und Zuckerrüben", o: ["Reis und Tee", "Wein und Oliven", "Bananen und Kaffee"] },
+          { q: "Wo liegt die Magdeburger Börde?", a: "in Sachsen-Anhalt", o: ["in Bayern", "in Schleswig-Holstein", "in Thüringen"], k: true },
+          { q: "Wie heißt ein besonders fruchtbarer Boden aus Löss?", a: "Schwarzerde", o: ["Sandboden", "Marschboden", "Steinboden"], k: true }
+        ]
+      }
+    ]
+  },
+  {
+    id: "b8",
+    bonus: true,
+    wide: true,
+    nophoto: true,
+    title: "Landwirtschaft und Viehzucht",
+    photo: "ki_hof",
+    info: `<span class="kicker">Bonus 6</span><h2>Landwirtschaft und Viehzucht im Tiefland</h2>
+ <div class="kiw"><img src="${IMG.ki_hof}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
+ <p>Was die Bauern anbauen oder halten, hängt vom <b>Boden</b> ab.</p>
+ <table class="gtab"><tr><th>Landschaft</th><th>Boden</th><th>Nutzung</th></tr>
+ <tr><td><b>Börde</b></td><td>Löss, sehr fruchtbar</td><td>Ackerbau: Weizen, Zuckerrüben</td></tr>
+ <tr><td><b>Geest</b></td><td>sandig, trocken</td><td>Ackerbau mit genügsamen Pflanzen, zum Beispiel Kartoffeln, Roggen und Mais; Wald</td></tr>
+ <tr><td><b>Heide</b></td><td>sehr sandig, karg</td><td>Heidschnucken; früher Wolle und Honig</td></tr>
+ <tr><td><b>Urstromtal und Marsch</b></td><td>feucht</td><td>Grünland: Wiesen und Weiden für Rinder und Milchkühe</td></tr>
+ <tr><td><b>Grundmoräne</b></td><td>gute Lehm- und Sandböden</td><td>Ackerbau</td></tr></table>
+ <p class="small">Viehzucht heißt: Tiere werden gehalten, um Milch, Fleisch oder Wolle zu bekommen.</p>`,
+    etappen: [
+      {
+        id: "b8a",
+        type: "sort",
+        icon: "🚜",
+        title: "Was passt wohin?",
+        sub: "Boden und Nutzung",
+        task: "Wo findest du das am ehesten?",
+        buckets: [{ id: "b", label: "🌾 Börde" }, { id: "w", label: "🐄 Grünland" }, { id: "h", label: "🐑 Heide" }],
+        cols: 3,
+        items: [
+          { t: "Weizen", b: "b" }, { t: "Zuckerrüben", b: "b" }, { t: "Löss", b: "b" },
+          { t: "Milchkühe", b: "w" }, { t: "Wiesen und Weiden", b: "w" }, { t: "feuchter Boden", b: "w" },
+          { t: "Heidschnucken", b: "h" }, { t: "karger Sandboden", b: "h" }, { t: "Honig", b: "h", k: true }, { t: "Rinder", b: "w", k: true }
+        ]
+      }
+    ]
+  },
+  {
+    id: "b9",
+    bonus: true,
+    wide: true,
+    nophoto: true,
+    title: "Urlaub im Tiefland",
+    photo: "s_boote",
+    info: `<span class="kicker">Bonus 7</span><h2>Urlaub im Tiefland</h2>
+ <p>Viele Menschen machen im Tiefland Urlaub. Das bringt Geld und Arbeitsplätze, zum Beispiel in Hotels, Restaurants und beim Bootsverleih.</p>
+ <ul>
+ <li><b>Mecklenburgische Seenplatte:</b> baden, segeln, paddeln, mit dem Hausboot fahren, Rad fahren und wandern, Tiere im Müritz-Nationalpark beobachten.</li>
+ <li><b>Lüneburger Heide:</b> wandern zur Heideblüte im August und September, Heidschnucken sehen, Freizeitparks.</li>
+ <li><b>Spreewald:</b> mit dem Kahn durch die vielen Fließe staken.</li>
+ </ul>
+ <div class="pgrid"><figure class="cap"><img src="${IMG.s_boote}" alt=""><figcaption>Boote auf dem Petersdorfer See</figcaption></figure><figure class="cap"><img src="${IMG.s_strand}" alt=""><figcaption>Badestelle an der Seenplatte</figcaption></figure><figure class="cap"><img src="${IMG.s_hafen}" alt=""><figcaption>Hafen in Plau am See</figcaption></figure></div>`,
+    etappen: [
+      {
+        id: "b9a",
+        type: "sort",
+        icon: "🧳",
+        title: "Wo machst du das?",
+        sub: "Urlaub im Tiefland",
+        task: "Wo kann man das im Urlaub machen?",
+        buckets: [{ id: "s", label: "⛵ Seenplatte" }, { id: "h", label: "🐑 Lüneburger Heide" }, { id: "p", label: "🛶 Spreewald" }],
+        cols: 3,
+        items: [
+          { t: "Hausboot fahren", b: "s" }, { t: "an der Müritz segeln", b: "s" }, { t: "Müritz-Nationalpark", b: "s" },
+          { t: "Heideblüte erleben", b: "h" }, { t: "Heidschnucken sehen", b: "h" }, { t: "zum Wilseder Berg wandern", b: "h", k: true },
+          { t: "Kahnfahrt", b: "p" }, { t: "durch die Fließe staken", b: "p", k: true }
+        ]
+      },
+      {
+        id: "b9b",
+        type: "mc",
+        icon: "❓",
+        title: "Quiz: Tourismus",
+        sub: "Warum ist Urlaub wichtig?",
+        task: "Wähle die richtige Antwort.",
+        qs: [
+          { q: "Warum ist der Tourismus für das Tiefland wichtig?", a: "Er bringt Geld und Arbeitsplätze.", o: ["Er macht die Böden fruchtbarer.", "Er lässt neue Seen entstehen.", "Er bringt Kohle."] },
+          { q: "Was kann man an der Mecklenburgischen Seenplatte besonders gut machen?", a: "Wassersport, zum Beispiel segeln und paddeln", o: ["Ski fahren", "auf hohe Berge klettern", "in Höhlen tauchen"] },
+          { q: "Womit fährt man im Spreewald durch die Fließe?", a: "mit dem Kahn", o: ["mit der Seilbahn", "mit dem Dampfer über das Meer", "mit dem Schlitten"] }
+        ]
+      }
+    ]
+  },
+  {
+    id: "b10",
+    bonus: true,
+    wide: true,
+    nophoto: true,
+    title: "Schiffe im Binnenland",
+    photo: "ki_kanal",
+    info: `<span class="kicker">Bonus 8</span><h2>Schiffe im Binnenland: die Binnenschifffahrt</h2>
+ <div class="kiw"><img src="${IMG.ki_kanal}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
+ <p>Im flachen Tiefland können Schiffe gut fahren. Auf <b>Flüssen</b> wie Elbe, Weser und Oder und auf <b>Kanälen</b> transportieren <b>Binnenschiffe</b> schwere Waren, zum Beispiel Getreide, Baustoffe, Kohle oder Container. Ein Binnenschiff kann sehr viel auf einmal laden und entlastet so die Straßen.</p>
+ <ul>
+ <li>Der <b>Mittellandkanal</b> ist mit rund <b>325 km</b> die längste künstliche Wasserstraße Deutschlands. Er verbindet den Westen mit der Elbe.</li>
+ <li>Bei Magdeburg führt eine <b>Kanalbrücke</b> den Mittellandkanal <b>über die Elbe</b>. Sie ist <b>918 m</b> lang und die längste Kanalbrücke Europas. Seit <b>2003</b> sparen sich die Schiffe so einen Umweg von 12 km.</li>
+ <li>Um Höhenunterschiede zu überwinden, gibt es <b>Schleusen</b> und <b>Schiffshebewerke</b>.</li>
+ </ul>
+ <figure class="cap"><img src="${IMG.s_hubbruecke}" alt=""><figcaption>Hubbrücke in Plau am See: Für größere Schiffe wird sie angehoben.</figcaption></figure>`,
+    etappen: [
+      {
+        id: "b10a",
+        type: "mc",
+        icon: "🚢",
+        title: "Quiz: Binnenschifffahrt",
+        sub: "Schiffe auf Flüssen und Kanälen",
+        task: "Wähle die richtige Antwort.",
+        qs: [
+          { q: "Wo fahren Binnenschiffe?", a: "auf Flüssen und Kanälen", o: ["nur auf dem Meer", "nur auf Bergseen", "unter der Erde"] },
+          { q: "Was transportieren Binnenschiffe vor allem?", a: "schwere Waren wie Getreide, Baustoffe oder Container", o: ["vor allem Briefe", "vor allem frische Blumen", "nur Urlauber"] },
+          { q: "Welcher Kanal ist die längste künstliche Wasserstraße Deutschlands?", a: "der Mittellandkanal", o: ["der Elbe-Havel-Kanal", "die Müritz", "die Elde"] },
+          { q: "Was führt bei Magdeburg über die Elbe?", a: "eine Kanalbrücke mit dem Mittellandkanal", o: ["eine Seilbahn", "ein Tunnel unter dem Meer", "eine Förderbrücke"] },
+          { q: "Wie lang ist die Kanalbrücke bei Magdeburg?", a: "918 m", o: ["18 m", "9 km", "180 m"], k: true },
+          { q: "Womit überwinden Schiffe Höhenunterschiede?", a: "mit Schleusen und Schiffshebewerken", o: ["mit Förderbändern", "mit Hubschraubern", "mit Rampen für LKW"], k: true }
         ]
       }
     ]
@@ -1104,7 +1414,7 @@ function setMode(m) {
 }
 const toolsBar = () => `<div class="tbar"><button class="resetbtn" onclick="showCode()">💾 Fortschritt sichern</button><button class="resetbtn" onclick="askCode()">📥 Sicherungscode eingeben</button></div><small>Mit dem Sicherungscode kannst du auf einem anderen Gerät weiterspielen.</small><div class="tbar" style="margin-top:18px"><button class="resetbtn" onclick="askReset()">🔄 Ganz neu starten</button></div><small>Noch einmal ganz von vorne beginnen</small>`;
 const resetBtn = toolsBar;
-const CODE_IDS = ["t1a", "t1b", "t2n", "t2a", "t2b", "t3a", "t3b", "t4a", "t4b", "t4c", "t5a", "t5b", "t6a", "t6b", "t6c", "t7a", "t7b", "t8a", "b1a", "b2a", "b2b"];
+const CODE_IDS = ["b1a", "t1a", "t1b", "t2n", "t2a", "t2b", "t3a", "t3b", "t4a", "t4b", "t4c", "t4w", "t5a", "t5b", "t6a", "t6b", "t6c", "t7a", "t7b", "t8a", "b2a", "b2b", "b3a", "b3b", "b5a", "b6a", "b6b", "b7a", "b7b", "b8a", "b9a", "b9b", "b10a"];
 const B32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 function makeCode() {
   const bits = [];
