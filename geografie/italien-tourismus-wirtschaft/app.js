@@ -185,6 +185,7 @@ function tagebuchFig(days) {
 }
 
 /* ================= Stationen ================= */
+const BX = {"st3": "<div class=\"bx rekord\"><b>Rekord</b>Rund 15 km Sandstrand: Wer ihn einmal ganz entlanglaufen will, ist etwa drei bis vier Stunden unterwegs.</div>", "st5": "<div class=\"fig\" style=\"padding:14px 16px\"><div class=\"kidcard\"><span class=\"kid big\"><b>S</b><img src=\"img/sofia.jpg\" alt=\"\" onerror=\"this.remove()\"></span><div><b>Sofia</b><span>Reiseleiterin aus Bologna</span><p>Frag dich bei jedem Beispiel: Schont es die Natur und hilft es den Menschen, die hier wohnen? Wenn ja, ist es <strong>sanfter Tourismus</strong>.</p></div></div></div>", "st7": "<div class=\"bx besser\"><b>Besserwisser</b>Der Name <b>FIAT</b> ist eine Abkürzung: <b>F</b>abbrica <b>I</b>taliana <b>A</b>utomobili <b>T</b>orino. Das heißt „Italienische Autofabrik Turin“.</div>", "st8": "<div class=\"bx besser\"><b>Besserwisser</b>Ein Parmesan-Laib wiegt fast 40 kg und muss mindestens 12 Monate reifen, bevor er verkauft werden darf.</div>"};
 const ST = [
  { id: 'st1', short: 'Italien im Überblick', title: 'Benvenuti in Italia!', sub: 'Erster Halt: Rom', tag: 'Karte',
    album: ['img/rom.jpg', 'Das Kolosseum in Rom'],
@@ -222,7 +223,7 @@ const ST = [
     { type: 'mc', lv: 'p', q: 'Woher kommt die größte Gruppe der ausländischen Gäste in Italien?', o: ['aus Deutschland', 'aus den USA', 'aus China', 'aus Spanien'], a: 0 }
    ] },
 
- { id: 'st3', short: 'Rimini', title: 'Rimini – Badeurlaub in Reih und Glied', sub: 'Massentourismus an der Adria', tag: 'Rimini',
+ { id: 'st3', bx: BX.st3, short: 'Rimini', title: 'Rimini – Badeurlaub in Reih und Glied', sub: 'Massentourismus an der Adria', tag: 'Rimini',
    album: ['img/rimini.jpg', 'Sonnenschirme in Reihen am Strand von Rimini'],
    auftrag: 'Der Bus hält in Rimini an der Adria. So weit das Auge reicht: Sonnenschirme, Liegen, Hotels. „Das ist Massentourismus“, sagt Sofia. Finde heraus, welche Vor- und Nachteile er hat.',
    notiz: `<p>In <b>Rimini</b> eröffnete schon <b>1843</b> eine der ersten Badeanstalten Italiens. Heute ist Rimini der <b>beliebteste Badeort Italiens</b>: Am rund <b>15 km</b> langen Sandstrand stehen Tausende Sonnenschirme in Reihen. Dahinter reihen sich Hotels, Restaurants, Bars und Diskotheken. 2025 zählte die Stadt über <b>7 Millionen Übernachtungen</b>, die meisten im <b>Juli und August</b>.</p>
@@ -256,7 +257,7 @@ const ST = [
     { type: 'mc', lv: 'p', q: 'Warum gilt der Eintritt nur für Tagestouristen?', o: ['Sie bringen viel Gedränge, geben aber wenig Geld für Übernachtungen aus.', 'Sie wohnen alle in Venedig.', 'Sie kommen nur im Winter.', 'Sie dürfen keine Gondeln benutzen.'], a: 0 }
    ] },
 
- { id: 'st5', short: 'Sanfter Tourismus', title: 'Urlaub, der die Natur schont', sub: 'Sanfter Tourismus in den Dolomiten', tag: 'Sanft',
+ { id: 'st5', bx: BX.st5, short: 'Sanfter Tourismus', title: 'Urlaub, der die Natur schont', sub: 'Sanfter Tourismus in den Dolomiten', tag: 'Sanft',
    album: ['img/dolomiten.jpg', 'Wanderer in den Dolomiten'],
    auftrag: 'Mit dem Zug fahrt ihr in die Dolomiten. Statt Hochhäusern gibt es hier einen Bauernhof mit Ferienzimmern. „So kann Urlaub auch gehen“, sagt Sofia. Finde heraus, was sanfter Tourismus ist.',
    notiz: `<p><b>Sanfter Tourismus</b> ist eine Form des Reisens, die die <b>Natur schont</b> und auf die <b>Einheimischen</b> Rücksicht nimmt. Das Geld soll in der Region bleiben.</p>
@@ -291,7 +292,7 @@ const ST = [
     { type: 'gap', lv: 'p', q: 'Erkläre den Unterschied. Ergänze den Text.', text: 'Im Norden gibt es viele {{Industriebetriebe}} und damit viele {{Arbeitsplätze}}. Im Süden fehlen sie. Deshalb ist dort die {{Arbeitslosigkeit}} viel höher, und viele junge Menschen ziehen {{weg|fort}}.' }
    ] },
 
- { id: 'st7', short: 'Industrie im Norden', title: 'Autos, Mode, Maschinen', sub: 'Das Industriedreieck im Norden', tag: 'Industrie',
+ { id: 'st7', bx: BX.st7, short: 'Industrie im Norden', title: 'Autos, Mode, Maschinen', sub: 'Das Industriedreieck im Norden', tag: 'Industrie',
    album: ['img/fabrik.jpg', 'Roboter bauen Autos in einer Fabrik'],
    auftrag: 'In Turin besucht ihr eine Autofabrik. Roboterarme schweißen Karosserien zusammen. „Warum stehen so viele Fabriken gerade hier?“, fragt Sofia. Finde es heraus.',
    notiz: `<p>Das wichtigste Industriegebiet Italiens ist das <b>Industriedreieck Mailand – Turin – Genua</b>. Italien ist nach Deutschland das zweitgrößte Industrieland der EU.</p>
@@ -311,7 +312,7 @@ const ST = [
     { type: 'tf', lv: 'p', q: 'Richtig oder falsch?', items: [['Im Süden stehen einzelne Werke vor allem an den Küsten.', true], ['Das Landesinnere im Süden ist stark industrialisiert.', false], ['Genua ist ein wichtiger Hafen.', true]] }
    ] },
 
- { id: 'st8', short: 'Landwirtschaft', title: 'Reis, Oliven und Parmesan', sub: 'Landwirtschaft in Italien', tag: 'Landwirtschaft',
+ { id: 'st8', bx: BX.st8, short: 'Landwirtschaft', title: 'Reis, Oliven und Parmesan', sub: 'Landwirtschaft in Italien', tag: 'Landwirtschaft',
    album: ['img/reisfeld.jpg', 'Reisfelder in der Po-Ebene'],
    auftrag: 'Zwischen Turin und Mailand fahrt ihr an überfluteten Feldern vorbei. „Hier wächst Reis!“, sagt Sofia. Später im Süden siehst du Olivenhaine bis zum Horizont. Finde heraus, was wo wächst.',
    notiz: `<p><b>In der Po-Ebene</b> im Norden ist der Boden fruchtbar und es gibt genug Wasser. Hier wachsen <b>Reis</b>, <b>Mais</b>, Weizen und Obst. Italien erzeugt rund die <b>Hälfte des Reises der EU</b>, fast alles in der Po-Ebene. Viele Bauern halten <b>Milchkühe</b>. Aus ihrer Milch wird zum Beispiel <b>Parmesan</b> gemacht.</p>
@@ -525,6 +526,7 @@ function stationView(s) {
   ${s.notiz && s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   ${s.notiz && !s.notizFirst ? `<div class="notiz"><b>Aus dem Reisetagebuch · ${s.tag}</b>${s.notiz}</div>` : ''}
+  ${s.bx || ''}
   <div id="tasks"></div>
   <div id="result"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
@@ -542,6 +544,7 @@ function route() {
   ANIMS = [];
   const h = location.hash.slice(1); const s = ST.find(x => x.id === h);
   s ? stationView(s) : startView();
+  if (s && window.QX7) QX7(app);
   updateNav();
 }
 $$('.lv button').forEach(b => b.onclick = () => setLV(b.dataset.lv));
