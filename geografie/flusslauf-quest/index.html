@@ -1,4 +1,64 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.merk,.bx{position:relative;border-radius:14px;padding:10px 16px 10px 58px;margin:12px 0;border:2px solid;min-height:44px}
+.merk::before,.bx::before{position:absolute;left:14px;top:10px;font-size:30px;line-height:1}
+.merk,.bx.merke{background:#fff6d6;border-color:#f2cf63}.merk::before,.bx.merke::before{content:"💡";animation:xglow 1.8s ease-in-out infinite}
+.bx.achtung{background:#fde8e6;border-color:#ee9b93}.bx.achtung::before{content:"⚠️";animation:xwob 1.6s ease-in-out infinite}
+.bx.tipp{background:#e4f0fb;border-color:#93bde8}.bx.tipp::before{content:"🔍";animation:xlook 2s ease-in-out infinite}
+.bx.besser{background:#f0e8fb;border-color:#c3a6ea}.bx.besser::before{content:"✨";animation:xspark 2.2s ease-in-out infinite}
+.bx.atlas{background:#e5f5e8;border-color:#93cf9f}.bx.atlas::before{content:"🌍";animation:xspin 6s linear infinite}
+.bx.rekord{background:#f1f1ee;border-color:#c9c7bd}.bx.rekord::before{content:"🏆";animation:xhop 1.4s ease-in-out infinite}
+.bx>b:first-child,.merk>b:first-child{display:block;font-family:Fredoka,Nunito,sans-serif;font-size:17px;margin-bottom:2px}
+.bx ul,.merk ul{margin:6px 0 0}
+@keyframes xglow{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.18);filter:brightness(1.35) drop-shadow(0 0 6px #ffd24a)}}
+@keyframes xwob{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes xlook{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes xspark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(18deg) scale(1.15)}}
+@keyframes xspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes xhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.fig{display:flex;gap:12px;align-items:flex-start;margin:14px 0}
+.fig .av{flex:none;width:64px;height:64px;border-radius:50%;background:#fff center/cover no-repeat;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:34px;animation:xhop 2.4s ease-in-out infinite}
+.fig .sp{position:relative;background:#fff;border:2px solid #d6dee6;border-radius:16px;padding:8px 14px;flex:1}
+.fig .sp::before{content:"";position:absolute;left:-10px;top:20px;border:8px solid transparent;border-right-color:#d6dee6;border-left:0}
+.fig .sp b.nm{display:block;font-family:Fredoka,Nunito,sans-serif;color:#2f6fa3}
+.gl{border-bottom:2px dotted #2f6fa3;cursor:help;color:inherit}
+.gl::after{content:" 📖";font-size:.75em}
+#glpop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:#fff;border:2px solid #2f6fa3;border-radius:16px;padding:12px 16px 14px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:999;animation:xup .25s ease-out}
+#glpop img{width:100%;border-radius:10px;margin-top:8px;display:block}
+#glpop .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:22px;cursor:pointer}
+#glpop h4{margin:0 26px 4px 0;font-family:Fredoka,Nunito,sans-serif;font-size:19px;color:#2f6fa3}
+@keyframes xup{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.zv{background:#f7f9fb;border:2px solid #dbe3ea;border-radius:14px;padding:10px 16px;margin:12px 0}
+.zv .zt{font-family:Fredoka,Nunito,sans-serif;font-size:17px;margin-bottom:6px}.zv .zt::before{content:"📏 "}
+.zr{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.zr i{display:block;height:18px;border-radius:9px;background:var(--zc,#2f6fa3);width:var(--w);animation:xbar 1.4s ease-out}
+.zr b{white-space:nowrap}
+@keyframes xbar{from{width:0}}
+.vn{position:relative;margin:12px 0;border-radius:14px;overflow:hidden;user-select:none;touch-action:none}
+.vn img{display:block;width:100%}
+.vn .top{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.vn .top img{width:100%;height:100%;object-fit:cover}
+.vn .ln{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4)}
+.vn .ln::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.vn .la,.vn .lb{position:absolute;top:10px;background:rgba(0,0,0,.6);color:#fff;padding:3px 10px;border-radius:10px;font-weight:700;font-size:14px}
+.vn .la{left:10px}.vn .lb{right:10px}
+.vn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.vncap{font-size:13px;color:#667;margin:-6px 0 12px;text-align:center}
+.bf{margin:12px 0}.bf .stage{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:var(--ar,1)}
+.bf .fr{position:absolute;inset:0;background-repeat:no-repeat;opacity:0;transition:opacity .7s}
+.bf .fr.on{opacity:1}
+.bf .cap{margin-top:8px;font-size:16px;min-height:44px;display:flex;gap:10px;align-items:center}
+.bf .cap .n{flex:none;width:34px;height:34px;border-radius:50%;background:#2f6fa3;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.bf .ctl{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.bf .dots{display:flex;gap:6px;align-items:center;margin-left:auto}.bf .dots span{width:12px;height:12px;border-radius:50%;background:#cdd6df}.bf .dots span.on{background:#2f6fa3}
+.weg{background:#fff;border-radius:18px;padding:10px 12px 6px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow-x:auto}
+.weg svg{display:block;width:100%;height:auto}
+.weg .wt{font-family:Fredoka,Nunito,sans-serif;font-size:16px;color:#2f6fa3;margin:0 4px 2px}
+.weg .me{animation:xhop 1.6s ease-in-out infinite}
+
+.map .flow{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:6 18;opacity:.85;animation:xflow 1.4s linear infinite;pointer-events:none}
+@keyframes xflow{to{stroke-dashoffset:-24}}
+.card .bx,.card .zv{margin:4px 0}
+
+</style></head><body>
 <title>Flusslauf-Quest – Kanufahrt</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
 <style>
@@ -151,6 +211,115 @@ h1,h2,.q,.big,.bucket h3{font-weight:600}
 </div>
 
 <script>
+var IMG=window.IMG||{};IMG.ki_otto='img/ki_otto.jpg';
+const QX = {"fig": {"name": "Otter Otto", "img": "ki_otto", "pos": "50% 16%", "size": "230%", "emoji": "🦦"}, "gloss": {"Quelle": {"t": "Der Ort, an dem ein Fluss oder Bach entspringt – meist im Gebirge.", "f": ["Quelle", "Quellen", "Quellgebiet"]}, "Mündung": {"t": "Der Ort, an dem ein Fluss in einen anderen Fluss oder ins Meer fließt.", "f": ["Mündung", "Mündungsgebiet", "mündet", "münden"]}, "Oberlauf": {"t": "Der erste Abschnitt eines Flusses im Gebirge, nahe der Quelle. Das Gefälle ist groß, das Wasser fließt schnell."}, "Mittellauf": {"t": "Der mittlere Abschnitt eines Flusses im Hügelland. Das Gefälle ist mittel."}, "Unterlauf": {"t": "Der letzte Abschnitt eines Flusses im Flachland, nahe der Mündung. Der Fluss fließt langsam."}, "Gefälle": {"t": "Wie steil es bergab geht. Je größer das Gefälle, desto schneller fließt das Wasser."}, "Talsohle": {"t": "Der Boden eines Tals, auf dem der Fluss fließt."}, "Talhang": {"t": "Die Seitenwand eines Tals.", "f": ["Talhang", "Talhänge", "Talhängen"]}, "Klamm": {"t": "Ein sehr enges Tal mit fast senkrechten Wänden. Der Fluss füllt die ganze Talsohle aus."}, "Kerbtal": {"t": "Ein Tal mit steilen Hängen und sehr schmaler Talsohle. Im Querschnitt sieht es aus wie ein V."}, "Sohlental": {"t": "Ein Tal mit mäßig steilen Hängen und einer breiten, flachen Talsohle."}, "Muldental": {"t": "Ein Tal mit abgerundeten, flachen Hängen und einer breiten Talsohle – wie eine Mulde."}, "Mäander": {"t": "Große Schlingen, in denen sich ein Fluss im flachen Land hin und her windet."}, "Seitenerosion": {"t": "Der Fluss nagt am Ufer und trägt dort Boden und Gestein ab. So wird das Tal breiter."}, "Querschnitt": {"t": "Man schneidet gedanklich quer durch das Tal und schaut von vorn darauf."}}};
+(function(){
+const QXc = (typeof QX !== "undefined") ? QX : {fig:null, gloss:{}};
+function figAv(){const f=QXc.fig;if(!f)return '<div class="av">🙂</div>';return f.img&&IMG[f.img]?`<div class="av" style="background-image:url(${IMG[f.img]});background-position:${f.pos||"center"};background-size:${f.size||"cover"}"></div>`:`<div class="av">${f.emoji||"🙂"}</div>`;}
+function decorFig(root){root.querySelectorAll(".fig:not([data-ok])").forEach(el=>{el.dataset.ok=1;const nm=QXc.fig?QXc.fig.name:"";el.innerHTML=figAv()+`<div class="sp">${nm?`<b class="nm">${nm} sagt:</b>`:""}${el.innerHTML}</div>`;});}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function glossify(root){
+  const G=QXc.gloss||{};const keys=Object.keys(G).sort((a,b)=>b.length-a.length);if(!keys.length)return;
+  const used=new Set();
+  const forms=[];keys.forEach(k=>{(G[k].f||[k]).forEach(f=>forms.push([f,k]));});
+  forms.sort((a,b)=>b[0].length-a[0].length);
+  const re=new RegExp("(^|[^A-Za-zÄÖÜäöüß])("+forms.map(x=>esc(x[0])).join("|")+")(?![A-Za-zÄÖÜäöüß])");
+  const fmap=Object.fromEntries(forms);
+  const walk=(n)=>{
+    if(n.nodeType===3){
+      let txt=n.nodeValue,m;
+      while((m=re.exec(txt))){
+        const w=m[2],k=fmap[w];
+        if(used.has(k)){ const idx=m.index+m[1].length+w.length; const rest=txt.slice(idx); const before=document.createTextNode(txt.slice(0,idx)); n.parentNode.insertBefore(before,n); txt=rest; n.nodeValue=txt; continue;}
+        used.add(k);
+        const s=m.index+m[1].length;
+        const pre=document.createTextNode(txt.slice(0,s));
+        const sp=document.createElement("span");sp.className="gl";sp.textContent=w;sp.dataset.k=k;sp.tabIndex=0;sp.setAttribute("role","button");
+        n.parentNode.insertBefore(pre,n);n.parentNode.insertBefore(sp,n);
+        txt=txt.slice(s+w.length);n.nodeValue=txt;
+      }
+      return;
+    }
+    if(n.nodeType!==1)return;
+    if(n.namespaceURI==="http://www.w3.org/2000/svg")return;const t=n.tagName;if(/^(H1|H2|H3|H4|BUTTON|SCRIPT|STYLE|FIGCAPTION)$/.test(t)||n.classList.contains("gl")||n.classList.contains("kitag")||n.classList.contains("kicker")||n.classList.contains("nm"))return;
+    Array.from(n.childNodes).forEach(walk);
+  };
+  walk(root);
+  root.querySelectorAll(".gl").forEach(el=>{const f=()=>showGl(el.dataset.k);el.onclick=f;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}};});
+}
+function showGl(k){const g=QXc.gloss[k];if(!g)return;closeGl();const d=document.createElement("div");d.id="glpop";d.setAttribute("role","dialog");
+  d.innerHTML=`<button class="x" aria-label="Schließen">×</button><h4>📖 ${k}</h4><div>${g.t}</div>${g.img&&IMG[g.img]?`<img src="${IMG[g.img]}" alt="">`:""}`;
+  document.body.appendChild(d);d.querySelector(".x").onclick=closeGl;}
+function closeGl(){const o=document.getElementById("glpop");if(o)o.remove();}
+window.closeGl=closeGl;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeGl();});
+function initVN(root){root.querySelectorAll(".vn:not([data-ok])").forEach(el=>{el.dataset.ok=1;const a=IMG[el.dataset.a],b=IMG[el.dataset.b];
+  el.innerHTML=`<img src="${b}" alt=""><div class="top"><img src="${a}" alt=""></div><div class="ln"></div><span class="la">${el.dataset.la||"vorher"}</span><span class="lb">${el.dataset.lb||"nachher"}</span><input type="range" min="0" max="100" value="50" aria-label="Regler: vorher und nachher vergleichen">`;
+  const inp=el.querySelector("input"),top=el.querySelector(".top"),ln=el.querySelector(".ln");
+  const set=v=>{top.style.clipPath=`inset(0 ${100-v}% 0 0)`;ln.style.left=v+"%";};inp.oninput=()=>set(inp.value);set(50);});}
+let bfTimers=[];
+function initBF(root){bfTimers.forEach(clearInterval);bfTimers=[];root.querySelectorAll(".bf:not([data-ok])").forEach(el=>{el.dataset.ok=1;
+  const caps=JSON.parse(el.dataset.caps);const n=caps.length;const img=IMG[el.dataset.img];const frames=el.dataset.frames?JSON.parse(el.dataset.frames):null;
+  let st=`<div class="stage" style="--ar:${el.dataset.ar||"0.6"}">`;
+  caps.forEach((c,i)=>{const fr=frames?frames[i]:null;st+=frames?`<div class="fr" style="background-image:url(${IMG[fr]});background-size:cover;background-position:center"></div>`:`<div class="fr" style="background-image:url(${img});background-size:${n*100}% 100%;background-position:${n>1?i/(n-1)*100:0}% 0"></div>`;});
+  st+=`</div><div class="cap" aria-live="polite"><span class="n">1</span><span class="tx"></span></div><div class="ctl"><button class="btn light small pv">◀ zurück</button><button class="btn light small pl">⏸ Pause</button><button class="btn light small nx">weiter ▶</button><span class="dots">${caps.map(()=>"<span></span>").join("")}</span></div>`;
+  el.innerHTML=st;let cur=0,run=true;const frs=el.querySelectorAll(".fr"),dots=el.querySelectorAll(".dots span");
+  const show=i=>{cur=(i+n)%n;frs.forEach((f,j)=>f.classList.toggle("on",j===cur));dots.forEach((d,j)=>d.classList.toggle("on",j===cur));el.querySelector(".n").textContent=cur+1;el.querySelector(".tx").innerHTML=caps[cur];};
+  show(0);const t=setInterval(()=>{if(run&&document.body.contains(el))show(cur+1);},Number(el.dataset.ms||3500));bfTimers.push(t);
+  el.querySelector(".pv").onclick=()=>{run=false;el.querySelector(".pl").textContent="▶ Abspielen";show(cur-1);};
+  el.querySelector(".nx").onclick=()=>{run=false;el.querySelector(".pl").textContent="▶ Abspielen";show(cur+1);};
+  el.querySelector(".pl").onclick=()=>{run=!run;el.querySelector(".pl").textContent=run?"⏸ Pause":"▶ Abspielen";};
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){run=false;el.querySelector(".pl").textContent="▶ Abspielen";}
+});}
+function enrich(root){if(!root)return;decorFig(root);root.querySelectorAll(".info").forEach(glossify);initVN(root);initBF(root);if(window.QXanim)window.QXanim(root);}
+window.QXenrich=enrich;window.QXgloss=glossify;
+function wegweiser(){
+  const mains=STATIONS.map((s,i)=>[s,i]).filter(([s])=>!s.bonus&&!s.train);if(!mains.length)return;
+  const st=mains.map(([s,i])=>{const r=stStars(s);return {i,done:r.m>0&&r.g===r.m,part:r.g>0};});
+  let cur=st.findIndex(x=>!x.done);const fin=cur<0;if(fin)cur=st.length-1;
+  const W=760,H=150,n=st.length,x=k=>40+k*(W-80)/(n-1||1),y=k=>k%2?118:68;
+  let d=`M${x(0)},${y(0)}`;for(let k=1;k<n;k++){const mx=(x(k-1)+x(k))/2;d+=` C${mx},${y(k-1)} ${mx},${y(k)} ${x(k)},${y(k)}`;}
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Wegweiser: Station ${cur+1} von ${n}"><path d="${d}" fill="none" stroke="#e3d7b8" stroke-width="16" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/>`;
+  st.forEach((o,k)=>{const c=o.done?"#4caf50":k===cur?"#2f6fa3":"#b8c2cc";s+=`<g style="cursor:pointer" onclick="openStation(${o.i})"><circle cx="${x(k)}" cy="${y(k)}" r="17" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x(k)}" y="${y(k)+6}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">${o.done?"✓":k+1}</text></g>`;});
+  const fx=x(cur),fy=y(cur)-38;const f=QXc.fig;
+  const figSvg=f&&f.img&&IMG[f.img]?`<clipPath id="wgc"><circle cx="${fx}" cy="${fy}" r="20"/></clipPath><circle cx="${fx}" cy="${fy}" r="22" fill="#fff"/><image href="${IMG[f.img]}" x="${fx-(f.svgW||60)/2+(f.svgX||0)}" y="${fy-(f.svgW||60)/2+(f.svgY||0)}" width="${f.svgW||60}" height="${f.svgW||60}" preserveAspectRatio="xMidYMid slice" clip-path="url(#wgc)"/>`:`<text x="${fx}" y="${fy+10}" text-anchor="middle" font-size="30">${(f&&f.emoji)||(K()?"🥾":"🚶")}</text>`;
+  s+=`<g class="me">${figSvg}</g>`;
+  s+=`<text x="${W-30}" y="${H-6}" text-anchor="end" font-size="22">${fin?"🏅":"🏁"}</text></svg>`;
+  const box=document.createElement("div");box.className="weg";box.innerHTML=`<div class="wt">🧭 Dein Weg: ${fin?"Alle Stationen geschafft!":"Weiter mit Station "+(cur+1)}</div>`+s;
+  const m=document.querySelector(".modes");if(m)m.after(box);
+}
+if(typeof home==='function'&&typeof openStation==='function'){const _home=home;window.home=home=function(){_home.apply(this,arguments);wegweiser();};
+const _os=openStation;window.openStation=openStation=function(){_os.apply(this,arguments);enrich(document.getElementById("app")||document.body);};
+const _play=play;window.play=play=function(){closeGl();_play.apply(this,arguments);enrich(document.getElementById("app")||document.body);};}
+})();
+(function(){
+const STEPS=["Das Schiff fährt in die Schleusenkammer.","Das Tor hinter dem Schiff wird geschlossen.","Wasser wird eingelassen, bis es so hoch steht wie auf der anderen Seite.","Das vordere Tor öffnet sich.","Das Schiff fährt aus der Schleuse hinaus."];
+const BOAT=[60,250,250,250,250,450];const WL=[150,150,150,90,90,90];const G1=[0,0,1,1,1,1];const G2=[1,1,1,1,0,0];
+function svg(){return `<svg viewBox="0 0 560 200" style="width:100%;display:block;border-radius:14px;background:#dff0fb">
+<rect x="0" y="150" width="190" height="50" fill="#5aa9e0"/><rect x="370" y="90" width="190" height="110" fill="#5aa9e0"/>
+<rect x="0" y="180" width="190" height="20" fill="#8a7355"/><rect x="370" y="180" width="190" height="20" fill="#8a7355"/><rect x="190" y="180" width="180" height="20" fill="#8a7355"/>
+<rect class="wl" x="190" y="150" width="180" height="50" fill="#5aa9e0" style="transition:all 1.6s ease-in-out"/>
+<rect x="183" y="60" width="9" height="140" fill="#6b6b6b"/><rect x="368" y="60" width="9" height="140" fill="#6b6b6b"/>
+<rect class="g1" x="186" y="60" width="8" height="120" fill="#c0392b" style="transition:transform 1s;transform-box:fill-box;transform-origin:center top"/>
+<rect class="g2" x="366" y="60" width="8" height="120" fill="#c0392b" style="transition:transform 1s;transform-box:fill-box;transform-origin:center top"/>
+<g class="bt" style="transition:transform 1.6s ease-in-out"><path d="M0,0 h70 l-10,16 h-50 z" fill="#fff" stroke="#2b3a4a" stroke-width="2"/><rect x="18" y="-16" width="26" height="16" fill="#e8a33d" stroke="#2b3a4a" stroke-width="2"/></g>
+<text x="95" y="30" text-anchor="middle" font-size="15" font-family="Nunito,sans-serif" fill="#2b3a4a">unten</text><text x="465" y="30" text-anchor="middle" font-size="15" font-family="Nunito,sans-serif" fill="#2b3a4a">oben</text><text x="280" y="30" text-anchor="middle" font-size="15" font-weight="700" font-family="Nunito,sans-serif" fill="#2b3a4a">Schleusenkammer</text>
+</svg>`;}
+window.QXanim=function(root){root.querySelectorAll(".schleuse:not([data-ok])").forEach(el=>{el.dataset.ok=1;
+ el.innerHTML=svg()+`<div class="bf"><div class="cap" aria-live="polite"><span class="n">1</span><span class="tx"></span></div><div class="ctl"><button class="btn light small pv">◀ zurück</button><button class="btn light small pl">⏸ Pause</button><button class="btn light small nx">weiter ▶</button></div></div>`;
+ let k=0,run=!matchMedia("(prefers-reduced-motion: reduce)").matches;const q=s=>el.querySelector(s);
+ const show=i=>{k=(i+6)%6;const s=Math.min(k,5);q(".wl").setAttribute("y",WL[k]);q(".wl").setAttribute("height",200-WL[k]);
+  q(".g1").style.transform=G1[k]?"scaleY(1)":"scaleY(0.05)";q(".g2").style.transform=G2[k]?"scaleY(1)":"scaleY(0.05)";
+  const by=(k>=3?WL[k]:150)-8;q(".bt").style.transform=`translate(${BOAT[k]}px,${by}px)`;
+  q(".n").textContent=k===0?"▶":k;q(".tx").textContent=k===0?"Ein Schiff will von unten nach oben fahren.":STEPS[k-1];};
+ show(0);const t=setInterval(()=>{if(!document.body.contains(el)){clearInterval(t);return;}if(run)show(k+1);},2600);
+ q(".pv").onclick=()=>{run=false;q(".pl").textContent="▶ Abspielen";show(k-1);};q(".nx").onclick=()=>{run=false;q(".pl").textContent="▶ Abspielen";show(k+1);};
+ q(".pl").onclick=()=>{run=!run;q(".pl").textContent=run?"⏸ Pause":"▶ Abspielen";};
+ if(!run)q(".pl").textContent="▶ Abspielen";});};
+})();
+
+</script>
+<script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)};
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
@@ -284,6 +453,7 @@ function nearestRiver(x,y){
 /* ---------- Level 1: Flüsse auf der Karte ---------- */
 function levelKarte(card){
   card.appendChild(el('h2','','Level 1: Flüsse in Deutschland'));
+  card.appendChild(el('div','fig','Hallo, ich bin Otter Otto! Ich wohne am Fluss und kenne jede Kurve. Ich paddle mit dir von der Quelle bis zur Mündung. In den bunten Kästen kannst du auf Wörter mit 📖 tippen, wenn du sie nicht kennst.'));
   card.appendChild(el('p','task','Auf der Karte siehst du die 13 wichtigsten Flüsse. Tippe auf den Fluss, der gesucht wird. Die Städte helfen dir beim Orientieren.'));
   var q=el('p','q',''),pr=el('p','task',''),wrap=el('div','demap',mapSvg()),msg=el('p','msg','');
   card.appendChild(pr);card.appendChild(q);card.appendChild(wrap);card.appendChild(msg);
@@ -307,13 +477,15 @@ function levelKarte(card){
       if(tries>=2)g(want).classList.add('hint');
     }
   });
+  card.appendChild(el('div','zv','<div class="zt">Wie lang sind die Flüsse in Deutschland?</div><div class="zr"><span>Rhein</span><i style="--w:100%"></i><b>865 km</b></div><div class="zr"><span>Elbe</span><i style="--w:84%"></i><b>727 km</b></div><div class="zr"><span>Donau</span><i style="--w:74.8%"></i><b>647 km</b></div><div class="zr"><span>Main</span><i style="--w:60.6%"></i><b>524 km</b></div><p style="margin:6px 0 0">Gemessen wird nur die Strecke innerhalb Deutschlands.</p>'));
+  card.appendChild(el('div','bx rekord','<b>Rekord</b>Der Rhein fließt die längste Strecke durch Deutschland. Insgesamt ist aber die Donau viel länger: rund 2857 km – sie fließt bis ins Schwarze Meer.'));
   ask();
 }
 
 /* ---------- Level 2: Quelle und Mündung ---------- */
 function levelQuelle(card){
   card.appendChild(el('h2','','Level 2: Quelle und Mündung'));
-  card.appendChild(el('div','info','<b>Merke:</b> Jeder Fluss hat eine <b>Quelle</b> und eine <b>Mündung</b>. Als Quelle bezeichnet man das Gebiet, in dem ein Fluss oder Bach entspringt. Meist sind dies Gebirge. Die Mündung eines Flusses ist der Ort, an dem ein Fluss oder Bach in einen anderen Fluss oder ins Meer fließt.'));
+  card.appendChild(el('div','bx merke','<b>Merke!</b>Jeder Fluss hat eine <b>Quelle</b> und eine <b>Mündung</b>. Als Quelle bezeichnet man das Gebiet, in dem ein Fluss oder Bach entspringt. Meist sind dies Gebirge. Die Mündung eines Flusses ist der Ort, an dem ein Fluss oder Bach in einen anderen Fluss oder ins Meer fließt.'));
   var task=el('p','task',''),tb=el('div','qtab',''),msg=el('p','msg',''),trayBox=el('div','','');
   tb.appendChild(el('div','qh','<span>Fluss</span><span>Quellgebiet</span><span>Mündungsgebiet</span>'));
   var cells={};
@@ -353,6 +525,8 @@ function level1(card){
     onCorrect:function(c,t){t.textContent=c.text;t.className='slot full'},
     onAllDone:function(mi){finish(card,mi,'Der Fluss hat fünf Stationen. Jetzt kommen die Talformen.')}});
   var river=map.querySelector('#river'),len=river.getTotalLength(),NS='http://www.w3.org/2000/svg';
+  var fl=river.cloneNode();fl.removeAttribute('id');fl.setAttribute('class','flow');river.parentNode.insertBefore(fl,river.nextSibling);
+  card.insertBefore(el('div','bx achtung','<b>Achtung, nicht verwechseln!</b>Die <b>Quelle</b> ist der Anfang des Flusses, meist oben im Gebirge. Die <b>Mündung</b> ist sein Ende – am Meer oder an einem anderen Fluss. Die weißen Striche zeigen dir, in welche Richtung das Wasser fließt.'),wrap);
   function pt(f){return river.getPointAtLength(len*f)}
   [.3,.4,.58,.66,.74,.9].forEach(function(f){
     var p=pt(f),g=document.createElementNS(NS,'g');
@@ -387,12 +561,14 @@ function level2(card){
     var b=el('button','slot empty','?');b.type='button';b.setAttribute('aria-label','Feld für Talform');
     inn.appendChild(b);inn.appendChild(el('p','cap',''));t.appendChild(inn);grid.appendChild(t);m.target(b,k);
   });
+  card.appendChild(el('div','bx achtung','<b>Achtung, nicht verwechseln!</b>Klamm und Kerbtal sind beide eng und steil. Bei der <b>Klamm</b> sind die Wände fast senkrecht und der Fluss füllt die ganze Talsohle aus. Das <b>Kerbtal</b> sieht aus wie ein V.'));
   card.appendChild(grid);card.appendChild(m.tray);card.appendChild(msg);
 }
 
 /* ---------- Level 3: Abschnitte sortieren ---------- */
 function level3(card){
   card.appendChild(el('h2','','Level 5: Welcher Abschnitt ist das?'));
+  card.appendChild(el('div','fig','Tipp von mir: Überlege bei jeder Aussage, wie steil es dort bergab geht. Steil heißt Gebirge, flach heißt Flachland.'));
   card.appendChild(el('p','task','Tippe eine Aussage an. Tippe dann auf den Abschnitt, zu dem sie passt.'));
   var data=[
    ['Das Gefälle ist sehr groß, das Wasser fließt schnell.','Oberlauf'],
@@ -417,6 +593,7 @@ function level3(card){
     bk.appendChild(t);m.target(t,b[0]);
   });
   card.appendChild(bk);card.appendChild(m.tray);card.appendChild(msg);
+  card.appendChild(el('div','bx besser','<b>Besserwisser</b>Das Wort „Mäander“ kommt von einem Fluss in der heutigen Türkei. Er hieß früher Maiandros und windet sich in vielen Schlingen durch das Land.'));
 }
 
 /* ---------- Level 4: Wahr oder falsch ---------- */
@@ -495,6 +672,7 @@ function render(){
   c.appendChild(el('div','log','<svg viewBox="-34 -26 68 52" aria-hidden="true">'+canoe(0,8,0)+'</svg><span>'+LOG[current]+'</span>'));
   LEVELS[current](c);
 }
+var _rr=render;render=function(){_rr();setTimeout(function(){if(window.QXenrich)window.QXenrich(stage);stage.querySelectorAll('.bx').forEach(function(b){window.QXgloss(b)})},0)};
 render();
 })();
 </script>
