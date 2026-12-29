@@ -324,6 +324,7 @@ const SP = [
 window.SP = SP;
 
 /* ================= Stationen ================= */
+const BX = {"st5": "<div class=\"bx rekord\"><b>Rekord</b>Affenbrotbäume werden sehr alt: Viele sind mehrere hundert Jahre alt, einige sogar über 1000 Jahre.</div>", "st8": "<div class=\"bx besser\"><b>Besserwisser</b>Von den Big Five ist der <b>Leopard</b> am schwersten zu entdecken. Er jagt vor allem nachts und ruht tagsüber gut versteckt, oft hoch oben in einem Baum.</div>"};
 const ST = [
  { id: 'st1', short: 'Grasländer der Tropen', title: 'Grasländer der Tropen', sub: 'Was sind Savannen?', tag: 'Vor der Reise',
    auftrag: 'Rangerin Amara bereitet dich auf die Reise vor. Finde heraus, was Savannen sind, wo es sie gibt und wie sie sich zwischen Wüste und Regenwald verändern.',
@@ -373,7 +374,7 @@ const ST = [
     { type: 'mc', q: 'Wovon leben die meisten Menschen in der Dornstrauchsavanne?', o: ['von der Viehhaltung mit Schafen, Ziegen und Rindern', 'vom Anbau von Bananen', 'vom Fischfang', 'von zwei Ernten im Jahr'], a: 0 },
     { type: 'gap', lv: 'p', q: 'Begründe, warum Ackerbau hier kaum möglich ist.', text: 'In der Dornstrauchsavanne fallen nur {{200}} bis 500 mm Niederschlag. Die {{Regenzeit}} ist sehr kurz. Deshalb wächst nur {{dürreresistente|trockenresistente}} Hirse. Die Menschen leben vor allem von der {{Viehhaltung}}.' }
    ] },
- { id: 'st5', short: 'Trockensavanne', title: 'Die Trockensavanne', sub: 'Schirmakazien und Affenbrotbäume', tag: 'Navrongo · Ghana',
+ { id: 'st5', bx: BX['st5'], short: 'Trockensavanne', title: 'Die Trockensavanne', sub: 'Schirmakazien und Affenbrotbäume', tag: 'Navrongo · Ghana',
    auftrag: 'Weiter geht es nach Süden bis Navrongo in Ghana. Vergleiche das Klima mit Timbuktu und finde heraus, wie der Affenbrotbaum an die Trockenheit angepasst ist.',
    notiz: `<p>Je weiter wir nach Süden fahren, desto höher wird das Gras. In der <b>Trockensavanne</b> dauert die Regenzeit <b>4,5 bis 7 Monate</b>, es fallen <b>500 bis 1000 mm</b> im Jahr. Das Gras ist <b>brusthoch</b>, es gibt einen <b>lichten Baumbestand</b> mit <b>Schirmakazien</b> und <b>Affenbrotbäumen</b>. Die Pflanzen sind an die Trockenheit angepasst: <b>Kleine, lederartige, harte Blätter</b> schützen vor zu viel Verdunstung, manche Bäume speichern Wasser im Stamm oder in der Wurzel. Trotzdem ist die Gefahr von <b>Dürren</b> hoch. Die Bauern haben <b>eine Ernte</b> im Jahr: Hirse, Mais, Bohnen und Maniok.</p>
    <p>Am Abend sitzen wir unter einem riesigen <b>Affenbrotbaum</b>. Amara klopft an den dicken Stamm: „Er ist wie ein Wasserspeicher. In der Regenzeit saugt er sich voll, und in der Trockenzeit lebt er von seinen Vorräten. Außerdem wirft er in der Trockenzeit seine Blätter ab, damit er kaum Wasser verliert.“ Dann erzählt sie eine Sage: „Als Gott die Welt erschuf, beschwerte sich der Affenbrotbaum. Er wollte unbedingt größer und schöner sein als alle anderen Bäume. Gott war zornig über das Gemecker, riss ihn aus dem Boden und steckte ihn verkehrt herum wieder in die Erde – sodass seine Wurzeln in den Himmel ragten.“</p>`,
@@ -415,7 +416,7 @@ const ST = [
     { type: 'sort', q: 'Vegetation und Landnutzung: Zu welcher Savanne passt es?', cats: ['Feuchtsavanne', 'Trockensavanne', 'Dornstrauchsavanne'], items: [['übermannshohes Gras', 0], ['Galeriewälder an den Flüssen', 0], ['zwei Ernten', 0], ['brusthohes Gras', 1], ['Affenbrotbäume und Schirmakazien', 1], ['eine Ernte', 1], ['kniehohes Gras', 2], ['Dornsträucher und Sukkulenten', 2], ['vor allem Viehhaltung', 2]] },
     { type: 'gap', q: 'Vergleiche die drei Klimadiagramme. Ergänze den Text.', text: 'Alle drei Klimastationen haben eine {{Trockenzeit}}. Je weiter man vom {{Äquator}} entfernt ist, desto {{länger}} wird die Trockenzeit. Die jährliche {{Niederschlagsmenge}} wird dabei immer {{geringer|niedriger|kleiner}}.', extra: ['kürzer', 'Wendekreis'] }
    ] },
- { id: 'st8', short: 'Safari: Big Five', title: 'Safari: Die Big Five', sub: 'Tiere der Savanne', tag: 'Serengeti · Tansania',
+ { id: 'st8', bx: BX['st8'], short: 'Safari: Big Five', title: 'Safari: Die Big Five', sub: 'Tiere der Savanne', tag: 'Serengeti · Tansania',
    auftrag: 'Mit dem Flugzeug geht es nach Ostafrika in die Serengeti. Mit Amara fährst du auf Safari. Lerne die Big Five kennen und finde heraus, wie die Tiere mit Regen- und Trockenzeit leben.',
    notiz: `<p>Frühmorgens sitzen wir im offenen Geländewagen. „Heute suchen wir die <b>Big Five</b>“, flüstert Amara: <b>Elefant, Nashorn, Büffel, Löwe und Leopard</b>. „Der Name kommt von Großwildjägern. Diese fünf Tiere galten als besonders gefährlich zu jagen. Heute ‚jagen‘ die Touristen sie nur noch mit der Kamera.“</p>
    <p>In der Serengeti erleben wir auch die große <b>Tierwanderung</b>: Über eine Million <b>Gnus</b> und viele Zebras ziehen durch die Savanne. „Sie folgen dem Regen“, erklärt Amara. „Wo es geregnet hat, wächst frisches Gras. In der Trockenzeit ziehen sie weiter zu Gebieten mit Wasser und Futter. Und die Raubtiere wie Löwen folgen ihnen.“</p>`,
@@ -643,6 +644,7 @@ function stationView(s) {
   ${s.notiz && s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   ${s.notiz && !s.notizFirst ? `<div class="notiz"><b>Aus dem Reisetagebuch · ${s.tag}</b>${s.notiz}</div>` : ''}
+  ${s.bx || ''}
   <div id="tasks"></div>
   <div id="result"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
@@ -660,6 +662,7 @@ function route() {
   ANIMS = [];
   const h = location.hash.slice(1); const s = ST.find(x => x.id === h);
   s ? stationView(s) : startView();
+  if (s && window.QX7) QX7(app);
   updateNav();
 }
 $$('.lv button').forEach(b => b.onclick = () => setLV(b.dataset.lv));
