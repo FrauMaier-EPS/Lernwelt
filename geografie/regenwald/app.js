@@ -237,6 +237,7 @@ R2.raten = function (t, c) {
 };
 
 /* ================= Stationen ================= */
+const BX = {"st2": "<div class=\"bx besser\"><b>Besserwisser</b>Am Waldboden kommt nur ein winziger Teil des Sonnenlichts an, oft nur etwa 1 bis 2 Prozent. Den Rest fangen die Baumkronen weiter oben ab.</div>", "st4": "<div class=\"bx besser\"><b>Besserwisser</b>Faultiere bewegen sich so wenig wie möglich, um Energie zu sparen. Vom Baum herunter kommen sie meist nur etwa einmal in der Woche – um ihr Geschäft zu machen.</div>"};
 const ST = [
  { id: 'st1', short: 'Der grüne Gürtel', title: 'Der grüne Gürtel', sub: 'Wo wächst der Regenwald?', tag: 'Amazonien',
    auftrag: 'Tico zeigt dir, wo auf der Erde tropische Regenwälder wachsen. Finde heraus, in welchen Ländern es sie gibt und wie viel Fläche sie bedecken.',
@@ -252,7 +253,7 @@ const ST = [
     { type: 'tf', q: 'Richtig oder falsch?', items: [['Amazonien ist das größte Regenwaldgebiet der Erde.', true], ['Die Regenwälder bedecken etwa die Hälfte der Landfläche.', false], ['In den Regenwäldern lebt mehr als die Hälfte aller Arten.', true], ['Tropische Regenwälder reichen bis zu den Polen.', false]] },
     { type: 'gap', lv: 'p', q: 'Beschreibe die Lage der tropischen Regenwälder. Ergänze den Text.', text: 'Die tropischen Regenwälder liegen in einem Gürtel rund um den {{Äquator}}, etwa bis zum {{10.|zehnten}} Breitengrad. Die größten Gebiete sind {{Amazonien}} in Südamerika, das {{Kongobecken}} in Afrika und Südostasien.' }
    ] },
- { id: 'st2', short: 'Stockwerkbau', title: 'Ein Wald wie ein Hochhaus', sub: 'Der Stockwerkbau', tag: 'Amazonien',
+ { id: 'st2', bx: BX['st2'], short: 'Stockwerkbau', title: 'Ein Wald wie ein Hochhaus', sub: 'Der Stockwerkbau', tag: 'Amazonien',
    auftrag: 'Tico fliegt mit dir vom Waldboden bis in die höchsten Baumkronen. Lerne die Stockwerke des Regenwaldes kennen.',
    notiz: `<p>„Halt dich fest, jetzt geht es nach oben!“, ruft Tico. Unten am Waldboden ist es <b>dunkel und windstill</b>, nur wenig Licht kommt hier an. Die Pflanzen der <b>Krautschicht</b> haben deshalb besonders <b>große Blätter</b>.</p>
    <p>Darüber wachsen in der <b>Baum- und Strauchschicht</b> kleinere und junge Bäume. Höher hinauf folgt die <b>Baumschicht</b> mit Bäumen über 30 Metern. Ihre Kronen bilden ein <b>dichtes Kronendach</b>. Dort oben wachsen <b>Lianen</b> und Pflanzen, die gar keinen Kontakt zum Boden haben, und dort leben die <b>meisten Tiere</b>. Ganz oben ragen einzelne <b>Urwaldriesen</b> heraus, bis zu <b>60 Meter</b> hoch.</p>`,
@@ -278,7 +279,7 @@ const ST = [
     { type: 'mc', q: 'Was bedeutet der Satz „Der Regenwald lebt auf dem Boden, nicht aus dem Boden“?', o: ['Die Nährstoffe kommen aus dem Kreislauf der Pflanzen, nicht aus dem armen Boden.', 'Die Bäume haben gar keine Wurzeln.', 'Der Wald wächst auf Felsen.', 'Der Boden ist besonders fruchtbar.'], a: 0 },
     { type: 'gap', lv: 'p', q: 'Erkläre den Nährstoffkreislauf. Ergänze den Text.', text: 'Abgestorbene Blätter und Äste werden von {{Wurzelpilzen}} schnell zersetzt. Dabei werden {{Nährstoffe}} frei, die die flachen {{Wurzeln}} sofort wieder aufnehmen. Diese Zweckgemeinschaft von Wurzeln und Pilzen nennt man {{Symbiose}}.' }
    ] },
- { id: 'st4', short: 'Überlebenskünstler', title: 'Überlebenskünstler', sub: 'Tricks von Tieren und Pflanzen', tag: 'Amazonien',
+ { id: 'st4', bx: BX['st4'], short: 'Überlebenskünstler', title: 'Überlebenskünstler', sub: 'Tricks von Tieren und Pflanzen', tag: 'Amazonien',
    auftrag: 'Im Regenwald haben Tiere und Pflanzen erstaunliche Tricks entwickelt, um zu überleben. Tico stellt dir vier Überlebenskünstler vor.',
    notiz: `<p>„Hier im Regenwald kämpfen alle um Licht und Nahrung“, sagt Tico. „Deshalb hat jeder seinen eigenen Trick.“ <b>Blattschneiderameisen</b> schneiden Blattstücke ab und tragen sie in ihr Nest. Dort zerkauen sie die Blätter und züchten darauf <b>Pilze</b>, von denen sie sich ernähren – eine Symbiose zwischen Pilz und Ameise.</p>
    <p><b>Aufsitzerpflanzen</b> (Epiphyten) wie die <b>Bromelien</b> wachsen hoch oben auf Ästen, wo sie mehr Licht bekommen. Sie nutzen den Baum nur als Unterlage und nehmen ihm keine Nährstoffe weg. Das <b>Faultier</b> hat ein braunes Fell, das oft <b>grünlich</b> schimmert: Darin wachsen <b>Algen</b>. Sie tarnen das Faultier in den Bäumen. Die <b>Wanderpalme</b> steht auf <b>Stelzwurzeln mit Stacheln</b>, die kleine Tiere davon abhalten, den Stamm hinaufzuklettern.</p>`,
@@ -621,6 +622,7 @@ function stationView(s) {
   ${s.notiz && s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   ${s.notiz && !s.notizFirst ? `<div class="notiz"><b>Aus dem Reisetagebuch · ${s.tag}</b>${s.notiz}</div>` : ''}
+  ${s.bx || ''}
   <div id="tasks"></div>
   <div id="result"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
@@ -638,6 +640,7 @@ function route() {
   ANIMS = [];
   const h = location.hash.slice(1); const s = ST.find(x => x.id === h);
   s ? stationView(s) : startView();
+  if (s && window.QX7) QX7(app);
   updateNav();
 }
 $$('.lv button').forEach(b => b.onclick = () => setLV(b.dataset.lv));
