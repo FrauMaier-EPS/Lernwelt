@@ -58,6 +58,16 @@
 @keyframes xflow{to{stroke-dashoffset:-24}}
 .card .bx,.card .zv{margin:4px 0}
 
+.stop.bonus{border-style:dashed;border-color:#8a63c7;background:#f6f1ff}
+.stop.bonus.on{border-style:solid;border-color:#6a3fb0}.stop.bonus.done{border-color:var(--good)}
+.stop .bic{flex:none;width:34px;height:34px;border-radius:50%;background:#8a63c7;color:#fff;display:grid;place-items:center;font-size:19px}
+.stop.bonus.done .bic{background:var(--good)}
+.hwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:6px 0 10px}
+.hwc{background:#f4f9fc;border:2px solid #d3e4ee;border-radius:14px;padding:10px 12px;line-height:1.45}
+.hwc .ic{font-size:30px;display:block;margin-bottom:2px}
+.hwc b{display:block;font-family:Fredoka,Nunito,sans-serif;font-size:17px;margin-bottom:2px}
+.hwh{font-family:Fredoka,Nunito,sans-serif;font-size:20px;margin:14px 0 2px}
+.card .vn,.card .bf{margin:8px 0}
 </style></head><body>
 <title>Flusslauf-Quest – Kanufahrt</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
@@ -211,8 +221,8 @@ h1,h2,.q,.big,.bucket h3{font-weight:600}
 </div>
 
 <script>
-var IMG=window.IMG||{};IMG.ki_otto='img/ki_otto.jpg';
-const QX = {"fig": {"name": "Otter Otto", "img": "ki_otto", "pos": "50% 16%", "size": "230%", "emoji": "🦦"}, "gloss": {"Quelle": {"t": "Der Ort, an dem ein Fluss oder Bach entspringt – meist im Gebirge.", "f": ["Quelle", "Quellen", "Quellgebiet"]}, "Mündung": {"t": "Der Ort, an dem ein Fluss in einen anderen Fluss oder ins Meer fließt.", "f": ["Mündung", "Mündungsgebiet", "mündet", "münden"]}, "Oberlauf": {"t": "Der erste Abschnitt eines Flusses im Gebirge, nahe der Quelle. Das Gefälle ist groß, das Wasser fließt schnell."}, "Mittellauf": {"t": "Der mittlere Abschnitt eines Flusses im Hügelland. Das Gefälle ist mittel."}, "Unterlauf": {"t": "Der letzte Abschnitt eines Flusses im Flachland, nahe der Mündung. Der Fluss fließt langsam."}, "Gefälle": {"t": "Wie steil es bergab geht. Je größer das Gefälle, desto schneller fließt das Wasser."}, "Talsohle": {"t": "Der Boden eines Tals, auf dem der Fluss fließt."}, "Talhang": {"t": "Die Seitenwand eines Tals.", "f": ["Talhang", "Talhänge", "Talhängen"]}, "Klamm": {"t": "Ein sehr enges Tal mit fast senkrechten Wänden. Der Fluss füllt die ganze Talsohle aus."}, "Kerbtal": {"t": "Ein Tal mit steilen Hängen und sehr schmaler Talsohle. Im Querschnitt sieht es aus wie ein V."}, "Sohlental": {"t": "Ein Tal mit mäßig steilen Hängen und einer breiten, flachen Talsohle."}, "Muldental": {"t": "Ein Tal mit abgerundeten, flachen Hängen und einer breiten Talsohle – wie eine Mulde."}, "Mäander": {"t": "Große Schlingen, in denen sich ein Fluss im flachen Land hin und her windet."}, "Seitenerosion": {"t": "Der Fluss nagt am Ufer und trägt dort Boden und Gestein ab. So wird das Tal breiter."}, "Querschnitt": {"t": "Man schneidet gedanklich quer durch das Tal und schaut von vorn darauf."}}};
+var IMG=window.IMG||{};IMG.ki_otto='img/ki_otto.jpg';IMG.hw_1='img/hw_1.jpg';IMG.hw_2='img/hw_2.jpg';IMG.hw_3='img/hw_3.jpg';
+const QX = {"fig": {"name": "Otter Otto", "img": "ki_otto", "pos": "50% 16%", "size": "230%", "emoji": "🦦"}, "gloss": {"Quelle": {"t": "Der Ort, an dem ein Fluss oder Bach entspringt – meist im Gebirge.", "f": ["Quelle", "Quellen", "Quellgebiet"]}, "Mündung": {"t": "Der Ort, an dem ein Fluss in einen anderen Fluss oder ins Meer fließt.", "f": ["Mündung", "Mündungsgebiet", "mündet", "münden"]}, "Oberlauf": {"t": "Der erste Abschnitt eines Flusses im Gebirge, nahe der Quelle. Das Gefälle ist groß, das Wasser fließt schnell."}, "Mittellauf": {"t": "Der mittlere Abschnitt eines Flusses im Hügelland. Das Gefälle ist mittel."}, "Unterlauf": {"t": "Der letzte Abschnitt eines Flusses im Flachland, nahe der Mündung. Der Fluss fließt langsam."}, "Gefälle": {"t": "Wie steil es bergab geht. Je größer das Gefälle, desto schneller fließt das Wasser."}, "Talsohle": {"t": "Der Boden eines Tals, auf dem der Fluss fließt."}, "Talhang": {"t": "Die Seitenwand eines Tals.", "f": ["Talhang", "Talhänge", "Talhängen"]}, "Klamm": {"t": "Ein sehr enges Tal mit fast senkrechten Wänden. Der Fluss füllt die ganze Talsohle aus."}, "Kerbtal": {"t": "Ein Tal mit steilen Hängen und sehr schmaler Talsohle. Im Querschnitt sieht es aus wie ein V."}, "Sohlental": {"t": "Ein Tal mit mäßig steilen Hängen und einer breiten, flachen Talsohle."}, "Muldental": {"t": "Ein Tal mit abgerundeten, flachen Hängen und einer breiten Talsohle – wie eine Mulde."}, "Mäander": {"t": "Große Schlingen, in denen sich ein Fluss im flachen Land hin und her windet."}, "Seitenerosion": {"t": "Der Fluss nagt am Ufer und trägt dort Boden und Gestein ab. So wird das Tal breiter."}, "Hochwasser": {"t": "Der Wasserstand eines Flusses steigt stark an. Der Fluss tritt über die Ufer."}, "Aue": {"t": "Das flache Land direkt am Fluss, das bei Hochwasser überschwemmt wird.", "f": ["Aue", "Auen"]}, "Deich": {"t": "Ein langer, hoher Wall aus Erde am Ufer. Er schützt das Land dahinter vor dem Wasser.", "f": ["Deich", "Deiche"]}, "Rückhaltebecken": {"t": "Ein großes Becken, das bei Hochwasser Wasser auffängt und es später langsam wieder abgibt."}, "Talsperre": {"t": "Eine große Staumauer quer durch ein Tal. Dahinter staut sich ein See.", "f": ["Talsperre", "Talsperren"]}, "versiegelt": {"t": "Der Boden ist mit Asphalt, Beton oder Pflaster bedeckt. Regen kann dort nicht versickern.", "f": ["versiegelt", "Versiegelte", "entsiegeln"]}, "renaturieren": {"t": "Einen begradigten Fluss wieder naturnah machen, zum Beispiel mit Kurven und Ufern voller Pflanzen."}, "Pegel": {"t": "Eine Messstelle am Fluss. Dort liest man ab, wie hoch das Wasser steht."}, "Flussbett": {"t": "Die Rinne, in der ein Fluss normalerweise fließt."}, "Querschnitt": {"t": "Man schneidet gedanklich quer durch das Tal und schaut von vorn darauf."}}};
 (function(){
 const QXc = (typeof QX !== "undefined") ? QX : {fig:null, gloss:{}};
 function figAv(){const f=QXc.fig;if(!f)return '<div class="av">🙂</div>';return f.img&&IMG[f.img]?`<div class="av" style="background-image:url(${IMG[f.img]});background-position:${f.pos||"center"};background-size:${f.size||"cover"}"></div>`:`<div class="av">${f.emoji||"🙂"}</div>`;}
@@ -629,12 +639,90 @@ function level4(card){
   ask();
 }
 
+/* ---------- Bonus: Hochwasser ---------- */
+var BONUS=99,BKEY=SKEY+'_hochwasser',bonusRes=null;
+try{bonusRes=JSON.parse(localStorage.getItem(BKEY)||'null')}catch(e){}
+function saveB(){try{localStorage.setItem(BKEY,JSON.stringify(bonusRes))}catch(e){}}
+function hwCards(list){return '<div class="hwgrid">'+list.map(function(x){return '<div class="hwc"><span class="ic">'+x[0]+'</span><b>'+x[1]+'</b>'+x[2]+'</div>'}).join('')+'</div>'}
+function levelHochwasser(card){
+  card.appendChild(el('h2','','Bonus: Hochwasser'));
+  card.appendChild(el('div','fig','Puh, nach tagelangem Regen ist mein Fluss nicht wiederzuerkennen! Er wird breit, braun und reißend. Komm, wir schauen uns an, wie ein Hochwasser entsteht – und was die Menschen dagegen tun.'));
+  card.appendChild(el('div','bx merke','<b>Merke!</b>Normalerweise fließt ein Fluss in seinem <b>Flussbett</b>. Bei <b>Hochwasser</b> steigt der Wasserstand stark an. Der Fluss tritt über die Ufer und überschwemmt das flache Land daneben, die <b>Aue</b>.'));
+  card.appendChild(el('div','bf','',));var _bf=card.lastChild;_bf.dataset.frames=JSON.stringify(['hw_1','hw_2','hw_3']);_bf.dataset.ar='1.5';_bf.dataset.ms='4000';_bf.dataset.caps=JSON.stringify(['Normalerweise fließt der Fluss ruhig in seinem Flussbett. <span class=\"kitag\">KI-Bild</span>','Nach tagelangem Regen ist der Fluss braun und reißend. Er steigt bis an die Uferkante. <span class=\"kitag\">KI-Bild</span>','Der Fluss tritt über die Ufer und überschwemmt die Aue. Vor dem Haus liegen Sandsäcke. <span class=\"kitag\">KI-Bild</span>']);
+  card.appendChild(el('p','hwh','Warum gibt es Hochwasser?'));
+  card.appendChild(el('div','hwinfo',hwCards([
+   ['🌧️','Starkregen','Es regnet tagelang sehr viel. Das Wasser fließt von überall in den Fluss.'],
+   ['❄️','Schneeschmelze','Im Frühjahr taut der Schnee in den Bergen. Kommt noch Regen dazu, steigt der Fluss schnell.'],
+   ['🧊','Boden ist voll','Ist der Boden schon nass oder gefroren, kann er kein Wasser mehr aufnehmen.'],
+   ['🏙️','Versiegelte Flächen','Auf Straßen, Parkplätzen und Dächern kann Regen nicht versickern. Er läuft sofort in den Fluss.'],
+   ['📏','Begradigte Flüsse','In einem geraden Flussbett fließt das Wasser schneller ab. Weiter unten kommt dann alles auf einmal an.']])));
+  card.appendChild(el('p','hwh','Was schützt vor Hochwasser?'));
+  card.appendChild(el('div','hwinfo',hwCards([
+   ['🧱','Deiche','Hohe Wälle aus Erde am Ufer. Sie halten das Wasser vom Land fern.'],
+   ['🏞️','Auen freilassen','Auf den Wiesen am Fluss darf sich das Wasser ausbreiten. Dort baut man keine Häuser.'],
+   ['🏗️','Rückhaltebecken und Talsperren','Sie fangen viel Wasser auf und geben es langsam wieder ab.'],
+   ['🌳','Flüsse renaturieren','Man gibt dem Fluss seine Kurven zurück. So fließt das Wasser langsamer.'],
+   ['🌱','Flächen entsiegeln','Wo Pflaster entfernt wird und Pflanzen wachsen, kann Regen versickern.'],
+   ['🛡️','Mobile Schutzwände und Sandsäcke','Sie werden bei Gefahr schnell aufgebaut, zum Beispiel vor Häusern.']])));
+  card.appendChild(el('div','zv','<div class="zt">Wie hoch stand die Elbe in Dresden?</div><div class="zr"><span>normal</span><i style="--w:16%"></i><b>etwa 1,50 m</b></div><div class="zr"><span>Juni 2013</span><i style="--w:93.4%"></i><b>8,78 m</b></div><div class="zr"><span>August 2002</span><i style="--w:100%"></i><b>9,40 m</b></div><p style="margin:6px 0 0">Gemessen am Pegel Dresden, einer Messstelle an der Elbe.</p>'));
+  card.appendChild(el('div','bx rekord','<b>Rekord</b>Im August 2002 stieg die Elbe in Dresden auf <b>9,40 m</b> – so hoch wie noch nie seit Beginn der Messungen. Das ist ungefähr so hoch wie ein Haus mit drei Stockwerken. Große Teile der Altstadt standen unter Wasser.'));
+  card.appendChild(el('div','bx achtung','<b>Achtung, nicht verwechseln!</b>Ein <b>Deich</b> schützt das Land hinter ihm. Eine <b>Aue</b> ist das Land, das bei Hochwasser überschwemmt werden <b>darf</b>. Beides zusammen hilft am besten.'));
+  // Teil 1: sortieren
+  card.appendChild(el('p','hwh','Teil 1: Ursache oder Schutz?'));
+  card.appendChild(el('p','task','Tippe eine Karte an. Tippe dann auf den passenden Kasten.'));
+  var data=[['tagelanger Starkregen','U'],['Schneeschmelze im Frühjahr','U'],['nasser oder gefrorener Boden','U'],['viele Straßen und Parkplätze','U'],['ein begradigter Fluss','U'],
+            ['ein Deich am Ufer','S'],['Wiesen in der Aue freilassen','S'],['ein Rückhaltebecken','S'],['dem Fluss seine Kurven zurückgeben','S'],['Sandsäcke vor dem Haus','S']];
+  var msg=el('p','msg',''),bk=el('div','buckets'),total=0,part2=el('div','','');
+  var m=Match({long:true,chips:data.map(function(d,i){return{id:'h'+i,text:d[0],target:d[1]}}),msgEl:msg,
+    okText:function(c){return c.target==='U'?'Richtig, das führt zu Hochwasser!':'Richtig, das schützt vor Hochwasser!'},
+    noText:function(){return 'Nicht ganz. Überlege: Macht das Hochwasser schlimmer oder hilft es?'},
+    onCorrect:function(c,t){t.querySelector('.list').appendChild(el('div','got',c.text))},
+    onAllDone:function(mi){total+=mi;msg.textContent='Super! Jetzt noch Teil 2.';msg.className='msg ok';tf()}});
+  [['U','🌧️ Ursache','macht Hochwasser schlimmer'],['S','🛡️ Schutz','hilft gegen Hochwasser']].forEach(function(b){
+    var t=el('div','bucket','<h3>'+b[1]+'</h3><p class="sub">'+b[2]+'</p><div class="list" style="display:flex;flex-direction:column;gap:8px"></div>');
+    t.setAttribute('role','button');t.tabIndex=0;bk.appendChild(t);m.target(t,b[0]);
+  });
+  card.appendChild(bk);card.appendChild(m.tray);card.appendChild(msg);card.appendChild(part2);
+  function tf(){
+    part2.appendChild(el('p','hwh','Teil 2: Wahr oder falsch?'));
+    var qs=shuffle([
+     ['Bei Hochwasser tritt ein Fluss über die Ufer.',true,'Das Wasser überschwemmt das Land neben dem Fluss.'],
+     ['Auf einem Parkplatz versickert Regen besonders gut.',false,'Auf Asphalt kann Regen nicht versickern. Er läuft schnell in den Fluss.'],
+     ['Ein Rückhaltebecken fängt Wasser auf und gibt es langsam wieder ab.',true,'So kommt weniger Wasser auf einmal flussabwärts an.'],
+     ['In einem begradigten Fluss fließt das Wasser langsamer.',false,'Im geraden Flussbett fließt es schneller. Kurven bremsen das Wasser.'],
+     ['In der Aue sollte man möglichst viele Häuser bauen.',false,'Die Aue braucht der Fluss als Platz bei Hochwasser.'],
+     ['Auch Schneeschmelze kann ein Hochwasser auslösen.',true,'Vor allem im Frühjahr, wenn noch Regen dazukommt.']]);
+    var i=0,mi=0,box=el('div','',''),pr=el('p','task','');box.style.cssText='display:flex;flex-direction:column;gap:14px';
+    part2.appendChild(pr);part2.appendChild(box);part2.scrollIntoView({block:'nearest',behavior:'smooth'});
+    function ask(){pr.textContent='Frage '+(i+1)+' von '+qs.length;box.innerHTML='';box.appendChild(el('p','q',qs[i][0]));
+      var yn=el('div','yn'),fb=el('div','','');
+      function answer(v){yn.querySelectorAll('button').forEach(function(b){b.disabled=true});var ok=(v===qs[i][1]);if(!ok)mi++;
+        fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'Richtig! ':'Leider falsch. ')+qs[i][2];
+        var n=el('button','btn',i<qs.length-1?'Nächste Frage':'Fertig');n.type='button';
+        n.onclick=function(){i++;if(i<qs.length)ask();else{pr.remove();box.remove();finishB(card,total+mi)}};box.appendChild(n)}
+      [['Wahr',true],['Falsch',false]].forEach(function(o){var b=el('button','btn'+(o[1]?'':' alt'),o[0]);b.type='button';b.onclick=function(){answer(o[1])};yn.appendChild(b)});
+      box.appendChild(yn);box.appendChild(fb)}
+    ask();
+  }
+}
+function finishB(card,mistakes){
+  var s=mistakes===0?3:(mistakes<=3?2:1);if(!bonusRes||s>bonusRes.stars)bonusRes={stars:s,m:mistakes};saveB();updateHeader();
+  var box=el('div','','');box.style.cssText='display:flex;flex-direction:column;gap:10px';
+  box.appendChild(el('p','big','★'.repeat(s)+'☆'.repeat(3-s)));
+  box.appendChild(el('div','badgebox','<svg viewBox="-36 -36 72 72" aria-hidden="true"><circle r="32" fill="#6a3fb0" stroke="#ffd34d" stroke-width="4"/><text y="12" text-anchor="middle" font-size="34">🌊</text></svg><div><b>Abzeichen „Hochwasser-Held“</b>Bonus geschafft: Hochwasser.</div>'));
+  box.appendChild(el('p','task',(mistakes===0?'Perfekt, kein Fehler!':mistakes+' Fehler.')+' Du weißt jetzt, wie Hochwasser entsteht und was davor schützt.'));
+  var n=el('button','btn','Zurück zur Kanufahrt');n.type='button';n.onclick=function(){current=nextOpen(-1);saveP();render();window.scrollTo(0,0)};box.appendChild(n);
+  card.appendChild(box);box.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
 var LEVELS=[levelKarte,levelQuelle,level1,level2,level3,level4];
 
 function updateHeader(){
   prog.innerHTML='';
   LEVELS.forEach(function(_,i){var s=el('button','stop'+(i===current?' on':'')+(results[i]?' done':''),badge(i,!!results[i])+'<span>Etappe '+(i+1)+'<br>'+STOPS[i]+'</span>');s.type='button';s.setAttribute('aria-label','Etappe '+(i+1)+' '+STOPS[i]+(results[i]?' (geschafft)':'')+' starten');
     s.onclick=function(){current=i;saveP();render();stage.scrollIntoView({block:'start',behavior:'smooth'})};prog.appendChild(s)});
+  var bs=el('button','stop bonus'+(current===BONUS?' on':'')+(bonusRes?' done':''),'<span class="bic">'+(bonusRes?'✓':'🌊')+'</span><span>Bonus'+(bonusRes?' '+'★'.repeat(bonusRes.stars):'')+'<br>Hochwasser</span>');bs.type='button';
+  bs.onclick=function(){current=BONUS;saveP();render();stage.scrollIntoView({block:'start',behavior:'smooth'})};prog.appendChild(bs);
   drawTrip();
   var t=results.reduce(function(a,r){return a+(r?r.stars:0)},0);
   starsEl.textContent='★ '+t+' / '+(LEVELS.length*3);
@@ -644,12 +732,14 @@ function resetBar(){
   var z=el('div','rz','');function bar(){z.innerHTML='';var b=el('button','rbtn','🔄 Neue Fahrt starten');b.type='button';b.onclick=ask;z.appendChild(b)}
   function ask(){z.innerHTML='<div class="rask"><b>Wirklich von vorn beginnen?</b><p>Dann werden alle Sterne und Abzeichen gelöscht.</p></div>';
     var r=el('div','rbtns',''),no=el('button','btn alt','Nein, zurück'),yes=el('button','btn','Ja, neu starten');no.type=yes.type='button';
-    no.onclick=bar;yes.onclick=function(){results=[];current=0;saveP();render();window.scrollTo(0,0)};r.appendChild(no);r.appendChild(yes);z.querySelector('.rask').appendChild(r)}
+    no.onclick=bar;yes.onclick=function(){results=[];bonusRes=null;saveB();current=0;saveP();render();window.scrollTo(0,0)};r.appendChild(no);r.appendChild(yes);z.querySelector('.rask').appendChild(r)}
   bar();return z;
 }
 function nextOpen(from){for(var k=from+1;k<LEVELS.length;k++)if(!results[k])return k;for(k=0;k<LEVELS.length;k++)if(!results[k])return k;return LEVELS.length}
 function allDone(){for(var k=0;k<LEVELS.length;k++)if(!results[k])return false;return true}
 function render(){
+  if(current===BONUS){stage.innerHTML='';updateHeader();setTimeout(function(){if(!stage.querySelector('.rz'))stage.appendChild(resetBar())},0);
+    var cb=el('section','card','');stage.appendChild(cb);cb.appendChild(el('div','log','<svg viewBox="-34 -26 68 52" aria-hidden="true">'+canoe(0,8,0)+'</svg><span>Bonus-Etappe: Achtung, Hochwasser! Heute bleibt das Kanu lieber am Ufer.</span>'));levelHochwasser(cb);return}
   if(current>=LEVELS.length&&!allDone())current=nextOpen(-1);
   stage.innerHTML='';updateHeader();
   setTimeout(function(){if(!stage.querySelector('.rz'))stage.appendChild(resetBar())},0);
@@ -672,7 +762,7 @@ function render(){
   c.appendChild(el('div','log','<svg viewBox="-34 -26 68 52" aria-hidden="true">'+canoe(0,8,0)+'</svg><span>'+LOG[current]+'</span>'));
   LEVELS[current](c);
 }
-var _rr=render;render=function(){_rr();setTimeout(function(){if(window.QXenrich)window.QXenrich(stage);stage.querySelectorAll('.bx').forEach(function(b){window.QXgloss(b)})},0)};
+var _rr=render;render=function(){_rr();setTimeout(function(){if(window.QXenrich)window.QXenrich(stage);stage.querySelectorAll('.bx,.hwinfo').forEach(function(b){window.QXgloss(b)})},0)};
 render();
 })();
 </script>
