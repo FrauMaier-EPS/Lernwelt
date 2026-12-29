@@ -236,6 +236,7 @@ function zeitFig(rows, cap) {
 }
 
 /* ================= Stationen ================= */
+const BX = {"st4": "<div class=\"bx besser\"><b>Besserwisser</b>In der Flagge Ghanas steht ein <b>schwarzer Stern</b>. Er ist das Zeichen für die Freiheit Afrikas. Man sieht ihn auch oben auf dem Unabhängigkeitstor in Accra.</div>", "st5": "<div class=\"bx achtung\"><b>Achtung, nicht verwechseln!</b>Die <b>Amtssprache</b> ist die Sprache des Staates. Die <b>Muttersprache</b> lernt ein Kind zu Hause in der Familie. Bei Ama ist die Amtssprache Englisch, ihre Muttersprachen sind Ga und Twi.</div>"};
 const ST = [
  { id: 'st1', short: 'Was ist Kolonialismus?', title: 'Was ist Kolonialismus?', sub: 'Heute in Accra', tag: 'Zeitreise-Start',
    album: ['img/accra.jpg', 'Accra, die Hauptstadt Ghanas'],
@@ -289,7 +290,7 @@ const ST = [
     { type: 'gap', lv: 'p', q: 'Fasse zusammen. Ergänze den Text.', text: 'Auf der Berliner {{Konferenz}} 1884/85 legten europäische Staaten Regeln für die Aufteilung Afrikas fest. Bis 1914 blieben nur Äthiopien und {{Liberia}} unabhängig. Deutsche Kolonien waren zum Beispiel Togo und {{Kamerun}}.' }
    ] },
 
- { id: 'st4', short: 'Grenzen mit dem Lineal', title: 'Grenzen mit dem Lineal', sub: 'Zeitreise ins Jahr 1957', tag: 'Grenze Ghana–Togo',
+ { id: 'st4', bx: BX['st4'], short: 'Grenzen mit dem Lineal', title: 'Grenzen mit dem Lineal', sub: 'Zeitreise ins Jahr 1957', tag: 'Grenze Ghana–Togo',
    album: ['img/blackstar.jpg', 'Das Unabhängigkeitstor in Accra'],
    auftrag: 'Zurück in Ghana: Ama besucht mit dir ihre Tante, die direkt an der Grenze zu Togo wohnt. „Meine Cousins drüben in Togo sprechen dieselbe Sprache wie wir – aber in der Schule lernen sie Französisch!“ Finde heraus, warum.',
    notiz: `<p>Die Kolonialmächte zogen die Grenzen ihrer Kolonien oft am Schreibtisch in Europa – manchmal mit dem <b>Lineal</b> entlang von Breiten- und Längenkreisen. Auf die Menschen, die dort lebten, nahmen sie kaum Rücksicht.</p>
@@ -306,7 +307,7 @@ const ST = [
     { type: 'gap', lv: 'p', q: 'Erkläre die Grenzziehung am Beispiel der Ewe. Ergänze den Text.', text: 'Die Kolonialmächte zogen Grenzen oft mit dem {{Lineal}}. Das Volk der {{Ewe}} lebt deshalb heute in Ghana und in Togo. Ghana wurde im Jahr {{1957}} unabhängig.' }
    ] },
 
- { id: 'st5', short: 'Sprachen', title: 'Welche Sprache spricht man wo?', sub: 'Zurück in der Gegenwart', tag: 'Schule in Accra',
+ { id: 'st5', bx: BX['st5'], short: 'Sprachen', title: 'Welche Sprache spricht man wo?', sub: 'Zurück in der Gegenwart', tag: 'Schule in Accra',
    album: ['img/schule.jpg', 'Unterricht in einer Schule in Ghana'],
    auftrag: 'Ama nimmt dich mit in ihre Schule. Der Unterricht ist auf Englisch – in der Pause spricht sie aber Twi mit ihren Freundinnen. Finde heraus, warum in Afrika so oft europäische Sprachen gesprochen werden.',
    notiz: `<p>„Zu Hause spreche ich Ga und Twi, in der Schule Englisch“, erzählt Ama. „Viele Kinder in Ghana wachsen mit drei Sprachen auf!“</p>
@@ -537,6 +538,7 @@ function stationView(s) {
   ${s.notiz && s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   ${s.notiz && !s.notizFirst ? `<div class="notiz"><b>Aus dem Reisetagebuch · ${s.tag}</b>${s.notiz}</div>` : ''}
+  ${s.bx || ''}
   <div id="tasks"></div>
   <div id="result"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
@@ -554,6 +556,7 @@ function route() {
   ANIMS = [];
   const h = location.hash.slice(1); const s = ST.find(x => x.id === h);
   s ? stationView(s) : startView();
+  if (s && window.QX7) QX7(app);
   updateNav();
 }
 $$('.lv button').forEach(b => b.onclick = () => setLV(b.dataset.lv));
