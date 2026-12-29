@@ -429,6 +429,7 @@ R2.setzling = function (t, c) {
 window.SZ = SZ;
 
 /* ================= Stationen ================= */
+const BX = {"st2": "<div class=\"zv\" style=\"--zc:#2f7fd8\"><div class=\"zt\">Regen im Jahr im Vergleich</div><div class=\"zr\"><span>Norden des Sahel</span><i style=\"--w:18.6%\"></i><b>ca. 100 mm</b></div><div class=\"zr\"><span>Süden des Sahel</span><i style=\"--w:93.1%\"></i><b>ca. 500 mm</b></div><div class=\"zr\"><span>Erfurt</span><i style=\"--w:100%\"></i><b>537 mm</b></div><p class=\"zn\">Im Süden des Sahel regnet es im Jahr fast so viel wie in Erfurt – aber nur in zwei bis drei Monaten.</p></div>", "st3": "<div class=\"bx besser\"><b>Besserwisser</b>Die langen Dornen der Akazien sind ein Schutz: Ziegen und Kamele können die Blätter so nicht so leicht abfressen.</div>", "st4": "<div class=\"bx achtung\"><b>Achtung, nicht verwechseln!</b>Eine <b>Dürre</b> ist eine lange Zeit ohne Regen. Sie geht wieder vorbei. Bei der <b>Desertifikation</b> wird das Land selbst zur Wüste, vor allem durch den Menschen.</div>", "st8": "<div class=\"bx rekord\"><b>Rekord</b>1963 war der Tschadsee mit etwa 25 000 km² größer als ganz Thüringen.</div>"};
 const ST = [
  { id: 'st1', short: 'Am Ufer der Wüste', title: 'Am Ufer der Wüste', sub: 'Begriff und Lage der Sahelzone', tag: 'Station 1 · Senegal',
    auftrag: 'Uboro begrüßt dich im Senegal. Finde auf der Karte heraus, wo die Sahelzone liegt und welche Länder Anteil an ihr haben. Lies im Reisetagebuch, was ihr Name bedeutet.',
@@ -444,7 +445,7 @@ const ST = [
     { type: 'order', lv: 'p', q: 'Ordne alle Vegetationszonen von Norden nach Süden.', items: ['Wüste', 'Halbwüste', 'Dornsavanne', 'Trockensavanne', 'Feuchtsavanne', 'Tropischer Regenwald'] },
     { type: 'gap', lv: 'p', q: 'Beschreibe die Lage der Sahelzone. Ergänze den Text.', text: 'Die Sahelzone liegt {{südlich}} der Sahara. Sie ist der Übergang von der {{Wüste}} zur {{Savanne}}. Sie reicht vom {{Atlantik}} im Westen bis zum {{Roten Meer}} im Osten.' }
    ] },
- { id: 'st2', short: 'Wenn der Regen kommt', title: 'Wenn der Regen kommt', sub: 'Das Klima der Sahelzone', tag: 'Station 2 · Mali',
+ { id: 'st2', bx: BX['st2'], short: 'Wenn der Regen kommt', title: 'Wenn der Regen kommt', sub: 'Das Klima der Sahelzone', tag: 'Station 2 · Mali',
    auftrag: 'Abedi zeigt dir, wie das Klima im Sahel ist. Lies das Klimadiagramm genau: Wann ist es warm, wann regnet es – und wie viel?',
    notiz: `<p>Abedi wohnt mit seinen sieben Geschwistern in einem Dorf in Mali. „Bei uns ist es <b>das ganze Jahr über heiß</b>“, sagt er. „Aber Regen gibt es nur im <b>Sommer</b>, und auch nur <b>zwei bis drei Monate</b> lang. Das ist unsere <b>Regenzeit</b>. Den Rest des Jahres ist <b>Trockenzeit</b>.“ Etwa neun Monate lang weht ein trockener Wind, der <b>Passat</b>. Weil es so heiß ist, verdunstet viel Wasser.</p>
    <p>Dieses Klima heißt <b>tropisches Wechselklima</b>: Regenzeit und Trockenzeit wechseln sich ab. Im Norden des Sahel fallen nur etwa <b>100 mm</b> Regen im Jahr, im Süden etwa <b>500 mm</b>. „Das Schlimmste ist“, sagt Abedi, „dass man sich auf den Regen nicht verlassen kann. In manchen Jahren regnet es fast gar nicht – dann gibt es eine <b>Dürre</b>. In anderen Jahren kommt so viel Regen auf einmal, dass alles überschwemmt wird.“</p>`,
@@ -460,7 +461,7 @@ const ST = [
     { type: 'sort', lv: 'p', q: 'Norden oder Süden der Sahelzone?', cats: ['Norden', 'Süden'], items: [['etwa 100 mm Regen im Jahr', 0], ['grenzt an die Halbwüste', 0], ['etwa 500 mm Regen im Jahr', 1], ['grenzt an die Trockensavanne', 1]] },
     { type: 'mc', lv: 'p', q: 'Warum ist der Regen im Sahel für die Bauern ein so großes Problem?', o: ['Er ist unzuverlässig: In manchen Jahren gibt es Dürren, in anderen Starkregen.', 'Es regnet jeden Tag ein bisschen.', 'Der Regen ist salzig.', 'Es regnet nur nachts.'], a: 0 }
    ] },
- { id: 'st3', short: 'Leben mit der Trockenheit', title: 'Leben mit der Trockenheit', sub: 'Vegetation und Lebensweise', tag: 'Station 3 · Niger',
+ { id: 'st3', bx: BX['st3'], short: 'Leben mit der Trockenheit', title: 'Leben mit der Trockenheit', sub: 'Vegetation und Lebensweise', tag: 'Station 3 · Niger',
    auftrag: 'Farida zeigt dir die Landschaft um ihr Dorf. Finde heraus, welche Pflanzen hier wachsen und wie die Menschen mit der Trockenheit leben. Schalte in der Grafik zwischen Regenzeit und Trockenzeit um.',
    notiz: `<p>Faridas Dorf liegt im Niger. Rund um das Dorf wächst <b>Trocken- und Dornsavanne</b>: Der Boden ist nur <b>lückenhaft bedeckt</b>, es gibt <b>kniehohes Gras</b>, <b>dürre Sträucher</b> und nur <b>vereinzelt Bäume</b> wie Akazien mit langen Dornen.</p>
    <p>„Bei uns leben zwei Gruppen von Menschen“, erklärt Farida. „Wir sind <b>Ackerbauern</b>. Wir bauen dort Hirse an, wo der Boden gut genug ist. Und dann gibt es die <b>Nomaden</b>. Sie ziehen mit ihren Rindern, Ziegen, Schafen und Kamelen von Weideplatz zu Weideplatz.“ Die Nomaden ziehen <b>dem Regen entgegen</b>: In der Regenzeit wandern sie nach Norden, wo frisches Gras wächst. In der Trockenzeit kehren sie zu den Wasserstellen im Süden zurück. „Früher haben wir mit den Nomaden getauscht“, sagt Farida. „Sie gaben uns Milch und Fleisch, wir ihnen Hirse. Ihre Tiere weideten nach der Ernte auf unseren Feldern und düngten sie.“ Diese Lebensweise war an die Natur <b>angepasst</b>: Die Weiden hatten Zeit, sich zu erholen.</p>`,
@@ -473,7 +474,7 @@ const ST = [
     { type: 'order', lv: 'p', q: 'Ein Jahr mit den Nomaden: Bringe die Schritte in die richtige Reihenfolge.', items: ['Die Regenzeit beginnt, im Norden wächst frisches Gras.', 'Die Nomaden ziehen mit ihren Herden nach Norden.', 'Die Trockenzeit beginnt, das Gras vertrocknet.', 'Die Nomaden ziehen zurück zu den Wasserstellen im Süden.', 'Die Tiere weiden auf den abgeernteten Feldern der Bauern.'] },
     { type: 'gap', lv: 'p', q: 'Erkläre, warum die traditionelle Lebensweise an die Natur angepasst war.', text: 'Die Nomaden blieben nie lange an einem {{Weideplatz}}. So hatten Gras und Sträucher Zeit, wieder {{nachzuwachsen}}. Nach der Ernte {{düngten}} ihre Tiere die Felder der Bauern. Im Tausch bekamen die Nomaden {{Hirse}}.' }
    ] },
- { id: 'st4', short: 'Land wird zu Wüste', title: 'Wenn das Land zur Wüste wird', sub: 'Vier Kinder erzählen', tag: 'Station 4 · Nordnigeria',
+ { id: 'st4', bx: BX['st4'], short: 'Land wird zu Wüste', title: 'Wenn das Land zur Wüste wird', sub: 'Vier Kinder erzählen', tag: 'Station 4 · Nordnigeria',
    auftrag: 'Bei Tabita treffen sich alle vier Kinder. Jedes erzählt, was sich in seiner Heimat verändert hat. Lies alle vier Geschichten und finde heraus: Warum breitet sich die Wüste aus?',
    notizFirst: 1, notizTitel: 'Aus dem Reisetagebuch · Station 4 · Nordnigeria',
    notiz: `<p>Am Abend sitzen wir bei Tabita im Dorf zusammen: Uboro, Abedi, Farida, Tabita und ich. Alle erzählen von derselben Sorge: <b>Die Wüste breitet sich aus.</b> Wo früher Felder und Weiden waren, ist heute oft nur noch Sand. Diesen Vorgang nennt man <b>Desertifikation</b> (englisch „desert“ = Wüste). Daran ist nicht nur die Trockenheit schuld – vor allem <b>die Menschen</b> tragen dazu bei, obwohl sie es nicht wollen.</p>`,
@@ -526,7 +527,7 @@ const ST = [
     { type: 'tf', q: 'Richtig oder falsch?', items: [['An der Grünen Mauer arbeiten elf Länder zusammen.', true], ['Yacouba Sawadogo kam aus Burkina Faso.', true], ['Für Zaï braucht man große, teure Maschinen.', false], ['Nebelfänger holen Wasser aus dem Grundwasser.', false]] },
     { type: 'mc', lv: 'p', q: 'Warum ist Zaï ein gutes Beispiel für Hilfe zur Selbsthilfe?', o: ['Die Bauern brauchen nur eine Hacke, Dung und Kompost und können es selbst machen.', 'Ein anderes Land muss jedes Jahr Geld schicken.', 'Nur Ingenieure können Zaï-Löcher graben.', 'Für Zaï braucht man viel Benzin.'], a: 0 }
    ] },
- { id: 'st8', short: 'Sahel heute', title: 'Sahel heute', sub: 'Was gibt es Neues? Stand: Dezember 2026', tag: 'Station 8 · Dschibuti',
+ { id: 'st8', bx: BX['st8'], short: 'Sahel heute', title: 'Sahel heute', sub: 'Was gibt es Neues? Stand: Dezember 2026', tag: 'Station 8 · Dschibuti',
    auftrag: 'Am Ende der Grünen Mauer schaust du dir die Nachrichten an: Was hat sich im Sahel in den letzten Jahren verändert? Vergleiche, was man früher dachte, mit dem, was man heute weiß.',
    notiz: `<p><b>Der Regen kehrt zurück – aber anders.</b> In den 1970er- und 1980er-Jahren gab es im Sahel schlimme Dürren. Lange dachte man, der Regen würde immer weniger. Seit den 1990er-Jahren regnet es aber <b>wieder mehr</b>. Das Problem: Der Regen fällt oft als <b>heftiger Starkregen</b>. 2024 gab es schwere <b>Überschwemmungen</b> in Niger, Tschad, Nigeria und im Sudan.</p>
    <p><b>Der Tschadsee:</b> 1963 war er etwa 25 000 km² groß. Durch Dürren und weil viel Wasser für die Felder entnommen wurde, schrumpfte er bis zum Ende des 20. Jahrhunderts auf einen kleinen Teil davon. <b>Inzwischen wächst er wieder.</b></p>
@@ -727,6 +728,7 @@ function stationView(s) {
   ${s.notiz && s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   ${s.notiz && !s.notizFirst ? `<div class="notiz"><b>Aus dem Reisetagebuch · ${s.tag}</b>${s.notiz}</div>` : ''}
+  ${s.bx || ''}
   <div id="tasks"></div>
   <div id="result"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
@@ -744,6 +746,7 @@ function route() {
   ANIMS = [];
   const h = location.hash.slice(1); const s = ST.find(x => x.id === h);
   s ? stationView(s) : startView();
+  if (s && window.QX7) QX7(app);
   updateNav();
 }
 $$('.lv button').forEach(b => b.onclick = () => setLV(b.dataset.lv));
