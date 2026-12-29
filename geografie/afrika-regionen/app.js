@@ -183,6 +183,7 @@ const OPTS = k => LAND[k].map(l => l[1]).sort((a, b) => a.localeCompare(b, 'de')
 const CAPS = k => LAND[k].map(([i, n, c]) => [n, c]);
 const COPTS = k => LAND[k].map(l => l[2]).sort((a, b) => a.localeCompare(b, 'de'));
 
+const BX = {"st2": "<div class=\"bx rekord\"><b>Rekord</b>Die Sahara ist ungefähr 25-mal so groß wie Deutschland. Fast die ganze Fläche ist Wüste.</div>", "st4": "<div class=\"bx besser\"><b>Besserwisser</b>Der Kongo ist an manchen Stellen über 200 m tief. Damit ist er der tiefste Fluss der Welt.</div>", "st5": "<div class=\"bx besser\"><b>Besserwisser</b>Der Kilimandscharo liegt fast am Äquator und hat trotzdem Schnee auf dem Gipfel. Das liegt an der Höhe: Je höher man steigt, desto kälter wird es.</div>", "st6": "<div class=\"bx besser\"><b>Besserwisser</b>In der Namib regnet es fast nie. Manche Käfer trinken deshalb aus dem Nebel, der morgens vom Atlantik kommt: Die Tropfen sammeln sich auf ihrem Rücken und laufen zum Mund.</div>"};
 const ST = [
  { id: 'st1', short: 'Abflug', title: 'Startklar! Afrika in fünf Regionen', sub: 'Erster Halt: Flughafen Addis Abeba', tag: 'Karte',
    album: ['img/flugzeug.jpg', 'Ayanas Flugzeug'],
@@ -202,7 +203,7 @@ const ST = [
     { type: 'tf', q: 'Richtig oder falsch?', items: [['Afrika hat 54 Staaten.', true], ['Afrika ist ungefähr doppelt so groß wie Deutschland.', false], ['Nicht jedes Buch teilt Afrika genau gleich in Regionen ein.', true], ['Nordafrika gehört zum Kulturerdteil Subsahara-Afrika.', false]] }
    ] },
 
- { id: 'st2', short: 'Nordafrika', title: 'Nordafrika: Wüste, Nil und Pyramiden', sub: 'Landung in Kairo', tag: 'Nord',
+ { id: 'st2', bx: BX.st2, short: 'Nordafrika', title: 'Nordafrika: Wüste, Nil und Pyramiden', sub: 'Landung in Kairo', tag: 'Nord',
    album: ['img/pyramiden.jpg', 'Die Pyramiden von Gizeh'],
    auftrag: 'Ayana fliegt tief über den Nil. Unter euch: grüne Felder am Fluss, links und rechts nur gelber Sand. Dann tauchen die Pyramiden auf! Lerne die Länder Nordafrikas und ihre Menschen kennen.',
    notiz: `<p><b>Landschaft:</b> Den größten Teil Nordafrikas bedeckt die <b>Sahara</b>, die größte heiße Wüste der Erde. Im Nordwesten liegt das <b>Atlasgebirge</b>. Durch Ägypten und den Sudan fließt der <b>Nil</b>, der längste Fluss Afrikas. Fast alle Menschen leben an der Mittelmeerküste oder am Nil.</p>
@@ -234,7 +235,7 @@ const ST = [
     { type: 'tf', q: 'Richtig oder falsch?', items: [['Nigeria hat die meisten Einwohner Afrikas.', true], ['Die Fulbe sind vor allem Fischer.', false], ['In Ghana und Nigeria ist Englisch Amtssprache.', true]] }
    ] },
 
- { id: 'st4', short: 'Zentralafrika', title: 'Zentralafrika: Im grünen Herzen Afrikas', sub: 'Landung in Kinshasa', tag: 'Zentral',
+ { id: 'st4', bx: BX.st4, short: 'Zentralafrika', title: 'Zentralafrika: Im grünen Herzen Afrikas', sub: 'Landung in Kinshasa', tag: 'Zentral',
    album: ['img/kongo.jpg', 'Der Kongo im Regenwald'],
    auftrag: 'Stundenlang fliegt Ayana über ein grünes Meer aus Baumkronen, durchzogen von braunen Flüssen. „Das ist das Kongobecken“, erklärt sie. „Hier unten gibt es Orte, an denen noch nie ein Auto war.“ Lerne Zentralafrika kennen.',
    notiz: `<p><b>Landschaft:</b> Rund um den Äquator liegt das <b>Kongobecken</b> mit dem zweitgrößten <b>Regenwald</b> der Erde. Der <b>Kongo</b> ist nach dem Amazonas der wasserreichste Fluss der Welt. Weiter nördlich, im Tschad, wird es trocken: Dort beginnen Sahel und Sahara.</p>
@@ -249,7 +250,7 @@ const ST = [
     { type: 'tf', q: 'Richtig oder falsch?', items: [['Im Kongobecken liegt der zweitgrößte Regenwald der Erde.', true], ['Die Baka und Mbuti leben in der Wüste.', false], ['In Angola ist Portugiesisch Amtssprache.', true], ['Kinshasa und Brazzaville liegen am Kongo-Fluss gegenüber.', true]] }
    ] },
 
- { id: 'st5', short: 'Ostafrika', title: 'Ostafrika: Berge, Seen und Savanne', sub: 'Landung in Nairobi', tag: 'Ost',
+ { id: 'st5', bx: BX.st5, short: 'Ostafrika', title: 'Ostafrika: Berge, Seen und Savanne', sub: 'Landung in Nairobi', tag: 'Ost',
    album: ['img/serengeti.jpg', 'Gnus in der Serengeti'],
    auftrag: 'Ayana fliegt um einen riesigen schneebedeckten Berg herum. „Der Kilimandscharo!“, ruft sie. „Und unter uns wandern gerade Tausende Gnus durch die Savanne.“ Lerne Ostafrika kennen – Ayanas Heimatregion.',
    notiz: `<p><b>Landschaft:</b> Quer durch Ostafrika zieht sich der <b>Ostafrikanische Grabenbruch</b>, ein riesiger Riss in der Erdkruste mit Vulkanen und Seen. Hier steht der <b>Kilimandscharo</b> (5895 m), der höchste Berg Afrikas. Der <b>Viktoriasee</b> ist der größte See Afrikas. Im Hochland von Äthiopien und Kenia ist es kühler, in der <b>Savanne</b> leben viele große Tiere.</p>
@@ -265,7 +266,7 @@ const ST = [
     { type: 'mc', lv: 'p', q: 'Was ist der Ostafrikanische Grabenbruch?', o: ['Ein riesiger Riss in der Erdkruste mit Vulkanen und Seen.', 'Ein langer Kanal, den Menschen gegraben haben.', 'Eine Grenze zwischen zwei Ländern.', 'Ein Gebirge aus Sand.'], a: 0 }
    ] },
 
- { id: 'st6', short: 'Südliches Afrika', title: 'Südliches Afrika: Dünen, Delta und Kap', sub: 'Landung in Windhuk', tag: 'Süd',
+ { id: 'st6', bx: BX.st6, short: 'Südliches Afrika', title: 'Südliches Afrika: Dünen, Delta und Kap', sub: 'Landung in Windhuk', tag: 'Süd',
    album: ['img/duenen.jpg', 'Rote Dünen in der Namib'],
    auftrag: 'Ayana fliegt über rote Sanddünen bis zum Atlantik, dann über ein grünes Flussdelta mitten in der Trockenheit. Zum Schluss landet sie am Kap. „Letzte Region!“, ruft sie. Lerne das südliche Afrika kennen.',
    notiz: `<p><b>Landschaft:</b> An der Atlantikküste liegt die <b>Namib</b>, eine der ältesten Wüsten der Erde, mit roten Sanddünen. Im Landesinneren liegt die Trockensavanne der <b>Kalahari</b>. In Botswana versickert der Fluss Okavango mitten im Land und bildet das grüne <b>Okavango-Delta</b>. Im Osten Südafrikas ragen die <b>Drakensberge</b> auf.</p>
@@ -477,6 +478,7 @@ function stationView(s) {
   ${s.notiz && s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   ${s.notiz && !s.notizFirst ? `<div class="notiz"><b>Aus dem Reisetagebuch · ${s.tag}</b>${s.notiz}</div>` : ''}
+  ${s.bx || ''}
   <div id="tasks"></div>
   <div id="result"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
@@ -494,6 +496,7 @@ function route() {
   ANIMS = [];
   const h = location.hash.slice(1); const s = ST.find(x => x.id === h);
   s ? stationView(s) : startView();
+  if (s && window.QX7) QX7(app);
   updateNav();
 }
 $$('.lv button').forEach(b => b.onclick = () => setLV(b.dataset.lv));
