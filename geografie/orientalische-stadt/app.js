@@ -672,6 +672,7 @@ function wandelBilder(root) {
 }
 
 /* ================= Stationen ================= */
+const BX = {"station-4": "<div class=\"bx rekord\"><b>Rekord</b>Der größte Bazar von Damaskus, der Suq al-Hamidiyya, ist eine überdachte Einkaufsstraße von rund 600 m Länge.</div>", "station-5": "<div class=\"bx besser\"><b>Besserwisser</b>Die große Umayyaden-Moschee in Damaskus wurde vor über 1300 Jahren gebaut. Sie gehört zu den ältesten großen Moscheen der Welt.</div>", "station-6": "<div class=\"bx tipp\"><b>Tipp</b>Warum ist es im Innenhof kühler? Die hohen Mauern spenden Schatten, und das Wasser im Brunnen verdunstet. Beides kühlt die Luft.</div>"};
 const ST = [
  { id: 'station-1', short: 'Wo liegt der Orient?', title: 'Wo liegt der Orient?', sub: 'Morgenland und Abendland',
    auftrag: 'Untersuche die Karte: Drücke die beiden Sonnen-Knöpfe und tippe Länder an. Lies dann den ersten Eintrag im Reisetagebuch. Finde heraus, warum der Orient „Morgenland“ heißt und welche Länder dazugehören.',
@@ -707,7 +708,7 @@ const ST = [
     { type: 'multi', q: 'Wozu dienten die engen, verwinkelten Gassen? Es sind mehrere Antworten richtig.', o: [['Schutz vor Feinden', 1], ['Schatten und Schutz vor der Hitze', 1], ['Platz für Autos und Busse', 0], ['Schutz vor Überschwemmungen', 0]] },
     { type: 'gap', lv: 'p', q: 'Ergänze.', text: 'Im Zentrum der Stadt liegt die {{Hauptmoschee}}. Rund um sie liegt der {{Bazar|Suq|Souk}}. Die Wohnviertel haben viele {{Sackgassen|Sackgasse}}. Jedes Viertel hat ein eigenes {{Subzentrum}} mit kleiner Moschee und Bad. Die Stadt ist von einer {{Stadtmauer|Mauer}} umgeben. Die Friedhöfe liegen {{außerhalb|vor der Stadtmauer|vor den Toren}} der Stadtmauer.' }
    ] },
- { id: 'station-4', short: 'Im Bazar', title: 'Unterwegs im Bazar', sub: 'Handel und Handwerk',
+ { id: 'station-4', bx: BX['station-4'], short: 'Im Bazar', title: 'Unterwegs im Bazar', sub: 'Handel und Handwerk',
    auftrag: 'Spaziere durch den Bazar: Tippe ins Bild und entdecke, was es hier gibt. Lies dann den Tagebucheintrag und schau dir den Plan an. Finde heraus, nach welcher Regel die Läden angeordnet sind.',
    notiz: `<p><b>Tag 2.</b> Heute habe ich mich im Bazar verlaufen – und es war wunderbar! Die Leute hier sagen <i>Suq</i> dazu, manche schreiben <i>Souk</i>. Es ist ein Gewirr aus überdachten Gassen, und jede Gasse hat ihr eigenes Handwerk: In der einen glitzert Goldschmuck, in der nächsten duftet es nach Zimt und Weihrauch, dann kommen die Stoffhändler.</p>
    <p>Mir fällt eine Ordnung auf: Je näher ich der großen Moschee komme, desto wertvoller und sauberer sind die Waren – Gold, Bücher, Duftstoffe. Ganz am Rand, bei den Stadttoren, hämmern die Schmiede, und es stinkt nach den Gerbereien, wo Tierhäute zu Leder verarbeitet werden. Auch die Färbereien mit ihren Farbbottichen liegen dort.</p>
@@ -721,7 +722,7 @@ const ST = [
     { type: 'mc', q: 'Welches Wort bedeutet NICHT „Markt“?', o: ['Karawanserei', 'Bazar', 'Suq', 'Souk'], a: 0, why: 'Eine Karawanserei ist eine Herberge für Händler und ihre Tiere.' },
     { type: 'mc', lv: 'p', q: 'Warum liegt der Bazar mitten in der Stadt, rund um die Hauptmoschee?', o: ['Zur Moschee kommen täglich viele Menschen – das sind viele Kunden.', 'Weil dort am meisten Platz war.', 'Weil die Moschee den Bazar bewacht.', 'Weil dort keine Menschen wohnen wollten.'], a: 0 }
    ] },
- { id: 'station-5', short: 'Die Moschee', title: 'Die Moschee', sub: 'Glaube im Alltag',
+ { id: 'station-5', bx: BX['station-5'], short: 'Die Moschee', title: 'Die Moschee', sub: 'Glaube im Alltag',
    auftrag: 'Du stehst im Innenhof einer Moschee. Tippe ins Bild und finde heraus, wozu die einzelnen Teile dienen. Lies danach den Tagebucheintrag: Wer ruft zum Gebet, und welcher Tag ist der wichtigste der Woche?',
    notiz: `<p><b>Tag 3, Freitag.</b> Kurz vor Mittag wird es in der Altstadt plötzlich still – viele Läden im Bazar schließen. Vom Minarett ertönt der Gebetsruf des <b>Muezzins</b>. Das passiert fünfmal am Tag, aber heute ist es besonders voll: Freitag ist für Muslime der wichtigste Tag der Woche. Mittags treffen sich viele Gläubige zum <b>Freitagsgebet</b> in der Hauptmoschee.</p>
    <p>Bevor ich den Innenhof betreten darf, ziehe ich meine Schuhe aus. Am Brunnen waschen sich die Gläubigen vor dem Gebet. Gleich neben der Moschee entdecke ich ein altes Gebäude mit Innenhof: eine <b>Medrese</b> – eine islamische Schule, in der früher der Koran und andere Fächer gelehrt wurden.</p>`,
@@ -750,7 +751,7 @@ const ST = [
     { type: 'sort', q: 'Lina, Mia oder beide?', cats: ['Lina (Damaskus)', 'Mia (Thüringen)', 'beide'], items: [['Schule von Sonntag bis Donnerstag', 0], ['Schule von Montag bis Freitag', 1], ['Freitag ist frei.', 0], ['Sonntag ist frei.', 1], ['Mittagessen am Nachmittag ist die wichtigste Mahlzeit mit der ganzen Familie.', 0], ['geht zur Schule und macht Hausaufgaben', 2], ['besucht am Wochenende die Großeltern', 2]] },
     { type: 'gap', lv: 'p', q: 'Ergänze ohne Hilfe.', text: 'Die fünf Säulen des Islam sind: das {{Glaubensbekenntnis}}, das {{Gebet}} fünfmal am Tag, die Abgabe für {{Arme|Bedürftige}}, das {{Fasten}} im Monat Ramadan und die {{Pilgerfahrt}} nach Mekka.' }
    ] },
- { id: 'station-6', short: 'Wohnen', title: 'Wohnen in der Altstadt', sub: 'Häuser mit Innenhof und Sackgassen',
+ { id: 'station-6', bx: BX['station-6'], short: 'Wohnen', title: 'Wohnen in der Altstadt', sub: 'Häuser mit Innenhof und Sackgassen',
    auftrag: 'Eine Familie lädt dich zum Tee in ihren Innenhof ein! Tippe ins Bild und entdecke, wie sie wohnt. Schau dir dann im Querschnitt an, wie das Haus von der Gasse aus aussieht. Überlege: Warum ist es so gebaut?',
    notiz: `<p><b>Tag 4.</b> Von der Gasse aus sah das Haus fast unfreundlich aus: eine hohe Mauer, kaum Fenster, eine kleine Holztür. Hinter der Tür ging es um eine Ecke – und plötzlich stand ich in einem Paradies! Ein Innenhof mit Brunnen, Zitronenbaum und bunten Fliesen, rundherum die Zimmer. Es war viel kühler als draußen. Die Familie erzählt: „Unser Leben findet im Hof statt. Von der Gasse soll niemand hineinsehen können.“</p>
    <p>Auf dem Weg dorthin bin ich zweimal in einer Sackgasse gelandet. Die Gassen gehören fast nur den Familien, die dort wohnen – Fremde verirren sich kaum hinein.</p>`,
@@ -964,6 +965,7 @@ function stationView(s) {
   ${s.notiz && s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   ${s.notiz && !s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
+  ${s.bx || ''}
   <div id="tasks"></div>
   <div id="result"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
@@ -981,6 +983,7 @@ function route() {
   ANIMS = [];
   const h = location.hash.slice(1); const s = ST.find(x => x.id === h);
   s ? stationView(s) : startView();
+  if (s && window.QX7) QX7(app);
   updateNav();
 }
 $$('.lv button').forEach(b => b.onclick = () => setLV(b.dataset.lv));
