@@ -314,6 +314,62 @@ img.qimg[src$=".svg"]{background:#f6fbff}
 .gw3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
 .gw3 .bcard ul{margin:4px 0 4px;padding-left:20px}
 @media(max-width:600px){.gtab{font-size:13px}.gtab th,.gtab td{padding:5px}}
+.merk,.bx{position:relative;border-radius:14px;padding:10px 16px 10px 58px;margin:12px 0;border:2px solid;min-height:44px}
+.merk::before,.bx::before{position:absolute;left:14px;top:10px;font-size:30px;line-height:1}
+.merk,.bx.merke{background:#fff6d6;border-color:#f2cf63}.merk::before,.bx.merke::before{content:"💡";animation:xglow 1.8s ease-in-out infinite}
+.bx.achtung{background:#fde8e6;border-color:#ee9b93}.bx.achtung::before{content:"⚠️";animation:xwob 1.6s ease-in-out infinite}
+.bx.tipp{background:#e4f0fb;border-color:#93bde8}.bx.tipp::before{content:"🔍";animation:xlook 2s ease-in-out infinite}
+.bx.besser{background:#f0e8fb;border-color:#c3a6ea}.bx.besser::before{content:"✨";animation:xspark 2.2s ease-in-out infinite}
+.bx.atlas{background:#e5f5e8;border-color:#93cf9f}.bx.atlas::before{content:"🌍";animation:xspin 6s linear infinite}
+.bx.rekord{background:#f1f1ee;border-color:#c9c7bd}.bx.rekord::before{content:"🏆";animation:xhop 1.4s ease-in-out infinite}
+.bx>b:first-child,.merk>b:first-child{display:block;font-family:Fredoka,Nunito,sans-serif;font-size:17px;margin-bottom:2px}
+.bx ul,.merk ul{margin:6px 0 0}
+@keyframes xglow{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.18);filter:brightness(1.35) drop-shadow(0 0 6px #ffd24a)}}
+@keyframes xwob{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes xlook{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes xspark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(18deg) scale(1.15)}}
+@keyframes xspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes xhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.fig{display:flex;gap:12px;align-items:flex-start;margin:14px 0}
+.fig .av{flex:none;width:64px;height:64px;border-radius:50%;background:#fff center/cover no-repeat;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:34px;animation:xhop 2.4s ease-in-out infinite}
+.fig .sp{position:relative;background:#fff;border:2px solid #d6dee6;border-radius:16px;padding:8px 14px;flex:1}
+.fig .sp::before{content:"";position:absolute;left:-10px;top:20px;border:8px solid transparent;border-right-color:#d6dee6;border-left:0}
+.fig .sp b.nm{display:block;font-family:Fredoka,Nunito,sans-serif;color:#2f6fa3}
+.gl{border-bottom:2px dotted #2f6fa3;cursor:help;color:inherit}
+.gl::after{content:" 📖";font-size:.75em}
+#glpop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:#fff;border:2px solid #2f6fa3;border-radius:16px;padding:12px 16px 14px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:999;animation:xup .25s ease-out}
+#glpop img{width:100%;border-radius:10px;margin-top:8px;display:block}
+#glpop .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:22px;cursor:pointer}
+#glpop h4{margin:0 26px 4px 0;font-family:Fredoka,Nunito,sans-serif;font-size:19px;color:#2f6fa3}
+@keyframes xup{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.zv{background:#f7f9fb;border:2px solid #dbe3ea;border-radius:14px;padding:10px 16px;margin:12px 0}
+.zv .zt{font-family:Fredoka,Nunito,sans-serif;font-size:17px;margin-bottom:6px}.zv .zt::before{content:"📏 "}
+.zr{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.zr i{display:block;height:18px;border-radius:9px;background:var(--zc,#2f6fa3);width:var(--w);animation:xbar 1.4s ease-out}
+.zr b{white-space:nowrap}
+@keyframes xbar{from{width:0}}
+.vn{position:relative;margin:12px 0;border-radius:14px;overflow:hidden;user-select:none;touch-action:none}
+.vn img{display:block;width:100%}
+.vn .top{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.vn .top img{width:100%;height:100%;object-fit:cover}
+.vn .ln{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4)}
+.vn .ln::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.vn .la,.vn .lb{position:absolute;top:10px;background:rgba(0,0,0,.6);color:#fff;padding:3px 10px;border-radius:10px;font-weight:700;font-size:14px}
+.vn .la{left:10px}.vn .lb{right:10px}
+.vn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.vncap{font-size:13px;color:#667;margin:-6px 0 12px;text-align:center}
+.bf{margin:12px 0}.bf .stage{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:var(--ar,1)}
+.bf .fr{position:absolute;inset:0;background-repeat:no-repeat;opacity:0;transition:opacity .7s}
+.bf .fr.on{opacity:1}
+.bf .cap{margin-top:8px;font-size:16px;min-height:44px;display:flex;gap:10px;align-items:center}
+.bf .cap .n{flex:none;width:34px;height:34px;border-radius:50%;background:#2f6fa3;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.bf .ctl{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.bf .dots{display:flex;gap:6px;align-items:center;margin-left:auto}.bf .dots span{width:12px;height:12px;border-radius:50%;background:#cdd6df}.bf .dots span.on{background:#2f6fa3}
+.weg{background:#fff;border-radius:18px;padding:10px 12px 6px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow-x:auto}
+.weg svg{display:block;width:100%;height:auto}
+.weg .wt{font-family:Fredoka,Nunito,sans-serif;font-size:16px;color:#2f6fa3;margin:0 4px 2px}
+.weg .me{animation:xhop 1.6s ease-in-out infinite}
+
 </style>
 </head>
 <body>
@@ -378,6 +434,39 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const KI = new Set(["bergwerk", "bergwerk_lsg", "entstehung", "entstehung_lsg", "ki_bergmann", "ki_detektiv", "ki_farn", "ki_freizeit", "ki_geschichte", "ki_hambach", "ki_kirche", "ki_kohlen", "ki_rekult", "ki_sumpf", "ki_tage_vs_untertage", "ki_vorher", "tagebau_profil", "tagebau_profil_lsg"]);
 const kiTag = (k) => KI.has(k) ? '<span class="kitag">KI-Bild</span>' : "";
 const KQ_ZONES = [{"l": "das Rheinische Revier", "x": 8.8, "y": 83.4, "w": 6.9, "h": 8.3}, {"l": "das Mitteldeutsche Revier", "x": 60.3, "y": 77.6, "w": 7.6, "h": 8.3}, {"l": "das Lausitzer Revier", "x": 78.2, "y": 68.5, "w": 9.1, "h": 10.8}];
+const QX = {
+  fig: { name: "Kumpel Karl", img: "ki_bergmann", pos: "27% 22%", size: "300%", svgW: 140, svgX: 52, svgY: 28 },
+  gloss: {
+    "Torf": { t: "Abgestorbene Pflanzen, die im Sumpf ohne Luft nicht verfaulen konnten und zusammengepresst wurden. Aus Torf wird später Braunkohle.", img: "entstehung_lsg" },
+    "Braunkohle": { t: "Braune, erdige Kohle. Sie entsteht aus Torf und liegt nicht so tief. Man baut sie im Tagebau ab.", img: "ki_kohlen" },
+    "Steinkohle": { t: "Schwarze, harte, glänzende Kohle. Sie ist älter als Braunkohle und liegt sehr tief. Man baut sie unter Tage ab.", img: "ki_kohlen" },
+    "Flöz": { t: "Eine Kohleschicht im Boden. Braunkohleflöze können bis zu 100 m dick sein.", f: ["Flöz", "Flöze", "Flözen", "Kohleflöz", "Braunkohleflöz", "Braunkohleflöze"] },
+    "Tagebau": { t: "Eine riesige offene Grube, in der Kohle von oben abgebaut wird.", f: ["Tagebau", "Tagebaus", "Braunkohletagebau"], img: "tagebau_profil_lsg" },
+    "Untertagebau": { t: "Abbau tief unter der Erde in einem Bergwerk – mit Schacht, Förderkorb und Gängen.", f: ["Untertagebau", "unter Tage"], img: "bergwerk_lsg" },
+    "Abraum": { t: "Die Erde und das Gestein über der Kohle. Es muss weggebaggert werden, bevor man an die Kohle kommt.", f: ["Abraum"] },
+    "Abraumhalde": { t: "Ein großer Berg aus dem weggebaggerten Abraum." },
+    "Förderbrücke": { t: "Eine riesige Stahlbrücke über die ganze Grube. Sie trägt den Abraum von einer Seite auf die andere.", img: "tagebau_profil_lsg" },
+    "Schaufelradbagger": { t: "Ein riesiger Bagger mit einem großen Rad voller Schaufeln. Er holt Erde und Kohle aus der Grube.", f: ["Schaufelradbagger", "Schaufelradbaggern"], img: "f_tagebau2" },
+    "Förderband": { t: "Ein langes, laufendes Band, das Kohle oder Erde transportiert.", f: ["Förderband", "Förderbänder", "Förderbändern"] },
+    "Kraftwerk": { t: "Eine große Anlage, in der aus Kohle Strom und Wärme gemacht wird.", f: ["Kraftwerk", "Kraftwerke", "Kraftwerken"] },
+    "Brikett": { t: "Ein gepresster Ziegel aus Braunkohle zum Heizen im Ofen.", f: ["Brikett", "Briketts", "Brikettfabriken"] },
+    "Mutterboden": { t: "Die oberste, fruchtbare Erdschicht. Er wird beim Tagebau aufgehoben und später für die Rekultivierung wieder gebraucht." },
+    "Grundwasserspiegel": { t: "Wie hoch das Wasser im Boden steht. Beim Tagebau wird er abgesenkt, damit die Grube nicht voll Wasser läuft." },
+    "umgesiedelt": { t: "Die Menschen müssen mit ihrem Dorf an einen anderen Ort umziehen.", f: ["umgesiedelt", "Umsiedlung"] },
+    "Rekultivierung": { t: "Die Landschaft wird nach dem Tagebau wiederhergestellt: mit Seen, Wäldern und Feldern.", f: ["Rekultivierung", "rekultiviert"], img: "ki_rekult" },
+    "Restloch": { t: "Das große Loch, das nach dem Tagebau übrig bleibt. Oft wird es mit Wasser gefüllt.", f: ["Restloch", "Restlöcher", "Restlöchern"] },
+    "Tagebaurestsee": { t: "Ein See, der in einem ehemaligen Tagebau entstanden ist – zum Beispiel der Cospudener See.", f: ["Tagebaurestsee", "Tagebaurestseen"], img: "ki_freizeit" },
+    "Revier": { t: "Ein großes Gebiet, in dem Kohle abgebaut wird.", f: ["Revier", "Reviere"] },
+    "Bergwerk": { t: "Eine Anlage unter der Erde, in der Kohle oder Erz abgebaut wird.", f: ["Bergwerk", "Bergwerks"], img: "bergwerk_lsg" },
+    "Zeche": { t: "Ein anderes Wort für ein Bergwerk, besonders im Ruhrgebiet." },
+    "Schacht": { t: "Ein tiefes, senkrechtes Loch, durch das man ins Bergwerk fährt.", img: "bergwerk_lsg" },
+    "Förderkorb": { t: "Eine Art Fahrstuhl im Schacht für Bergleute und Kohle." },
+    "Streb": { t: "Der Raum unter Tage, in dem die Kohle abgebaut wird." },
+    "Strecke": { t: "Ein langer Gang unter Tage, der zur Kohle führt.", f: ["Strecke", "Strecken"] },
+    "Walzenschrämlader": { t: "Eine große Maschine, die mit einem Stahlrad die Kohle aus dem Flöz fräst." },
+    "Rodung": { t: "Bäume werden gefällt und der Wald wird entfernt.", f: ["gerodet", "Rodung"] }
+  }
+};
 const STATIONS = [
   {
     id: "k1",
@@ -387,9 +476,11 @@ const STATIONS = [
     photo: "ki_sumpf",
     info: `<span class="kicker">Station 1</span><h2>Ein Sumpfwald im Norddeutschen Tiefland?</h2>
  <div class="kiw"><img src="${IMG.ki_sumpf}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
+<div class="fig">Glück auf! Ich bin Kumpel Karl. Ich zeige dir, wie die Kohle in die Erde kam, wie man sie herausholt und was danach aus der Landschaft wird. Tippe auf Wörter mit 📖, wenn du sie nicht kennst!</div>
  <p>Heute ist das Norddeutsche Tiefland flach, mit Feldern, Wäldern und Seen. Aber vor sehr langer Zeit sah es hier ganz anders aus. Damals begann die Entstehung der Kohle.</p>
  <div class="merk"><b>So war es damals</b>
  <ul><li><b>Zeit:</b> vor 300 Millionen Jahren</li><li><b>Klima:</b> feucht und warm</li><li><b>Pflanzen:</b> Sumpfwälder mit baumhohen Farnen und Schachtelhalmen</li></ul></div>
+ <div class="bx besser"><b>Besserwisser</b>Kohle besteht aus uralten Pflanzen. In Kohlestücken findet man manchmal sogar noch Abdrücke von Farnblättern.</div>
  <p>Farne und Schachtelhalme gibt es auch heute noch, aber viel kleiner. Damals waren sie so hoch wie Bäume.</p>
  <div class="kiw"><img src="${IMG.ki_farn}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
  <p class="small">Farn (links) und Schachtelhalme (rechts) heute</p>
@@ -419,8 +510,9 @@ const STATIONS = [
     photo: "entstehung_lsg",
     info: `<span class="kicker">Station 2</span><h2>So entsteht Kohle</h2>
  <div class="kiw"><img src="${IMG.entstehung_lsg}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
- <div class="kiw"><img src="${IMG.ki_geschichte}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
- <p class="small">1 Sumpfwald · 2 Das Meer überflutet den Wald · 3 Aus dem Holz wird Torf · 4 Braunkohle und Steinkohle sind entstanden</p>
+ <p><b>Schau dir die Bildergeschichte an:</b></p>
+ <div class="bf kiw" style="max-width:380px;margin:0 auto" data-img="ki_geschichte" data-ar="0.5" data-ms="4000" data-caps='["Vor 300 Millionen Jahren: ein Sumpfwald mit Farnen und Schachtelhalmen.","Die Erde senkt sich. Das Meer überflutet den Wald und bedeckt ihn mit Schlamm und Sand.","Ohne Luft verfaulen die Pflanzen nicht. Unter dem Druck wird aus dem Holz Torf.","Durch Druck und Hitze wird aus Torf Braunkohle – und noch tiefer Steinkohle. Oben wächst ein neuer Wald."]'></div>
+ <p class="vncap">KI-Bilder</p>
  <div class="merk"><b>Bildung von Braunkohle</b>
  <ul>
  <li>Die Erde senkte sich ab.</li>
@@ -488,7 +580,7 @@ const STATIONS = [
     info: `<span class="kicker">Station 3</span><h2>Hast du aufgepasst?</h2>
  <div class="kiw"><img src="${IMG.ki_detektiv}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
  <p>Herr Fehlerteufel hat einen Text über die Entstehung der Kohle geschrieben. Leider sind ihm einige Fehler passiert. Findest du sie?</p>
- <p class="small">Tipp: Schau dir das Bild noch einmal genau an. So liegen die Schichten im Boden.</p>
+ <div class="fig">Tipp von mir: Schau dir das Bild noch einmal genau an. So liegen die Schichten im Boden. Dann findest du die Fehler leichter!</div>
  <div class="kiw"><img src="${IMG.entstehung_lsg}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>`,
     etappen: [
       {
@@ -522,6 +614,7 @@ const STATIONS = [
     info: `<span class="kicker">Station 4</span><h2>Braunkohle oder Steinkohle?</h2>
  <div class="kiw"><img src="${IMG.ki_kohlen}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
  <p class="small">Links Braunkohle, rechts Steinkohle.</p>
+ <div class="bx achtung"><b>Achtung, nicht verwechseln!</b>Braunkohle ist nicht einfach „braune Steinkohle“. Sie ist jünger, weicher und liegt weniger tief. Erst wenn noch mehr Druck und Hitze wirken, wird aus Braunkohle Steinkohle.</div>
  <div class="gw3">
  <div class="bcard"><b>Braunkohle</b><ul><li>braun und erdig</li><li>entsteht aus Torf</li><li>jünger als Steinkohle</li><li>liegt näher an der Erdoberfläche</li><li>Abbau im <b>Tagebau</b></li></ul></div>
  <div class="bcard"><b>Steinkohle</b><ul><li>schwarz, hart und glänzend</li><li>entsteht aus Braunkohle</li><li>älter, mehr Druck und Hitze</li><li>liegt tiefer in der Erde</li><li>Abbau <b>unter Tage</b> im Bergwerk</li></ul></div>
@@ -555,6 +648,9 @@ const STATIONS = [
     info: `<span class="kicker">Station 5</span><h2>Der Braunkohleabbau</h2>
  <div class="kiw"><img src="${IMG.ki_vorher}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
  <p><b>Vor dem Abbau</b> sieht die Landschaft ganz normal aus: Dörfer, Felder, Wälder, Straßen und Eisenbahnlinien, ein Fluss. Das Land ist leicht hügelig. Im Untergrund liegen die Braunkohleflöze.</p>
+ <p><b>Vorher und im Tagebau:</b> Zieh den Regler hin und her.</p>
+ <div class="vn" data-a="ki_vorher" data-b="f_tagebau1" data-la="vorher" data-lb="Tagebau"></div>
+ <p class="vncap">Links eine Landschaft vor dem Abbau (KI-Bild), rechts ein Tagebau (Foto deiner Lehrerin)</p>
  <div class="kiw"><img src="${IMG.tagebau_profil_lsg}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
  <p><b>Bevor gebaggert werden kann,</b> muss viel passieren: Dörfer werden umgesiedelt, Straßen und Eisenbahnlinien verlegt, Wälder gerodet und Felder aufgegeben. Der wertvolle Mutterboden und die Deckschichten (Abraum) werden abgetragen und gelagert. Der Grundwasserspiegel wird abgesenkt.</p>
  <p><b>Beim Abbau</b> holen riesige Schaufelradbagger die Braunkohle aus dem Flöz. Förderbänder oder Waggons bringen sie in Kraftwerke, ein kleiner Teil kommt in Brikettfabriken.</p>
@@ -622,6 +718,9 @@ const STATIONS = [
     photo: "ki_rekult",
     info: `<span class="kicker">Station 6</span><h2>Die Rekultivierung</h2>
  <div class="kiw"><img src="${IMG.ki_rekult}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
+ <p><b>Vorher und nachher:</b> Zieh den Regler hin und her.</p>
+ <div class="vn" data-a="f_tagebau1" data-b="ki_rekult" data-la="Tagebau" data-lb="rekultiviert"></div>
+ <p class="vncap">Links ein Tagebau (Foto deiner Lehrerin), rechts eine rekultivierte Landschaft (KI-Bild)</p>
  <p><b>Rekultivierung</b> heißt: Landschaften, die durch den Tagebau verändert wurden, werden wiederhergestellt und wieder nutzbar gemacht.</p>
  <div class="merk"><b>Möglichkeiten der Rekultivierung</b><ul><li><b>landwirtschaftliche</b> Rekultivierung: neue Ackerflächen</li><li><b>forstwirtschaftliche</b> Rekultivierung: neue Wälder</li><li><b>Tagebaurestseen:</b> Die Restlöcher werden mit Wasser gefüllt.</li></ul></div>
  <table class="gtab"><tr><th>Maßnahme</th><th>Ziel</th></tr>
@@ -739,6 +838,7 @@ const STATIONS = [
  <div class="bcard"><b>👎 Dagegen</b><ul><li>Abriss des Dorfes</li><li>Menschen verlieren ihre Heimat und müssen umziehen</li><li>Natur wird zerstört</li></ul></div>
  </div>
  <p><b>Eine Kirche zieht um:</b> Am Ende musste Heuersdorf dem Tagebau weichen. Die über 700 Jahre alte <b>Emmauskirche</b> wurde im Jahr <b>2007</b> in einem Stück auf einem riesigen Transporter <b>12 Kilometer</b> weit in die Stadt <b>Borna</b> gefahren. Dort steht sie heute.</p>
+ <div class="bx rekord"><b>Rekord-Umzug</b>Die ganze Kirche wurde in einem Stück 12 Kilometer weit gefahren – ohne sie abzubauen.</div>
  <div class="kiw"><img src="${IMG.ki_kirche}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>`,
     etappen: [
       {
@@ -793,7 +893,11 @@ const STATIONS = [
  <div class="kiw"><img src="${IMG.ki_hambach}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
  <p>Der <b>Hambacher Forst</b> liegt zwischen Aachen und Köln, direkt am Tagebau Hambach. In den 1970er-Jahren war der Wald rund <b>4100 Hektar</b> groß. Seit <b>1978</b> fraß sich der Tagebau immer weiter in den Wald. Übrig blieben nur rund <b>200 Hektar</b>.</p>
  <p>Im Jahr <b>2018</b> sollte noch einmal etwa die Hälfte davon gerodet werden. Dagegen gab es große Proteste. Umweltschützer sagten: Der alte Wald mit Eichen und Hainbuchen ist sehr wertvoll. Hier leben geschützte Tiere wie die Bechsteinfledermaus, der Springfrosch, die Haselmaus und der Mittelspecht.</p>
- <p><b>Wie ging es weiter?</b> Im Jahr <b>2020</b> wurde entschieden: Der Hambacher Forst bleibt erhalten. Im Tagebau Hambach soll nur noch bis etwa <b>2029</b> Braunkohle gewonnen werden.</p>`,
+ <p><b>Wie ging es weiter?</b> Im Jahr <b>2020</b> wurde entschieden: Der Hambacher Forst bleibt erhalten. Im Tagebau Hambach soll nur noch bis etwa <b>2029</b> Braunkohle gewonnen werden.</p>
+ <div class="zv"><div class="zt">Wie viel Wald ist übrig geblieben?</div>
+ <div class="zr"><span>1970er-Jahre</span><i style="--w:100%;--zc:#3b7d3a"></i><b>4100 ha</b></div>
+ <div class="zr"><span>heute</span><i style="--w:4.9%;--zc:#3b7d3a"></i><b>200 ha</b></div>
+ <p style="margin:6px 0 0">Von 20 Teilen Wald ist nur noch ungefähr 1 Teil übrig.</p></div>`,
     etappen: [
       {
         id: "b3a",
@@ -902,9 +1006,13 @@ const STATIONS = [
  <li>Der Raum, in dem die Kohle abgebaut wird, heißt <b>Streb</b>. Dort fräst eine große Maschine, der <b>Walzenschrämlader</b>, mit einem Stahlrad die Kohle aus dem Flöz.</li>
  <li><b>Förderbänder</b> bringen die Kohle zum Schacht. Von dort wird sie nach oben <b>gefördert</b>.</li>
  </ol>
+ <div class="zv"><div class="zt">Wie tief sind 1200 Meter?</div>
+ <div class="zr"><span>Bergwerk Prosper-Haniel</span><i style="--w:100%;--zc:#333"></i><b>1200 m</b></div>
+ <div class="zr"><span>Eiffelturm</span><i style="--w:27.5%;--zc:#8a6d3b"></i><b>330 m</b></div>
+ <p style="margin:6px 0 0">Man könnte fast vier Eiffeltürme übereinander in den Schacht stellen.</p></div>
  <p>Unter Tage muss ständig frische Luft hineingeblasen werden. Wasser, das aus dem Gestein drückt, muss abgepumpt werden.</p>
  <div class="kiw"><img src="${IMG.ki_bergmann}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
- <div class="merk"><b>Glück auf!</b> So grüßen sich die Bergleute. Sie wünschen sich damit, dass sie gesund wieder nach oben kommen.</div>
+ <div class="fig"><b>Glück auf!</b> So grüßen wir Bergleute uns. Wir wünschen uns damit, dass wir gesund wieder nach oben kommen.</div>
  <p><b>Das Ende des Steinkohlebergbaus:</b> Die letzte Steinkohlezeche in Deutschland war <b>Prosper-Haniel</b> in Bottrop im Ruhrgebiet. Am <b>21. Dezember 2018</b> wurde dort das letzte Stück Steinkohle gefördert.</p>`,
     etappen: [
       {
@@ -2469,6 +2577,111 @@ function finishSave(blob, kind, msg) {
     }
   });
 }
+(function(){
+const QXc = (typeof QX !== "undefined") ? QX : {fig:null, gloss:{}};
+function figAv(){const f=QXc.fig;if(!f)return '<div class="av">🙂</div>';return f.img&&IMG[f.img]?`<div class="av" style="background-image:url(${IMG[f.img]});background-position:${f.pos||"center"};background-size:${f.size||"cover"}"></div>`:`<div class="av">${f.emoji||"🙂"}</div>`;}
+function decorFig(root){root.querySelectorAll(".fig:not([data-ok])").forEach(el=>{el.dataset.ok=1;const nm=QXc.fig?QXc.fig.name:"";el.innerHTML=figAv()+`<div class="sp">${nm?`<b class="nm">${nm} sagt:</b>`:""}${el.innerHTML}</div>`;});}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function glossify(root){
+  const G=QXc.gloss||{};const keys=Object.keys(G).sort((a,b)=>b.length-a.length);if(!keys.length)return;
+  const used=new Set();
+  const forms=[];keys.forEach(k=>{(G[k].f||[k]).forEach(f=>forms.push([f,k]));});
+  forms.sort((a,b)=>b[0].length-a[0].length);
+  const re=new RegExp("(^|[^A-Za-zÄÖÜäöüß])("+forms.map(x=>esc(x[0])).join("|")+")(?![A-Za-zÄÖÜäöüß])");
+  const fmap=Object.fromEntries(forms);
+  const walk=(n)=>{
+    if(n.nodeType===3){
+      let txt=n.nodeValue,m;
+      while((m=re.exec(txt))){
+        const w=m[2],k=fmap[w];
+        if(used.has(k)){ const idx=m.index+m[1].length+w.length; const rest=txt.slice(idx); const before=document.createTextNode(txt.slice(0,idx)); n.parentNode.insertBefore(before,n); txt=rest; n.nodeValue=txt; continue;}
+        used.add(k);
+        const s=m.index+m[1].length;
+        const pre=document.createTextNode(txt.slice(0,s));
+        const sp=document.createElement("span");sp.className="gl";sp.textContent=w;sp.dataset.k=k;sp.tabIndex=0;sp.setAttribute("role","button");
+        n.parentNode.insertBefore(pre,n);n.parentNode.insertBefore(sp,n);
+        txt=txt.slice(s+w.length);n.nodeValue=txt;
+      }
+      return;
+    }
+    if(n.nodeType!==1)return;
+    const t=n.tagName;if(/^(H1|H2|H3|H4|BUTTON|SCRIPT|STYLE|FIGCAPTION)$/.test(t)||n.classList.contains("gl")||n.classList.contains("kitag")||n.classList.contains("kicker")||n.classList.contains("nm"))return;
+    Array.from(n.childNodes).forEach(walk);
+  };
+  walk(root);
+  root.querySelectorAll(".gl").forEach(el=>{const f=()=>showGl(el.dataset.k);el.onclick=f;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}};});
+}
+function showGl(k){const g=QXc.gloss[k];if(!g)return;closeGl();const d=document.createElement("div");d.id="glpop";d.setAttribute("role","dialog");
+  d.innerHTML=`<button class="x" aria-label="Schließen">×</button><h4>📖 ${k}</h4><div>${g.t}</div>${g.img&&IMG[g.img]?`<img src="${IMG[g.img]}" alt="">`:""}`;
+  document.body.appendChild(d);d.querySelector(".x").onclick=closeGl;}
+function closeGl(){const o=document.getElementById("glpop");if(o)o.remove();}
+window.closeGl=closeGl;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeGl();});
+function initVN(root){root.querySelectorAll(".vn:not([data-ok])").forEach(el=>{el.dataset.ok=1;const a=IMG[el.dataset.a],b=IMG[el.dataset.b];
+  el.innerHTML=`<img src="${b}" alt=""><div class="top"><img src="${a}" alt=""></div><div class="ln"></div><span class="la">${el.dataset.la||"vorher"}</span><span class="lb">${el.dataset.lb||"nachher"}</span><input type="range" min="0" max="100" value="50" aria-label="Regler: vorher und nachher vergleichen">`;
+  const inp=el.querySelector("input"),top=el.querySelector(".top"),ln=el.querySelector(".ln");
+  const set=v=>{top.style.clipPath=`inset(0 ${100-v}% 0 0)`;ln.style.left=v+"%";};inp.oninput=()=>set(inp.value);set(50);});}
+let bfTimers=[];
+function initBF(root){bfTimers.forEach(clearInterval);bfTimers=[];root.querySelectorAll(".bf:not([data-ok])").forEach(el=>{el.dataset.ok=1;
+  const caps=JSON.parse(el.dataset.caps);const n=caps.length;const img=IMG[el.dataset.img];const frames=el.dataset.frames?JSON.parse(el.dataset.frames):null;
+  let st=`<div class="stage" style="--ar:${el.dataset.ar||"0.6"}">`;
+  caps.forEach((c,i)=>{const fr=frames?frames[i]:null;st+=frames?`<div class="fr" style="background-image:url(${IMG[fr]});background-size:cover;background-position:center"></div>`:`<div class="fr" style="background-image:url(${img});background-size:${n*100}% 100%;background-position:${n>1?i/(n-1)*100:0}% 0"></div>`;});
+  st+=`</div><div class="cap" aria-live="polite"><span class="n">1</span><span class="tx"></span></div><div class="ctl"><button class="btn light small pv">◀ zurück</button><button class="btn light small pl">⏸ Pause</button><button class="btn light small nx">weiter ▶</button><span class="dots">${caps.map(()=>"<span></span>").join("")}</span></div>`;
+  el.innerHTML=st;let cur=0,run=true;const frs=el.querySelectorAll(".fr"),dots=el.querySelectorAll(".dots span");
+  const show=i=>{cur=(i+n)%n;frs.forEach((f,j)=>f.classList.toggle("on",j===cur));dots.forEach((d,j)=>d.classList.toggle("on",j===cur));el.querySelector(".n").textContent=cur+1;el.querySelector(".tx").innerHTML=caps[cur];};
+  show(0);const t=setInterval(()=>{if(run&&document.body.contains(el))show(cur+1);},Number(el.dataset.ms||3500));bfTimers.push(t);
+  el.querySelector(".pv").onclick=()=>{run=false;el.querySelector(".pl").textContent="▶ Abspielen";show(cur-1);};
+  el.querySelector(".nx").onclick=()=>{run=false;el.querySelector(".pl").textContent="▶ Abspielen";show(cur+1);};
+  el.querySelector(".pl").onclick=()=>{run=!run;el.querySelector(".pl").textContent=run?"⏸ Pause":"▶ Abspielen";};
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){run=false;el.querySelector(".pl").textContent="▶ Abspielen";}
+});}
+function enrich(root){if(!root)return;decorFig(root);root.querySelectorAll(".info").forEach(glossify);initVN(root);initBF(root);if(window.QXanim)window.QXanim(root);}
+window.QXenrich=enrich;
+function wegweiser(){
+  const mains=STATIONS.map((s,i)=>[s,i]).filter(([s])=>!s.bonus&&!s.train);if(!mains.length)return;
+  const st=mains.map(([s,i])=>{const r=stStars(s);return {i,done:r.m>0&&r.g===r.m,part:r.g>0};});
+  let cur=st.findIndex(x=>!x.done);const fin=cur<0;if(fin)cur=st.length-1;
+  const W=760,H=150,n=st.length,x=k=>40+k*(W-80)/(n-1||1),y=k=>k%2?118:68;
+  let d=`M${x(0)},${y(0)}`;for(let k=1;k<n;k++){const mx=(x(k-1)+x(k))/2;d+=` C${mx},${y(k-1)} ${mx},${y(k)} ${x(k)},${y(k)}`;}
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Wegweiser: Station ${cur+1} von ${n}"><path d="${d}" fill="none" stroke="#e3d7b8" stroke-width="16" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/>`;
+  st.forEach((o,k)=>{const c=o.done?"#4caf50":k===cur?"#2f6fa3":"#b8c2cc";s+=`<g style="cursor:pointer" onclick="openStation(${o.i})"><circle cx="${x(k)}" cy="${y(k)}" r="17" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x(k)}" y="${y(k)+6}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">${o.done?"✓":k+1}</text></g>`;});
+  const fx=x(cur),fy=y(cur)-38;const f=QXc.fig;
+  const figSvg=f&&f.img&&IMG[f.img]?`<clipPath id="wgc"><circle cx="${fx}" cy="${fy}" r="20"/></clipPath><circle cx="${fx}" cy="${fy}" r="22" fill="#fff"/><image href="${IMG[f.img]}" x="${fx-(f.svgW||60)/2+(f.svgX||0)}" y="${fy-(f.svgW||60)/2+(f.svgY||0)}" width="${f.svgW||60}" height="${f.svgW||60}" preserveAspectRatio="xMidYMid slice" clip-path="url(#wgc)"/>`:`<text x="${fx}" y="${fy+10}" text-anchor="middle" font-size="30">${(f&&f.emoji)||(K()?"🥾":"🚶")}</text>`;
+  s+=`<g class="me">${figSvg}</g>`;
+  s+=`<text x="${W-30}" y="${H-6}" text-anchor="end" font-size="22">${fin?"🏅":"🏁"}</text></svg>`;
+  const box=document.createElement("div");box.className="weg";box.innerHTML=`<div class="wt">🧭 Dein Weg: ${fin?"Alle Stationen geschafft!":"Weiter mit Station "+(cur+1)}</div>`+s;
+  const m=document.querySelector(".modes");if(m)m.after(box);
+}
+const _home=home;window.home=home=function(){_home.apply(this,arguments);wegweiser();};
+const _os=openStation;window.openStation=openStation=function(){_os.apply(this,arguments);enrich(document.getElementById("app")||document.body);};
+const _play=play;window.play=play=function(){closeGl();_play.apply(this,arguments);enrich(document.getElementById("app")||document.body);};
+})();
+(function(){
+const STEPS=["Das Schiff fährt in die Schleusenkammer.","Das Tor hinter dem Schiff wird geschlossen.","Wasser wird eingelassen, bis es so hoch steht wie auf der anderen Seite.","Das vordere Tor öffnet sich.","Das Schiff fährt aus der Schleuse hinaus."];
+const BOAT=[60,250,250,250,250,450];const WL=[150,150,150,90,90,90];const G1=[0,0,1,1,1,1];const G2=[1,1,1,1,0,0];
+function svg(){return `<svg viewBox="0 0 560 200" style="width:100%;display:block;border-radius:14px;background:#dff0fb">
+<rect x="0" y="150" width="190" height="50" fill="#5aa9e0"/><rect x="370" y="90" width="190" height="110" fill="#5aa9e0"/>
+<rect x="0" y="180" width="190" height="20" fill="#8a7355"/><rect x="370" y="180" width="190" height="20" fill="#8a7355"/><rect x="190" y="180" width="180" height="20" fill="#8a7355"/>
+<rect class="wl" x="190" y="150" width="180" height="50" fill="#5aa9e0" style="transition:all 1.6s ease-in-out"/>
+<rect x="183" y="60" width="9" height="140" fill="#6b6b6b"/><rect x="368" y="60" width="9" height="140" fill="#6b6b6b"/>
+<rect class="g1" x="186" y="60" width="8" height="120" fill="#c0392b" style="transition:transform 1s;transform-box:fill-box;transform-origin:center top"/>
+<rect class="g2" x="366" y="60" width="8" height="120" fill="#c0392b" style="transition:transform 1s;transform-box:fill-box;transform-origin:center top"/>
+<g class="bt" style="transition:transform 1.6s ease-in-out"><path d="M0,0 h70 l-10,16 h-50 z" fill="#fff" stroke="#2b3a4a" stroke-width="2"/><rect x="18" y="-16" width="26" height="16" fill="#e8a33d" stroke="#2b3a4a" stroke-width="2"/></g>
+<text x="95" y="30" text-anchor="middle" font-size="15" font-family="Nunito,sans-serif" fill="#2b3a4a">unten</text><text x="465" y="30" text-anchor="middle" font-size="15" font-family="Nunito,sans-serif" fill="#2b3a4a">oben</text><text x="280" y="30" text-anchor="middle" font-size="15" font-weight="700" font-family="Nunito,sans-serif" fill="#2b3a4a">Schleusenkammer</text>
+</svg>`;}
+window.QXanim=function(root){root.querySelectorAll(".schleuse:not([data-ok])").forEach(el=>{el.dataset.ok=1;
+ el.innerHTML=svg()+`<div class="bf"><div class="cap" aria-live="polite"><span class="n">1</span><span class="tx"></span></div><div class="ctl"><button class="btn light small pv">◀ zurück</button><button class="btn light small pl">⏸ Pause</button><button class="btn light small nx">weiter ▶</button></div></div>`;
+ let k=0,run=!matchMedia("(prefers-reduced-motion: reduce)").matches;const q=s=>el.querySelector(s);
+ const show=i=>{k=(i+6)%6;const s=Math.min(k,5);q(".wl").setAttribute("y",WL[k]);q(".wl").setAttribute("height",200-WL[k]);
+  q(".g1").style.transform=G1[k]?"scaleY(1)":"scaleY(0.05)";q(".g2").style.transform=G2[k]?"scaleY(1)":"scaleY(0.05)";
+  const by=(k>=3?WL[k]:150)-8;q(".bt").style.transform=`translate(${BOAT[k]}px,${by}px)`;
+  q(".n").textContent=k===0?"▶":k;q(".tx").textContent=k===0?"Ein Schiff will von unten nach oben fahren.":STEPS[k-1];};
+ show(0);const t=setInterval(()=>{if(!document.body.contains(el)){clearInterval(t);return;}if(run)show(k+1);},2600);
+ q(".pv").onclick=()=>{run=false;q(".pl").textContent="▶ Abspielen";show(k-1);};q(".nx").onclick=()=>{run=false;q(".pl").textContent="▶ Abspielen";show(k+1);};
+ q(".pl").onclick=()=>{run=!run;q(".pl").textContent=run?"⏸ Pause":"▶ Abspielen";};
+ if(!run)q(".pl").textContent="▶ Abspielen";});};
+})();
+
 home();
 </script>
 </body>

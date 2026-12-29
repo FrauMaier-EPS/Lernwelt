@@ -314,6 +314,62 @@ img.qimg[src$=".svg"]{background:#f6fbff}
 .gw3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
 .gw3 .bcard ul{margin:4px 0 4px;padding-left:20px}
 @media(max-width:600px){.gtab{font-size:13px}.gtab th,.gtab td{padding:5px}}
+.merk,.bx{position:relative;border-radius:14px;padding:10px 16px 10px 58px;margin:12px 0;border:2px solid;min-height:44px}
+.merk::before,.bx::before{position:absolute;left:14px;top:10px;font-size:30px;line-height:1}
+.merk,.bx.merke{background:#fff6d6;border-color:#f2cf63}.merk::before,.bx.merke::before{content:"💡";animation:xglow 1.8s ease-in-out infinite}
+.bx.achtung{background:#fde8e6;border-color:#ee9b93}.bx.achtung::before{content:"⚠️";animation:xwob 1.6s ease-in-out infinite}
+.bx.tipp{background:#e4f0fb;border-color:#93bde8}.bx.tipp::before{content:"🔍";animation:xlook 2s ease-in-out infinite}
+.bx.besser{background:#f0e8fb;border-color:#c3a6ea}.bx.besser::before{content:"✨";animation:xspark 2.2s ease-in-out infinite}
+.bx.atlas{background:#e5f5e8;border-color:#93cf9f}.bx.atlas::before{content:"🌍";animation:xspin 6s linear infinite}
+.bx.rekord{background:#f1f1ee;border-color:#c9c7bd}.bx.rekord::before{content:"🏆";animation:xhop 1.4s ease-in-out infinite}
+.bx>b:first-child,.merk>b:first-child{display:block;font-family:Fredoka,Nunito,sans-serif;font-size:17px;margin-bottom:2px}
+.bx ul,.merk ul{margin:6px 0 0}
+@keyframes xglow{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.18);filter:brightness(1.35) drop-shadow(0 0 6px #ffd24a)}}
+@keyframes xwob{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes xlook{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes xspark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(18deg) scale(1.15)}}
+@keyframes xspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes xhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.fig{display:flex;gap:12px;align-items:flex-start;margin:14px 0}
+.fig .av{flex:none;width:64px;height:64px;border-radius:50%;background:#fff center/cover no-repeat;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:34px;animation:xhop 2.4s ease-in-out infinite}
+.fig .sp{position:relative;background:#fff;border:2px solid #d6dee6;border-radius:16px;padding:8px 14px;flex:1}
+.fig .sp::before{content:"";position:absolute;left:-10px;top:20px;border:8px solid transparent;border-right-color:#d6dee6;border-left:0}
+.fig .sp b.nm{display:block;font-family:Fredoka,Nunito,sans-serif;color:#2f6fa3}
+.gl{border-bottom:2px dotted #2f6fa3;cursor:help;color:inherit}
+.gl::after{content:" 📖";font-size:.75em}
+#glpop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:#fff;border:2px solid #2f6fa3;border-radius:16px;padding:12px 16px 14px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:999;animation:xup .25s ease-out}
+#glpop img{width:100%;border-radius:10px;margin-top:8px;display:block}
+#glpop .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:22px;cursor:pointer}
+#glpop h4{margin:0 26px 4px 0;font-family:Fredoka,Nunito,sans-serif;font-size:19px;color:#2f6fa3}
+@keyframes xup{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.zv{background:#f7f9fb;border:2px solid #dbe3ea;border-radius:14px;padding:10px 16px;margin:12px 0}
+.zv .zt{font-family:Fredoka,Nunito,sans-serif;font-size:17px;margin-bottom:6px}.zv .zt::before{content:"📏 "}
+.zr{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.zr i{display:block;height:18px;border-radius:9px;background:var(--zc,#2f6fa3);width:var(--w);animation:xbar 1.4s ease-out}
+.zr b{white-space:nowrap}
+@keyframes xbar{from{width:0}}
+.vn{position:relative;margin:12px 0;border-radius:14px;overflow:hidden;user-select:none;touch-action:none}
+.vn img{display:block;width:100%}
+.vn .top{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.vn .top img{width:100%;height:100%;object-fit:cover}
+.vn .ln{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4)}
+.vn .ln::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.vn .la,.vn .lb{position:absolute;top:10px;background:rgba(0,0,0,.6);color:#fff;padding:3px 10px;border-radius:10px;font-weight:700;font-size:14px}
+.vn .la{left:10px}.vn .lb{right:10px}
+.vn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.vncap{font-size:13px;color:#667;margin:-6px 0 12px;text-align:center}
+.bf{margin:12px 0}.bf .stage{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:var(--ar,1)}
+.bf .fr{position:absolute;inset:0;background-repeat:no-repeat;opacity:0;transition:opacity .7s}
+.bf .fr.on{opacity:1}
+.bf .cap{margin-top:8px;font-size:16px;min-height:44px;display:flex;gap:10px;align-items:center}
+.bf .cap .n{flex:none;width:34px;height:34px;border-radius:50%;background:#2f6fa3;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.bf .ctl{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.bf .dots{display:flex;gap:6px;align-items:center;margin-left:auto}.bf .dots span{width:12px;height:12px;border-radius:50%;background:#cdd6df}.bf .dots span.on{background:#2f6fa3}
+.weg{background:#fff;border-radius:18px;padding:10px 12px 6px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow-x:auto}
+.weg svg{display:block;width:100%;height:auto}
+.weg .wt{font-family:Fredoka,Nunito,sans-serif;font-size:16px;color:#2f6fa3;margin:0 4px 2px}
+.weg .me{animation:xhop 1.6s ease-in-out infinite}
+
 </style>
 </head>
 <body>
@@ -386,6 +442,7 @@ const IMG = {
   ki_geest: "img/ki_geest.jpg",
   ki_heide: "img/ki_heide.jpg",
   ki_hof: "img/ki_hof.jpg",
+  ki_fiete: "img/ki_fiete.jpg",
   titel: "img/f_waren_blick.jpg",
   karte: "img/karte_tiefland.svg",
   karte_liste: "img/karte_liste.svg",
@@ -396,12 +453,40 @@ const KI = new Set(["ki_eis", "ki_landschaft", "gs_neu_lsg", "ki_kanal", "ki_boe
 const kiTag = (k) => KI.has(k) ? '<span class="kitag">KI-Bild</span>' : "";
 const TL_ZONES = [{"l": "Mecklenburgische Seenplatte", "x": 60.1, "y": 29.4, "w": 16.4, "h": 11.6}, {"l": "Emsland", "x": 16.4, "y": 42.8, "w": 6.3, "h": 13.7}, {"l": "Lüneburger Heide", "x": 39.1, "y": 37.7, "w": 10.0, "h": 11.6}, {"l": "Altmark", "x": 53.2, "y": 46.1, "w": 7.3, "h": 8.3}, {"l": "Münsterland", "x": 16.8, "y": 61.2, "w": 10.0, "h": 9.9}, {"l": "Magdeburger Börde", "x": 52.4, "y": 59.7, "w": 6.3, "h": 7.6}, {"l": "Fläming", "x": 62.8, "y": 62.0, "w": 8.2, "h": 7.6}, {"l": "Uckermark", "x": 75.6, "y": 34.3, "w": 6.3, "h": 9.9}, {"l": "Oderbruch", "x": 79.7, "y": 47.6, "w": 6.3, "h": 8.3}, {"l": "Spreewald", "x": 76.9, "y": 63.9, "w": 6.3, "h": 7.6}, {"l": "Niederlausitz", "x": 78.7, "y": 70.1, "w": 8.2, "h": 7.6}, {"l": "Leipziger Tieflandsbucht", "x": 61.0, "y": 74.9, "w": 8.2, "h": 8.3}];
 const TL_LIST = [{"l": "Mecklenburgische Seenplatte", "x": 6.7, "y": 60.0, "w": 41.8, "h": 5.6}, {"l": "Emsland", "x": 6.7, "y": 66.4, "w": 41.8, "h": 5.6}, {"l": "Lüneburger Heide", "x": 6.7, "y": 72.8, "w": 41.8, "h": 5.6}, {"l": "Altmark", "x": 6.7, "y": 79.2, "w": 41.8, "h": 5.6}, {"l": "Münsterland", "x": 6.7, "y": 85.6, "w": 41.8, "h": 5.6}, {"l": "Magdeburger Börde", "x": 6.7, "y": 92.0, "w": 41.8, "h": 5.6}, {"l": "Fläming", "x": 56.7, "y": 60.0, "w": 41.8, "h": 5.6}, {"l": "Uckermark", "x": 56.7, "y": 66.4, "w": 41.8, "h": 5.6}, {"l": "Oderbruch", "x": 56.7, "y": 72.8, "w": 41.8, "h": 5.6}, {"l": "Spreewald", "x": 56.7, "y": 79.2, "w": 41.8, "h": 5.6}, {"l": "Niederlausitz", "x": 56.7, "y": 85.6, "w": 41.8, "h": 5.6}, {"l": "Leipziger Tieflandsbucht", "x": 56.7, "y": 92.0, "w": 41.8, "h": 5.6}];
+const QX = {
+  fig: { name: "Fiete Findling", img: "ki_fiete", pos: "50% 28%", size: "170%", svgW: 80, svgX: 0, svgY: 12 },
+  gloss: {
+    "Tiefland": { t: "Flaches, ebenes Land, nur 0 bis 200 m hoch. Im Atlas ist es grün.", f: ["Tiefland", "Tieflands"] },
+    "Inlandeis": { t: "Eine riesige, dicke Eisdecke, die ein ganzes Land bedeckt – in der Eiszeit kam sie aus Skandinavien.", img: "ki_eis" },
+    "Gletscher": { t: "Ein großer Eisstrom, der sich ganz langsam bewegt und dabei Gestein mitnimmt.", f: ["Gletscher", "Gletschern"] },
+    "Findling": { t: "Ein großer Stein, den das Eis aus Skandinavien mitgebracht und beim Abschmelzen liegen gelassen hat.", f: ["Findling", "Findlinge", "Findlingen"] },
+    "Schmelzwasser": { t: "Wasser, das entsteht, wenn das Eis schmilzt. Es trägt Sand und Kies fort." },
+    "Grundmoräne": { t: "Flachwelliges Land unter dem früheren Gletscher. Beim Abschmelzen blieben dort Gesteine liegen; in Vertiefungen entstanden Seen.", img: "gs_neu_lsg" },
+    "Endmoräne": { t: "Ein Hügelwall aus Kies, Sand und Steinen am Rand des Gletschers. Das Eis hat ihn wie ein Schieber aufgeschoben.", f: ["Endmoräne", "Endmoränen"], img: "gs_neu_lsg" },
+    "Sander": { t: "Eine flache Sandfläche vor der Endmoräne. Das Schmelzwasser hat den Sand dorthin getragen.", img: "gs_neu_lsg" },
+    "Urstromtal": { t: "Ein breites Tal, in dem sich das Schmelzwasser gesammelt hat und abgeflossen ist.", f: ["Urstromtal", "Urstromtäler", "Urstromtälern"], img: "gs_neu_lsg" },
+    "Kaltzeit": { t: "Eine sehr kalte Zeit, in der das Eis bis nach Norddeutschland kam.", f: ["Kaltzeit", "Kaltzeiten"] },
+    "Warmzeit": { t: "Eine wärmere Zeit zwischen zwei Kaltzeiten. Das Eis schmolz ab. Heute leben wir in einer Warmzeit.", f: ["Warmzeit", "Warmzeiten"] },
+    "Löss": { t: "Ein feiner, gelblicher Staub, den der Wind in den Kaltzeiten weit getragen hat. Daraus entstehen sehr fruchtbare Böden.", f: ["Löss", "Lösses"] },
+    "Börde": { t: "Eine flache Landschaft mit Lössboden am Rand der Mittelgebirge – mit den besten Ackerböden.", f: ["Börde", "Börden"], img: "ki_boerde" },
+    "Binnendüne": { t: "Eine Düne im Binnenland, also weit weg vom Meer. Der Wind hat den Sand aufgehäuft.", f: ["Binnendüne", "Binnendünen", "Dünen"] },
+    "Geest": { t: "Höher gelegenes, sandiges und eher unfruchtbares Land im Nordwesten Deutschlands.", img: "ki_geest" },
+    "Marsch": { t: "Flaches, sehr fruchtbares Land an der Küste und an Flussmündungen, entstanden aus Schlick." },
+    "Kanal": { t: "Ein künstlich gebauter Wasserweg für Schiffe.", f: ["Kanal", "Kanäle", "Kanälen"] },
+    "Schleuse": { t: "Ein Bauwerk mit zwei Toren. Darin wird ein Schiff mit Wasser angehoben oder abgesenkt.", f: ["Schleuse", "Schleusen", "Schleusenkammer"] },
+    "Kulturlandschaft": { t: "Eine Landschaft, die der Mensch stark verändert und geprägt hat." },
+    "Heidschnucke": { t: "Eine Schafrasse aus der Lüneburger Heide. Sie frisst die Heide kurz, damit keine Bäume nachwachsen.", f: ["Heidschnucke", "Heidschnucken"], img: "ki_heide" },
+    "Saline": { t: "Eine Anlage, in der aus Salzwasser Salz gewonnen wird – früher durch Kochen (Sieden) über Holzfeuer." },
+    "Binnenschiff": { t: "Ein Schiff, das auf Flüssen und Kanälen fährt, nicht auf dem Meer.", f: ["Binnenschiff", "Binnenschiffe"] }
+  }
+};
 const STATIONS = [
   {
     id: "t0",
     title: "Zum Start: An der Küste",
     photo: "s_strand",
     info: `<span class="kicker">Station 1</span><h2>Hast du dir alles gemerkt?</h2>
+ <div class="fig">Moin! Ich bin Fiete Findling. Vor langer Zeit hat mich das Eis aus Skandinavien hierher geschoben – seitdem liege ich im Tiefland. Ich begleite dich durch die Quest. Tippe auf Wörter mit 📖, wenn du sie nicht kennst!</div>
  <p>Das Norddeutsche Tiefland reicht bis an die Küste von Nord- und Ostsee. Weißt du noch, was ihr über die Küste gelernt habt? Löse das Rätsel – das Lösungswort verrät dir unser neues Thema!</p>`,
     etappen: [
       {
@@ -484,7 +569,7 @@ const STATIONS = [
  <p>Das Norddeutsche Tiefland besteht aus vielen verschiedenen Landschaften. Auf der Karte sind 12 davon mit Nummern markiert.</p>
  <img src="${IMG.karte}" alt="" class="svgi wide">
  <ol class="mlist"><li>Mecklenburgische Seenplatte</li><li>Emsland</li><li>Lüneburger Heide</li><li>Altmark</li><li>Münsterland</li><li>Magdeburger Börde</li><li>Fläming</li><li>Uckermark</li><li>Oderbruch</li><li>Spreewald</li><li>Niederlausitz</li><li>Leipziger Tieflandsbucht</li></ol>
- <p class="small">Tipp: Präge dir alle 12 Landschaften gut ein. In der Leistungskontrolle kommen alle dran.</p>`,
+ <div class="fig">Präge dir alle 12 Landschaften gut ein – in der Leistungskontrolle kommen alle dran! Mein Trick: Fang oben im Norden mit der Seenplatte an und geh dann im Uhrzeigersinn.</div>`,
     etappen: [
       {
         id: "t2n",
@@ -538,7 +623,11 @@ const STATIONS = [
  <li>formte das <b>Norddeutsche Tiefland</b></li>
  <li>die <b>glaziale Serie</b> entstand: Grundmoräne, Endmoräne, Sander, Urstromtal</li>
  </ul>
- <p>Das Eis brachte riesige Steine mit, zum Beispiel Granit aus Skandinavien. Diese Steine heißen <b>Findlinge</b>.</p>`,
+ <p>Das Eis brachte riesige Steine mit, zum Beispiel Granit aus Skandinavien. Diese Steine heißen <b>Findlinge</b>.</p>
+ <div class="bx achtung"><b>Achtung, nicht verwechseln!</b>Mit „Eiszeit“ ist nicht nur eine einzige kalte Zeit gemeint. In Norddeutschland gab es mehrere Kaltzeiten, dazwischen Warmzeiten. Mehr dazu findest du in Bonus 2.</div>
+ <p><b>Damals und heute:</b> Zieh den Regler hin und her.</p>
+ <div class="vn" data-a="ki_eis" data-b="f_waren_blick" data-la="Eiszeit" data-lb="heute"></div>
+ <p class="vncap">Links das Inlandeis (KI-Bild), rechts die Seenplatte heute (Foto deiner Lehrerin von der Müritz)</p>`,
     etappen: [
       {
         id: "t3a",
@@ -582,7 +671,8 @@ const STATIONS = [
  <tr><td><b>Endmoräne</b></td><td>Hügel aus Kiesen, Sanden und Gesteinen; steile Hänge</td><td>Gletscher schiebt einen Gesteinswall auf; beim Abschmelzen des Eises bleiben Gesteine liegen</td></tr>
  <tr><td><b>Sander</b></td><td>eben bis flachwellig</td><td>Schmelzwasser transportiert Sand aus der Endmoräne nach Süden und lagert ihn ab</td></tr>
  <tr><td><b>Urstromtal</b></td><td>eben mit Vertiefungen, Flussläufen und Seen</td><td>Sammelbecken für Schmelzwasser</td></tr></table>
- <div class="merk"><b>💨 Auch der Wind formte mit</b>
+ <div class="bx achtung"><b>Achtung, nicht verwechseln!</b>Ein <b>Sander</b> ist nicht einfach Sand. So heißt die ganze flache Fläche vor der Endmoräne, die das Schmelzwasser aus Sand aufgeschüttet hat.</div>
+ <div class="merk"><b>Auch der Wind formte mit</b>
  <p style="margin:6px 0">Das <b>Schmelzwasser</b> transportierte Sand und Kies aus der Endmoräne nach Süden. Aber auch der <b>Wind</b> half mit: In den Kaltzeiten wuchsen vor dem Eis kaum Pflanzen, der Boden lag frei.</p>
  <ul><li><b>Sand</b> trug der Wind nur ein Stück weit und häufte ihn zu <b>Dünen</b> auf (Binnendünen).</li>
  <li><b>Feinen Staub</b> trug er sehr weit, bis an den Rand der Mittelgebirge. Dort lagerte er sich als <b>Löss</b> ab. Auf dem Löss entstanden die fruchtbaren <b>Börden</b>.</li></ul></div>`,
@@ -716,6 +806,8 @@ const STATIONS = [
  </div>
  <h3>Wie funktioniert eine Schleuse?</h3>
  <p>Mit einer Schleuse können Schiffe einen Höhenunterschied im Wasser überwinden. In Plau am See gibt es eine Schleuse ganz in der Nähe der <b>Hubbrücke</b>. Die Brücke wird angehoben, wenn größere Schiffe hindurchfahren.</p>
+ <p><b>Schau zu, wie ein Schiff durch die Schleuse fährt:</b></p>
+ <div class="schleuse"></div>
  <div class="pgrid"><figure class="cap"><img src="${IMG.s_hubbruecke}" alt=""><figcaption>Hubbrücke in Plau am See</figcaption></figure><figure class="cap"><img src="${IMG.s_hafen}" alt=""><figcaption>Hafen in Plau am See</figcaption></figure><figure class="cap"><img src="${IMG.s_boote}" alt=""><figcaption>Boote auf dem Petersdorfer See</figcaption></figure></div>`,
     etappen: [
       {
@@ -774,7 +866,8 @@ const STATIONS = [
  <div class="bcard"><b class="tt">Talsperre Pöhl</b><span class="land">Stausee, künstlich entstanden</span><p>Die Talsperre Pöhl liegt in Sachsen. Ein Nebenfluss der Weißen Elster, die Trieb, wurde aufgestaut. Das Staubecken kann bei Hochwasser riesige Wassermassen auffangen. Bei Trockenheit gibt es Wasser über große Rohrleitungen an die Betriebe.</p></div>
  <div class="bcard"><b class="tt">Der Kulkwitzsee</b><span class="land">künstlich entstanden</span><p>Der Kulkwitzsee ist Teil eines Naherholungsgebiets bei Leipzig. Nachdem im Tagebau Braunkohle gewonnen wurde, rekultivierte man das Gebiet und schuf eine Erholungslandschaft. Langsam füllte sich das Restloch mit Grundwasser, sodass ein künstlicher See entstand.</p></div>
  </div>
- <div class="pgrid"><figure class="cap"><img src="${IMG.f_waren_turm}" alt=""><figcaption>Die Müritz, Blick vom Kirchturm in Waren</figcaption></figure></div>`,
+ <div class="pgrid"><figure class="cap"><img src="${IMG.f_waren_turm}" alt=""><figcaption>Die Müritz, Blick vom Kirchturm in Waren</figcaption></figure></div>
+ <div class="bx besser"><b>Besserwisser</b>Der Name „Müritz“ kommt aus dem Slawischen und bedeutet „kleines Meer“. Sie ist der größte See, der ganz in Deutschland liegt.</div>`,
     etappen: [
       {
         id: "t7a",
@@ -986,7 +1079,11 @@ const STATIONS = [
  <li>Im <b>August und September</b> blüht die Heide lila.</li>
  <li>Der höchste Berg ist der <b>Wilseder Berg</b> mit 169 m.</li>
  <li>Schon seit <b>1921</b> ist ein Teil der Heide <b>Naturschutzgebiet</b>.</li>
- </ul>`,
+ </ul>
+ <div class="zv"><div class="zt">Wie hoch ist ein „Berg“ im Tiefland?</div>
+ <div class="zr"><span>Wilseder Berg</span><i style="--w:14.8%;--zc:#7a4fb5"></i><b>169 m</b></div>
+ <div class="zr"><span>Brocken (Harz)</span><i style="--w:100%;--zc:#8a6d3b"></i><b>1141 m</b></div>
+ <p style="margin:6px 0 0">Der höchste Berg der Lüneburger Heide ist fast siebenmal kleiner als der Brocken im Mittelgebirge.</p></div>`,
     etappen: [
       {
         id: "b5a",
@@ -1191,7 +1288,12 @@ const STATIONS = [
  <li>Bei Magdeburg führt eine <b>Kanalbrücke</b> den Mittellandkanal <b>über die Elbe</b>. Sie ist <b>918 m</b> lang und die längste Kanalbrücke Europas. Seit <b>2003</b> sparen sich die Schiffe so einen Umweg von 12 km.</li>
  <li>Um Höhenunterschiede zu überwinden, gibt es <b>Schleusen</b> und <b>Schiffshebewerke</b>.</li>
  </ul>
- <figure class="cap"><img src="${IMG.s_hubbruecke}" alt=""><figcaption>Hubbrücke in Plau am See: Für größere Schiffe wird sie angehoben.</figcaption></figure>`,
+ <figure class="cap"><img src="${IMG.s_hubbruecke}" alt=""><figcaption>Hubbrücke in Plau am See: Für größere Schiffe wird sie angehoben.</figcaption></figure>
+ <div class="zv"><div class="zt">Wie lang sind 918 Meter?</div>
+ <div class="zr"><span>Kanalbrücke Magdeburg</span><i style="--w:100%"></i><b>918 m</b></div>
+ <div class="zr"><span>ein Fußballfeld</span><i style="--w:11.4%;--zc:#4caf50"></i><b>105 m</b></div>
+ <p style="margin:6px 0 0">Die Brücke ist fast so lang wie 9 Fußballfelder hintereinander.</p></div>
+ <div class="bx rekord"><b>Rekord</b>Die Kanalbrücke bei Magdeburg ist die längste Kanalbrücke Europas.</div>`,
     etappen: [
       {
         id: "b10a",
@@ -2730,6 +2832,111 @@ function finishSave(blob, kind, msg) {
     }
   });
 }
+(function(){
+const QXc = (typeof QX !== "undefined") ? QX : {fig:null, gloss:{}};
+function figAv(){const f=QXc.fig;if(!f)return '<div class="av">🙂</div>';return f.img&&IMG[f.img]?`<div class="av" style="background-image:url(${IMG[f.img]});background-position:${f.pos||"center"};background-size:${f.size||"cover"}"></div>`:`<div class="av">${f.emoji||"🙂"}</div>`;}
+function decorFig(root){root.querySelectorAll(".fig:not([data-ok])").forEach(el=>{el.dataset.ok=1;const nm=QXc.fig?QXc.fig.name:"";el.innerHTML=figAv()+`<div class="sp">${nm?`<b class="nm">${nm} sagt:</b>`:""}${el.innerHTML}</div>`;});}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function glossify(root){
+  const G=QXc.gloss||{};const keys=Object.keys(G).sort((a,b)=>b.length-a.length);if(!keys.length)return;
+  const used=new Set();
+  const forms=[];keys.forEach(k=>{(G[k].f||[k]).forEach(f=>forms.push([f,k]));});
+  forms.sort((a,b)=>b[0].length-a[0].length);
+  const re=new RegExp("(^|[^A-Za-zÄÖÜäöüß])("+forms.map(x=>esc(x[0])).join("|")+")(?![A-Za-zÄÖÜäöüß])");
+  const fmap=Object.fromEntries(forms);
+  const walk=(n)=>{
+    if(n.nodeType===3){
+      let txt=n.nodeValue,m;
+      while((m=re.exec(txt))){
+        const w=m[2],k=fmap[w];
+        if(used.has(k)){ const idx=m.index+m[1].length+w.length; const rest=txt.slice(idx); const before=document.createTextNode(txt.slice(0,idx)); n.parentNode.insertBefore(before,n); txt=rest; n.nodeValue=txt; continue;}
+        used.add(k);
+        const s=m.index+m[1].length;
+        const pre=document.createTextNode(txt.slice(0,s));
+        const sp=document.createElement("span");sp.className="gl";sp.textContent=w;sp.dataset.k=k;sp.tabIndex=0;sp.setAttribute("role","button");
+        n.parentNode.insertBefore(pre,n);n.parentNode.insertBefore(sp,n);
+        txt=txt.slice(s+w.length);n.nodeValue=txt;
+      }
+      return;
+    }
+    if(n.nodeType!==1)return;
+    const t=n.tagName;if(/^(H1|H2|H3|H4|BUTTON|SCRIPT|STYLE|FIGCAPTION)$/.test(t)||n.classList.contains("gl")||n.classList.contains("kitag")||n.classList.contains("kicker")||n.classList.contains("nm"))return;
+    Array.from(n.childNodes).forEach(walk);
+  };
+  walk(root);
+  root.querySelectorAll(".gl").forEach(el=>{const f=()=>showGl(el.dataset.k);el.onclick=f;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}};});
+}
+function showGl(k){const g=QXc.gloss[k];if(!g)return;closeGl();const d=document.createElement("div");d.id="glpop";d.setAttribute("role","dialog");
+  d.innerHTML=`<button class="x" aria-label="Schließen">×</button><h4>📖 ${k}</h4><div>${g.t}</div>${g.img&&IMG[g.img]?`<img src="${IMG[g.img]}" alt="">`:""}`;
+  document.body.appendChild(d);d.querySelector(".x").onclick=closeGl;}
+function closeGl(){const o=document.getElementById("glpop");if(o)o.remove();}
+window.closeGl=closeGl;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeGl();});
+function initVN(root){root.querySelectorAll(".vn:not([data-ok])").forEach(el=>{el.dataset.ok=1;const a=IMG[el.dataset.a],b=IMG[el.dataset.b];
+  el.innerHTML=`<img src="${b}" alt=""><div class="top"><img src="${a}" alt=""></div><div class="ln"></div><span class="la">${el.dataset.la||"vorher"}</span><span class="lb">${el.dataset.lb||"nachher"}</span><input type="range" min="0" max="100" value="50" aria-label="Regler: vorher und nachher vergleichen">`;
+  const inp=el.querySelector("input"),top=el.querySelector(".top"),ln=el.querySelector(".ln");
+  const set=v=>{top.style.clipPath=`inset(0 ${100-v}% 0 0)`;ln.style.left=v+"%";};inp.oninput=()=>set(inp.value);set(50);});}
+let bfTimers=[];
+function initBF(root){bfTimers.forEach(clearInterval);bfTimers=[];root.querySelectorAll(".bf:not([data-ok])").forEach(el=>{el.dataset.ok=1;
+  const caps=JSON.parse(el.dataset.caps);const n=caps.length;const img=IMG[el.dataset.img];const frames=el.dataset.frames?JSON.parse(el.dataset.frames):null;
+  let st=`<div class="stage" style="--ar:${el.dataset.ar||"0.6"}">`;
+  caps.forEach((c,i)=>{const fr=frames?frames[i]:null;st+=frames?`<div class="fr" style="background-image:url(${IMG[fr]});background-size:cover;background-position:center"></div>`:`<div class="fr" style="background-image:url(${img});background-size:${n*100}% 100%;background-position:${n>1?i/(n-1)*100:0}% 0"></div>`;});
+  st+=`</div><div class="cap" aria-live="polite"><span class="n">1</span><span class="tx"></span></div><div class="ctl"><button class="btn light small pv">◀ zurück</button><button class="btn light small pl">⏸ Pause</button><button class="btn light small nx">weiter ▶</button><span class="dots">${caps.map(()=>"<span></span>").join("")}</span></div>`;
+  el.innerHTML=st;let cur=0,run=true;const frs=el.querySelectorAll(".fr"),dots=el.querySelectorAll(".dots span");
+  const show=i=>{cur=(i+n)%n;frs.forEach((f,j)=>f.classList.toggle("on",j===cur));dots.forEach((d,j)=>d.classList.toggle("on",j===cur));el.querySelector(".n").textContent=cur+1;el.querySelector(".tx").innerHTML=caps[cur];};
+  show(0);const t=setInterval(()=>{if(run&&document.body.contains(el))show(cur+1);},Number(el.dataset.ms||3500));bfTimers.push(t);
+  el.querySelector(".pv").onclick=()=>{run=false;el.querySelector(".pl").textContent="▶ Abspielen";show(cur-1);};
+  el.querySelector(".nx").onclick=()=>{run=false;el.querySelector(".pl").textContent="▶ Abspielen";show(cur+1);};
+  el.querySelector(".pl").onclick=()=>{run=!run;el.querySelector(".pl").textContent=run?"⏸ Pause":"▶ Abspielen";};
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){run=false;el.querySelector(".pl").textContent="▶ Abspielen";}
+});}
+function enrich(root){if(!root)return;decorFig(root);root.querySelectorAll(".info").forEach(glossify);initVN(root);initBF(root);if(window.QXanim)window.QXanim(root);}
+window.QXenrich=enrich;
+function wegweiser(){
+  const mains=STATIONS.map((s,i)=>[s,i]).filter(([s])=>!s.bonus&&!s.train);if(!mains.length)return;
+  const st=mains.map(([s,i])=>{const r=stStars(s);return {i,done:r.m>0&&r.g===r.m,part:r.g>0};});
+  let cur=st.findIndex(x=>!x.done);const fin=cur<0;if(fin)cur=st.length-1;
+  const W=760,H=150,n=st.length,x=k=>40+k*(W-80)/(n-1||1),y=k=>k%2?118:68;
+  let d=`M${x(0)},${y(0)}`;for(let k=1;k<n;k++){const mx=(x(k-1)+x(k))/2;d+=` C${mx},${y(k-1)} ${mx},${y(k)} ${x(k)},${y(k)}`;}
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Wegweiser: Station ${cur+1} von ${n}"><path d="${d}" fill="none" stroke="#e3d7b8" stroke-width="16" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/>`;
+  st.forEach((o,k)=>{const c=o.done?"#4caf50":k===cur?"#2f6fa3":"#b8c2cc";s+=`<g style="cursor:pointer" onclick="openStation(${o.i})"><circle cx="${x(k)}" cy="${y(k)}" r="17" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x(k)}" y="${y(k)+6}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">${o.done?"✓":k+1}</text></g>`;});
+  const fx=x(cur),fy=y(cur)-38;const f=QXc.fig;
+  const figSvg=f&&f.img&&IMG[f.img]?`<clipPath id="wgc"><circle cx="${fx}" cy="${fy}" r="20"/></clipPath><circle cx="${fx}" cy="${fy}" r="22" fill="#fff"/><image href="${IMG[f.img]}" x="${fx-(f.svgW||60)/2+(f.svgX||0)}" y="${fy-(f.svgW||60)/2+(f.svgY||0)}" width="${f.svgW||60}" height="${f.svgW||60}" preserveAspectRatio="xMidYMid slice" clip-path="url(#wgc)"/>`:`<text x="${fx}" y="${fy+10}" text-anchor="middle" font-size="30">${(f&&f.emoji)||(K()?"🥾":"🚶")}</text>`;
+  s+=`<g class="me">${figSvg}</g>`;
+  s+=`<text x="${W-30}" y="${H-6}" text-anchor="end" font-size="22">${fin?"🏅":"🏁"}</text></svg>`;
+  const box=document.createElement("div");box.className="weg";box.innerHTML=`<div class="wt">🧭 Dein Weg: ${fin?"Alle Stationen geschafft!":"Weiter mit Station "+(cur+1)}</div>`+s;
+  const m=document.querySelector(".modes");if(m)m.after(box);
+}
+const _home=home;window.home=home=function(){_home.apply(this,arguments);wegweiser();};
+const _os=openStation;window.openStation=openStation=function(){_os.apply(this,arguments);enrich(document.getElementById("app")||document.body);};
+const _play=play;window.play=play=function(){closeGl();_play.apply(this,arguments);enrich(document.getElementById("app")||document.body);};
+})();
+(function(){
+const STEPS=["Das Schiff fährt in die Schleusenkammer.","Das Tor hinter dem Schiff wird geschlossen.","Wasser wird eingelassen, bis es so hoch steht wie auf der anderen Seite.","Das vordere Tor öffnet sich.","Das Schiff fährt aus der Schleuse hinaus."];
+const BOAT=[60,250,250,250,250,450];const WL=[150,150,150,90,90,90];const G1=[0,0,1,1,1,1];const G2=[1,1,1,1,0,0];
+function svg(){return `<svg viewBox="0 0 560 200" style="width:100%;display:block;border-radius:14px;background:#dff0fb">
+<rect x="0" y="150" width="190" height="50" fill="#5aa9e0"/><rect x="370" y="90" width="190" height="110" fill="#5aa9e0"/>
+<rect x="0" y="180" width="190" height="20" fill="#8a7355"/><rect x="370" y="180" width="190" height="20" fill="#8a7355"/><rect x="190" y="180" width="180" height="20" fill="#8a7355"/>
+<rect class="wl" x="190" y="150" width="180" height="50" fill="#5aa9e0" style="transition:all 1.6s ease-in-out"/>
+<rect x="183" y="60" width="9" height="140" fill="#6b6b6b"/><rect x="368" y="60" width="9" height="140" fill="#6b6b6b"/>
+<rect class="g1" x="186" y="60" width="8" height="120" fill="#c0392b" style="transition:transform 1s;transform-box:fill-box;transform-origin:center top"/>
+<rect class="g2" x="366" y="60" width="8" height="120" fill="#c0392b" style="transition:transform 1s;transform-box:fill-box;transform-origin:center top"/>
+<g class="bt" style="transition:transform 1.6s ease-in-out"><path d="M0,0 h70 l-10,16 h-50 z" fill="#fff" stroke="#2b3a4a" stroke-width="2"/><rect x="18" y="-16" width="26" height="16" fill="#e8a33d" stroke="#2b3a4a" stroke-width="2"/></g>
+<text x="95" y="30" text-anchor="middle" font-size="15" font-family="Nunito,sans-serif" fill="#2b3a4a">unten</text><text x="465" y="30" text-anchor="middle" font-size="15" font-family="Nunito,sans-serif" fill="#2b3a4a">oben</text><text x="280" y="30" text-anchor="middle" font-size="15" font-weight="700" font-family="Nunito,sans-serif" fill="#2b3a4a">Schleusenkammer</text>
+</svg>`;}
+window.QXanim=function(root){root.querySelectorAll(".schleuse:not([data-ok])").forEach(el=>{el.dataset.ok=1;
+ el.innerHTML=svg()+`<div class="bf"><div class="cap" aria-live="polite"><span class="n">1</span><span class="tx"></span></div><div class="ctl"><button class="btn light small pv">◀ zurück</button><button class="btn light small pl">⏸ Pause</button><button class="btn light small nx">weiter ▶</button></div></div>`;
+ let k=0,run=!matchMedia("(prefers-reduced-motion: reduce)").matches;const q=s=>el.querySelector(s);
+ const show=i=>{k=(i+6)%6;const s=Math.min(k,5);q(".wl").setAttribute("y",WL[k]);q(".wl").setAttribute("height",200-WL[k]);
+  q(".g1").style.transform=G1[k]?"scaleY(1)":"scaleY(0.05)";q(".g2").style.transform=G2[k]?"scaleY(1)":"scaleY(0.05)";
+  const by=(k>=3?WL[k]:150)-8;q(".bt").style.transform=`translate(${BOAT[k]}px,${by}px)`;
+  q(".n").textContent=k===0?"▶":k;q(".tx").textContent=k===0?"Ein Schiff will von unten nach oben fahren.":STEPS[k-1];};
+ show(0);const t=setInterval(()=>{if(!document.body.contains(el)){clearInterval(t);return;}if(run)show(k+1);},2600);
+ q(".pv").onclick=()=>{run=false;q(".pl").textContent="▶ Abspielen";show(k-1);};q(".nx").onclick=()=>{run=false;q(".pl").textContent="▶ Abspielen";show(k+1);};
+ q(".pl").onclick=()=>{run=!run;q(".pl").textContent=run?"⏸ Pause":"▶ Abspielen";};
+ if(!run)q(".pl").textContent="▶ Abspielen";});};
+})();
+
 home();
 </script>
 </body>
