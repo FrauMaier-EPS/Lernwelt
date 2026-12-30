@@ -444,15 +444,17 @@ const IMG = {
   ki_kirche: "img/ki_kirche.jpg",
   ki_kohlen: "img/ki_kohlen.jpg",
   ki_rekult: "img/ki_rekult.jpg",
+  ki_rekult_foto: "img/ki_rekult_foto.jpg",
   ki_sumpf: "img/ki_sumpf.jpg",
   ki_tage_vs_untertage: "img/ki_tage_vs_untertage.jpg",
   ki_vorher: "img/ki_vorher.jpg",
+  ki_vorher_foto: "img/ki_vorher_foto.jpg",
   tagebau_profil: "img/tagebau_profil.jpg",
   tagebau_profil_lsg: "img/tagebau_profil_lsg.jpg",
   titel: "img/ki_sumpf.jpg"
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const KI = new Set(["bergwerk", "bergwerk_lsg", "entstehung", "entstehung_lsg", "ki_bergmann", "ki_detektiv", "ki_farn", "ki_freizeit", "ki_geschichte", "ki_hambach", "ki_kirche", "ki_kohlen", "ki_rekult", "ki_sumpf", "ki_tage_vs_untertage", "ki_vorher", "tagebau_profil", "tagebau_profil_lsg"]);
+const KI = new Set(["bergwerk", "bergwerk_lsg", "entstehung", "entstehung_lsg", "ki_bergmann", "ki_detektiv", "ki_farn", "ki_freizeit", "ki_geschichte", "ki_hambach", "ki_kirche", "ki_kohlen", "ki_rekult", "ki_sumpf", "ki_tage_vs_untertage", "ki_vorher", "ki_vorher_foto", "ki_rekult_foto", "tagebau_profil", "tagebau_profil_lsg"]);
 const kiTag = (k) => KI.has(k) ? '<span class="kitag">KI-Bild</span>' : "";
 const KQ_ZONES = [{"l": "das Rheinische Revier", "x": 8.8, "y": 83.4, "w": 6.9, "h": 8.3}, {"l": "das Mitteldeutsche Revier", "x": 60.3, "y": 77.6, "w": 7.6, "h": 8.3}, {"l": "das Lausitzer Revier", "x": 78.2, "y": 68.5, "w": 9.1, "h": 10.8}];
 const QX = {
@@ -670,7 +672,7 @@ const STATIONS = [
  <div class="kiw"><img src="${IMG.ki_vorher}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
  <p><b>Vor dem Abbau</b> sieht die Landschaft ganz normal aus: Dörfer, Felder, Wälder, Straßen und Eisenbahnlinien, ein Fluss. Das Land ist leicht hügelig. Im Untergrund liegen die Braunkohleflöze.</p>
  <p><b>Vorher und im Tagebau:</b> Zieh den Regler hin und her.</p>
- <div class="vn" data-a="ki_vorher" data-b="f_tagebau1" data-la="vorher" data-lb="Tagebau"></div>
+ <div class="vn" data-a="ki_vorher_foto" data-b="f_tagebau1" data-la="vorher" data-lb="Tagebau"></div>
  <p class="vncap">Links eine Landschaft vor dem Abbau (KI-Bild), rechts ein Tagebau (Foto deiner Lehrerin)</p>
  <div class="kiw"><img src="${IMG.tagebau_profil_lsg}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
  <p><b>Bevor gebaggert werden kann,</b> muss viel passieren: Dörfer werden umgesiedelt, Straßen und Eisenbahnlinien verlegt, Wälder gerodet und Felder aufgegeben. Der wertvolle Mutterboden und die Deckschichten (Abraum) werden abgetragen und gelagert. Der Grundwasserspiegel wird abgesenkt.</p>
@@ -740,7 +742,7 @@ const STATIONS = [
     info: `<span class="kicker">Station 6</span><h2>Die Rekultivierung</h2>
  <div class="kiw"><img src="${IMG.ki_rekult}" alt="" class="svgi wide"><span class="kitag">KI-Bild</span></div>
  <p><b>Vorher und nachher:</b> Zieh den Regler hin und her.</p>
- <div class="vn" data-a="f_tagebau1" data-b="ki_rekult" data-la="Tagebau" data-lb="rekultiviert"></div>
+ <div class="vn" data-a="f_tagebau1" data-b="ki_rekult_foto" data-la="Tagebau" data-lb="rekultiviert"></div>
  <p class="vncap">Links ein Tagebau (Foto deiner Lehrerin), rechts eine rekultivierte Landschaft (KI-Bild)</p>
  <p><b>Rekultivierung</b> heißt: Landschaften, die durch den Tagebau verändert wurden, werden wiederhergestellt und wieder nutzbar gemacht.</p>
  <div class="merk"><b>Möglichkeiten der Rekultivierung</b><ul><li><b>landwirtschaftliche</b> Rekultivierung: neue Ackerflächen</li><li><b>forstwirtschaftliche</b> Rekultivierung: neue Wälder</li><li><b>Tagebaurestseen:</b> Die Restlöcher werden mit Wasser gefüllt.</li></ul></div>
