@@ -104,6 +104,78 @@ footer{font-size:14px;color:var(--muted)}
 .hide{display:none!important}
 @media(max-width:600px){body{font-size:16px}.si{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.stamp.got{animation:pop .4s ease-out}@keyframes pop{from{transform:scale(1.4) rotate(-12deg);opacity:0}}}
+/* Lernwelt-Bausteine Klasse 8 (Atlas-Stil): Symbolkästen, Lexikon, Modell, Datengrafik, Kapitelleiste, Zertifikat */
+.kx{--kc:#142343;--kt:#142343;position:relative;background:var(--card,var(--soft,#fff));color:inherit;border:1px solid var(--line,#E2DACB);border-left:5px solid var(--kc);border-radius:10px;padding:12px 16px 12px 60px;margin:16px 0;min-height:52px;font-size:16px;line-height:1.5}
+.kx::before{content:"";position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--kc) var(--ki) center/18px 18px no-repeat}
+.kx>b:first-child{display:block;font:600 13px/1.3 Fredoka,Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--kt);margin-bottom:3px}
+.kx p{margin:.3em 0}.kx ul,.kx ol{margin:.3em 0;padding-left:1.25em}
+.kx.kern{--kc:#E8A33D;--kt:#8A5A10;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23142343' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+.kx.fehler{--kc:#C8102E;--kt:#C8102E;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 22 20H2Z'/%3E%3Cpath d='M12 10v4M12 17.2v.1'/%3E%3C/svg%3E")}
+.kx.hinter{--kc:#142343;--kt:#142343;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6Z'/%3E%3Cpath d='M12 6v14.5'/%3E%3C/svg%3E")}
+.kx.daten{--kc:#2E7D5B;--kt:#2E7D5B;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 4v16h16'/%3E%3Cpath d='M8 16v-4M12 16V8M16 16v-6'/%3E%3C/svg%3E")}
+.kx.pruef{--kc:#2E6FB5;--kt:#2E6FB5;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2'/%3E%3Cpath d='M9 4V2.8h6V4M8.5 12.5l2.5 2.5 4.5-5'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kx.kern{--kt:#E8A33D}:root:not([data-theme="light"]) .kx.hinter{--kc:#A9C4EA;--kt:#A9C4EA}}
+:root[data-theme="dark"] .kx.kern{--kt:#E8A33D}:root[data-theme="dark"] .kx.hinter{--kc:#A9C4EA;--kt:#A9C4EA}
+.kx .src{display:block;font-size:13px;color:var(--mut,var(--muted,#6B6455));margin-top:6px}
+/* Datengrafik */
+.dg{margin:8px 0 2px}.dg .r{display:grid;grid-template-columns:minmax(110px,32%) 1fr 92px;gap:10px;align-items:center;margin:5px 0;font-size:15px}
+.dg .r i{display:block;height:14px;border-radius:3px;background:var(--dc,#2E7D5B);width:var(--w);min-width:2px;animation:kxbar 1.2s ease-out}
+.dg .r b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@keyframes kxbar{from{width:0}}
+@media (prefers-reduced-motion:reduce){.dg .r i{animation:none}}
+/* Lexikon */
+.lx{border-bottom:1.5px dotted #2E6FB5;cursor:help;color:inherit}
+.lx::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:2px;vertical-align:-.05em;background:#2E6FB5;-webkit-mask:var(--lxi) center/contain no-repeat;mask:var(--lxi) center/contain no-repeat;--lxi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'%3E%3Cpath d='M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6Z'/%3E%3Cpath d='M12 6v14.5'/%3E%3C/svg%3E")}
+#lxpop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(540px,calc(100% - 24px));background:#fff;color:#1B2433;border:1px solid #E2DACB;border-top:5px solid #142343;border-radius:12px;padding:12px 18px 14px;box-shadow:0 10px 34px rgba(20,35,67,.28);z-index:999;animation:kxup .22s ease-out;font-size:16px;line-height:1.5}
+#lxpop .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:#6B6455;min-width:44px;min-height:44px}
+#lxpop .k{font:600 12px Fredoka,Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2E6FB5}
+#lxpop h4{margin:0 40px 4px 0;font:600 20px Fredoka,Nunito,sans-serif;color:#142343}
+#lxpop .en,.lxl .en{font-size:14px;color:#6B6455;margin:0 0 6px}
+#lxpop .en i,.lxl .en i{color:#1B2433}
+@keyframes kxup{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.lxl{display:grid;gap:10px;margin:10px 0}
+.lxl>div{background:var(--card,var(--soft,#fff));border:1px solid var(--line,#E2DACB);border-radius:10px;padding:10px 14px}
+.lxl h4{margin:0 0 2px;font:600 18px Fredoka,Nunito,sans-serif;color:var(--navy,var(--ink,#142343))}
+.lxl p{margin:0}
+/* Modell Schritt für Schritt */
+.mod{background:var(--card,var(--soft,#fff));border:1px solid var(--line,#E2DACB);border-radius:12px;padding:12px 14px;margin:16px 0}
+.mod .mt{font:600 13px Fredoka,Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2E6FB5;margin-bottom:6px}
+.mod svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.mod svg [data-s]{transition:opacity .5s}
+.mod .mc{display:flex;gap:12px;align-items:flex-start;margin-top:8px;min-height:52px}
+.mod .mc .n{flex:none;width:32px;height:32px;border-radius:50%;background:#142343;color:#fff;font:600 16px Fredoka,Nunito,sans-serif;display:grid;place-items:center}
+.mod .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.mod .ctl button{font:700 15px Nunito,sans-serif;border:1px solid var(--line,#E2DACB);background:var(--bg,#F4F1EA);color:inherit;border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer}
+.mod .ctl button:disabled{opacity:.4;cursor:default}
+.mod .ctl .dots{margin-left:auto;display:flex;gap:5px}.mod .ctl .dots span{width:22px;height:4px;border-radius:2px;background:#cfd6df}.mod .ctl .dots span.on{background:#142343}
+/* Kapitelleiste */
+.kap{display:flex;gap:4px;overflow-x:auto;margin:0 0 10px;padding:2px 0 6px;scrollbar-width:thin}
+.kap button{flex:1 0 auto;font:700 13px Nunito,sans-serif;border:0;border-top:3px solid #cfd6df;background:none;color:var(--mut,var(--muted,#6B6455));padding:6px 8px 2px;cursor:pointer;text-align:left;min-height:40px;white-space:nowrap}
+.kap button.ok{border-top-color:#2E7D5B;color:inherit}.kap button.cur{border-top-color:#E8A33D;color:var(--navy,#142343)}
+.kap button .c{font-family:Fredoka,Nunito,sans-serif;margin-right:4px}
+/* Bild */
+.kpic{margin:0 0 14px}.kpic img{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:10px}
+.kpic figcaption{font-size:12px;color:var(--mut,var(--muted,#6B6455));text-align:right;margin-top:3px}
+/* Zertifikat */
+.cert{position:relative;background:#FFFDF7;color:#1B2433;border:2px solid #142343;outline:1px solid #E8A33D;outline-offset:-8px;border-radius:6px;padding:26px 24px 20px;margin:18px 0;text-align:center}
+.cert .ck{font:600 13px Fredoka,Nunito,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A5A10}
+.cert h3{font:600 30px/1.1 Fredoka,Nunito,sans-serif;color:#142343;margin:4px 0 10px}
+.cert input{font:700 20px Nunito,sans-serif;text-align:center;border:0;border-bottom:1.5px solid #142343;background:transparent;color:#142343;width:min(360px,90%);padding:4px;margin:6px 0}
+.cert p{margin:6px 0}.cert .meta{font-size:14px;color:#6B6455}
+.cert .seal{position:absolute;right:16px;bottom:14px;width:54px;height:54px;opacity:.9}
+.kbtns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.kbtn{font:700 15px Nunito,sans-serif;border:1px solid var(--line,#E2DACB);background:var(--card,var(--soft,#fff));color:inherit;border-radius:99px;padding:9px 18px;min-height:44px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.kbtn svg{width:18px;height:18px}
+.certlock{font-size:15px;color:var(--mut,var(--muted,#6B6455));border:1px dashed var(--line,#E2DACB);border-radius:10px;padding:10px 14px;margin:14px 0}
+@media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:absolute;left:0;top:0;width:100%}.cert button{display:none}}
+/* Rahmengeschichte: Notiz aus dem Feld / Einsatzprotokoll */
+.ep{position:relative;background:#FFFDF7;color:#1B2433;border:1px solid #E2DACB;border-radius:6px;padding:12px 16px 12px 18px;margin:0 0 16px;box-shadow:0 2px 0 #E2DACB}
+.ep::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#C8102E;border-radius:6px 0 0 6px}
+.ep .el{display:block;font:600 12px/1.6 Fredoka,Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#2E6FB5;margin-bottom:2px}
+.ep p{margin:0}
+
+.pass .th{flex:none;width:56px;height:42px;object-fit:cover;border-radius:8px}
+.info .kpic{margin:-4px -4px 14px}
 </style>
 </head>
 <body>
@@ -125,6 +197,115 @@ footer{font-size:14px;color:var(--muted)}
 
 <footer class="band"><div class="wrap">Wir rechnen in dieser Übung immer mit der Normalzeit, also <b>ohne Sommerzeit</b>. Deutschland: Mitteleuropäische Zeit (MEZ).</div></footer>
 
+<script>
+const QX8={"lex": {"Ortszeit (wahre Ortszeit)": {"f": ["Wahre Ortszeit", "wahre Ortszeit", "wahren Ortszeit", "Ortszeit"], "t": "Uhrzeit nach dem Sonnenstand: 12 Uhr ist an einem Ort, wenn die Sonne dort am höchsten steht. Orte auf verschiedenen Meridianen haben verschiedene Ortszeiten.", "en": "local (solar) time", "say": "LOU-kel SOU-ler taim"}, "Meridian": {"f": ["Meridianen", "Meridiane", "Meridian"], "t": "Längenkreis: Linie von Pol zu Pol. Alle Orte auf demselben Meridian haben gleichzeitig Mittag (lateinisch <i>meridies</i> = Mittag).", "en": "meridian", "say": "me-RI-di-en"}, "Zeitzone": {"f": ["Zeitzonen", "Zeitzone"], "t": "Gebiet, in dem dieselbe Uhrzeit gilt. Eine Zeitzone umfasst ungefähr 15 Längengrade, von einer Zone zur nächsten ändert sich die Uhrzeit um eine Stunde.", "en": "time zone", "say": "taim soun"}, "Nullmeridian": {"f": ["Nullmeridians", "Nullmeridian"], "t": "Längenkreis mit 0° Länge durch die Sternwarte von Greenwich in London. Von ihm aus zählen die Zeitzonen.", "en": "prime meridian", "say": "praim me-RI-di-en"}, "GMT": {"f": ["Greenwich Mean Time = GMT", "Greenwich Mean Time", "GMT"], "t": "Greenwich Mean Time: die mittlere Sonnenzeit am Nullmeridian in Greenwich. Sie war lange die Grundlage der Weltzeit. Heute rechnet man mit der koordinierten Weltzeit UTC, die von Atomuhren bestimmt wird.", "en": "Greenwich Mean Time", "say": "GRE-nitsch MIEN taim"}, "UTC": {"f": ["UTC"], "t": "Koordinierte Weltzeit, die heutige Grundlage aller Zeitzonen. Die Zahlen auf der Zeitzonenkarte geben den Unterschied zur UTC an, Deutschland hat +1.", "en": "Coordinated Universal Time", "say": "ko-OR-di-nei-tid ju-ni-WÖR-sel taim"}, "MEZ": {"f": ["Mitteleuropäische Zeit (MEZ)", "Mitteleuropäische Zeit", "MEZ"], "t": "Mitteleuropäische Zeit, die Zonenzeit des 15. Längenkreises Ost. Er verläuft durch Görlitz. MEZ = UTC + 1 Stunde.", "en": "Central European Time (CET)", "say": "SEN-trel ju-ro-PI-en taim"}, "Sommerzeit": {"t": "Im Sommer werden die Uhren in Deutschland eine Stunde vorgestellt: Mitteleuropäische Sommerzeit (MESZ) = UTC + 2 Stunden. So soll das Tageslicht am Abend besser genutzt werden.", "en": "daylight saving time", "say": "DEI-lait SEI-wing taim"}, "Normalzeit": {"t": "Zonenzeit ohne Sommerzeit, in Deutschland die MEZ. In dieser Übung wird immer mit der Normalzeit gerechnet.", "en": "standard time", "say": "STÄN-dert taim"}, "Datumsgrenze": {"t": "Gedachte Linie im Pazifik, ungefähr entlang des 180. Längenkreises. Wer sie überquert, ändert das Datum um einen Tag. An einigen Stellen weicht sie vom 180. Längenkreis ab, damit Inselstaaten nicht zerschnitten werden.", "en": "International Date Line", "say": "in-ter-NÄ-sche-nel DEIT lain"}, "Golfstrom": {"t": "Warme, schnelle Meeresströmung im Atlantik. Sie fließt vom Golf von Mexiko an der Küste Nordamerikas entlang nach Nordosten.", "en": "Gulf Stream", "say": "galf striem"}, "Wirbelsturm": {"f": ["Wirbelstürme", "Wirbelsturm"], "t": "Tropischer Wirbelsturm, der über warmem Meer entsteht. Im Atlantik heißt er Hurrikan.", "en": "hurricane", "say": "HA-ri-ken"}}, "bilder": {"tag": {"src": "bilder/tag.jpg", "cap": "KI-Bild"}, "zonen": {"src": "bilder/zonen.jpg", "cap": "KI-Bild"}, "richtung": {"src": "bilder/richtung.jpg", "cap": "KI-Bild"}, "rechnen": {"src": "bilder/rechnen.jpg", "cap": "KI-Bild"}, "datum": {"src": "bilder/datum.jpg", "cap": "KI-Bild"}, "flug": {"src": "bilder/flug.jpg", "cap": "KI-Bild"}, "bermuda": {"src": "bilder/bermuda.jpg", "cap": "KI-Bild"}}};
+const KX8={"tag": "<div class=\"kx hinter\"><b>Hintergrund</b><p>Früher richtete sich jede Stadt nach ihrer eigenen Ortszeit, in Berlin galt die „Berliner Zeit“. Am <b>1. April 1893</b> führte das Deutsche Reich per Gesetz eine einheitliche Zeit ein: die Mitteleuropäische Zeit. Sie richtet sich nach dem 15. Längenkreis Ost, der durch Görlitz verläuft.</p><span class=\"src\">Quelle: Deutsches Historisches Museum, LeMO-Chronik 1893; Gesetz betreffend die Einführung einer einheitlichen Zeitbestimmung (1893)</span></div>", "zonen": "<div class=\"kx hinter\"><b>Hintergrund</b><p>Warum gerade Greenwich? Im Oktober 1884 trafen sich in Washington Vertreter aus 25 Staaten zur Internationalen Meridiankonferenz. Sie empfahlen den Meridian durch die Sternwarte von Greenwich als gemeinsamen Nullmeridian. Viele Seekarten zählten damals schon von Greenwich aus.</p><span class=\"src\">Quelle: Deutsches Historisches Museum, LeMO-Chronik 1884; Protokolle der International Meridian Conference, Washington 1884</span></div>", "richtung": "<div class=\"kx fehler\"><b>Typischer Fehler</b><p>Es zählt die <b>Richtung der Reise</b>, nicht der Ort, an dem du gerade bist. Fliegst du von Peking zurück nach Berlin, reist du nach Westen: Die Uhr wird zurückgestellt.</p></div>", "rechnen": "<div class=\"kx pruef\"><b>Prüfungstipp</b><p>Schreibe bei Zeitzonen-Aufgaben den Rechenweg auf, nicht nur das Ergebnis:</p><ol><li>Zeitunterschied zu Deutschland ablesen</li><li>Osten: dazurechnen, Westen: abziehen</li><li>Über 24 Uhr oder unter 0 Uhr? Dann ändert sich auch der Tag.</li></ol></div>", "datum": "<div class=\"kx hinter\"><b>Hintergrund</b><p>Die Datumsgrenze ist nicht ganz gerade. Der Inselstaat Samoa wechselte 2011 auf die andere Seite der Grenze, damit er mit Australien und Neuseeland, seinen wichtigsten Handelspartnern, dieselben Wochentage hat. Dafür strich Samoa einen Tag: Auf Donnerstag, den 29. Dezember 2011, folgte direkt Samstag, der 31. Dezember.</p><span class=\"src\">Quelle: Al Jazeera, „Pacific islands lose a day in dateline warp“, 30.12.2011; timeanddate.com, „Samoa jumps forward in time“</span></div>", "flug": "<div class=\"kx fehler\"><b>Typischer Fehler</b><p><b>26:00 Uhr gibt es nicht.</b> Kommst du beim Rechnen über 24 Uhr, ziehst du 24 ab: 26:00 Uhr wird zu 2:00 Uhr am <b>nächsten Tag</b>.</p></div>"};
+</script>
+<script>
+/* Lernwelt-Bausteine Klasse 8 (Atlas-Stil). Erwartet vorher: const QX8 = {lex:{...}, bilder:{...}} */
+(function(){
+const C = (typeof QX8 !== "undefined") ? QX8 : {lex:{}};
+C.lex = C.lex || {}; C.bilder = C.bilder || {};
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const L = "A-Za-zÄÖÜäöüß";
+const SKIP = /^(H1|H2|H3|H4|BUTTON|SCRIPT|STYLE|SELECT|OPTION|INPUT|LABEL|FIGCAPTION|svg)$/i;
+
+/* ---- Lexikon ---- */
+function glossify(roots){
+  const keys = Object.keys(C.lex); if(!keys.length) return;
+  const forms = []; keys.forEach(k => (C.lex[k].f || [k]).forEach(f => forms.push([f, k])));
+  forms.sort((a,b) => b[0].length - a[0].length);
+  const re = new RegExp("(^|[^" + L + "])(" + forms.map(x => esc(x[0])).join("|") + ")(?![" + L + "])");
+  const fmap = Object.fromEntries(forms); const used = new Set();
+  const walk = n => {
+    if(n.nodeType === 3){
+      let node = n;
+      while(node){
+        const txt = node.nodeValue; const m = re.exec(txt); if(!m) break;
+        const w = m[2], k = fmap[w], s = m.index + m[1].length;
+        if(used.has(k)){ const rest = node.splitText(s + w.length); node = rest; continue; }
+        used.add(k);
+        const mid = node.splitText(s); const rest = mid.splitText(w.length);
+        const sp = document.createElement("span"); sp.className = "lx"; sp.textContent = w; sp.dataset.k = k;
+        sp.tabIndex = 0; sp.setAttribute("role", "button"); sp.setAttribute("aria-label", w + ": Fachbegriff erklären");
+        mid.parentNode.replaceChild(sp, mid); node = rest;
+      }
+      return;
+    }
+    if(n.nodeType !== 1) return;
+    if(SKIP.test(n.tagName) || n.namespaceURI === "http://www.w3.org/2000/svg") return;
+    if(n.classList.contains("lx") || n.classList.contains("q") || n.classList.contains("opt") || n.classList.contains("src") || n.hasAttribute("data-nolex")) return;
+    Array.from(n.childNodes).forEach(walk);
+  };
+  roots.forEach(r => { if(r) walk(r); });
+  roots.forEach(r => r && r.querySelectorAll(".lx").forEach(el => {
+    const f = () => showLex(el.dataset.k); el.onclick = f;
+    el.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); f(); } };
+  }));
+}
+function enLine(g){ if(!g.en) return ""; return `<p class="en">engl. <i>${g.en}</i>${g.say ? `, sprich: „${g.say}“` : ""}</p>`; }
+function showLex(k){
+  const g = C.lex[k]; if(!g) return; closeLex();
+  const d = document.createElement("div"); d.id = "lxpop"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Fachbegriff " + k);
+  d.innerHTML = `<button class="x" aria-label="Schließen">×</button><div class="k">Fachbegriff</div><h4>${k}</h4>${enLine(g)}<div>${g.t}</div>`;
+  document.body.appendChild(d); d.querySelector(".x").onclick = closeLex; d.querySelector(".x").focus();
+}
+function closeLex(){ const o = document.getElementById("lxpop"); if(o) o.remove(); }
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeLex(); });
+document.addEventListener("click", e => { const p = document.getElementById("lxpop"); if(p && !p.contains(e.target) && !e.target.closest(".lx")) closeLex(); });
+function lexList(){
+  return `<div class="lxl">${Object.keys(C.lex).sort((a,b) => a.localeCompare(b, "de")).map(k => `<div><h4>${k}</h4>${enLine(C.lex[k])}<p>${C.lex[k].t}</p></div>`).join("")}</div>`;
+}
+
+/* ---- Modell Schritt für Schritt ---- */
+function initMod(root){
+  root.querySelectorAll(".mod:not([data-ok])").forEach(el => {
+    el.dataset.ok = 1; const caps = JSON.parse(el.dataset.caps); const n = caps.length; let k = 0;
+    const svg = el.querySelector("svg");
+    el.insertAdjacentHTML("beforeend", `<div class="mc" aria-live="polite"><span class="n">1</span><span class="tx"></span></div><div class="ctl"><button class="pv" type="button">◀ zurück</button><button class="nx" type="button">weiter ▶</button><span class="dots">${caps.map(() => "<span></span>").join("")}</span></div>`);
+    const show = i => { k = Math.max(0, Math.min(n - 1, i));
+      svg.querySelectorAll("[data-s]").forEach(g => g.style.opacity = (+g.dataset.s <= k + 1) ? 1 : 0);
+      el.querySelector(".n").textContent = k + 1; el.querySelector(".tx").innerHTML = caps[k];
+      el.querySelectorAll(".dots span").forEach((d, j) => d.classList.toggle("on", j <= k));
+      el.querySelector(".pv").disabled = k === 0; el.querySelector(".nx").disabled = k === n - 1; };
+    el.querySelector(".pv").onclick = () => show(k - 1); el.querySelector(".nx").onclick = () => show(k + 1); show(0);
+  });
+}
+
+/* ---- Bausteine als HTML ---- */
+const NAMES = {kern:"Kernaussage", fehler:"Typischer Fehler", hinter:"Hintergrund", daten:"Daten und Fakten", pruef:"Prüfungstipp"};
+function box(type, html, src){ return `<div class="kx ${type}"><b>${NAMES[type]}</b>${html}${src ? `<span class="src">Quelle: ${src}</span>` : ""}</div>`; }
+function bars(rows, max, color){ return `<div class="dg" data-nolex style="--dc:${color || "#2E7D5B"}">${rows.map(r => `<div class="r"><span>${r[0]}</span><i style="--w:${Math.max(0, r[1] / max * 100).toFixed(1)}%"></i><b>${r[2]}</b></div>`).join("")}</div>`; }
+function pic(id){ const b = C.bilder[id]; if(!b) return "";
+  return `<figure class="kpic" data-nolex><img src="${b.src}" alt="${b.alt || ""}" onerror="this.parentNode.remove()"><figcaption>${b.cap || "KI-Bild"}</figcaption></figure>`; }
+function thumb(id){ const b = C.bilder[id]; if(!b) return ""; return `<img class="th" src="${b.src}" alt="" onerror="this.remove()">`; }
+function kap(items, cur){ return `<nav class="kap" aria-label="Kapitel">${items.map(it => `<button type="button" class="${it.ok ? "ok" : ""}${it.id === cur ? " cur" : ""}" data-kap="${it.id}" ${it.id === cur ? 'aria-current="step"' : ""}><span class="c">${it.nr}</span>${it.t}</button>`).join("")}</nav>`; }
+const SEAL = `<svg class="seal" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="27" fill="none" stroke="#E8A33D" stroke-width="2.5"/><g fill="none" stroke="#142343" stroke-width="1.6"><circle r="18"/><ellipse rx="7.5" ry="18"/><line x1="-18" x2="18"/></g><line x1="-18" x2="18" stroke="#C8102E" stroke-width="2"/><line y1="-18" y2="18" stroke="#2E7D5B" stroke-width="2"/></svg>`;
+function cert(o){
+  const d = new Date().toLocaleDateString("de-DE", {day:"numeric", month:"long", year:"numeric"});
+  return `<div class="cert"><div class="ck">Zertifikat</div><h3>${o.titel}</h3><input type="text" aria-label="Dein Name" placeholder="Dein Name" autocomplete="off"><p>${o.text}</p><p class="meta">${o.meta || ""} · ${d}</p>${SEAL}<div class="kbtns" style="justify-content:center"><button class="kbtn" type="button" onclick="window.print()">Zertifikat drucken</button></div></div>`;
+}
+const BOOK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6Z"/><path d="M12 6v14.5"/></svg>`;
+
+/* ---- Globus-Projektion für Modelle ---- */
+function ortho(lat0, lon0, R, cx, cy){
+  const r = Math.PI / 180, s0 = Math.sin(lat0 * r), c0 = Math.cos(lat0 * r);
+  return (lat, lon) => { const p = lat * r, l = (lon - lon0) * r;
+    const cosc = s0 * Math.sin(p) + c0 * Math.cos(p) * Math.cos(l);
+    return [cx + R * Math.cos(p) * Math.sin(l), cy - R * (c0 * Math.sin(p) - s0 * Math.cos(p) * Math.cos(l)), cosc >= 0]; };
+}
+function line(P, pts){ let d = "", pen = false; pts.forEach(([a, o]) => { const [x, y, v] = P(a, o); if(v){ d += (pen ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); pen = true; } else pen = false; }); return d; }
+
+function enrich(root, scope){
+  if(!root) return; closeLex();
+  const sel = scope || ".info,.kx,.lexon";
+  const roots = Array.from(root.querySelectorAll(sel)); if(root.matches && root.matches(sel)) roots.unshift(root);
+  glossify(roots); initMod(root);
+}
+window.Q8 = {enrich, box, bars, pic, thumb, kap, cert, lexList, closeLex, showLex, ortho, line, BOOK};
+})();
+
+</script>
 <script>
 {
 const ZB=[
@@ -299,31 +480,35 @@ const tmin=s=>parseT(s);
 
 function renderRoute(){
   document.querySelectorAll('.lv').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===store.lv));
-  document.getElementById('route').innerHTML=S.map((s,i)=>{const r=store.res[store.lv+':'+s.id];const nx=S.findIndex(x=>!x.bonus&&!store.res[store.lv+':'+x.id]);return `<button class="pass${s.bonus?' bonus':''}${r?' done':i===nx?' go':''}" data-go="${i}"><span class="nc">${s.bonus?'?':i+1}</span><span class="tx"><small>${s.sub}</small><b>${s.name}</b></span><span class="st" aria-label="${r||0} von 3 Sternen">${r?starStr(r):'☆☆☆'}</span></button>`}).join('');
+  document.getElementById('route').innerHTML=S.map((s,i)=>{const r=store.res[store.lv+':'+s.id];const nx=S.findIndex(x=>!x.bonus&&!store.res[store.lv+':'+x.id]);return `<button class="pass${s.bonus?' bonus':''}${r?' done':i===nx?' go':''}" data-go="${i}">${Q8.thumb(s.id)}<span class="nc">${s.bonus?'?':i+1}</span><span class="tx"><small>${s.sub}</small><b>${s.name}</b></span><span class="st" aria-label="${r||0} von 3 Sternen">${r?starStr(r):'☆☆☆'}</span></button>`}).join('');
 }
 
 function renderHome(){
-  cur=null;clearInterval(timer);
+  cur=null;clearInterval(timer);Q8.closeLex();
   const got=S.filter(s=>store.res[store.lv+':'+s.id]);
   const total=S.reduce((a,s)=>a+(store.res[store.lv+':'+s.id]||0),0);
   document.getElementById('view').innerHTML=`<h2>Dein Reisepass</h2><p>Niveau: <b>${store.lv==='basis'?'Basis':'Profi'}</b>. Bearbeite die Stationen 1 bis 6 der Reihe nach. Die Bonus-Station zum Bermuda-Dreieck ist freiwillig.</p>
   <div class="passport">${S.map(s=>{const r=store.res[store.lv+':'+s.id];return `<div class="stamp${r?' got':''}">${s.name}<br>${r?starStr(r):'noch offen'}</div>`}).join('')}</div>
   <p><b>${total}</b> von ${S.length*3} Sternen gesammelt${got.length>=6?' – super, deine Weltreise ist geschafft!':'.'}</p>
-  <div class="navrow"><button class="btn sun" data-go="${Math.min(S.findIndex(s=>!store.res[store.lv+':'+s.id]),6)<0?0:S.findIndex(s=>!store.res[store.lv+':'+s.id])}">Weiter reisen</button><button class="btn alt" id="reset">Reisepass leeren</button></div>`;
+  ${certHTML()}<div class="navrow"><button class="btn sun" data-go="${Math.min(S.findIndex(s=>!store.res[store.lv+':'+s.id]),6)<0?0:S.findIndex(s=>!store.res[store.lv+':'+s.id])}">Weiter reisen</button><button class="btn alt" id="lexb">Alle Fachbegriffe</button><button class="btn alt" id="reset">Reisepass leeren</button></div>`;
 }
+function certHTML(){const main=S.filter(s=>!s.bonus);const open=main.filter(s=>!store.res[store.lv+':'+s.id]).length;const tot=main.reduce((a,s)=>a+(store.res[store.lv+':'+s.id]||0),0);
+  return open?`<div class="certlock">Zertifikat (${store.lv==='basis'?'Basis':'Profi'}): Bearbeite die Stationen 1 bis 6. Noch offen: ${open}</div>`:Q8.cert({titel:'Zeitzonen-Reise',text:'hat die Stationen 1 bis 6 zu Tag und Nacht, Zeitzonen und Datumsgrenze bearbeitet.',meta:`Niveau ${store.lv==='basis'?'Basis':'Profi'} · ★ ${tot} von 18 Sternen${store.res[store.lv+':bermuda']?' · mit Bonus Bermuda-Dreieck':''}`})}
+function lexPage(){cur=null;clearInterval(timer);Q8.closeLex();document.getElementById('view').innerHTML=`<h2>Alle Fachbegriffe</h2><p>Zum Wiederholen vor der Lernkontrolle. Fremdbegriffe mit englischem Originalbegriff und Aussprachehilfe.</p>${Q8.lexList()}<div class="navrow"><button class="btn alt" data-home>Zum Reisepass</button></div>`;window.scrollTo({top:document.querySelector('main').offsetTop-8,behavior:'smooth'})}
 
 function renderStation(i){
   cur=i;clearInterval(timer);const s=S[i],lv=store.lv;
   qs=(lv==='profi'?s.profi:s.basis).map(q=>({...q,tries:0,score:null,ord:q.o?shuffle(q.o):null}));
   const qh=qs.map((q,k)=>qHTML(q,k)).join('');
   document.getElementById('view').innerHTML=`<p><small><b>${s.sub}</b> · ${lv==='basis'?'Basis':'Profi'}</small></p><h2>${s.name}</h2>
-  <div class="info">${s.info}</div>${s.fig(lv)}
+  <div class="info">${Q8.pic(s.id)}${s.info}</div>${KX8[s.id]||''}${s.fig(lv)}
   ${s.board?`<div class="board"><div class="big">Abflug Frankfurt 12:00</div><p style="color:#c9d6ee;font-family:Nunito,sans-serif">${lv==='basis'?'Trage beide Zeiten ein (z. B. 17:00).':'Trage die Ortszeit ein (z. B. 17:00) und kreuze an, wenn das Flugzeug erst am nächsten Tag landet.'}</p>${qh}</div>`:qh}
   <div id="end"></div>
   <div class="navrow"><button class="btn alt" data-home>Zum Reisepass</button>${i<S.length-1?`<button class="btn" data-go="${i+1}">Nächste Station →</button>`:''}</div>`;
   if(s.id==='tag'){const sl=document.getElementById('tslider');drawEarth(+sl.value);sl.addEventListener('input',()=>drawEarth(+sl.value));
     document.getElementById('play').addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;return}timer=setInterval(()=>{sl.value=(+sl.value+.25)%24;drawEarth(+sl.value)},120)})}
   const zn=document.querySelector('.zonen'),hm=zn&&zn.querySelector('.home');if(hm)zn.scrollLeft=hm.offsetLeft-zn.clientWidth/2+hm.clientWidth/2;
+  Q8.enrich(document.getElementById('view'),'.info,.kx');
   window.scrollTo({top:document.querySelector('main').offsetTop-8,behavior:'smooth'});
 }
 
@@ -375,6 +560,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.lv){store.lv=t.dataset.lv;save();renderRoute();cur===null?renderHome():renderStation(cur);return}
   if(t.dataset.go!==undefined){renderStation(+t.dataset.go);return}
   if(t.hasAttribute('data-home')){renderHome();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(t.id==='lexb'){lexPage();return}
   if(t.id==='reset'){store.res={};save();renderRoute();renderHome();return}
   if(t.dataset.check!==undefined){check(+t.dataset.check);return}
   if(t.classList.contains('opt')&&!t.disabled){const q=qs[+t.dataset.q];
