@@ -57,9 +57,10 @@ button{cursor:pointer}
 @keyframes xup{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
 .zv{background:#f7f9fb;border:2px solid #dbe3ea;border-radius:14px;padding:10px 16px;margin:12px 0}
 .zv .zt{font-family:Fredoka,Nunito,sans-serif;font-size:17px;margin-bottom:6px}.zv .zt::before{content:"📏 "}
-.zr{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.zr{display:grid;grid-template-columns:32% minmax(0,1fr) 6.6em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
 .zr i{display:block;height:18px;border-radius:9px;background:var(--zc,#2f6fa3);width:var(--w);animation:xbar 1.4s ease-out}
-.zr b{white-space:nowrap}
+.zr b{white-space:nowrap;text-align:right}.zr span{min-width:0;hyphens:auto;overflow-wrap:break-word}
+@media(max-width:600px){.zr{grid-template-columns:minmax(0,1fr) 6.6em;row-gap:2px}.zr span{grid-column:1/-1}}
 @keyframes xbar{from{width:0}}
 .vn{position:relative;margin:12px 0;border-radius:14px;overflow:hidden;user-select:none;touch-action:none}
 .vn img{display:block;width:100%}

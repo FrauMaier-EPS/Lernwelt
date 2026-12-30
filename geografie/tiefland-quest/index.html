@@ -344,6 +344,11 @@ img.qimg[src$=".svg"]{background:#f6fbff}
 #figpop img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:14px}
 #figpop b{display:block;font-family:Fredoka,Nunito,sans-serif;font-size:22px;color:#2f6fa3;margin-top:8px}
 #figpop .x{position:absolute;top:8px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.fig .av.cut{width:auto;height:88px;max-width:96px;object-fit:contain;border:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.22));transform-origin:50% 100%;animation:xsway 3.2s ease-in-out infinite}
+.fig .figbig.cut{background:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 4px 5px rgba(0,0,0,.22));transform-origin:50% 100%;animation:xsway 4s ease-in-out infinite}
+@keyframes xsway{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-3deg) translateY(-2px)}75%{transform:rotate(3deg) translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.fig .av.cut,.fig .figbig.cut{animation:none}}
+
 @media(max-width:560px){.fig.intro{flex-direction:column;align-items:flex-start}.fig .figbig{width:62%}.fig.intro .sp::before{display:none}}
 
 .gl{border-bottom:2px dotted #2f6fa3;cursor:help;color:inherit}
@@ -355,9 +360,10 @@ img.qimg[src$=".svg"]{background:#f6fbff}
 @keyframes xup{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
 .zv{background:#f7f9fb;border:2px solid #dbe3ea;border-radius:14px;padding:10px 16px;margin:12px 0}
 .zv .zt{font-family:Fredoka,Nunito,sans-serif;font-size:17px;margin-bottom:6px}.zv .zt::before{content:"📏 "}
-.zr{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.zr{display:grid;grid-template-columns:32% minmax(0,1fr) 6.6em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
 .zr i{display:block;height:18px;border-radius:9px;background:var(--zc,#2f6fa3);width:var(--w);animation:xbar 1.4s ease-out}
-.zr b{white-space:nowrap}
+.zr b{white-space:nowrap;text-align:right}.zr span{min-width:0;hyphens:auto;overflow-wrap:break-word}
+@media(max-width:600px){.zr{grid-template-columns:minmax(0,1fr) 6.6em;row-gap:2px}.zr span{grid-column:1/-1}}
 @keyframes xbar{from{width:0}}
 .vn{position:relative;margin:12px 0;border-radius:14px;overflow:hidden;user-select:none;touch-action:none}
 .vn img{display:block;width:100%}
@@ -465,7 +471,7 @@ const kiTag = (k) => KI.has(k) ? '<span class="kitag">KI-Bild</span>' : "";
 const TL_ZONES = [{"l": "Mecklenburgische Seenplatte", "x": 60.1, "y": 29.4, "w": 16.4, "h": 11.6}, {"l": "Emsland", "x": 16.4, "y": 42.8, "w": 6.3, "h": 13.7}, {"l": "Lüneburger Heide", "x": 39.1, "y": 37.7, "w": 10.0, "h": 11.6}, {"l": "Altmark", "x": 53.2, "y": 46.1, "w": 7.3, "h": 8.3}, {"l": "Münsterland", "x": 16.8, "y": 61.2, "w": 10.0, "h": 9.9}, {"l": "Magdeburger Börde", "x": 52.4, "y": 59.7, "w": 6.3, "h": 7.6}, {"l": "Fläming", "x": 62.8, "y": 62.0, "w": 8.2, "h": 7.6}, {"l": "Uckermark", "x": 75.6, "y": 34.3, "w": 6.3, "h": 9.9}, {"l": "Oderbruch", "x": 79.7, "y": 47.6, "w": 6.3, "h": 8.3}, {"l": "Spreewald", "x": 76.9, "y": 63.9, "w": 6.3, "h": 7.6}, {"l": "Niederlausitz", "x": 78.7, "y": 70.1, "w": 8.2, "h": 7.6}, {"l": "Leipziger Tieflandsbucht", "x": 61.0, "y": 74.9, "w": 8.2, "h": 8.3}];
 const TL_LIST = [{"l": "Mecklenburgische Seenplatte", "x": 6.7, "y": 60.0, "w": 41.8, "h": 5.6}, {"l": "Emsland", "x": 6.7, "y": 66.4, "w": 41.8, "h": 5.6}, {"l": "Lüneburger Heide", "x": 6.7, "y": 72.8, "w": 41.8, "h": 5.6}, {"l": "Altmark", "x": 6.7, "y": 79.2, "w": 41.8, "h": 5.6}, {"l": "Münsterland", "x": 6.7, "y": 85.6, "w": 41.8, "h": 5.6}, {"l": "Magdeburger Börde", "x": 6.7, "y": 92.0, "w": 41.8, "h": 5.6}, {"l": "Fläming", "x": 56.7, "y": 60.0, "w": 41.8, "h": 5.6}, {"l": "Uckermark", "x": 56.7, "y": 66.4, "w": 41.8, "h": 5.6}, {"l": "Oderbruch", "x": 56.7, "y": 72.8, "w": 41.8, "h": 5.6}, {"l": "Spreewald", "x": 56.7, "y": 79.2, "w": 41.8, "h": 5.6}, {"l": "Niederlausitz", "x": 56.7, "y": 85.6, "w": 41.8, "h": 5.6}, {"l": "Leipziger Tieflandsbucht", "x": 56.7, "y": 92.0, "w": 41.8, "h": 5.6}];
 const QX = {
-  fig: { name: "Fiete Findling", img: "ki_fiete", pos: "50% 28%", size: "170%", svgW: 80, svgX: 0, svgY: 12 },
+  fig: { name: "Fiete Findling", cut: "img/ki_fiete_frei.webp", img: "ki_fiete", pos: "50% 28%", size: "170%", svgW: 80, svgX: 0, svgY: 12 },
   gloss: {
     "Tiefland": { t: "Flaches, ebenes Land, nur 0 bis 200 m hoch. Im Atlas ist es grün.", f: ["Tiefland", "Tieflands"] },
     "Inlandeis": { t: "Eine riesige, dicke Eisdecke, die ein ganzes Land bedeckt – in der Eiszeit kam sie aus Skandinavien.", img: "ki_eis" },
@@ -2845,10 +2851,10 @@ function finishSave(blob, kind, msg) {
 }
 (function(){
 const QXc = (typeof QX !== "undefined") ? QX : {fig:null, gloss:{}};
-function figAv(){const f=QXc.fig;if(!f)return '<div class="av">🙂</div>';return f.img&&IMG[f.img]?`<div class="av" style="background-image:url(${IMG[f.img]});background-position:${f.pos||"center"};background-size:${f.size||"cover"}"></div>`:`<div class="av">${f.emoji||"🙂"}</div>`;}
+function figAv(){const f=QXc.fig;if(!f)return '<div class="av">🙂</div>';if(f.cut)return `<img class="av cut" src="${f.cut}" alt="">`;return f.img&&IMG[f.img]?`<div class="av" style="background-image:url(${IMG[f.img]});background-position:${f.pos||"center"};background-size:${f.size||"cover"}"></div>`:`<div class="av">${f.emoji||"🙂"}</div>`;}
 function figSrc(){const f=QXc.fig;return f&&f.img&&IMG[f.img]?IMG[f.img]:"";}
 function decorFig(root){root.querySelectorAll(".fig:not([data-ok])").forEach(el=>{el.dataset.ok=1;const nm=QXc.fig?QXc.fig.name:"";const src=figSrc();const big=src&&/\bich bin\b/i.test(el.textContent);
-  el.innerHTML=(big?`<img class="figbig" src="${src}" alt="${nm}">`:figAv())+`<div class="sp">${nm?`<b class="nm">${nm} sagt:</b>`:""}${el.innerHTML}</div>`;if(big)el.classList.add("intro");
+  el.innerHTML=(big?`<img class="figbig${QXc.fig.cut?" cut":""}" src="${QXc.fig.cut||src}" alt="${nm}">`:figAv())+`<div class="sp">${nm?`<b class="nm">${nm} sagt:</b>`:""}${el.innerHTML}</div>`;if(big)el.classList.add("intro");
   const a=el.querySelector(".figbig,.av");if(a&&src){a.setAttribute("role","button");a.tabIndex=0;a.title=nm+" groß ansehen";a.classList.add("zoom");a.onclick=showFig;a.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showFig();}};}});}
 function showFig(){const src=figSrc();if(!src)return;closeFig();const nm=QXc.fig.name||"";const d=document.createElement("div");d.id="figpop";d.setAttribute("role","dialog");d.setAttribute("aria-label",nm);
   d.innerHTML=`<div class="in"><img src="${src}" alt="${nm}"><b>${nm}</b><button class="x" aria-label="Schließen">×</button></div>`;d.onclick=closeFig;document.body.appendChild(d);d.querySelector(".x").focus();}
@@ -2919,7 +2925,7 @@ function wegweiser(){
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Wegweiser: Station ${cur+1} von ${n}"><path d="${d}" fill="none" stroke="#e3d7b8" stroke-width="16" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/>`;
   st.forEach((o,k)=>{const c=o.done?"#4caf50":k===cur?"#2f6fa3":"#b8c2cc";s+=`<g style="cursor:pointer" onclick="openStation(${o.i})"><circle cx="${x(k)}" cy="${y(k)}" r="17" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x(k)}" y="${y(k)+6}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">${o.done?"✓":k+1}</text></g>`;});
   const fx=x(cur),fy=y(cur)-38;const f=QXc.fig;
-  const figSvg=f&&f.img&&IMG[f.img]?`<clipPath id="wgc"><circle cx="${fx}" cy="${fy}" r="20"/></clipPath><circle cx="${fx}" cy="${fy}" r="22" fill="#fff"/><image href="${IMG[f.img]}" x="${fx-(f.svgW||60)/2+(f.svgX||0)}" y="${fy-(f.svgW||60)/2+(f.svgY||0)}" width="${f.svgW||60}" height="${f.svgW||60}" preserveAspectRatio="xMidYMid slice" clip-path="url(#wgc)"/>`:`<text x="${fx}" y="${fy+10}" text-anchor="middle" font-size="30">${(f&&f.emoji)||(K()?"🥾":"🚶")}</text>`;
+  const figSvg=f&&f.cut?`<image href="${f.cut}" x="${fx-27}" y="${fy-29}" width="54" height="50" preserveAspectRatio="xMidYMax meet"/>`:f&&f.img&&IMG[f.img]?`<clipPath id="wgc"><circle cx="${fx}" cy="${fy}" r="20"/></clipPath><circle cx="${fx}" cy="${fy}" r="22" fill="#fff"/><image href="${IMG[f.img]}" x="${fx-(f.svgW||60)/2+(f.svgX||0)}" y="${fy-(f.svgW||60)/2+(f.svgY||0)}" width="${f.svgW||60}" height="${f.svgW||60}" preserveAspectRatio="xMidYMid slice" clip-path="url(#wgc)"/>`:`<text x="${fx}" y="${fy+10}" text-anchor="middle" font-size="30">${(f&&f.emoji)||(K()?"🥾":"🚶")}</text>`;
   s+=`<g class="me">${figSvg}</g>`;
   s+=`<text x="${W-30}" y="${H-6}" text-anchor="end" font-size="22">${fin?"🏅":"🏁"}</text></svg>`;
   const box=document.createElement("div");box.className="weg";box.innerHTML=`<div class="wt">🧭 Dein Weg: ${fin?"Alle Stationen geschafft!":"Weiter mit Station "+(cur+1)}</div>`+s;
