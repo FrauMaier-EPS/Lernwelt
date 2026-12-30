@@ -335,6 +335,17 @@ img.qimg[src$=".svg"]{background:#f6fbff}
 .fig .sp{position:relative;background:#fff;border:2px solid #d6dee6;border-radius:16px;padding:8px 14px;flex:1}
 .fig .sp::before{content:"";position:absolute;left:-10px;top:20px;border:8px solid transparent;border-right-color:#d6dee6;border-left:0}
 .fig .sp b.nm{display:block;font-family:Fredoka,Nunito,sans-serif;color:#2f6fa3}
+.fig.intro{align-items:center}
+.fig .figbig{flex:none;width:clamp(120px,30%,210px);height:auto;border-radius:18px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.fig .zoom{cursor:zoom-in}
+.fig .zoom:focus-visible{outline:3px solid #2f6fa3;outline-offset:3px}
+#figpop{position:fixed;inset:0;z-index:9999;background:rgba(20,28,36,.72);display:flex;align-items:center;justify-content:center;padding:18px;cursor:zoom-out}
+#figpop .in{position:relative;background:#fff;border-radius:22px;padding:14px 14px 10px;max-width:min(560px,94vw);text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#figpop img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:14px}
+#figpop b{display:block;font-family:Fredoka,Nunito,sans-serif;font-size:22px;color:#2f6fa3;margin-top:8px}
+#figpop .x{position:absolute;top:8px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+@media(max-width:560px){.fig.intro{flex-direction:column;align-items:flex-start}.fig .figbig{width:62%}.fig.intro .sp::before{display:none}}
+
 .gl{border-bottom:2px dotted #2f6fa3;cursor:help;color:inherit}
 .gl::after{content:" 📖";font-size:.75em}
 #glpop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:#fff;border:2px solid #2f6fa3;border-radius:16px;padding:12px 16px 14px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:999;animation:xup .25s ease-out}
@@ -2580,7 +2591,14 @@ function finishSave(blob, kind, msg) {
 (function(){
 const QXc = (typeof QX !== "undefined") ? QX : {fig:null, gloss:{}};
 function figAv(){const f=QXc.fig;if(!f)return '<div class="av">🙂</div>';return f.img&&IMG[f.img]?`<div class="av" style="background-image:url(${IMG[f.img]});background-position:${f.pos||"center"};background-size:${f.size||"cover"}"></div>`:`<div class="av">${f.emoji||"🙂"}</div>`;}
-function decorFig(root){root.querySelectorAll(".fig:not([data-ok])").forEach(el=>{el.dataset.ok=1;const nm=QXc.fig?QXc.fig.name:"";el.innerHTML=figAv()+`<div class="sp">${nm?`<b class="nm">${nm} sagt:</b>`:""}${el.innerHTML}</div>`;});}
+function figSrc(){const f=QXc.fig;return f&&f.img&&IMG[f.img]?IMG[f.img]:"";}
+function decorFig(root){root.querySelectorAll(".fig:not([data-ok])").forEach(el=>{el.dataset.ok=1;const nm=QXc.fig?QXc.fig.name:"";const src=figSrc();const big=src&&/\bich bin\b/i.test(el.textContent);
+  el.innerHTML=(big?`<img class="figbig" src="${src}" alt="${nm}">`:figAv())+`<div class="sp">${nm?`<b class="nm">${nm} sagt:</b>`:""}${el.innerHTML}</div>`;if(big)el.classList.add("intro");
+  const a=el.querySelector(".figbig,.av");if(a&&src){a.setAttribute("role","button");a.tabIndex=0;a.title=nm+" groß ansehen";a.classList.add("zoom");a.onclick=showFig;a.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showFig();}};}});}
+function showFig(){const src=figSrc();if(!src)return;closeFig();const nm=QXc.fig.name||"";const d=document.createElement("div");d.id="figpop";d.setAttribute("role","dialog");d.setAttribute("aria-label",nm);
+  d.innerHTML=`<div class="in"><img src="${src}" alt="${nm}"><b>${nm}</b><button class="x" aria-label="Schließen">×</button></div>`;d.onclick=closeFig;document.body.appendChild(d);d.querySelector(".x").focus();}
+function closeFig(){const o=document.getElementById("figpop");if(o)o.remove();}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeFig();});
 function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
 function glossify(root){
   const G=QXc.gloss||{};const keys=Object.keys(G).sort((a,b)=>b.length-a.length);if(!keys.length)return;
