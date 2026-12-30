@@ -939,7 +939,7 @@ const STATIONS = [
   },
   /* ================= BONUS-STATIONEN ================= */
   {
-    id: "b0",
+    id: "b0", nophoto: true,
     bonus: true,
     title: "Entstehung der Alpen für Profis",
     photo: "eheute",
@@ -1462,7 +1462,7 @@ const STATIONS = [
     ]
   },
   {
-    id: "b8",
+    id: "b8", nophoto: true,
     bonus: true,
     title: "Die höchsten Gipfel",
     photo: "g_montblanc",
@@ -1532,7 +1532,7 @@ const STATIONS = [
     ]
   },
   {
-    id: "b9",
+    id: "b9", nophoto: true,
     bonus: true,
     title: "Sehenswürdigkeiten der Alpen",
     photo: "s_matterhorn",
@@ -2105,7 +2105,7 @@ function openStation(i) {
   curSt = i;
   const st0 = STATIONS[i];
   const st = st0.audio ? Object.assign({}, st0, { info: st0.info.replace("</h2>", "</h2>" + listenBar(st0)) }) : st0;
-  let h = topBar("home()") + (st.topImg ? `<div class="panel"><div class="info">${st.info.replace(/<\/h2>/, `</h2><img src="${IMG[st.topImg]}" alt="" style="width:100%;max-width:900px;display:block;margin:6px auto 12px;border-radius:12px;border:1px solid #e1e8ee">`)}</div></div>` : st.wide ? `<div class="panel"><div class="info">${st.info}</div>${st.pre ? `<div class="kiw" style="max-width:760px;margin:10px auto 0"><img src="${IMG[st.pre]}" alt="Europakarte mit den Alpen" style="width:100%;display:block;border-radius:14px">${kiTag(st.pre)}</div>` : ""}<img src="${IMG[st.photo]}" alt="" style="width:100%;max-width:760px;display:block;margin:10px auto 0;border-radius:14px">${st.extra ? `<img src="${IMG[st.extra]}" alt="" style="width:100%;max-width:760px;display:block;margin:16px auto 0;border-radius:14px">` : ""}</div>` : `<div class="panel"><div class="sthead"><div class="kiw"><img src="${IMG[st.photo]}" alt="">${kiTag(st.photo)}</div><div class="info">${st.info}</div></div></div>`) + `
+  let h = topBar("home()") + (st.topImg ? `<div class="panel"><div class="info">${st.info.replace(/<\/h2>/, `</h2><img src="${IMG[st.topImg]}" alt="" style="width:100%;max-width:900px;display:block;margin:6px auto 12px;border-radius:12px;border:1px solid #e1e8ee">`)}</div></div>` : st.wide ? `<div class="panel"><div class="info">${st.info}</div>${st.pre ? `<div class="kiw" style="max-width:760px;margin:10px auto 0"><img src="${IMG[st.pre]}" alt="Europakarte mit den Alpen" style="width:100%;display:block;border-radius:14px">${kiTag(st.pre)}</div>` : ""}<img src="${IMG[st.photo]}" alt="" style="width:100%;max-width:760px;display:block;margin:10px auto 0;border-radius:14px">${st.extra ? `<img src="${IMG[st.extra]}" alt="" style="width:100%;max-width:760px;display:block;margin:16px auto 0;border-radius:14px">` : ""}</div>` : st.nophoto ? `<div class="panel"><div class="info">${st.info}</div></div>` : `<div class="panel"><div class="sthead"><div class="kiw"><img src="${IMG[st.photo]}" alt="">${kiTag(st.photo)}</div><div class="info">${st.info}</div></div></div>`) + `
   <div class="panel"><h2 class="round" style="margin:0 0 10px;color:var(--blue-d)">Etappen</h2><div class="etl">`;
   etsFor(st).forEach((e) => {
     const s = S.stars[S.mode][e.id] || 0;
