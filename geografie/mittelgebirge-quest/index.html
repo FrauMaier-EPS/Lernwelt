@@ -28,7 +28,8 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 .btn.small{padding:7px 14px;font-size:15px}
 /* hero */
 .hero{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);min-height:260px;display:flex;align-items:flex-end;background:#9cc url(img/titel.jpg) center 55%/cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(10,30,50,.65))}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,50,.30) 0%,rgba(10,30,50,.55) 45%,rgba(10,30,50,.80) 100%)}
+.hero p{text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .hero .t{position:relative;z-index:1;color:#fff;padding:22px 26px}
 .hero h1{margin:0;font-size:clamp(34px,6vw,54px);text-shadow:0 2px 10px rgba(0,0,0,.35)}
 .hero p{margin:4px 0 0;font-size:18px;opacity:.95}
@@ -2842,21 +2843,21 @@ const _play=play;window.play=play=function(){closeGl();_play.apply(this,argument
 (function(){
 const STEPS=["Das Schiff fährt in die Schleusenkammer.","Das Tor hinter dem Schiff wird geschlossen.","Wasser wird eingelassen, bis es so hoch steht wie auf der anderen Seite.","Das vordere Tor öffnet sich.","Das Schiff fährt aus der Schleuse hinaus."];
 const BOAT=[60,250,250,250,250,450];const WL=[150,150,150,90,90,90];const G1=[0,0,1,1,1,1];const G2=[1,1,1,1,0,0];
-function svg(){return `<svg viewBox="0 0 560 200" style="width:100%;display:block;border-radius:14px;background:#dff0fb">
+function svg(){return `<svg viewBox="0 0 560 200" style="width:100%;display:block;border-radius:14px;background:#dff0fb"><rect x="172" y="0" width="6" height="182" fill="#b9c3cc"/><rect x="198" y="0" width="6" height="182" fill="#b9c3cc"/><rect x="169" y="0" width="38" height="9" rx="2" fill="#7d8790"/><rect x="352" y="0" width="6" height="182" fill="#b9c3cc"/><rect x="378" y="0" width="6" height="182" fill="#b9c3cc"/><rect x="349" y="0" width="38" height="9" rx="2" fill="#7d8790"/>
 <rect x="0" y="150" width="190" height="50" fill="#5aa9e0"/><rect x="370" y="90" width="190" height="110" fill="#5aa9e0"/>
 <rect x="0" y="180" width="190" height="20" fill="#8a7355"/><rect x="370" y="180" width="190" height="20" fill="#8a7355"/><rect x="190" y="180" width="180" height="20" fill="#8a7355"/>
-<rect class="wl" x="190" y="150" width="180" height="50" fill="#5aa9e0" style="transition:all 1.6s ease-in-out"/>
-<rect x="183" y="60" width="9" height="140" fill="#6b6b6b"/><rect x="368" y="60" width="9" height="140" fill="#6b6b6b"/>
-<rect class="g1" x="186" y="60" width="8" height="120" fill="#c0392b" style="transition:transform 1s;transform-box:fill-box;transform-origin:center top"/>
-<rect class="g2" x="366" y="60" width="8" height="120" fill="#c0392b" style="transition:transform 1s;transform-box:fill-box;transform-origin:center top"/>
+<rect class="wl" x="190" y="150" width="180" height="30" fill="#5aa9e0" style="transition:all 1.6s ease-in-out"/>
+
+<rect class="g1" x="183" y="60" width="10" height="120" rx="2" fill="#c0392b" stroke="#7a1f16" stroke-width="2" style="transition:transform 1.2s ease-in-out"/>
+<rect class="g2" x="363" y="60" width="10" height="120" rx="2" fill="#c0392b" stroke="#7a1f16" stroke-width="2" style="transition:transform 1.2s ease-in-out"/>
 <g class="bt" style="transition:transform 1.6s ease-in-out"><path d="M0,0 h70 l-10,16 h-50 z" fill="#fff" stroke="#2b3a4a" stroke-width="2"/><rect x="18" y="-16" width="26" height="16" fill="#e8a33d" stroke="#2b3a4a" stroke-width="2"/></g>
-<text x="95" y="30" text-anchor="middle" font-size="15" font-family="Nunito,sans-serif" fill="#2b3a4a">unten</text><text x="465" y="30" text-anchor="middle" font-size="15" font-family="Nunito,sans-serif" fill="#2b3a4a">oben</text><text x="280" y="30" text-anchor="middle" font-size="15" font-weight="700" font-family="Nunito,sans-serif" fill="#2b3a4a">Schleusenkammer</text>
+<text x="95" y="46" text-anchor="middle" font-size="15" font-family="Nunito,sans-serif" fill="#2b3a4a">unten</text><text x="465" y="46" text-anchor="middle" font-size="15" font-family="Nunito,sans-serif" fill="#2b3a4a">oben</text><text x="280" y="46" text-anchor="middle" font-size="15" font-weight="700" font-family="Nunito,sans-serif" fill="#2b3a4a">Schleusenkammer</text>
 </svg>`;}
 window.QXanim=function(root){root.querySelectorAll(".schleuse:not([data-ok])").forEach(el=>{el.dataset.ok=1;
  el.innerHTML=svg()+`<div class="bf"><div class="cap" aria-live="polite"><span class="n">1</span><span class="tx"></span></div><div class="ctl"><button class="btn light small pv">◀ zurück</button><button class="btn light small pl">⏸ Pause</button><button class="btn light small nx">weiter ▶</button></div></div>`;
  let k=0,run=!matchMedia("(prefers-reduced-motion: reduce)").matches;const q=s=>el.querySelector(s);
- const show=i=>{k=(i+6)%6;const s=Math.min(k,5);q(".wl").setAttribute("y",WL[k]);q(".wl").setAttribute("height",200-WL[k]);
-  q(".g1").style.transform=G1[k]?"scaleY(1)":"scaleY(0.05)";q(".g2").style.transform=G2[k]?"scaleY(1)":"scaleY(0.05)";
+ const show=i=>{k=(i+6)%6;const s=Math.min(k,5);q(".wl").setAttribute("y",WL[k]);q(".wl").setAttribute("height",180-WL[k]);
+  q(".g1").style.transform=G1[k]?"translateY(0)":"translateY(-128px)";q(".g2").style.transform=G2[k]?"translateY(0)":"translateY(-128px)";
   const by=(k>=3?WL[k]:150)-8;q(".bt").style.transform=`translate(${BOAT[k]}px,${by}px)`;
   q(".n").textContent=k===0?"▶":k;q(".tx").textContent=k===0?"Ein Schiff will von unten nach oben fahren.":STEPS[k-1];};
  show(0);const t=setInterval(()=>{if(!document.body.contains(el)){clearInterval(t);return;}if(run)show(k+1);},2600);
