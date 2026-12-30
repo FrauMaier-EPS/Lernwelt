@@ -300,7 +300,7 @@ const zoomBar=()=>`<div class="zb"><span class="sub">Zoom wie im Atlas:</span><b
 function bindZoom(redraw){const go=d=>{const nz=Math.max(1,Math.min(4,ZOOM+d));if(nz===ZOOM)return;const mb=$('#mb'),sv=mb.querySelector('svg');const fx=(mb.scrollLeft+mb.clientWidth/2)/sv.clientWidth,fy=(mb.scrollTop+mb.clientHeight/2)/sv.clientHeight;ZOOM=nz;redraw();const s2=mb.querySelector('svg');mb.scrollLeft=fx*s2.clientWidth-mb.clientWidth/2;mb.scrollTop=fy*s2.clientHeight-mb.clientHeight/2;$('#zl').textContent=ZOOM+'×'};$('#zm').onclick=()=>go(-1);$('#zp').onclick=()=>go(1)}
 function pick(ev){const svg=$('#map');const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());
  return [Math.max(-90,Math.min(90,Math.round(90-(p.y-MT)/K))),Math.max(-180,Math.min(180,Math.round((p.x-ML)/K-180)))]}
-const CITIES=[['Paris',49,2],['Canberra',-35,149],['New York',41,-74],['Mexiko-Stadt',19,-99],['Moskau',56,38],['Rio de Janeiro',-23,-43],['Vancouver',49,-122],['Darwin',-12,130],['Peking',40,116],['Kapstadt',-34,18],['New Orleans',30,-90],['Berlin',52,13],['Mt. Everest',28,87],['Sydney',-34,151],['La Paz',-16,-68],['Kilimandscharo',-3,37],['Spitzbergen',78,16]];
+const CITIES=[['Paris',49,2],['Canberra',-35,149],['New York',41,-74],['Mexiko-Stadt',19,-99],['Moskau',56,38],['Rio de Janeiro',-23,-43],['Vancouver',49,-123],['Darwin',-12,131],['Peking',40,116],['Kapstadt',-34,18],['New Orleans',30,-90],['Berlin',52,13],['Mt. Everest',28,87],['Sydney',-34,151],['La Paz',-16,-68],['Kilimandscharo',-3,37],['Spitzbergen',78,16]];
 const PTS5=[['A',0,30],['B',66,50],['C',23,-70],['D',-60,170],['E',-50,-70]];
 
 /* ---------- Stationen ---------- */
