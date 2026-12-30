@@ -208,6 +208,10 @@ svg{display:block}
 .earn{display:none;gap:14px;align-items:center;background:var(--night);color:#fff;border-radius:22px;padding:14px 18px;margin:20px 0}
 .earn.show{display:flex;animation:pop .5s}
 .earn .bd{flex:none;width:72px}
+.earn .bot{width:64px;margin-left:auto}
+.bot.hop{animation:khop .55s ease-in-out 4}
+@keyframes khop{0%,100%{transform:translateY(0)}35%{transform:translateY(-18px) rotate(-4deg)}65%{transform:translateY(-14px) rotate(4deg)}}
+#rk{transition:transform 1.8s cubic-bezier(.45,.05,.3,1)}
 .earn b{font-family:Fredoka,sans-serif;font-weight:500;color:var(--sun);font-size:20px;display:block}
 @keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:none;opacity:1}}
 .nav{display:flex;justify-content:space-between;gap:10px;margin:10px 0 40px;flex-wrap:wrap}
@@ -460,7 +464,7 @@ function flightMap(next){
   ${satellite(640,140,.6)}${spaceStation(745,48,.55)}
   <path d="${path}" fill="none" stroke="#ffc845" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
   ${PTS.map((p,i)=>{const d=SAVE[i];return `<g><circle cx="${p[0]}" cy="${p[1]}" r="24" fill="${d?BC[i]:'#fff'}" stroke="${d?'#ffc845':'#14124a'}" stroke-width="3"/><text x="${p[0]}" y="${p[1]+8}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="23" fill="${d?'#fff':'#14124a'}">${i+1}</text></g>`}).join('')}
-  ${rocket(r[0]+44,r[1]-30,.95,30,next>0)}</svg>`;
+  <g id="rk">${rocket(r[0]+44,r[1]-30,.95,30,next>0)}</g></svg>`;
 }
 
 
@@ -544,6 +548,7 @@ function makeTask(t,done){
 const setStars=()=>{const got=ST.reduce((s,_,i)=>s+(SAVE[i]||0),0);document.getElementById('hst').textContent=`★ ${got} / ${ST.length*3}`};
 const nextOpen=()=>{const i=ST.findIndex((_,k)=>!SAVE[k]);return i<0?ST.length:i};
 
+let shownNx=null,shownFin=null;
 function home(){
   hdr.classList.remove('in');setStars();document.getElementById('ttl').textContent='Mission Blauer Planet';document.getElementById('sub').textContent='Mit der Rakete durch Himmelsrichtungen, Kontinente, Globus und Gradnetz';
   const got=ST.reduce((s,_,i)=>s+(SAVE[i]||0),0),fin=ST.filter((_,i)=>SAVE[i]).length,nx=nextOpen();
@@ -556,6 +561,10 @@ function home(){
   <div class="total"><span><b>${fin} von ${ST.length} Abzeichen</b> · ${got} von ${ST.length*3} Sternen</span>${fin===ST.length?'<button class="btn go" data-go="u">Urkunde ansehen</button>':nx<ST.length?`<button class="btn go" data-go="${nx}">${fin?'Weiterfliegen':'Start!'}</button>`:''}</div>
   <div class="reset"><button class="btn alt" data-reset="ask">Alles zurücksetzen und von vorne beginnen</button>
   <div class="ask" hidden><span>Wirklich alle Sterne und Abzeichen löschen?</span><button class="btn" data-reset="yes">Ja, alles löschen</button><button class="btn alt" data-reset="no">Abbrechen</button></div></div>`;
+  if(shownNx!==null&&shownNx!==nx){const a=PTS[Math.min(shownNx,ST.length-1)],z=PTS[Math.min(nx,ST.length-1)],rk=app.querySelector('#rk');
+    if(rk){rk.style.transition='none';rk.style.transform=`translate(${a[0]-z[0]}px,${a[1]-z[1]}px)`;rk.getBoundingClientRect();requestAnimationFrame(()=>{rk.style.transition='';rk.style.transform='translate(0,0)'})}}
+  if(shownFin!==null&&fin>shownFin){const kb=app.querySelector('.intro .bot');if(kb)kb.classList.add('hop')}
+  shownNx=nx;shownFin=fin;
   const rs=app.querySelector('.reset'),ask=rs.querySelector('.ask'),first=rs.querySelector('[data-reset=ask]');
   rs.onclick=e=>{const b=e.target.closest('[data-reset]');if(!b)return;const v=b.dataset.reset;
     if(v==='ask'){ask.hidden=false;first.hidden=true}
@@ -570,7 +579,7 @@ function station(i){
   const res=[];
   const earn=document.createElement('div');earn.className='earn';
   s.tasks.forEach((t,k)=>app.appendChild(makeTask(t,tr=>{res[k]=tr;if(s.tasks.every((_,j)=>res[j])){const avg=res.reduce((a,b)=>a+b,0)/res.length,st=avg<=1?3:avg<=2?2:1;SAVE[i]=Math.max(SAVE[i]||0,st);store();setStars();
-    earn.innerHTML=`<div class="bd">${badge(i)}</div><div><b>Abzeichen „${esc(s.badge)}“</b>${starTxt(st)} · ${esc(s.win)}</div>`;earn.classList.add('show');earn.scrollIntoView({behavior:'smooth',block:'center'})}})));
+    earn.innerHTML=`<div class="bd">${badge(i)}</div><div><b>Abzeichen „${esc(s.badge)}“</b>${starTxt(st)} · ${esc(s.win)}</div><div class="bot hop" data-pic="kompi">${botHTML()}</div>`;earn.classList.add('show');earn.scrollIntoView({behavior:'smooth',block:'center'})}})));
   app.appendChild(earn);
   const nav=document.createElement('div');nav.className='nav';
   nav.innerHTML=`<button class="btn alt" data-go="h">Zur Flugkarte</button>${i<ST.length-1?`<button class="btn go" data-go="${i+1}">Weiterfliegen: ${esc(ST[i+1].place)}</button>`:`<button class="btn go" data-go="u">Zur Urkunde</button>`}`;

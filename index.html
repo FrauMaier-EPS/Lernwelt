@@ -304,7 +304,8 @@ const HASH = '6953b81fc981ab2828522c51614efe318dd3a56c0c78524388569656ab9b7791';
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}, set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
-const chosen = {};
+const chosen = (()=>{try{return JSON.parse(localStorage.getItem('lw_klasse')||'{}')||{}}catch(e){return {}}})();
+const saveChosen = () => { try{ localStorage.setItem('lw_klasse', JSON.stringify(chosen)); }catch(e){} };
 
 // ---------- Zeichnungen ----------
 function rose(){
@@ -404,14 +405,14 @@ function showSubject(key){
   $('#byline').hidden = true; $('#kicker').textContent = LOOK[key].kicker; $('#title').textContent = s.name; $('#sub').textContent = LOOK[key].sub || 'Wähle deine Klasse.';
   $('#classes').setAttribute('aria-label', LOOK[key].was || 'Klasse wählen');
   $('#start').hidden = true; $('#subject').hidden = false; $('#backWrap').hidden = false;
-  const idx = Math.min(chosen[key] ?? 0, s.classes.length - 1);
+  const idx = Math.max(0, s.classes.findIndex(c => c.k === chosen[key]));
   $('#classes').innerHTML = s.classes.map((c,i) => `<button class="cls" data-i="${i}" aria-pressed="${i===idx}">${esc(c.k)}</button>`).join('');
   const c = s.classes[idx]; curKey = key;
   const leg = MIT_SYMBOL[key] ? `<p class="legende"><span>${BOOK.replace(' class="sym"','').replace('role="img" aria-label="Unterricht"','aria-hidden="true"')}zum Unterricht</span><span>${STAR.replace(' class="sym"','').replace('role="img" aria-label="Freiwillige Zusatz-Quest"','aria-hidden="true"')}freiwillig – Extra-Note möglich</span></p>` : '';
   $('#topics').innerHTML = c.topics.length
     ? leg + `<div class="topics">${c.topics.map(t => `<section class="topic${t.items.length>1?' wide':''}"><h3>${esc(t.t)}</h3><div class="cards">${t.items.map(card).join('')}</div></section>`).join('')}</div>`
     : `<p class="empty">${LOOK[key].leer || `Hier kommen bald Übungen für ${esc(c.k)} dazu.`}</p>`;
-  $('#classes').onclick = e => { const b = e.target.closest('.cls'); if(!b) return; chosen[key] = +b.dataset.i; showSubject(key); };
+  $('#classes').onclick = e => { const b = e.target.closest('.cls'); if(!b) return; chosen[key] = s.classes[+b.dataset.i].k; saveChosen(); showSubject(key); };
 }
 function showStart(){
   $('#kicker').textContent = 'Willkommen in der'; $('#title').textContent = 'Lernwelt'; $('#byline').hidden = false; $('#sub').textContent = 'Wähle deine Expedition.';
