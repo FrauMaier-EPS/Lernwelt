@@ -310,4 +310,67 @@ const fix=()=>{document.querySelectorAll('.grid').forEach(g=>{const cards=[...g.
  const all=[...document.querySelectorAll('.st')].filter(c=>!c.classList.contains('k9fin')&&/\d/.test((c.querySelector('.nc')||{}).textContent||''));const nx=all.find(c=>!c.classList.contains('k9done'));all.forEach(c=>c.classList.toggle('k9go',c===nx));
  document.querySelectorAll('.big').forEach(b=>{if(b.dataset.k9)return;const t=b.textContent.trim();if(/^[🌟👍🏆📚]$/u.test(t)){b.dataset.k9=1;b.innerHTML=MED(t==='🌟'||t==='🏆')}})};
 new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix();}
-</script></body></html>
+</script>
+<!-- Lernwelt-Standard Klasse 9: Bausteine (Symbolkästen, Fachbegriffe-Lexikon, Kapitelleiste, Zertifikat) -->
+<link rel="stylesheet" href="lernwelt-extras-9.css">
+<script>
+const QX8={chat:{name:'Maya',info:'15 Jahre, Chicago',img:'bilder/maya.jpg'},lex:{
+ 'CBD':{f:['CBD'],en:'Central Business District',t:'Geschäftszentrum (Downtown) mit Hochhäusern, Banken, Büros und Hotels. Dort wird gearbeitet, kaum gewohnt.'},
+ 'Zone in Transition':{f:['Zone in Transition'],en:'zone in transition',t:'Übergangszone direkt um das Zentrum mit alten, verfallenen Häusern, Abrissflächen und Lagerhallen.'},
+ 'Suburbanisierung':{f:['Suburbanisierung'],en:'suburbanization',t:'Abwanderung von Menschen, später auch von Handel und Betrieben, aus der Innenstadt an den Stadtrand („Stadtflucht“).'},
+ 'Mall':{f:['Malls','Mall'],en:'shopping mall',t:'Großes Einkaufszentrum, meist am Stadtrand und mit riesigen Parkplätzen.'},
+ 'Edge City':{f:['Edge Cities','Edge City'],en:'edge city',t:'„Stadt am Rand“: neues Zentrum mit Malls, Büros und Industrie an einem Autobahnkreuz am Stadtrand.'},
+ 'Reurbanisierung':{f:['Reurbanisierung'],en:'reurbanization',t:'Rückkehr von Menschen in die sanierte Innenstadt.'},
+ 'Push-Faktor':{f:['Push-Faktoren','Push-Faktor'],en:'push factor',t:'Grund, der Menschen von ihrem bisherigen Wohnort wegdrückt, zum Beispiel Lärm oder Kriminalität.'},
+ 'Pull-Faktor':{f:['Pull-Faktoren','Pull-Faktor'],en:'pull factor',t:'Grund, der Menschen an einen neuen Wohnort zieht, zum Beispiel ein Haus mit Garten.'},
+ 'Segregation':{f:['Segregation'],en:'segregation',t:'Räumliche Trennung von Bevölkerungsgruppen nach Einkommen oder Herkunft.'},
+ 'Gated Community':{f:['Gated Community'],en:'gated community',t:'Bewachte, eingezäunte Wohnsiedlung, meist für wohlhabende Bewohner.'},
+ 'Slum':{f:['Slum'],en:'slum',t:'Elendsviertel mit verfallenen Häusern, Armut, Arbeitslosigkeit und hoher Kriminalität.'},
+ 'Gentrifizierung':{f:['Gentrifizierung'],en:'gentrification',t:'Ein altes Viertel wird saniert, die Mieten steigen, ärmere Bewohner werden verdrängt.'},
+ 'Rust Belt':{f:['Rust Belt'],en:'rust belt',t:'„Rostgürtel“: ehemaliges Industriegebiet im Nordosten der USA mit vielen stillgelegten Fabriken.'},
+ 'Teufelskreis':{f:['Teufelskreis'],t:'Kette von Ursachen und Folgen, bei der die letzte Folge die erste Ursache wieder verstärkt.'}
+},bilder:{
+ downtown:{src:'bilder/downtown.jpg',alt:'Hochhäuser einer Downtown, dahinter weite Wohngebiete',cap:'KI-Bild'},
+ suburb:{src:'bilder/suburb.jpg',alt:'Luftbild eines Vororts mit Einfamilienhäusern und Gärten',cap:'KI-Bild'},
+ gated:{src:'bilder/gated.jpg',alt:'Eingangstor mit Wachhäuschen einer bewachten Wohnsiedlung',cap:'KI-Bild'},
+ rustcity:{src:'bilder/rustcity.jpg',alt:'Straße mit leerstehenden Häusern vor einer stillgelegten Fabrik',cap:'KI-Bild'}
+}};
+</script>
+<script src="lernwelt-extras-9.js"></script>
+<script>
+(function(){
+const B=Q8.box;
+const BOX={
+ 'modell|So ist eine US-Stadt aufgebaut':B('fehler','Gated Community und Slum sind keine eigenen Ringe. Sie liegen als einzelne Viertel innerhalb anderer Zonen: der Slum meist in der Zone in Transition nahe dem CBD, die Gated Community im Bereich der Suburbs.'),
+ 'entw|Von der Innenstadt an den Stadtrand':B('hinter','Möglich wurde die Suburbanisierung vor allem durch das Auto. Ab den 1950er-Jahren wurden in den USA viele Autobahnen gebaut, und immer mehr Familien besaßen ein Auto. So konnte man am Stadtrand wohnen und in der Innenstadt arbeiten.'),
+ 'sozial|Arm und Reich leben getrennt':B('fehler','Gentrifizierung und Reurbanisierung sind nicht dasselbe. Reurbanisierung meint die Rückkehr in die sanierte Innenstadt. Gentrifizierung meint die Verdrängung ärmerer Bewohner, die dabei passieren kann.'),
+ 'cleve|Warum schrumpft Cleveland?':B('daten','<p>Einwohner der Stadt Cleveland</p>'+Q8.bars([['1950',914808,'914 808'],['2020',372624,'372 624']],914808,'#2E7D5B')+'<p>Cleveland hat seit 1950 rund 60 % seiner Einwohner verloren.</p>','U.S. Census Bureau, Volkszählungen 1950 und 2020'),
+ 'begr|Los geht es':B('pruef','Achte bei ähnlichen Begriffen auf die Vorsilbe: <b>Sub</b>urbanisierung heißt hinaus an den Stadtrand, <b>Re</b>urbanisierung heißt zurück in die Stadt. Alle Begriffe findest du in der Übersicht unter „Alle Fachbegriffe“.')
+};
+const CHAT={
+ 'modell|So ist eine US-Stadt aufgebaut':['Hi! Ich bin Maya und wohne in einem Vorort von Chicago.','Mein Dad arbeitet Downtown im „Loop“, zwischen den Hochhäusern. Wohnen tut dort kaum jemand, den ich kenne.'],
+ 'entw|Von der Innenstadt an den Stadtrand':['Ohne Auto geht bei uns fast nichts. Zur nächsten Mall fahren wir über den Highway, zu Fuß käme man da gar nicht hin.'],
+ 'sozial|Arm und Reich leben getrennt':['Auf dem Weg in die Stadt fahren wir durch Viertel, die völlig unterschiedlich aussehen: erst sanierte Lofts und teure Cafés, ein paar Straßen weiter leere Häuser mit vernagelten Fenstern.'],
+ 'cleve|Warum schrumpft Cleveland?':['Meine Tante wohnt in Cleveland. In ihrer Straße stehen inzwischen mehrere Häuser leer, weil die Leute weggezogen sind.']
+};
+const PIC={'modell|So ist eine US-Stadt aufgebaut':'downtown','entw|Von der Innenstadt an den Stadtrand':'suburb','sozial|Arm und Reich leben getrennt':'gated','cleve|Warum schrumpft Cleveland?':'rustcity'};
+rCard=function(){const k=cur.id+'|'+STEP.title;
+ app.innerHTML=frame(`<div class="card info"><h2>${STEP.title}</h2>${PIC[k]?Q8.pic(PIC[k]):''}${STEP.html}${Q8.chat(CHAT[k])}${BOX[k]||''}</div>`,true);bind();Q8.enrich(app,'.info')};
+const _frame=frame;
+frame=function(a,b,c){const cid=cur.id==='final'?'final':String(ST.indexOf(cur));
+ const items=ST.map((s,i)=>({id:String(i),nr:i+1,t:s.title,ok:(SAVE[s.id]||0)>0})).concat([{id:'final',nr:'★',t:'Test-Quiz',ok:(SAVE.final||0)>0}]);
+ return _frame(a,b,c).replace('<div class="bar">',Q8.kap(items,cid)+'<div class="bar">')};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-kap]');if(b){start(b.dataset.kap);window.scrollTo(0,0)}});
+const _done=done;
+done=function(){const fin=cur&&cur.id==='final';_done();if(!fin)return;
+ const h=app.querySelector('.card h2'),m=h&&h.textContent.match(/(\d+) von (\d+)/);if(!m)return;const ok=+m[1];
+ app.querySelector('.card').insertAdjacentHTML('afterend',ok>=7?Q8.cert({titel:'Stadtentwicklung in den USA',text:`hat das Test-Quiz zur Stadtentwicklung in den USA mit ${ok} von ${m[2]} richtigen Antworten bestanden.`,meta:'Klasse 9 · Doppelkontinent Amerika'}):'<div class="certlock">Ab 7 richtigen Antworten erhältst du hier dein Zertifikat.</div>')};
+function lex(){Q8.closeLex();app.innerHTML=`<div class="top"><button class="btn sec" id="back">← Übersicht</button></div><h1>Alle Fachbegriffe</h1>${Q8.lexList()}`;$('#back').onclick=home;window.scrollTo(0,0)}
+const _home=home;
+home=function(){Q8.closeLex();_home();const g=app.querySelector('.grid');if(!g)return;
+ g.insertAdjacentHTML('beforeend','<button class="st" id="lexbtn"><span class="n">Nachschlagen</span><b>Alle Fachbegriffe</b><small>Alle Begriffe kurz erklärt, mit englischem Original</small></button>');
+ $('#lexbtn').onclick=lex};
+home();
+})();
+</script>
+</body></html>

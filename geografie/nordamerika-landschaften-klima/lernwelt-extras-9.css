@@ -1,0 +1,66 @@
+/* Lernwelt-Bausteine Klasse 9 (Petrol und Kupfer): Symbolkästen, Lexikon, Datengrafik, Kapitelleiste, Zertifikat. Kopie der Klasse-8-Fassung mit Klasse-9-Farben */
+.kx{--kc:#0F3B46;--kt:#0F3B46;position:relative;background:var(--card,#fff);color:inherit;border:1px solid var(--line,#D6DEDC);border-left:5px solid var(--kc);border-radius:10px;padding:12px 16px 12px 60px;margin:16px 0;min-height:52px;font-size:16px;line-height:1.5;text-align:left}
+.kx::before{content:"";position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--kc) var(--ki) center/18px 18px no-repeat}
+.kx>b:first-child{display:block;font:600 13px/1.3 Fredoka,Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--kt);margin-bottom:3px}
+.kx p{margin:.3em 0}.kx ul,.kx ol{margin:.3em 0;padding-left:1.25em}
+.kx.kern{--kc:#C8643B;--kt:#9A4A26;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+.kx.fehler{--kc:#C8102E;--kt:#C8102E;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 22 20H2Z'/%3E%3Cpath d='M12 10v4M12 17.2v.1'/%3E%3C/svg%3E")}
+.kx.hinter{--kc:#0F3B46;--kt:#0F3B46;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6Z'/%3E%3Cpath d='M12 6v14.5'/%3E%3C/svg%3E")}
+.kx.daten{--kc:#2E7D5B;--kt:#2E7D5B;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 4v16h16'/%3E%3Cpath d='M8 16v-4M12 16V8M16 16v-6'/%3E%3C/svg%3E")}
+.kx.pruef{--kc:#2A6F8F;--kt:#2A6F8F;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2'/%3E%3Cpath d='M9 4V2.8h6V4M8.5 12.5l2.5 2.5 4.5-5'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kx.kern{--kt:#F0A878}:root:not([data-theme="light"]) .kx.hinter{--kc:#9FD0D6;--kt:#9FD0D6}:root:not([data-theme="light"]) .kx.pruef{--kt:#8CC3DB}}
+:root[data-theme="dark"] .kx.kern{--kt:#F0A878}:root[data-theme="dark"] .kx.hinter{--kc:#9FD0D6;--kt:#9FD0D6}:root[data-theme="dark"] .kx.pruef{--kt:#8CC3DB}
+.kx .src{display:block;font-size:13px;color:var(--mut,#5E6E6C);margin-top:6px}
+/* Datengrafik */
+.dg{margin:8px 0 2px}.dg .r{display:grid;grid-template-columns:minmax(90px,30%) 1fr 92px;gap:10px;align-items:center;margin:5px 0;font-size:15px}
+.dg .r i{display:block;height:14px;border-radius:3px;background:var(--dc,#2E7D5B);width:var(--w);min-width:2px;animation:kxbar 1.2s ease-out}
+.dg .r b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@keyframes kxbar{from{width:0}}
+@media (prefers-reduced-motion:reduce){.dg .r i{animation:none}}
+/* Lexikon */
+.lx{border-bottom:1.5px dotted #2A6F8F;cursor:help;color:inherit}
+.lx::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:2px;vertical-align:-.05em;background:#2A6F8F;-webkit-mask:var(--lxi) center/contain no-repeat;mask:var(--lxi) center/contain no-repeat;--lxi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'%3E%3Cpath d='M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6Z'/%3E%3Cpath d='M12 6v14.5'/%3E%3C/svg%3E")}
+#lxpop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(540px,calc(100% - 24px));background:#fff;color:#17302F;border:1px solid #D6DEDC;border-top:5px solid #0F3B46;border-radius:12px;padding:12px 18px 14px;box-shadow:0 10px 34px rgba(15,59,70,.28);z-index:999;animation:kxup .22s ease-out;font-size:16px;line-height:1.5;text-align:left}
+#lxpop .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:#5E6E6C;min-width:44px;min-height:44px}
+#lxpop .k{font:600 12px Fredoka,Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#C8643B}
+#lxpop h4{margin:0 40px 4px 0;font:600 20px Fredoka,Nunito,sans-serif;color:#0F3B46}
+#lxpop .en,.lxl .en{font-size:14px;color:#5E6E6C;margin:0 0 6px}
+#lxpop .en i,.lxl .en i{color:#17302F}
+@keyframes kxup{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+@media (prefers-reduced-motion:reduce){#lxpop{animation:none}}
+.lxl{display:grid;gap:10px;margin:10px 0}
+.lxl>div{background:var(--card,#fff);border:1px solid var(--line,#D6DEDC);border-radius:10px;padding:10px 14px}
+.lxl h4{margin:0 0 2px;font:600 18px Fredoka,Nunito,sans-serif;color:var(--navy,#0F3B46)}
+.lxl p{margin:0}
+:root[data-theme="dark"] .lxl .en i{color:var(--fg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lxl .en i{color:var(--fg)}}
+/* Kapitelleiste */
+.kap{display:flex;gap:4px;overflow-x:auto;margin:0 0 10px;padding:2px 0 6px;scrollbar-width:thin}
+.kap button{flex:1 0 auto;font:700 13px Nunito,sans-serif;border:0;border-top:3px solid var(--line,#D6DEDC);background:none;color:var(--mut,#5E6E6C);padding:6px 8px 2px;cursor:pointer;text-align:left;min-height:40px;white-space:nowrap}
+.kap button.ok{border-top-color:#2E7D5B;color:var(--fg,inherit)}.kap button.cur{border-top-color:#C8643B;color:var(--navy,#0F3B46)}
+.kap button .c{font-family:Fredoka,Nunito,sans-serif;margin-right:4px}
+/* Bild */
+.kpic{margin:0 0 14px}.kpic img{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:10px}
+.kpic figcaption{font-size:12px;color:var(--mut,#5E6E6C);text-align:right;margin-top:3px}
+/* Zertifikat */
+.cert{position:relative;background:#FFFDF9;color:#17302F;border:2px solid #0F3B46;outline:1px solid #C8643B;outline-offset:-8px;border-radius:6px;padding:26px 24px 20px;margin:18px 0;text-align:center}
+.cert .ck{font:600 13px Fredoka,Nunito,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9A4A26}
+.cert h3{font:600 30px/1.1 Fredoka,Nunito,sans-serif;color:#0F3B46;margin:4px 0 10px}
+.cert input{font:700 20px Nunito,sans-serif;text-align:center;border:0;border-bottom:1.5px solid #0F3B46;background:transparent;color:#0F3B46;width:min(360px,90%);padding:4px;margin:6px 0}
+.cert p{margin:6px 0}.cert .meta{font-size:14px;color:#5E6E6C}
+.cert .seal{position:absolute;right:16px;bottom:14px;width:54px;height:54px;opacity:.9}
+.kbtns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.kbtn{font:700 15px Nunito,sans-serif;border:1px solid var(--line,#D6DEDC);background:var(--card,#fff);color:inherit;border-radius:99px;padding:9px 18px;min-height:44px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.certlock{font-size:15px;color:var(--mut,#5E6E6C);border:1px dashed var(--line,#D6DEDC);border-radius:10px;padding:10px 14px;margin:14px 0}
+@media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:absolute;left:0;top:0;width:100%}.cert button{display:none}}
+/* Chatnachrichten (Klasse 9, Austauschschülerin) */
+.kchat{display:flex;gap:12px;align-items:flex-start;margin:16px 0;text-align:left}
+.kchat .av{flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:#C8643B center/cover no-repeat;color:#fff;font:600 22px/52px Fredoka,Nunito,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(15,59,70,.25)}
+.kchat .av{position:relative;overflow:hidden}.kchat .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kchat .bd{flex:1;min-width:0}
+.kchat .nm{font:700 13px Nunito,sans-serif;color:var(--mut,#5E6E6C);margin:0 0 4px 4px}
+.kchat .nm b{color:var(--navy,#0F3B46)}
+.kchat .msg{display:block;width:fit-content;max-width:100%;background:#E4EEEC;color:#17302F;border-radius:4px 16px 16px 16px;padding:9px 14px;margin:0 0 6px;font-size:16px;line-height:1.45}
+.kchat .msg+.msg{border-radius:16px}
+:root[data-theme="dark"] .kchat .msg{background:#1E3A40;color:var(--fg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kchat .msg{background:#1E3A40;color:var(--fg)}}

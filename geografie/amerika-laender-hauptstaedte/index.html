@@ -307,5 +307,32 @@ const fix=()=>{document.querySelectorAll('.grid').forEach(g=>{const cards=[...g.
  const all=[...document.querySelectorAll('.st')].filter(c=>!c.classList.contains('k9fin')&&/\d/.test((c.querySelector('.nc')||{}).textContent||''));const nx=all.find(c=>!c.classList.contains('k9done'));all.forEach(c=>c.classList.toggle('k9go',c===nx));
  document.querySelectorAll('.big').forEach(b=>{if(b.dataset.k9)return;const t=b.textContent.trim();if(/^[🌟👍🏆📚]$/u.test(t)){b.dataset.k9=1;b.innerHTML=MED(t==='🌟'||t==='🏆')}})};
 new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix();}
-</script></body>
+</script>
+<!-- Lernwelt-Standard Klasse 9: Bausteine (Symbolkästen, Kapitelleiste, Zertifikat) -->
+<link rel="stylesheet" href="lernwelt-extras-9.css">
+<script>const QX8={chat:{name:'Maya',info:'15 Jahre, Chicago',img:'bilder/maya.jpg'},lex:{},bilder:{}};</script>
+<script src="lernwelt-extras-9.js"></script>
+<script>
+(function(){
+const B=Q8.box;
+const TIP={
+ rs:B('fehler','Die größte Stadt ist nicht immer die Hauptstadt. Die Hauptstadt der USA ist Washington, D.C. und nicht New York, die Hauptstadt von Kanada ist Ottawa und nicht Toronto, die Hauptstadt von Brasilien ist Brasília und nicht São Paulo oder Rio de Janeiro.'),
+ gym:B('fehler','Die größte Stadt ist nicht immer die Hauptstadt. Die Hauptstadt der USA ist Washington, D.C. und nicht New York, die Hauptstadt von Kanada ist Ottawa und nicht Toronto, die Hauptstadt von Brasilien ist Brasília und nicht São Paulo oder Rio de Janeiro.')
+};
+const PRUEF=B('pruef','Lerne die Länder in Gruppen, zum Beispiel von Nord nach Süd oder entlang einer Küste. Präge dir dabei Nachbarn ein: Wer weiß, welches Land neben welchem liegt, findet es auch auf einer stummen Karte.');
+let curK=null;
+const kapItems=()=>{const S=stations();return S.map((s,i)=>({id:String(i),nr:/^Station/.test(s.nr)?s.nr.replace('Station ',''):'★',t:s.title,ok:(SAVE[s.id]||0)>0})).concat([{id:'quiz',nr:'?',t:'Quiz',ok:(SAVE[LV+'-quiz']||0)>0}])};
+const deco=()=>{if(curK==null||app.querySelector('.kap'))return;const top=app.querySelector('.top');if(!top||!top.querySelector('#back'))return;top.insertAdjacentHTML('afterend',Q8.kap(kapItems(),curK))};
+new MutationObserver(deco).observe(app,{childList:true});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-kap]');if(!b)return;const k=b.dataset.kap;window.scrollTo(0,0);if(k==='quiz')quiz();else play(stations()[+k])});
+const _play=play;play=function(stn){curK=String(stations().findIndex(s=>s.id===stn.id));_play(stn)};
+const _quiz=quiz;quiz=function(){curK='quiz';_quiz()};
+const _qdone=qdone;qdone=function(n,mist){curK=null;_qdone(n,mist);const ok=n-mist;
+ app.querySelector('.card').insertAdjacentHTML('afterend',ok>=9?Q8.cert({titel:'Länder und Hauptstädte Amerikas',text:`hat das Quiz zu den Ländern und Hauptstädten Amerikas mit ${ok} von ${n} richtigen Antworten bestanden.`,meta:'Klasse 9 · Doppelkontinent Amerika · '+(LV==='gym'?'Gymnasium':'Realschule')}):'<div class="certlock">Ab 9 richtigen Antworten erhältst du hier dein Zertifikat.</div>')};
+const _finish=finish;finish=function(a,b){curK=null;_finish(a,b)};
+const _home=home;home=function(){curK=null;_home();const g=app.querySelector('.grid');if(g&&LV)g.insertAdjacentHTML('afterend',Q8.chat(['Hi, ich bin Maya aus Chicago. In meiner Klasse haben viele Familien Wurzeln in Mexiko, in der Karibik oder in Südamerika.','Mal sehen, ob du alle Länder und Hauptstädte findest.'])+PRUEF+TIP[LV])};
+home();
+})();
+</script>
+</body>
 </html>
