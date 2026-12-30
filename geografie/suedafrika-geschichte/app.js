@@ -164,8 +164,9 @@ function halloFig() {
 }
 
 /* ================= Stationen ================= */
+const BX = {"st1": "<div class=\"bx rekord\"><b>Rekord</b>Lesotho ist das einzige Land der Welt, das vollständig höher als 1 000 m über dem Meer liegt. Deshalb nennt man es auch „Königreich im Himmel“.</div>"};
 const ST = [
- { id: 'st1', short: 'Willkommen in Südafrika', title: 'Sawubona – willkommen in Südafrika!', sub: 'Erster Halt: Soweto', tag: 'Karte',
+ { id: 'st1', bx: BX['st1'], short: 'Willkommen in Südafrika', title: 'Sawubona – willkommen in Südafrika!', sub: 'Erster Halt: Soweto', tag: 'Karte',
    album: ['img/kapstadt.jpg', 'Kapstadt und der Tafelberg'],
    auftrag: 'Thandi holt dich am Flughafen von Johannesburg ab. „Sawubona!“, ruft sie – das heißt „Hallo“ auf isiZulu. „Bevor Gogo dir ihre Geschichte erzählt, zeige ich dir mein Land.“ Finde dich auf der Karte zurecht.',
    notiz: `<p><b>Südafrika</b> liegt an der Südspitze Afrikas, zwischen dem <b>Atlantischen</b> und dem <b>Indischen Ozean</b>. Mitten im Land liegt der kleine Staat <b>Lesotho</b>, ganz von Südafrika umschlossen.</p>
@@ -474,6 +475,7 @@ function stationView(s) {
   ${s.notiz && s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   ${s.notiz && !s.notizFirst ? `<div class="notiz"><b>Aus dem Reisetagebuch · ${s.tag}</b>${s.notiz}</div>` : ''}
+  ${s.bx || ''}
   <div id="tasks"></div>
   <div id="result"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
@@ -491,6 +493,7 @@ function route() {
   ANIMS = [];
   const h = location.hash.slice(1); const s = ST.find(x => x.id === h);
   s ? stationView(s) : startView();
+  if (s && window.QX7) QX7(app);
   updateNav();
 }
 $$('.lv button').forEach(b => b.onclick = () => setLV(b.dataset.lv));
