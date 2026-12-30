@@ -165,6 +165,7 @@ function vglFig(head, rows, note) {
 }
 
 /* ================= Stationen ================= */
+const BX = {"st2": "<div class=\"bx besser\"><b>Besserwisser</b>Im Südwesten Äthiopiens liegt eine Gegend namens <b>Kaffa</b>. Manche Forscher vermuten, dass der Kaffee von dort seinen Namen hat.</div>", "st7": "<div class=\"bx besser\"><b>Besserwisser</b>Früher durften nur Könige und ihre Familien Kente-Stoff tragen. Heute trägt man ihn zu besonderen Anlässen, zum Beispiel bei Hochzeiten oder Schulabschlüssen.</div>"};
 const ST = [
  { id: 'st1', short: 'Willkommen', title: 'Jambo – willkommen in Imanis Küche!', sub: 'Erster Halt: Nairobi', tag: 'Karte',
    album: ['img/nairobi.jpg', 'Imanis Küche in Nairobi'],
@@ -183,7 +184,7 @@ const ST = [
     { type: 'tf', q: 'Richtig oder falsch?', items: [['Afrika hat 54 Staaten.', true], ['In Afrika sind die Menschen im Durchschnitt älter als in Europa.', false], ['Nairobi ist die Hauptstadt von Kenia.', true]] }
    ] },
 
- { id: 'st2', short: 'Kaffee', title: 'Die Heimat des Kaffees', sub: 'Kaffeezeremonie in Äthiopien', tag: 'Kaffee',
+ { id: 'st2', bx: BX['st2'], short: 'Kaffee', title: 'Die Heimat des Kaffees', sub: 'Kaffeezeremonie in Äthiopien', tag: 'Kaffee',
    album: ['img/kaffee.jpg', 'Kaffeezeremonie in Äthiopien'],
    auftrag: 'In einem Dorf im Hochland von Äthiopien duftet es nach geröstetem Kaffee. Eine Bäuerin lädt Imani zur Kaffeezeremonie ein. „Hier hat alles angefangen“, sagt sie stolz. Finde heraus, wie der Kaffee von der Pflanze in die Tasse kommt.',
    notiz: `<p>Der Kaffeestrauch stammt aus dem <b>Hochland von Äthiopien</b>. Dort wächst er bis heute sogar wild im Wald. Eine alte <b>Legende</b> erzählt von einem Hirten namens Kaldi: Seine Ziegen fraßen rote Beeren und sprangen danach munter herum.</p>
@@ -267,7 +268,7 @@ const ST = [
     { type: 'mc', lv: 'p', q: 'Was bedeutet „Hilfe zur Selbsthilfe“?', o: ['Man hilft so, dass die Menschen danach selbst weiterkommen, z. B. mit Schulen und Ausbildungen.', 'Jeder muss sich ganz allein helfen.', 'Man schickt jedes Jahr nur Lebensmittel.', 'Die Hilfe ist nur für die Helfer selbst.'], a: 0 }
    ] },
 
- { id: 'st7', short: 'Kunst und Musik', title: 'Trommeln, Masken und Afrobeats', sub: 'Kunst und Musik in Westafrika', tag: 'Kultur',
+ { id: 'st7', bx: BX['st7'], short: 'Kunst und Musik', title: 'Trommeln, Masken und Afrobeats', sub: 'Kunst und Musik in Westafrika', tag: 'Kultur',
    album: ['img/musik.jpg', 'Musik im Senegal'],
    auftrag: 'In Dakar im Senegal spielt am Abend eine Band am Strand. Imani filmt einen Trommler und eine Musikerin mit einem seltsamen Saiteninstrument. „Ohne Musik gibt es bei uns kein Fest!“, ruft der Trommler. Lerne Afrikas Kunst und Musik kennen.',
    notiz: `<p><b>Masken</b> haben in vielen Gegenden Afrikas eine lange Tradition. Man trägt sie bei Festen, Tänzen und Zeremonien. Sie stehen zum Beispiel für Ahnen oder Geister. Im 20. Jahrhundert haben afrikanische Masken auch europäische Künstler wie <b>Pablo Picasso</b> beeinflusst.</p>
@@ -498,6 +499,7 @@ function stationView(s) {
   ${s.notiz && s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   ${s.notiz && !s.notizFirst ? `<div class="notiz"><b>Aus dem Reisetagebuch · ${s.tag}</b>${s.notiz}</div>` : ''}
+  ${s.bx || ''}
   <div id="tasks"></div>
   <div id="result"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
@@ -515,6 +517,7 @@ function route() {
   ANIMS = [];
   const h = location.hash.slice(1); const s = ST.find(x => x.id === h);
   s ? stationView(s) : startView();
+  if (s && window.QX7) QX7(app);
   updateNav();
 }
 $$('.lv button').forEach(b => b.onclick = () => setLV(b.dataset.lv));
