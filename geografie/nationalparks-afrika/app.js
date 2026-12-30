@@ -218,6 +218,7 @@ R2.finden = function (t, c) {
 };
 
 /* ================= Stationen ================= */
+const BX = {"st4": "<div class=\"bx rekord\"><b>Rekord</b>Die Etosha-Pfanne ist rund 4 800 km² groß – fast doppelt so groß wie das Saarland.</div>", "st5": "<div class=\"bx besser\"><b>Besserwisser</b>Gorillas sind nach Schimpansen und Bonobos unsere nächsten Verwandten im Tierreich. Wie wir können sie Gefühle zeigen, lachen und mit Werkzeugen umgehen.</div>"};
 const ST = [
  { id: 'st1', short: 'Was ist ein Nationalpark?', title: 'Was ist ein Nationalpark?', sub: 'Schutzgebiete für die Natur', tag: 'Reisestart',
    album: ['img/foto/jule.jpg', 'Jule auf Safari'],
@@ -274,7 +275,7 @@ const ST = [
     { type: 'gap', lv: 'p', q: 'Beschreibe das Diagramm. Ergänze den Text.', text: 'In ganz Südafrika wurden 2025 {{352}} Nashörner gewildert. Das sind weniger als 2024. Im Kruger-Park dagegen hat sich die Zahl fast {{verdoppelt}}: von 88 auf {{175}}.' }
    ] },
 
- { id: 'st4', short: 'Etosha', title: 'Treffpunkt Wasserloch', sub: 'Etosha-Nationalpark, Namibia', tag: 'Etosha',
+ { id: 'st4', bx: BX['st4'], short: 'Etosha', title: 'Treffpunkt Wasserloch', sub: 'Etosha-Nationalpark, Namibia', tag: 'Etosha',
    album: ['img/foto/wasserloch.jpg', 'Am Wasserloch in Etosha'],
    auftrag: 'Jule baut ihre Kamera an einem Wasserloch auf. Finde heraus, warum sich hier in der Trockenzeit so viele Tiere treffen.',
    notiz: `<p>Mitten im Etosha-Nationalpark liegt eine riesige, flache <b>Salzpfanne</b>. Sie ist so hell, dass man sie sogar aus dem Weltall sieht. Der Name Etosha bedeutet in der Sprache der Menschen hier <b>„großer weißer Platz“</b>. Vor langer Zeit war hier ein großer See. Heute ist die Pfanne fast immer <b>trocken</b>, nur nach starkem Regen steht für kurze Zeit flaches Wasser darin.</p>
@@ -288,7 +289,7 @@ const ST = [
     { type: 'gap', lv: 'p', q: 'Erkläre, warum Wasserlöcher so wichtig sind. Ergänze den Text.', text: 'In der {{Trockenzeit}} trocknen Pfützen und Flüsse aus. Dann finden die Tiere nur noch an den {{Wasserlöchern}} Wasser. Dort warten auch die {{Löwen|Raubtiere}} auf Beute.' }
    ] },
 
- { id: 'st5', short: 'Berggorillas', title: 'Besuch bei den Berggorillas', sub: 'Bwindi und Virunga', tag: 'Bwindi',
+ { id: 'st5', bx: BX['st5'], short: 'Berggorillas', title: 'Besuch bei den Berggorillas', sub: 'Bwindi und Virunga', tag: 'Bwindi',
    album: ['img/berggorillas.jpg', 'Eine Berggorilla-Familie'],
    auftrag: 'Jule darf eine Stunde lang eine Gorilla-Familie fotografieren. Finde heraus, wo Berggorillas leben und warum sie eine Erfolgsgeschichte des Naturschutzes sind.',
    notiz: `<p>Es ist feucht und kühl. Seit Stunden kämpft ihr euch mit den Rangern durch den dichten <b>Bergregenwald</b>. Plötzlich bleibt der Ranger stehen: Vor euch sitzt ein riesiger <b>Silberrücken</b>, der Anführer der Gorilla-Familie.</p>
@@ -591,6 +592,7 @@ function stationView(s) {
   ${s.notiz && s.notizFirst ? `<div class="notiz"><b>${s.notizTitel || 'Aus dem Reisetagebuch'}</b>${s.notiz}</div>` : ''}
   ${s.figs.map((_, k) => `<div class="fig" id="fig${k}"><div class="fi"></div><p class="cap"></p></div>`).join('')}
   ${s.notiz && !s.notizFirst ? `<div class="notiz"><b>Aus dem Reisetagebuch · ${s.tag}</b>${s.notiz}</div>` : ''}
+  ${s.bx || ''}
   <div id="tasks"></div>
   <div id="result"></div>
   <div class="nav2">${i > 0 ? `<a class="btn" href="#${ST[i - 1].id}">← ${ST[i - 1].short}</a>` : '<span></span>'}${i < ST.length - 1 ? `<a class="btn go" href="#${ST[i + 1].id}">Weiter: ${ST[i + 1].short} →</a>` : `<a class="btn go" href="#start">Zur Übersicht</a>`}</div>`;
@@ -608,6 +610,7 @@ function route() {
   ANIMS = [];
   const h = location.hash.slice(1); const s = ST.find(x => x.id === h);
   s ? stationView(s) : startView();
+  if (s && window.QX7) QX7(app);
   updateNav();
 }
 $$('.lv button').forEach(b => b.onclick = () => setLV(b.dataset.lv));
