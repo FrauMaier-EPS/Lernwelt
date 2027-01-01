@@ -341,6 +341,12 @@ input.name{font:inherit;font-weight:700;padding:10px 14px;border-radius:12px;bor
 .weg .wt{font-family:Fredoka,Nunito,sans-serif;font-size:16px;color:#2f6fa3;margin:0 4px 2px}
 .weg .me{animation:xhop 1.6s ease-in-out infinite}
 
+
+.lehrerin{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:12px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.lehrerin img{cursor:zoom-in;flex:none;width:118px;height:auto;border-radius:14px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.lehrerin b{display:block;font-size:18px;color:var(--ink,#1f3b57);margin-bottom:4px}
+.lehrerin p{margin:0;font-size:15px;line-height:1.45}
+@media(max-width:480px){.lehrerin img{width:96px}.lehrerin b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -1840,6 +1846,7 @@ function home() {
   stopAudio();
   const t = totals();
   let h = topBar("") + `<div class="hero"><div class="t"><h1>Alpen-Expedition</h1><p>Erkunde die Alpen Station für Station und sammle Edelweiß bis zum Gipfel!</p></div></div>
+  <div class="lehrerin"><img src="img/lehrerin_verwall.jpg" alt="Eure Lehrerin am Verwallsee" class="zoom" role="button" tabindex="0" title="Groß ansehen" onclick="bigPic(this.src,'Am Verwallsee bei St. Anton am Arlberg')"><div><b class="round">Auch eure Lehrerin war schon in den Alpen unterwegs!</b><p>Hier schaut sie über den Verwallsee bei St. Anton am Arlberg in Tirol (Österreich). Jetzt seid ihr dran.</p></div></div>
   <div class="modes">
    <button class="mode ${!K() ? "on" : ""}" onclick="setMode('W')"><span class="ic">🥾</span><span><b>Wanderweg</b><small>Etwas leichter, mit Hilfen</small></span></button>
    <button class="mode ${K() ? "on" : ""}" onclick="setMode('K')"><span class="ic">🧗</span><span><b>Klettersteig</b><small>Alle Aufgaben, mehr Herausforderung</small></span></button>
@@ -3331,6 +3338,8 @@ window.QXanim=function(root){root.querySelectorAll(".schleuse:not([data-ok])").f
  q(".pl").onclick=()=>{run=!run;q(".pl").textContent=run?"⏸ Pause":"▶ Abspielen";};
  if(!run)q(".pl").textContent="▶ Abspielen";});};
 })();
+
+function bigPic(src,cap){const o=document.getElementById("figpop");if(o)o.remove();const d=document.createElement("div");d.id="figpop";d.innerHTML=`<div class="in"><img src="${src}" alt=""><b>${cap}</b><button class="x" aria-label="Schließen">×</button></div>`;d.onclick=()=>d.remove();document.body.appendChild(d);}
 
 home();
 </script>
