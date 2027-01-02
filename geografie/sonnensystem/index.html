@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kompis Reise durchs Sonnensystem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fröhlich, Weltraum-Abenteuer für Klasse 5
+   IDEA: Kompi fliegt durchs Sonnensystem – von der Sonne über die Planeten zu Tag, Nacht und Jahreszeiten
+   PICTURE: Sonnensystem-Leiste, Skizzen zu Rotation und Revolution wie in der PPP, Aquarelle als Kacheln
+   COLOUR and TYPE: Nachthimmel-Blau, Gold, bunte Mindmap-Äste wie im Tafelbild; Fredoka + Nunito
+   LAYOUT: Kopf mit Plakette und Sternen, Stationskarten mit Nummernkreis, je Station Reisetagebuch + Aufgabe */
+:root{color-scheme:light dark;--bg:light-dark(#eef3fb,#0c1030);--card:light-dark(#ffffff,#171c45);--ink:light-dark(#151a45,#e8ecff);--mute:light-dark(#5b6290,#a4abd8);--night:#14124a;--sky:light-dark(#2e6fd0,#6aa8ff);--sky2:light-dark(#dde8fb,#22295e);--acc:#f0801c;--sun:#ffc845;--ok:light-dark(#1e8a3c,#5fd07d);--bad:light-dark(#c0392b,#ff7a6b);--line:light-dark(#cdd7ee,#2c3470)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.merk,.bx{position:relative;border-radius:14px;padding:10px 16px 10px 58px;margin:12px 0;border:2px solid;min-height:44px}
+.merk::before,.bx::before{position:absolute;left:14px;top:10px;font-size:30px;line-height:1}
+.merk,.bx.merke{background:#fff6d6;border-color:#f2cf63}.merk::before,.bx.merke::before{content:"💡";animation:xglow 1.8s ease-in-out infinite}
+.bx.achtung{background:#fde8e6;border-color:#ee9b93}.bx.achtung::before{content:"⚠️";animation:xwob 1.6s ease-in-out infinite}
+.bx.tipp{background:#e4f0fb;border-color:#93bde8}.bx.tipp::before{content:"🔍";animation:xlook 2s ease-in-out infinite}
+.bx.besser{background:#f0e8fb;border-color:#c3a6ea}.bx.besser::before{content:"✨";animation:xspark 2.2s ease-in-out infinite}
+.bx.atlas{background:#e5f5e8;border-color:#93cf9f}.bx.atlas::before{content:"🌍";animation:xspin 6s linear infinite}
+.bx.rekord{background:#f1f1ee;border-color:#c9c7bd}.bx.rekord::before{content:"🏆";animation:xhop 1.4s ease-in-out infinite}
+.bx>b:first-child,.merk>b:first-child{display:block;font-family:Fredoka,Nunito,sans-serif;font-size:17px;margin-bottom:2px}
+.bx ul,.merk ul{margin:6px 0 0}
+@keyframes xglow{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.18);filter:brightness(1.35) drop-shadow(0 0 6px #ffd24a)}}
+@keyframes xwob{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes xlook{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes xspark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(18deg) scale(1.15)}}
+@keyframes xspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes xhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.qfig{display:flex;gap:12px;align-items:flex-start;margin:14px 0}
+.qfig .av{flex:none;width:64px;height:64px;border-radius:50%;background:#fff center/cover no-repeat;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:34px;animation:xhop 2.4s ease-in-out infinite}
+.qfig .sp{position:relative;background:#fff;border:2px solid #d6dee6;border-radius:16px;padding:8px 14px;flex:1}
+.qfig .sp::before{content:"";position:absolute;left:-10px;top:20px;border:8px solid transparent;border-right-color:#d6dee6;border-left:0}
+.qfig .sp b.nm{display:block;font-family:Fredoka,Nunito,sans-serif;color:#2f6fa3}
+.gl{border-bottom:2px dotted #2f6fa3;cursor:help;color:inherit}
+.gl::after{content:" 📖";font-size:.75em}
+#glpop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:#fff;border:2px solid #2f6fa3;border-radius:16px;padding:12px 16px 14px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:999;animation:xup .25s ease-out}
+#glpop img{width:100%;border-radius:10px;margin-top:8px;display:block}
+#glpop .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:22px;cursor:pointer}
+#glpop h4{margin:0 26px 4px 0;font-family:Fredoka,Nunito,sans-serif;font-size:19px;color:#2f6fa3}
+@keyframes xup{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.zv{background:#f7f9fb;border:2px solid #dbe3ea;border-radius:14px;padding:10px 16px;margin:12px 0}
+.zv .zt{font-family:Fredoka,Nunito,sans-serif;font-size:17px;margin-bottom:6px}.zv .zt::before{content:"📏 "}
+.zr{display:grid;grid-template-columns:32% minmax(0,1fr) 6.6em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.zr i{display:block;height:18px;border-radius:9px;background:var(--zc,#2f6fa3);width:var(--w);animation:xbar 1.4s ease-out}
+.zr b{white-space:nowrap;text-align:right}.zr span{min-width:0;hyphens:auto;overflow-wrap:break-word}
+@media(max-width:600px){.zr{grid-template-columns:minmax(0,1fr) 6.6em;row-gap:2px}.zr span{grid-column:1/-1}}
+@keyframes xbar{from{width:0}}
+.vn{position:relative;margin:12px 0;border-radius:14px;overflow:hidden;user-select:none;touch-action:none}
+.vn img{display:block;width:100%}
+.vn .top{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.vn .top img{width:100%;height:100%;object-fit:cover}
+.vn .ln{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4)}
+.vn .ln::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.vn .la,.vn .lb{position:absolute;top:10px;background:rgba(0,0,0,.6);color:#fff;padding:3px 10px;border-radius:10px;font-weight:700;font-size:14px}
+.vn .la{left:10px}.vn .lb{right:10px}
+.vn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.vncap{font-size:13px;color:#667;margin:-6px 0 12px;text-align:center}
+.bf{margin:12px 0}.bf .stage{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:var(--ar,1)}
+.bf .fr{position:absolute;inset:0;background-repeat:no-repeat;opacity:0;transition:opacity .7s}
+.bf .fr.on{opacity:1}
+.bf .cap{margin-top:8px;font-size:16px;min-height:44px;display:flex;gap:10px;align-items:center}
+.bf .cap .n{flex:none;width:34px;height:34px;border-radius:50%;background:#2f6fa3;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.bf .ctl{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.bf .dots{display:flex;gap:6px;align-items:center;margin-left:auto}.bf .dots span{width:12px;height:12px;border-radius:50%;background:#cdd6df}.bf .dots span.on{background:#2f6fa3}
+.weg{background:#fff;border-radius:18px;padding:10px 12px 6px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow-x:auto}
+.weg svg{display:block;width:100%;height:auto}
+.weg .wt{font-family:Fredoka,Nunito,sans-serif;font-size:16px;color:#2f6fa3;margin:0 4px 2px}
+.weg .me{animation:xhop 1.6s ease-in-out infinite}
+
+/* Kopf: Plakette und Sternzahl */
+.plak{display:inline-block;background:var(--sun);color:#14124a;font:600 14px Fredoka,sans-serif;border-radius:99px;padding:3px 12px;margin-bottom:6px}
+.hst{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:2px solid rgba(255,200,69,.6);border-radius:99px;padding:6px 14px;color:var(--sun);font:600 18px Fredoka,sans-serif;white-space:nowrap}
+.hside{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* Stationskarten mit Bildkachel und Nummernkreis */
+.stations{grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr))}
+.stations .st{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;gap:0}
+.st .tile{display:block;position:relative;aspect-ratio:2/1;background:var(--night);overflow:hidden}
+.st .tile svg,.st .tile img{width:100%;height:100%;object-fit:cover;display:block}
+.st .row{display:flex;gap:10px;align-items:center;padding:10px 12px 12px}
+.st .nr{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:600 20px Fredoka,sans-serif;color:#fff;background:#b8bccf;border:3px solid var(--card);box-shadow:0 0 0 2px #b8bccf}
+.st.s-done .nr{background:#3f9a4a;box-shadow:0 0 0 2px #3f9a4a}
+.st.s-next .nr{background:var(--night);box-shadow:0 0 0 2px var(--sun)}
+.st.s-next{border-color:var(--sun)}
+.st .tx{flex:1}
+.st .bd{flex:none;width:34px}
+.st .tx b{overflow-wrap:anywhere;hyphens:auto}
+.ki{position:absolute;right:6px;bottom:5px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px}
+.st.urk{border:3px solid var(--sun);background:linear-gradient(light-dark(#fffaf0,#2a2560),var(--card))}
+.st.urk .tile{background:radial-gradient(circle at 50% 60%,#2a2a7a,#14124a)}
+.stations .st.urk .tile svg{width:34%;height:auto;margin:3% auto 0}
+.st.urk .nr{background:var(--sun);color:#14124a;box-shadow:0 0 0 2px #d9a21b}
+/* Kompis Bordbuch (Infotext) */
+.info{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px clamp(14px,3vw,24px);margin:20px 0}
+.info>h3{font-size:21px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.info>h3::before{content:"📘"}
+.info p{margin:8px 0}
+.info .pic{margin:12px auto;max-width:560px}
+.info .pic.wide{max-width:820px}
+.info .pic svg{width:100%;height:auto}
+.info .cap{font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:10px 0}
+.two>div{border:2px solid var(--line);border-radius:16px;padding:10px 12px}
+.two h4{margin:6px 0;font:600 18px Fredoka,sans-serif}
+.two svg{width:120px;margin:0 auto}
+.two ul{margin:6px 0 0;padding-left:20px}
+.info .say{font-size:16px}
+.info .intro{margin:12px 0 4px}
+.kani{position:relative;display:block;width:100%;aspect-ratio:376/480}
+.kani img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kani .arm{transform-origin:71.8% 51%;animation:kwink 3.2s ease-in-out infinite}
+@keyframes kwink{0%,55%,100%{transform:rotate(0)}12%,36%{transform:rotate(-16deg)}24%,46%{transform:rotate(6deg)}}
+.scene{position:relative}
+.scene img{display:block;width:100%;height:clamp(190px,36vw,340px);object-fit:cover}
+.zr i{background:var(--zc,#2e6fd0)}
+
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.top .stars{position:absolute;inset:0;width:100%;height:100%}
+.top .wrap{position:relative;padding-top:20px;padding-bottom:20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.plak{display:inline-block;background:var(--sun);color:#14124a;font:600 14px Fredoka,sans-serif;border-radius:99px;padding:3px 12px;margin-bottom:6px}
+.top h1{font-size:clamp(30px,6.5vw,48px);color:var(--sun)}
+.top p{margin:4px 0 0;color:#cfd3ff;font-weight:700}
+.hside{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hst{background:rgba(255,255,255,.12);border:2px solid rgba(255,200,69,.6);border-radius:99px;padding:6px 14px;color:var(--sun);font:600 18px Fredoka,sans-serif;white-space:nowrap}
+.home{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 18px;min-height:44px;color:#fff;font-weight:800;display:none}
+.top.in .home{display:block}
+</style>
+<header class="top" id="top">
+  <svg class="stars" id="starsBg" preserveAspectRatio="xMidYMid slice" viewBox="0 0 900 160" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div><span class="plak">Klasse 5 · Sonnensystem und Bewegungen der Erde</span><h1 id="ttl">Kompis Reise durchs Sonnensystem</h1><p id="sub">Sonne, Planeten, Tag und Nacht und die Jahreszeiten</p></div>
+    <div class="hside"><span class="hst" id="hst"></span><button class="home" id="homeBtn">Zur Übersicht</button></div>
+  </div>
+</header>
+
+<style>
+.intro{display:flex;gap:14px;align-items:flex-end;margin:22px 0 6px}
+.bot{flex:none;width:88px}
+.say{background:var(--card);border:3px solid var(--sun);border-radius:20px 20px 20px 6px;padding:12px 16px}
+.say b{font-family:Fredoka,sans-serif;font-weight:500;color:var(--acc);display:block;font-size:15px}
+.kani{position:relative;display:block;width:100%;aspect-ratio:376/480}
+.kani img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kani .arm{transform-origin:71.8% 51%;animation:kwink 3.2s ease-in-out infinite}
+@keyframes kwink{0%,55%,100%{transform:rotate(0)}12%,36%{transform:rotate(-16deg)}24%,46%{transform:rotate(6deg)}}
+.bot.hop{animation:khop .55s ease-in-out 4}
+@keyframes khop{0%,100%{transform:translateY(0)}35%{transform:translateY(-18px) rotate(-4deg)}65%{transform:translateY(-14px) rotate(4deg)}}
+.stations{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:14px;margin:22px 0}
+.st{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:0;overflow:hidden;text-align:left}
+.st:hover{border-color:var(--sky)}
+.st .tile{display:block;position:relative;aspect-ratio:2/1;overflow:hidden;background:var(--night)}
+.st .tile img,.st .tile .ph{width:100%;height:100%;object-fit:cover;display:flex}
+.st .row{display:flex;gap:10px;align-items:center;padding:10px 12px 12px}
+.st .nr{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:600 20px Fredoka,sans-serif;color:#fff;background:#b8bccf;border:3px solid var(--card);box-shadow:0 0 0 2px #b8bccf}
+.st.s-done .nr{background:#3f9a4a;box-shadow:0 0 0 2px #3f9a4a}
+.st.s-next{border-color:var(--sun)}.st.s-next .nr{background:var(--night);box-shadow:0 0 0 2px var(--sun)}
+.st small{display:block;color:var(--mute);font-size:14px}.st b{display:block;font-size:18px}
+.st .sterne{color:var(--acc);letter-spacing:2px;font-size:15px}
+.st.urk{border:3px solid var(--sun)}.st.urk .nr{background:var(--sun);color:#14124a;box-shadow:0 0 0 2px #d9a21b}
+.st.urk .tile{display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,#2a2a7a,#14124a)}
+.ki{position:absolute;right:6px;bottom:5px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px}
+.total{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border:2px dashed var(--line);border-radius:20px;padding:14px 18px;margin-bottom:16px}
+.btn{border:0;border-radius:99px;padding:10px 20px;min-height:44px;font-weight:800;background:var(--sky);color:#fff}
+.btn.alt{background:transparent;color:var(--sky);border:2px solid var(--sky)}
+.btn.go{background:var(--acc)}
+.reset{margin-bottom:40px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.reset .ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:2px solid var(--bad);border-radius:16px;padding:12px 14px;font-weight:700}
+.reset .ask[hidden]{display:none}
+</style>
+<style>
+.lfig{position:relative;margin:10px 0}.lfig svg{display:block;width:100%;height:auto;border-radius:16px}
+.note{font-size:13px;color:var(--mute);margin:2px 0 8px}
+.ftext{line-height:2.4;font-size:18px}
+.gap{display:inline-block;min-width:7.5em;min-height:38px;border:0;border-bottom:3px dashed var(--sky);background:var(--sky2);border-radius:10px 10px 0 0;padding:2px 10px;margin:3px 2px;font-weight:800;vertical-align:middle}
+.slot{position:absolute;transform:translate(-50%,-50%);min-width:20%;min-height:34px;padding:3px 8px;border:2px solid var(--sun);border-radius:10px;background:var(--card);font-weight:800;font-size:clamp(11px,2.4vw,16px);line-height:1.1}
+.gap.ok,.slot.ok{background:light-dark(#dff5e4,#18402a);border-color:var(--ok);color:var(--ok)}
+.gap.bad,.slot.bad{background:light-dark(#fde3df,#4a1e1a);border-color:var(--bad);color:var(--bad);animation:sh .35s}
+.row8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+@media(min-width:700px){.row8{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.pb{border:3px solid var(--line);background:#0d0b36;color:#fff;border-radius:14px;padding:4px 2px 6px;display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:14px}
+.pb svg{width:100%;max-width:80px;height:auto}
+.pb.ok{border-color:#3f9a4a;background:#1c3d2a}.pb.bad{border-color:var(--bad);animation:sh .35s}.pb:disabled{opacity:.75}
+.track{display:flex;flex-wrap:wrap;gap:6px}.tk{background:var(--sky2);border-radius:99px;padding:3px 12px;font-weight:700}
+.rq{background:var(--sky2);border-radius:16px;padding:12px 16px;font-size:18px;font-weight:700;margin:8px 0}.rq .nr{display:block;font-size:14px;color:var(--mute)}
+.dn{background:var(--sky2);border-radius:16px;padding:12px;margin:12px 0}.dn svg{width:100%;max-width:560px;display:block;margin:0 auto;border-radius:14px}
+.dn label{display:block;font-weight:800;margin:10px 0 4px}.dn input{width:100%;accent-color:var(--acc);height:32px}
+.times{display:flex;flex-wrap:wrap;gap:8px 16px}.times i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px}
+.sdemo .kls .btn.on{background:var(--acc);border-color:var(--acc);color:#fff}.stext{font-weight:700;min-height:3em}
+.st.bon{border-style:dashed}.st .bd{margin-left:auto;font-size:28px}
+</style>
+<main class="wrap" id="app"></main>
+
+<style>
+.scene{position:relative;border-radius:0 0 22px 22px;overflow:hidden;margin:0 calc(-1*max(4vw,14px))}
+.scene img,.scene .ph{display:flex;width:100%;height:clamp(170px,32vw,300px);object-fit:cover}
+.info{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px clamp(14px,3vw,24px);margin:20px 0}
+.info>h3{font-size:21px;margin-bottom:8px}.info>h3::before{content:"📘 "}
+.info p{margin:8px 0}
+.task{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px clamp(14px,3vw,24px);margin:20px 0}
+.task.solved{border-color:var(--ok)}
+.task h3{font-size:21px;margin-bottom:6px}
+.task .q{margin:0 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.msg{font-weight:700}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.tip{background:light-dark(#fff4e5,#3a2a14);border-radius:14px;padding:10px 14px;margin-top:10px;display:none}.tip.show{display:block}
+.pool{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:16px;background:var(--sky2);min-height:64px;margin:12px 0}
+.pool:empty::after{content:"Alle Karten sind einsortiert.";color:var(--mute);font-size:14px;align-self:center}
+.ph{align-items:center;justify-content:center;font-size:clamp(40px,6vw,64px);background:linear-gradient(135deg,var(--c1),var(--c2))}
+.foto{position:relative;width:132px;border:3px solid var(--card);border-radius:14px;overflow:hidden;padding:0;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.15);text-align:left}
+.foto .im{display:block;position:relative;aspect-ratio:4/3;overflow:hidden}
+.foto .im img,.foto .im .ph{width:100%;height:100%;object-fit:cover;display:flex}
+.foto .cap{display:block;font-size:13px;font-weight:700;line-height:1.2;padding:5px 7px 6px}
+.foto.sel{border-color:var(--acc);transform:translateY(-3px) rotate(-1deg);box-shadow:0 0 0 3px var(--acc)}
+.foto.ok{border-color:var(--ok)}.foto.bad{border-color:var(--bad);animation:sh .35s}
+.chip{border:2px solid var(--sky);background:var(--card);border-radius:12px;padding:6px 12px;min-height:40px;font-weight:700}
+.chip.sel{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.bad{border-color:var(--bad);color:var(--bad);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.bucks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.buck{border:3px dashed var(--bc);border-radius:18px;background:var(--card);padding:10px;min-height:130px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.buck>b{font:600 19px Fredoka,sans-serif;color:var(--bc)}.buck>small{color:var(--mute);margin-top:-4px}
+.buck .in{display:flex;flex-wrap:wrap;gap:6px}
+.buck .foto{width:104px}.buck .foto .cap{font-size:12px}
+</style>
+
+<style>
+.mapbox{position:relative;max-width:820px;margin:8px auto}
+.mapbox svg{width:100%;height:auto;display:block;border-radius:16px}
+.cb{position:absolute;transform:translate(-50%,-50%);border:3px solid #fff;background:var(--night);color:#fff;border-radius:99px;padding:4px 12px;min-height:40px;font:600 clamp(12px,2.2vw,16px) Fredoka,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3);white-space:nowrap}
+.cb:hover{background:var(--sky)}.cb.ok{background:#3f9a4a}.cb.bad{background:var(--bad);animation:sh .35s}
+.qcard{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:center;margin:10px 0}
+.qcard .im{border-radius:16px;overflow:hidden;aspect-ratio:4/3;position:relative}
+.qcard .im img,.qcard .im .ph{width:100%;height:100%;object-fit:cover;display:flex}
+.qcard .nr{color:var(--mute);font-weight:700;font-size:14px}
+.qcard h4{font-size:22px;margin:2px 0 6px}
+.fact{min-height:1.5em;font-weight:700}
+@media(max-width:560px){.qcard{grid-template-columns:1fr}}
+.mc{margin:14px 0}.mc p{font-weight:700;margin:0 0 8px}
+.mc .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+.mc button{border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:6px 12px;font-weight:700}
+.mc button.on{border-color:var(--sky);background:var(--sky2)}.mc button.ok{border-color:var(--ok);background:light-dark(#dff5e4,#18402a)}.mc button.bad{border-color:var(--bad);background:light-dark(#fde3df,#4a1e1a)}
+.mm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a b" "m m" "c d";gap:10px;align-items:stretch}
+.mm .earth{grid-area:m;justify-self:center;width:120px;height:120px}
+.mm .buck:nth-of-type(1){grid-area:a}.mm .buck:nth-of-type(2){grid-area:b}.mm .buck:nth-of-type(3){grid-area:c}.mm .buck:nth-of-type(4){grid-area:d}
+@media(min-width:760px){.mm{grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);grid-template-areas:"a m b" "c m d"}.mm .earth{align-self:center;width:150px;height:150px}}
+.plan{display:grid;gap:8px;margin:8px 0}
+.pk{display:flex;gap:12px;align-items:center;border:2px solid var(--pc);border-left-width:8px;border-radius:14px;padding:8px 12px;background:var(--card)}
+.pk .kl{flex:none;width:44px;height:44px;border-radius:50%;background:var(--pc);color:#fff;display:grid;place-items:center;font:600 20px Fredoka,sans-serif}
+.pk b{display:block;font-family:Fredoka,sans-serif;font-weight:500;color:var(--pc);font-size:18px}.pk span{font-size:15px}
+.kls{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.kb{width:52px;height:52px;border-radius:50%;border:3px solid var(--line);background:var(--card);font:600 20px Fredoka,sans-serif}
+.kb.ok{background:#3f9a4a;border-color:#3f9a4a;color:#fff}.kb.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:sh .35s}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:10px 0 40px;flex-wrap:wrap}
+.earn{display:none;gap:14px;align-items:center;background:var(--night);color:#fff;border-radius:22px;padding:14px 18px;margin:20px 0}
+.earn.show{display:flex}
+.earn b{font-family:Fredoka,sans-serif;font-weight:500;color:var(--sun);font-size:20px;display:block}
+.earn .bd{font-size:44px}.earn .bot{width:64px;margin-left:auto}
+.ausweis{background:linear-gradient(160deg,light-dark(#fffaf0,#2a2560),var(--card));border:4px solid var(--sun);border-radius:26px;padding:22px;margin:22px 0;text-align:center}
+.ausweis h2{font-size:clamp(28px,6vw,40px);color:var(--acc)}
+.ausweis input{font-size:20px;text-align:center;border:0;border-bottom:3px dashed var(--sky);background:transparent;padding:6px;width:min(340px,100%);margin:10px 0}
+.ausweis .bot{width:120px;margin:10px auto}
+</style>
+
+<script>window.IMG=window.IMG||{};const QX = {"fig": null, "gloss": {"Stern": {"t": "Ein Himmelskörper, der selbst leuchtet, weil er sehr heiß ist. Die Sonne ist ein Stern.", "f": ["Stern", "Sterne"]}, "Planet": {"t": "Ein großer Himmelskörper, der um einen Stern kreist und nicht selbst leuchtet. Die Erde ist ein Planet.", "f": ["Planeten", "Planet"]}, "Gasplanet": {"t": "Ein riesiger Planet, der vor allem aus Gas besteht und keine feste Oberfläche hat, zum Beispiel Jupiter.", "f": ["Gasplaneten", "Gasplanet"]}, "Sternbild": {"t": "Eine Gruppe heller Sterne, die man in Gedanken zu einer Figur verbindet, zum Beispiel der Große Wagen.", "f": ["Sternbilder", "Sternbild"]}, "Rotation": {"t": "Die Drehung der Erde um ihre eigene Achse. Sie dauert 24 Stunden.", "f": ["Rotation"]}, "Revolution": {"t": "Der Umlauf der Erde um die Sonne. Er dauert 365 Tage und 6 Stunden.", "f": ["Revolution"]}, "Dämmerung": {"t": "Die Zeit am Morgen und am Abend, in der es nur halb hell ist.", "f": ["Dämmerung"]}, "Umlaufbahn": {"t": "Der Weg, auf dem ein Himmelskörper um einen anderen kreist.", "f": ["Umlaufbahn"]}, "Erdachse": {"t": "Eine gedachte Linie durch Nordpol und Südpol. Um sie dreht sich die Erde.", "f": ["Erdachse"]}, "Schaltjahr": {"t": "Ein Jahr mit 366 Tagen. Es gibt dann zusätzlich den 29. Februar.", "f": ["Schaltjahr"]}, "Finsternis": {"t": "Wenn ein Himmelskörper im Schatten eines anderen liegt und dunkel wird.", "f": ["Sonnenfinsternis", "Mondfinsternis"]}}};</script>
+<script src="lernwelt-extras.js"></script>
+<script>
+{
+/* ---------- Planeten (Durchmesser und Sonnenabstand: NASA, gerundet) ---------- */
+const PL=[
+ {n:'Merkur',d:4879,a:58,c:['#d9d2c7','#7f7466'],r:7},
+ {n:'Venus',d:12104,a:108,c:['#f6e1a8','#c79b4a'],r:11},
+ {n:'Erde',d:12742,a:150,c:['#8fd0ff','#1d5fa8'],r:11.5,land:1},
+ {n:'Mars',d:6779,a:228,c:['#f0a07a','#b0442a'],r:8.5},
+ {n:'Jupiter',d:139820,a:778,c:['#f3d9b5','#b9824f'],r:30,band:1},
+ {n:'Saturn',d:116460,a:1434,c:['#f5e6b8','#c9a45c'],r:25,ring:1},
+ {n:'Uranus',d:50724,a:2871,c:['#d6f4f4','#67b8c4'],r:17},
+ {n:'Neptun',d:49244,a:4495,c:['#9cc3ff','#2f5fcf'],r:16.5}];
+function planetSVG(p,cx,cy,r,id){
+  let o=`<defs><radialGradient id="g${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${p.c[0]}"/><stop offset="1" stop-color="${p.c[1]}"/></radialGradient></defs>`;
+  if(p.ring)o+=`<ellipse cx="${cx}" cy="${cy}" rx="${r*1.9}" ry="${r*.55}" fill="none" stroke="#e9d6a0" stroke-width="${r*.22}" opacity=".9"/>`;
+  o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#g${id})"/>`;
+  if(p.band)o+=`<g opacity=".45" stroke="#9a6a3c" stroke-width="${r*.12}"><line x1="${cx-r*.92}" y1="${cy-r*.3}" x2="${cx+r*.92}" y2="${cy-r*.3}"/><line x1="${cx-r*.95}" y1="${cy+r*.2}" x2="${cx+r*.95}" y2="${cy+r*.2}"/></g><ellipse cx="${cx+r*.35}" cy="${cy+r*.42}" rx="${r*.22}" ry="${r*.12}" fill="#c0522e"/>`;
+  if(p.land)o+=`<path d="M${cx-r*.5} ${cy-r*.5}c${r*.3}-${r*.2} ${r*.6}0 ${r*.5} ${r*.3}s-${r*.3} ${r*.3}-${r*.2} ${r*.6}-${r*.5}0-${r*.5}-${r*.3}z" fill="#7cc46a"/>`;
+  if(p.ring)o+=`<path d="M${cx-r*1.9} ${cy} A${r*1.9} ${r*.55} 0 0 0 ${cx+r*1.9} ${cy}" fill="none" stroke="#e9d6a0" stroke-width="${r*.22}" opacity=".9"/>`;
+  return o}
+function systemSVG(labels=true){
+  let o=`<svg viewBox="0 0 900 250" role="img" aria-label="Die Sonne und die acht Planeten in ihrer Reihenfolge (nicht maßstabsgetreu)"><rect width="900" height="250" fill="#0d0b36"/>${stars(900,250,70,5)}
+  <defs><radialGradient id="sun" cx=".6" cy=".5" r=".6"><stop offset="0" stop-color="#fff3b0"/><stop offset=".6" stop-color="#ffb52e"/><stop offset="1" stop-color="#ff7a1a"/></radialGradient></defs><circle cx="-40" cy="120" r="120" fill="url(#sun)"/>`;
+  const xs=[118,160,206,252,340,470,600,700];
+  PL.forEach((p,i)=>{o+=`<circle cx="-40" cy="120" r="${xs[i]+40}" fill="none" stroke="#ffffff" stroke-opacity=".12"/>`+planetSVG(p,xs[i],120,p.r,'s'+i);
+    if(labels)o+=`<text x="${xs[i]}" y="${i<4?(i%2?176:226):212}" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-size="16" fill="#fff">${p.n}</text>`});
+  if(labels)o+=`<text x="30" y="30" font-family="Fredoka,sans-serif" font-size="20" fill="#ffd36b">Sonne</text>`;
+  return o+'</svg>'}
+let sd=11;const rr=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+function stars(w,h,n,s){sd=s;let o='';for(let i=0;i<n;i++)o+=`<circle cx="${(rr()*w).toFixed(0)}" cy="${(rr()*h).toFixed(0)}" r="${(rr()*1.2+.4).toFixed(1)}" fill="#fff" opacity="${(rr()*.6+.3).toFixed(2)}"/>`;return o}
+
+/* Rotation: Seitenansicht mit Tag- und Nachtseite (Sonne rechts) */
+const ROT_SLOTS=[{a:'Sonnenstrahlen',x:760,y:50,tx:720,ty:140},{a:'Tag',x:640,y:420,tx:470,ty:290},{a:'Nacht',x:120,y:330,tx:290,ty:250},{a:'Erdachse',x:560,y:40,tx:321,ty:64},{a:'Nordpol',x:130,y:60,tx:332,ty:98},{a:'Südpol',x:250,y:440,tx:428,ty:392}];
+function rotSVG(lab){
+  const cx=380,cy=245,R=155,t=-18*Math.PI/180;const ax=[cx+Math.sin(t)*R,cy-Math.cos(t)*R],bx=[cx-Math.sin(t)*R,cy+Math.cos(t)*R];
+  let o=`<svg viewBox="0 0 900 470" role="img" aria-label="Die Erde mit Tag- und Nachtseite"><rect width="900" height="470" fill="#0d0b36"/>${stars(900,470,60,8)}
+  <g stroke="#ffd24a" stroke-width="3">${[90,140,190,240,290,340,390].map(y=>`<line x1="890" y1="${y}" x2="${cx+Math.sqrt(Math.max(0,R*R-(y-cy)**2))+8}" y2="${y}"/><polygon points="${cx+Math.sqrt(Math.max(0,R*R-(y-cy)**2))+8},${y} ${cx+Math.sqrt(Math.max(0,R*R-(y-cy)**2))+22},${y-6} ${cx+Math.sqrt(Math.max(0,R*R-(y-cy)**2))+22},${y+6}" fill="#ffd24a" stroke="none"/>`).join('')}</g>
+  <defs><clipPath id="ec"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs>
+  <circle cx="${cx}" cy="${cy}" r="${R}" fill="#3f8ed8"/><g clip-path="url(#ec)"><path d="M${cx-60} ${cy-120}c40-20 90 0 80 40s-50 30-30 70-40 60-80 30-30-110 30-140zM${cx+40} ${cy+20}c40 0 70 30 50 70s-60 40-70 10 0-80 20-80z" fill="#6fbf63"/><rect x="${cx-R}" y="${cy-R}" width="${R}" height="${2*R}" fill="#0a0a2a" opacity=".62"/></g>
+  <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#cfe3f7" stroke-width="3"/>
+  <line x1="${bx[0]-Math.sin(t)*40}" y1="${bx[1]+Math.cos(t)*40}" x2="${ax[0]+Math.sin(t)*40}" y2="${ax[1]-Math.cos(t)*40}" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>
+  <path d="M${cx-70} ${cy+60} q70 30 140 0" fill="none" stroke="#ffd24a" stroke-width="4" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd24a"/></marker></defs>
+  <text x="${cx-96}" y="${cy+70}" font-family="Fredoka,sans-serif" font-size="20" fill="#fff">W</text><text x="${cx+84}" y="${cy+70}" font-family="Fredoka,sans-serif" font-size="20" fill="#fff">O</text>`;
+  o+=ROT_SLOTS.map(s=>`<line x1="${s.x}" y1="${s.y}" x2="${s.tx}" y2="${s.ty}" stroke="#fff" stroke-width="1.6"/><circle cx="${s.tx}" cy="${s.ty}" r="4" fill="#fff"/>`).join('');
+  if(lab)o+=ROT_SLOTS.map(s=>`<g><rect x="${s.x-80}" y="${s.y-18}" width="160" height="36" rx="10" fill="#fff"/><text x="${s.x}" y="${s.y+7}" text-anchor="middle" font-family="Nunito,sans-serif" font-size="19" font-weight="800" fill="#14124a">${s.a}</text></g>`).join('');
+  return o+'</svg>'}
+
+/* Revolution: Umlaufbahn mit den vier Jahreszeiten (Nordhalbkugel) */
+const LB=[{dx:48,yd:-2,ys:22,an:'start'},{dx:0,yd:56,ys:82,an:'middle'},{dx:48,yd:-2,ys:22,an:'start'},{dx:0,yd:56,ys:82,an:'middle'}];
+const slotPos=(e,i)=>({x:LB[i].an==='start'?e.x+LB[i].dx+90:e.x,y:e.y+LB[i].ys-6});
+const REV=[{d:'21. März',s:'Frühlingsanfang',x:450,y:70},{d:'21. Juni',s:'Sommeranfang',x:130,y:230},{d:'23. September',s:'Herbstanfang',x:450,y:390},{d:'21. Dezember',s:'Winteranfang',x:770,y:230}];
+function revSVG(lab){
+  let o=`<svg viewBox="0 0 900 470" role="img" aria-label="Die Erde auf ihrer Bahn um die Sonne zu den vier Jahreszeiten"><rect width="900" height="470" fill="#0d0b36"/>${stars(900,470,70,12)}
+  <ellipse cx="450" cy="230" rx="320" ry="160" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="8 8"/>
+  <defs><radialGradient id="sun2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3b0"/><stop offset=".7" stop-color="#ffb52e"/><stop offset="1" stop-color="#ff7a1a"/></radialGradient><marker id="ar2" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd24a"/></marker></defs>
+  <circle cx="450" cy="230" r="48" fill="url(#sun2)"/><text x="450" y="300" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="18" fill="#ffd36b">Sonne</text>
+  <path d="M290 95 Q200 130 165 175" fill="none" stroke="#ffd24a" stroke-width="3" marker-end="url(#ar2)"/><path d="M600 370 Q690 345 722 262" fill="none" stroke="#ffd24a" stroke-width="3" marker-end="url(#ar2)"/>`;
+  const t=23.5*Math.PI/180;
+  REV.forEach((e,i)=>{const R=30,lit=Math.atan2(230-e.y,450-e.x);
+    o+=`<g><circle cx="${e.x}" cy="${e.y}" r="${R}" fill="#3f8ed8" stroke="#cfe3f7" stroke-width="2"/><path d="M${e.x+R*Math.cos(lit+Math.PI/2)} ${e.y+R*Math.sin(lit+Math.PI/2)} A${R} ${R} 0 0 0 ${e.x+R*Math.cos(lit-Math.PI/2)} ${e.y+R*Math.sin(lit-Math.PI/2)} A${R} ${R} 0 0 0 ${e.x+R*Math.cos(lit+Math.PI/2)} ${e.y+R*Math.sin(lit+Math.PI/2)}" fill="#0a0a2a" opacity="0"/>
+    <path d="M${e.x+R*Math.cos(lit-Math.PI/2)} ${e.y+R*Math.sin(lit-Math.PI/2)} A${R} ${R} 0 0 0 ${e.x+R*Math.cos(lit+Math.PI/2)} ${e.y+R*Math.sin(lit+Math.PI/2)}Z" fill="#0a0a2a" opacity=".6"/>
+    <line x1="${e.x-Math.sin(t)*(R+14)}" y1="${e.y+Math.cos(t)*(R+14)}" x2="${e.x+Math.sin(t)*(R+14)}" y2="${e.y-Math.cos(t)*(R+14)}" stroke="#fff" stroke-width="2.5"/><text x="${e.x+Math.sin(t)*(R+22)}" y="${e.y-Math.cos(t)*(R+22)}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="14" fill="#fff">N</text>
+    <text x="${e.x+LB[i].dx}" y="${e.y+LB[i].yd}" text-anchor="${LB[i].an}" font-family="Nunito,sans-serif" font-size="17" font-weight="800" fill="#ffd36b">${e.d}</text>
+    ${lab?`<text x="${e.x+LB[i].dx}" y="${e.y+LB[i].ys}" text-anchor="${LB[i].an}" font-family="Nunito,sans-serif" font-size="17" font-weight="800" fill="#fff">${e.s}</text>`:''}</g>`});
+  return o+'</svg>'}
+
+/* Finsternisse: Sonne, Mond und Erde in einer Linie (nicht maßstabsgetreu) */
+function eclSVG(kind,lab){
+  const sun=`<circle cx="70" cy="110" r="60" fill="#ffb52e"/>`;
+  const a=kind==='sonne'?{m:420,e:640}:{e:420,m:640};
+  let o=`<svg viewBox="0 0 760 220" role="img" aria-label="${kind==='sonne'?'Sonnenfinsternis':'Mondfinsternis'}"><rect width="760" height="220" fill="#0d0b36"/>${stars(760,220,40,kind==='sonne'?3:4)}${sun}`;
+  if(kind==='sonne')o+=`<polygon points="420,98 420,122 640,112 640,108" fill="#000" opacity=".7"/><circle cx="420" cy="110" r="12" fill="#cfcfcf"/><circle cx="640" cy="110" r="34" fill="#3f8ed8"/><circle cx="607" cy="110" r="5" fill="#000"/>`;
+  else o+=`<polygon points="420,76 420,144 660,120 660,100" fill="#000" opacity=".6"/><circle cx="420" cy="110" r="34" fill="#3f8ed8"/><circle cx="640" cy="110" r="12" fill="#b5442c"/>`;
+  if(lab)o+=`<g font-family="Nunito,sans-serif" font-size="17" font-weight="800" fill="#fff" text-anchor="middle"><text x="70" y="200">Sonne</text><text x="${a.m}" y="200">Mond</text><text x="${a.e}" y="200">Erde</text></g>`;
+  return o+'</svg>'}
+
+/* ---------- Kompi und eigene Bilder ---------- */
+const PIC={};
+function bot(){return `<svg viewBox="0 0 100 128" aria-hidden="true"><line x1="50" y1="8" x2="50" y2="20" stroke="#8a93b8" stroke-width="4"/><circle cx="50" cy="7" r="6" fill="#f0801c"/><rect x="18" y="20" width="64" height="48" rx="22" fill="#cfe3f7" stroke="#5b7fb5" stroke-width="3"/><circle cx="38" cy="43" r="6" fill="#14124a"/><circle cx="62" cy="43" r="6" fill="#14124a"/><path d="M40 56 Q50 64 60 56" stroke="#14124a" stroke-width="3" fill="none"/><rect x="26" y="72" width="48" height="40" rx="16" fill="#e6eef8" stroke="#5b7fb5" stroke-width="3"/><circle cx="50" cy="92" r="11" fill="#fff" stroke="#e0a72a" stroke-width="3"/><path d="M50 83 L53 92 L50 101 L47 92Z" fill="#d9402b"/></svg>`}
+const botHTML=()=>PIC.kompi?`<span class="kani"><img class="arm" src="img/kompi-arm.png" alt=""><img src="img/kompi-koerper.png" alt="Roboter Kompi"></span>`:bot();
+const kompi=(txt,cls='')=>`<div class="intro"><div class="bot ${cls}" data-pic="kompi">${botHTML()}</div><div class="say"><b>Kompi</b>${txt}</div></div>`;
+const PHOLD={st1:['☀️','#ffcf6b','#d9541e'],st2:['🪐','#c9b8ff','#3c2f8f'],st3:['✨','#3a3f8f','#0d0b36'],st4:['🌓','#8fd0ff','#102a5c'],st5:['🍂','#ffd08a','#2e6fd0'],st6:['🌑','#6a6a8a','#0d0b36']};
+const picHTML=k=>PIC[k]?`<img src="${PIC[k]}" alt=""><span class="ki">KI-Bild</span>`:`<span class="ph" style="--c1:${PHOLD[k][1]};--c2:${PHOLD[k][2]}">${PHOLD[k][0]}</span>`;
+function probe(k,src){const im=new Image();im.onload=()=>{PIC[k]=src;document.querySelectorAll(`[data-pic="${k}"]`).forEach(el=>{el.innerHTML=k==='kompi'?botHTML():picHTML(k)})};im.src=src}
+
+/* ---------- Werkzeuge ---------- */
+const KEY='sonnensystem5_v1',NK='sonnensystem5_name';let SAVE={},NAME='';
+try{SAVE=JSON.parse(localStorage.getItem(KEY)||'{}');NAME=localStorage.getItem(NK)||''}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const app=document.getElementById('app'),hdr=document.getElementById('top');
+const starsFor=t=>t<=1?3:t===2?2:1;
+const frame=(h,q,inner,tip,noCheck)=>`<h3>${h}</h3><p class="q">${q}</p>${inner}<div class="bar">${noCheck?'':'<button class="btn" data-a="check">Prüfen</button>'}<button class="btn alt" data-a="tip">Tipp</button>${noCheck?'':'<button class="btn alt" data-a="show" hidden>Lösung zeigen</button>'}<span class="msg"></span></div><div class="tip">${tip}</div>`;
+function common(el,check,show,state){el.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const v=a.dataset.a;
+  if(v==='tip')el.querySelector('.tip').classList.toggle('show');if(v==='check'&&!state.solved)check();if(v==='show'&&!state.solved){state.tries=Math.max(state.tries,3);show()}})}
+function result(el,st,n,tot,done){const msg=el.querySelector('.msg');st.tries++;
+  if(n===tot){st.solved=true;el.classList.add('solved');msg.className='msg ok';msg.textContent=st.tries===1?'Super, alles richtig!':'Geschafft, jetzt stimmt alles!';done(starsFor(st.tries))}
+  else{msg.className='msg bad';msg.textContent=`${n} von ${tot} richtig. Verbessere die roten Felder.`;if(st.tries>=2)el.querySelector('[data-a=show]').hidden=false}}
+
+/* Lückentext und Beschriften: Kärtchen antippen, dann die Lücke */
+function fillTask(o,done){
+  const el=document.createElement('section');el.className='task';const st={tries:0,solved:false};const ans=[];let sel=null;const place={};
+  let body;
+  if(o.text)body=`<div class="ftext">${esc(o.text).replace(/\{([^}]+)\}/g,(_,a)=>{ans.push(a.split('|'));return `<button class="gap" data-s="${ans.length-1}">&nbsp;</button>`})}</div>`;
+  else{o.slots.forEach(s=>ans.push([s.a]));body=`<div class="lfig">${o.svg()}${o.slots.map((s,i)=>`<button class="slot" style="left:${s.x/o.vb[0]*100}%;top:${s.y/o.vb[1]*100}%" data-s="${i}">&nbsp;</button>`).join('')}</div>`}
+  const chips=shuf([...ans.map(a=>a[0]),...(o.extra||[])]).map((x,i)=>({i,x}));
+  el.innerHTML=frame(o.h,o.q,body+'<div class="pool"></div>',o.tip);
+  const pool=el.querySelector('.pool');
+  const draw=()=>{pool.innerHTML=chips.filter(c=>!Object.values(place).includes(c.i)).map(c=>`<button class="chip${sel===c.i?' sel':''}" data-c="${c.i}">${esc(c.x)}</button>`).join('');
+    el.querySelectorAll('[data-s]').forEach(b=>{const c=place[b.dataset.s];b.innerHTML=c==null?'&nbsp;':esc(chips[c].x)})};
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||st.solved&&!b.dataset.a)return;
+    if(b.dataset.c!=null){sel=sel===+b.dataset.c?null:+b.dataset.c;draw();return}
+    if(b.dataset.s!=null){b.classList.remove('ok','bad');const s=b.dataset.s;if(sel!=null){place[s]=sel;sel=null}else if(place[s]!=null)delete place[s];draw()}});
+  const check=()=>{let n=0;el.querySelectorAll('[data-s]').forEach(b=>{const c=place[b.dataset.s],ok=c!=null&&ans[b.dataset.s].includes(chips[c].x);if(ok)n++;b.classList.toggle('ok',ok);b.classList.toggle('bad',!ok)});
+    const multi=Object.keys(place).filter(k=>ans[k].length>1).map(k=>chips[place[k]].x);if(new Set(multi).size!==multi.length)n=Math.min(n,ans.length-1);result(el,st,n,ans.length,done)};
+  const show=()=>{Object.keys(place).forEach(k=>delete place[k]);const free=new Set(chips.map(c=>c.i));ans.forEach((a,s)=>{const c=chips.find(c=>free.has(c.i)&&a.includes(c.x));if(c){place[s]=c.i;free.delete(c.i)}});draw();check()};
+  common(el,check,show,st);draw();return el}
+
+/* Sortieren in Gruppen */
+function sortTask(o,done){
+  const el=document.createElement('section');el.className='task';const st={tries:0,solved:false};
+  const items=shuf(o.items.map((x,i)=>({...x,i})));const pos={};let sel=null;
+  el.innerHTML=frame(o.h,o.q,`<div class="pool"></div><div class="bucks">${o.b.map((c,i)=>`<button class="buck" data-b="${i}" style="--bc:${c.c}"><b>${c.n}</b>${c.s?`<small>${c.s}</small>`:''}<span class="in"></span></button>`).join('')}</div>`,o.tip);
+  const card=x=>`<span class="chip${sel===x.i?' sel':''}" role="button" tabindex="0" data-c="${x.i}">${esc(x.t)}</span>`;
+  const draw=()=>{el.querySelector('.pool').innerHTML=items.filter(x=>pos[x.i]==null).map(card).join('');el.querySelectorAll('.buck').forEach(b=>b.querySelector('.in').innerHTML=items.filter(x=>pos[x.i]===+b.dataset.b).map(card).join(''))};
+  el.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c&&!st.solved){e.stopPropagation();sel=sel===+c.dataset.c?null:+c.dataset.c;draw();return}
+    const b=e.target.closest('[data-b]');if(b&&!st.solved&&sel!=null){pos[sel]=+b.dataset.b;sel=null;draw()}});
+  const check=()=>{let n=0;draw();el.querySelectorAll('.buck [data-c]').forEach(s=>{const x=items.find(y=>y.i===+s.dataset.c);const ok=pos[x.i]===x.k;if(ok)n++;s.classList.add(ok?'ok':'bad')});result(el,st,n,items.length,done)};
+  const show=()=>{items.forEach(x=>pos[x.i]=x.k);check()};
+  common(el,check,show,st);draw();return el}
+
+/* Quiz */
+function mcTask(o,done){
+  const el=document.createElement('section');el.className='task';const st={tries:0,solved:false};const pick={},opts=o.items.map(it=>shuf(it[1]));
+  el.innerHTML=frame(o.h||'Quiz',o.q||'Wähle jeweils die richtige Antwort.',o.items.map((it,i)=>`<div class="mc"><p>${i+1}. ${esc(it[0])}</p><div class="opts">${opts[i].map(x=>`<button data-r="${i}" data-o="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`).join(''),o.tip);
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b||st.solved)return;pick[b.dataset.r]=b.dataset.o;el.querySelectorAll(`[data-r="${b.dataset.r}"]`).forEach(x=>{x.classList.remove('ok','bad');x.classList.toggle('on',x===b)})});
+  const check=()=>{let n=0;o.items.forEach((it,i)=>{const ok=pick[i]===it[1][0];if(ok)n++;el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>{x.classList.remove('ok','bad');if(x.classList.contains('on'))x.classList.add(ok?'ok':'bad')})});result(el,st,n,o.items.length,done)};
+  const show=()=>{o.items.forEach((it,i)=>{pick[i]=it[1][0];el.querySelectorAll(`[data-r="${i}"]`).forEach(x=>x.classList.toggle('on',x.dataset.o===it[1][0]))});check()};
+  common(el,check,show,st);return el}
+
+/* Planeten in der richtigen Reihenfolge antippen */
+function orderTask(done){
+  const el=document.createElement('section');el.className='task';let k=0,miss=0;const st={tries:0,solved:false};
+  const order=shuf(PL.map((p,i)=>i));
+  el.innerHTML=frame('Reihenfolge der Planeten','Tippe die Planeten der Reihe nach an: zuerst den, der der Sonne am nächsten ist.',`<div class="row8">${order.map(i=>`<button class="pb" data-p="${i}"><svg viewBox="0 0 80 70" aria-hidden="true">${planetSVG(PL[i],40,34,PL[i].ring?15:Math.min(24,8+PL[i].r*.55),'o'+i)}</svg><span>${PL[i].n}</span></button>`).join('')}</div><div class="track"></div>`,'Denk an den Merksatz: „Mein Vater erklärt mir jeden Sonntag unseren Nachthimmel.“ Jedes Wort beginnt mit dem Anfangsbuchstaben eines Planeten.',true);
+  const msg=el.querySelector('.msg'),tr=el.querySelector('.track');
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||st.solved||b.disabled)return;
+    if(+b.dataset.p===k){b.disabled=true;b.classList.add('ok');tr.innerHTML+=`<span class="tk">${k+1}. ${PL[k].n}</span>`;k++;msg.className='msg ok';msg.textContent=k<8?'Richtig! Und welcher kommt jetzt?':'';
+      if(k===8){st.solved=true;el.classList.add('solved');msg.textContent=miss===0?'Super, alle acht ohne Fehler!':`Geschafft mit ${miss} Fehlversuch${miss>1?'en':''}!`;done(miss===0?3:miss<=2?2:1)}}
+    else{miss++;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400);msg.className='msg bad';msg.textContent='Nicht dieser. Versuch es noch einmal!'}});
+  common(el,()=>{},()=>{},st);return el}
+
+/* Planeten-Rätsel: Steckbrief lesen, Planet antippen */
+const RIDDLE=[[0,'Ich bin der Sonne am nächsten und der kleinste Planet. Auf mir gibt es viele Krater.'],[1,'Ich bin der heißeste Planet. Am Himmel nennt man mich Morgenstern oder Abendstern.'],[2,'Ich bin der einzige bekannte Planet mit Leben. Wegen des vielen Wassers heiße ich auch „blauer Planet“.'],[3,'Man nennt mich den roten Planeten. Auf mir steht der höchste Vulkan des Sonnensystems.'],[4,'Ich bin der größte und schwerste Planet. Auf mir tobt ein riesiger Wirbelsturm, der Große Rote Fleck.'],[5,'Mich erkennt man sofort an meinen großen Ringen aus Eis und Gestein.'],[6,'Ich leuchte blau-grün und meine Achse ist so stark gekippt, dass ich fast auf der Seite liege.'],[7,'Ich bin der äußerste Planet und nach dem römischen Meeresgott benannt.']];
+function riddleTask(done){
+  const el=document.createElement('section');el.className='task';const qs=shuf(RIDDLE);let k=0,first=0,miss=false,busy=false;
+  el.innerHTML=`<h3>Planeten-Rätsel: Wer bin ich?</h3><p class="q">Lies den Steckbrief und tippe auf den passenden Planeten.</p><div class="rq"></div><div class="row8">${PL.map((p,i)=>`<button class="pb" data-p="${i}"><svg viewBox="0 0 80 70" aria-hidden="true">${planetSVG(p,40,34,p.ring?15:Math.min(24,8+p.r*.55),'r'+i)}</svg><span>${p.n}</span></button>`).join('')}</div><div class="fact"></div><div class="bar"><button class="btn" data-a="next" hidden>Nächstes Rätsel</button></div>`;
+  const q=s=>el.querySelector(s);
+  const show=()=>{miss=false;busy=false;q('.rq').innerHTML=`<span class="nr">Rätsel ${k+1} von ${qs.length}</span>„${esc(qs[k][1])}“`;q('.fact').textContent='';q('.fact').className='fact';q('[data-a=next]').hidden=true;el.querySelectorAll('.pb').forEach(b=>b.classList.remove('ok','bad'))};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-p]');
+    if(b&&!busy){if(+b.dataset.p===qs[k][0]){busy=true;if(!miss)first++;b.classList.add('ok');q('.fact').className='fact msg ok';q('.fact').textContent=`Richtig, das ist ${PL[qs[k][0]].n}!`;
+        if(k<qs.length-1)q('[data-a=next]').hidden=false;else{q('.fact').textContent+=` Du hast ${first} von ${qs.length} Rätseln gleich beim ersten Versuch gelöst.`;el.classList.add('solved');done(first>=7?3:first>=5?2:1)}}
+      else{miss=true;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400);q('.fact').className='fact msg bad';q('.fact').textContent=`Nicht ${PL[+b.dataset.p].n}. Lies noch einmal genau!`}}
+    if(e.target.closest('[data-a=next]')){k++;show()}});
+  show();return el}
+
+/* Tag und Nacht zum Ausprobieren: Blick von oben auf den Nordpol */
+function dayNight(){
+  const id='dn'+Math.random().toString(36).slice(2,7);
+  setTimeout(()=>{const root=document.getElementById(id);if(!root)return;const inp=root.querySelector('input');const upd=()=>{const t=+inp.value;
+    const P=[['Deutschland',0,'#ffd24a'],['Tokio',8,'#ff8fb1'],['New York',-6,'#8ff0c8']];
+    let s=`<svg viewBox="0 0 520 300" role="img" aria-label="Die Erde von oben gesehen, die Sonne scheint von rechts"><rect width="520" height="300" fill="#0d0b36"/><g stroke="#ffd24a" stroke-width="2">${[70,110,150,190,230].map(y=>`<line x1="510" y1="${y}" x2="400" y2="${y}"/>`).join('')}</g><text x="455" y="40" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="16" fill="#ffd36b">Sonne</text><circle cx="230" cy="150" r="110" fill="#3f8ed8"/><path d="M230 40 A110 110 0 0 0 230 260Z" fill="#0a0a2a" opacity=".7"/><circle cx="230" cy="150" r="110" fill="none" stroke="#cfe3f7" stroke-width="2"/><circle cx="230" cy="150" r="5" fill="#fff"/><text x="238" y="145" font-family="Nunito,sans-serif" font-size="12" fill="#fff">Nordpol</text>`;
+    P.forEach(([n,off,c])=>{const lt=((t+off)%24+24)%24,ph=(lt-12)*15*Math.PI/180,x=230+92*Math.cos(ph),y=150-92*Math.sin(ph);s+=`<circle cx="${x}" cy="${y}" r="8" fill="${c}" stroke="#fff" stroke-width="2"/>`});
+    s+=`</svg>`;root.querySelector('.fig2').innerHTML=s;
+    root.querySelector('.times').innerHTML=P.map(([n,off,c])=>{const lt=((t+off)%24+24)%24,tag=Math.cos((lt-12)*15*Math.PI/180)>0;return `<span><i style="background:${c}"></i><b>${n}</b> ${String(Math.floor(lt)).padStart(2,'0')}:00 Uhr · ${tag?'☀️ Tag':'🌙 Nacht'}</span>`}).join('')};inp.oninput=upd;upd()},0);
+  return `<div class="dn" id="${id}"><div class="fig2"></div><label>Uhrzeit in Deutschland: <input type="range" min="0" max="23" value="12" aria-label="Uhrzeit in Deutschland"></label><div class="times"></div><p class="note">Schieb den Regler: Die Erde dreht sich von West nach Ost. Von oben auf den Nordpol gesehen ist das gegen den Uhrzeigersinn.</p></div>`}
+
+/* Jahreszeiten zum Antippen */
+function seasonDemo(){
+  const id='sd'+Math.random().toString(36).slice(2,7);
+  const T=['Am 21. März bekommen Nord- und Südhalbkugel gleich viel Sonne: Bei uns beginnt der Frühling, auf der Südhalbkugel der Herbst.','Am 21. Juni ist die Nordhalbkugel zur Sonne geneigt. Die Sonnenstrahlen treffen bei uns steil auf: Sommer! Auf der Südhalbkugel ist Winter.','Am 23. September bekommen wieder beide Halbkugeln gleich viel Sonne: Bei uns beginnt der Herbst, auf der Südhalbkugel der Frühling.','Am 21. Dezember ist die Nordhalbkugel von der Sonne weggeneigt. Die Strahlen treffen bei uns flach auf: Winter! Auf der Südhalbkugel ist Sommer.'];
+  setTimeout(()=>{const r=document.getElementById(id);if(!r)return;r.onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;r.querySelectorAll('[data-j]').forEach(x=>x.classList.toggle('on',x===b));r.querySelector('.stext').textContent=T[+b.dataset.j]}},0);
+  return `<div class="sdemo" id="${id}"><div class="lfig">${revSVG(true)}</div><div class="kls">${REV.map((e,i)=>`<button class="btn alt" data-j="${i}">${e.d}</button>`).join('')}</div><p class="stext">Tippe auf ein Datum und finde heraus, was dann auf der Erde passiert.</p></div>`}
+
+/* ---------- Stationen (nach der PowerPoint „Sonnensystem und Bewegungen der Erde“) ---------- */
+const ST=[
+ {t:'Unser Sonnensystem',s:'Sonne, Planeten und Mond',pic:'st1',badge:'☀️',bname:'Sonnenkenner',
+  story:'Hallo, ich bin Kompi! Heute fliege ich mit dir hinaus ins Weltall. Unser erstes Ziel: das Sonnensystem, unser Zuhause im All.',
+  info:()=>`<p>Unser Sonnensystem ist rund <b>5 Milliarden Jahre</b> alt. In seiner Mitte steht die <b>Sonne</b>. Die Sonne ist ein <b>Stern</b>: ein riesiger, glühender Ball aus Gas, der selbst leuchtet. Sie beleuchtet die <b>acht Planeten</b> des Sonnensystems. Die Erde ist einer dieser Planeten. Um die Erde bewegt sich der <b>Mond</b>.</p>
+   <div class="lfig">${systemSVG(true)}</div><p class="note">Die Größen und Abstände sind nicht maßstabsgetreu.</p>
+   <div class="bx achtung"><b>Achtung, nicht verwechseln!</b>Ein <b>Stern</b> leuchtet selbst, wie die Sonne. Ein <b>Planet</b> leuchtet nicht selbst, er wird von der Sonne angestrahlt.</div>`,
+  tasks:[d=>fillTask({h:'Ergänze die Sätze',q:'Tippe auf ein Kärtchen und dann auf die Lücke.',text:'Unser Sonnensystem ist rund {5 Milliarden} Jahre alt. Die Sonne ist ein {Stern} und beleuchtet die {acht} Planeten des Sonnensystems. Die Erde ist ein {Planet} des Sonnensystems. Der {Mond} bewegt sich um die Erde.',extra:['neun','500'],tip:'Lies noch einmal in Kompis Bordbuch oben nach.'},d),
+   d=>sortTask({h:'Stern, Planet oder Mond?',q:'Tippe auf ein Kärtchen und dann auf die passende Gruppe.',b:[{n:'Stern',s:'leuchtet selbst',c:'#e67e22'},{n:'Planet',s:'kreist um die Sonne',c:'#2e6fd0'},{n:'Mond',s:'kreist um einen Planeten',c:'#7f8c8d'}],items:[{t:'Sonne',k:0},{t:'Erde',k:1},{t:'Mars',k:1},{t:'Jupiter',k:1},{t:'unser Mond',k:2},{t:'Venus',k:1}],tip:'Es gibt nur einen Stern in unserem Sonnensystem.'},d)]},
+ {t:'Die acht Planeten',s:'Reihenfolge und Steckbriefe',pic:'st2',badge:'🪐',bname:'Planetenprofi',
+  story:'Jetzt besuchen wir alle acht Planeten, einen nach dem anderen. Kannst du dir ihre Reihenfolge merken? Ich verrate dir einen Trick!',
+  info:()=>`<p>Von der Sonne aus gesehen heißen die Planeten: <b>Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus und Neptun</b>. Die vier inneren Planeten haben eine feste Oberfläche aus Gestein. Die vier äußeren Planeten sind riesige <b>Gasplaneten</b>.</p>
+   <div class="bx tipp"><b>Tipp</b>Mit diesem Merksatz vergisst du die Reihenfolge nie: „<b>M</b>ein <b>V</b>ater <b>e</b>rklärt <b>m</b>ir <b>j</b>eden <b>S</b>onntag <b>u</b>nseren <b>N</b>achthimmel.“</div>
+   <div class="zv"><div class="zt">So groß sind die Planeten (Durchmesser)</div>${PL.map(p=>`<div class="zr"><span>${p.n}</span><i style="--w:${Math.max(2,p.d/139820*100).toFixed(1)}%;--zc:${p.c[1]}"></i><b>${p.d.toLocaleString('de-DE')} km</b></div>`).join('')}</div>
+   <div class="bx rekord"><b>Rekord</b>Jupiter ist so groß, dass die Erde mehr als 1000-mal in ihn hineinpassen würde.</div>`,
+  tasks:[d=>orderTask(d),
+   d=>fillTask({h:'Der Merksatz',q:'Ergänze den Merksatz für die Reihenfolge der Planeten.',text:'Mein {Vater} erklärt {mir} jeden {Sonntag} unseren {Nachthimmel}.',extra:['Mond','Stern'],tip:'Die Anfangsbuchstaben: M V E M J S U N.'},d),
+   d=>riddleTask(d),
+   d=>sortTask({h:'Innen oder außen?',q:'Sortiere die Planeten.',b:[{n:'Innere Planeten',s:'mit fester Oberfläche',c:'#c0552e'},{n:'Äußere Planeten',s:'Gasplaneten',c:'#2f5fcf'}],items:PL.map((p,i)=>({t:p.n,k:i<4?0:1})),tip:'Die vier Planeten hinter dem Mars sind die großen Gasplaneten.'},d)]},
+ {t:'Sterne und Sternbilder',s:'Der Nachthimmel',pic:'st3',badge:'✨',bname:'Sternengucker',
+  story:'Schau mal nach oben! Am Nachthimmel funkeln unzählige Sterne. Manche bilden Figuren, die Menschen schon vor langer Zeit benannt haben.',
+  info:()=>`<p>Schon vor Tausenden von Jahren haben Menschen helle Sterne in Gedanken zu Figuren verbunden. Diese Figuren heißen <b>Sternbilder</b>. Bekannte Sternbilder sind der <b>Große Wagen</b>, der <b>Kleine Wagen</b>, der <b>Große Bär</b>, <b>Orion</b> und <b>Kassiopeia</b>.</p>
+   <div class="bx achtung"><b>Achtung, nicht verwechseln!</b>Die Venus heißt zwar „Morgenstern“ oder „Abendstern“, sie ist aber kein Stern, sondern ein Planet.</div>
+   <div class="bx besser"><b>Besserwisser</b>Der Große Wagen gehört zum Sternbild Großer Bär. Er ist sozusagen der Rücken und der Schwanz des Bären.</div>`,
+  tasks:[d=>mcTask({items:[['Was ist ein Sternbild?',['eine Gruppe heller Sterne, die man zu einer Figur verbindet','ein besonders großer Stern','ein Planet mit Ringen','ein Mond, der um die Erde kreist']],['Welches davon ist ein Sternbild?',['Orion','Jupiter','Venus','Neptun']],['Welches davon ist KEIN Sternbild?',['Saturn','Großer Wagen','Kassiopeia','Kleiner Wagen']],['Warum ist die Venus kein Stern?',['Sie leuchtet nicht selbst, sie wird von der Sonne angestrahlt.','Sie ist zu klein.','Sie ist zu weit weg.','Sie leuchtet nur am Tag.']]],tip:'Sterne leuchten selbst. Planeten werden nur angestrahlt.'},d)]},
+ {t:'Tag und Nacht',s:'Die Rotation der Erde',pic:'st4',badge:'🌓',bname:'Tag-und-Nacht-Experte',
+  story:'Wusstest du, dass die Erde sich die ganze Zeit dreht? Du merkst davon nichts, aber du siehst es jeden Tag: Es wird hell und wieder dunkel.',
+  info:()=>`<p>Die Erde dreht sich in <b>24 Stunden</b> einmal von <b>West nach Ost</b> um die eigene Achse. Diese Bewegung nennt man <b>Rotation</b>. Die Hälfte der Erde, die zur Sonne zeigt, wird beleuchtet: Dort ist <b>Tag</b>. Auf der anderen Hälfte ist es dunkel: Dort ist <b>Nacht</b>. An der Grenze dazwischen ist <b>Dämmerung</b>.</p>
+   <div class="lfig">${rotSVG(true)}</div>
+   <div class="bx merke"><b>Merke!</b><b>Rotation:</b> Drehung der Erde von West nach Ost in 24 Stunden einmal um die eigene Achse.<br><b>Folge:</b> Es entstehen Tag und Nacht.</div>
+   ${dayNight()}
+   <div class="bx besser"><b>Besserwisser</b>Wenn es bei uns im Winter 12 Uhr mittags ist, ist es in Tokio schon 20 Uhr abends und in New York erst 6 Uhr morgens.</div>`,
+  tasks:[d=>fillTask({h:'Beschrifte die Skizze',q:'Tippe auf ein Kärtchen und dann auf das passende Feld.',svg:()=>rotSVG(false),vb:[900,470],slots:ROT_SLOTS,tip:'Die Sonnenstrahlen kommen von rechts. Die beleuchtete Seite hat Tag.'},d),
+   d=>fillTask({h:'Die Rotation',q:'Ergänze.',text:'Die Erde dreht sich in {24 Stunden} einmal von {West} nach {Ost} um die eigene Achse. Diese Bewegung nennt man {Rotation}. Dadurch entstehen {Tag und Nacht}.',extra:['365 Tagen','Revolution','Jahreszeiten'],tip:'Rotation heißt Drehung um sich selbst.'},d)]},
+ {t:'Die Jahreszeiten',s:'Die Revolution der Erde',pic:'st5',badge:'🍂',bname:'Jahreszeiten-Profi',
+  story:'Die Erde dreht sich nicht nur um sich selbst. Sie fliegt auch einmal im Jahr um die Sonne herum, so wie ich mit meiner Rakete!',
+  info:()=>`<p>Die Erde bewegt sich auf einer Umlaufbahn um die Sonne. Diese Bewegung heißt <b>Revolution</b>. Ein Umlauf dauert ein Jahr, genauer <b>365 Tage und 6 Stunden</b>. Die Erdachse steht dabei immer gleich <b>schräg</b>, sie ist um etwa 23,5° geneigt. Deshalb bekommt im Lauf des Jahres mal die Nordhalbkugel und mal die Südhalbkugel mehr Sonne. So entstehen die <b>Jahreszeiten</b>.</p>
+   ${seasonDemo()}
+   <div class="bx merke"><b>Merke!</b><b>Revolution:</b> Drehung der Erde in 365 Tagen und 6 Stunden um die Sonne.<br><b>Folge:</b> Es entstehen die Jahreszeiten.</div>
+   <div class="bx achtung"><b>Achtung, nicht verwechseln!</b>Die Jahreszeiten entstehen nicht, weil die Erde mal näher und mal weiter von der Sonne weg ist. Sie entstehen durch die schräge Erdachse.</div>
+   <div class="bx tipp"><b>Tipp</b>Aus den 6 Stunden werden in vier Jahren 24 Stunden, also ein ganzer Tag. Deshalb gibt es alle vier Jahre ein Schaltjahr mit dem 29. Februar.</div>`,
+  tasks:[d=>fillTask({h:'Die Revolution',q:'Ergänze.',text:'Die Erde dreht sich in {365 Tagen und 6 Stunden} einmal um die {Sonne}. Diese Bewegung heißt {Revolution}. Weil die {Erdachse} schräg steht, entstehen die {Jahreszeiten}.',extra:['24 Stunden','Rotation','Tag und Nacht'],tip:'Revolution heißt Umlauf um die Sonne.'},d),
+   d=>fillTask({h:'Jahreszeiten auf der Nordhalbkugel',q:'Welche Jahreszeit beginnt bei uns an diesem Tag? Tippe auf ein Kärtchen und dann auf das Feld.',svg:()=>revSVG(false),vb:[900,470],slots:REV.map((e,i)=>({a:e.s,...slotPos(e,i)})),tip:'Am 21. Juni ist die Nordhalbkugel zur Sonne geneigt.'},d),
+   d=>mcTask({items:[['Wie oft gibt es den 29. Februar?',['alle vier Jahre','jedes Jahr','alle zehn Jahre','nie']],['Warum gibt es Jahreszeiten?',['weil die Erdachse schräg steht','weil die Sonne mal heller und mal dunkler scheint','weil der Mond die Erde verdeckt','weil sich die Erde um sich selbst dreht']],['Am 21. Dezember ist bei uns Winteranfang. Was ist dann auf der Südhalbkugel?',['Sommeranfang','auch Winteranfang','Frühlingsanfang','Herbstanfang']]],tip:'Nord- und Südhalbkugel haben immer entgegengesetzte Jahreszeiten.'},d)]},
+ {t:'Bonus: Finsternisse',s:'freiwillig',pic:'st6',badge:'🌑',bname:'Finsternis-Forscher',bonus:true,
+  story:'Extra-Mission für echte Weltraum-Profis! Manchmal wird es mitten am Tag dunkel, oder der Mond färbt sich rot. Wie kommt das?',
+  info:()=>`<p>Bei einer <b>Sonnenfinsternis</b> schiebt sich der <b>Mond</b> genau zwischen Sonne und Erde. Der Schatten des Mondes fällt auf die Erde. Dort, wo der Schatten ist, wird es mitten am Tag dunkel.</p>
+   <div class="lfig">${eclSVG('sonne',true)}</div>
+   <p>Bei einer <b>Mondfinsternis</b> steht die <b>Erde</b> genau zwischen Sonne und Mond. Der Mond wandert durch den Schatten der Erde. Er wird dabei oft kupferrot, man spricht dann vom <b>Blutmond</b>.</p>
+   <div class="lfig">${eclSVG('mond',true)}</div><p class="note">Nicht maßstabsgetreu.</p>
+   <div class="bx achtung"><b>Achtung!</b>Schau niemals ohne spezielle Schutzbrille in die Sonne, auch nicht bei einer Sonnenfinsternis. Das kann deine Augen schwer verletzen.</div>
+   <div class="bx besser"><b>Besserwisser</b>Der Mond wird bei einer Mondfinsternis rot, weil nur rotes Sonnenlicht durch die Lufthülle der Erde bis zu ihm gelangt.</div>`,
+  tasks:[d=>mcTask({items:[['Was steht bei einer Sonnenfinsternis in der Mitte?',['der Mond','die Erde','die Sonne','der Mars']],['Was steht bei einer Mondfinsternis in der Mitte?',['die Erde','der Mond','die Sonne','die Venus']],['Wessen Schatten fällt bei einer Sonnenfinsternis auf die Erde?',['der Schatten des Mondes','der Schatten der Sonne','der Schatten der Venus','gar keiner']],['Warum nennt man den Mond bei einer Mondfinsternis „Blutmond“?',['Er leuchtet kupferrot.','Er wird ganz schwarz.','Er wird größer.','Er wird blau.']],['Wie darfst du eine Sonnenfinsternis beobachten?',['nur mit einer speziellen Schutzbrille','mit einer normalen Sonnenbrille','mit bloßem Auge, wenn es kurz ist','durch ein Fernglas']]],tip:'Der Körper in der Mitte wirft seinen Schatten auf den dritten.'},d)]}
+];
+const MAIN=ST.filter(s=>!s.bonus).length;
+
+/* ---------- Ansichten ---------- */
+const setStars=()=>{const g=ST.reduce((s,x,i)=>s+(x.bonus?0:(SAVE[i]||0)),0);document.getElementById('hst').textContent=`★ ${g} / ${MAIN*3}`};
+const nextOpen=()=>{const i=ST.findIndex((s,k)=>!s.bonus&&!SAVE[k]);return i<0?MAIN:i};
+let shownFin=null;
+function home(){
+  hdr.classList.remove('in');setStars();document.getElementById('ttl').textContent='Kompis Reise durchs Sonnensystem';document.getElementById('sub').textContent='Sonne, Planeten, Tag und Nacht und die Jahreszeiten';
+  const fin=ST.filter((s,i)=>!s.bonus&&SAVE[i]).length,nx=nextOpen();
+  const line=fin===0?'Hallo, ich bin Kompi! Steig ein, wir fliegen durchs Sonnensystem. An jeder Station gibt es ein Abzeichen, und am Ende bekommst du deinen Weltraum-Pass.':fin===MAIN?'Du hast alle Stationen geschafft! Hol dir deinen Weltraum-Pass. Und wenn du magst: Die Bonus-Mission wartet noch auf dich.':`Toll, schon ${fin} von ${MAIN} Stationen geschafft! Weiter geht's mit „${ST[nx].t}“.`;
+  app.innerHTML=kompi(esc(line),shownFin!==null&&fin>shownFin?'hop':'')+`<div class="lfig" style="margin:16px 0">${systemSVG(true)}</div><div class="stations">${ST.map((s,i)=>`<button class="st ${s.bonus?'bon ':''}${SAVE[i]?'s-done':i===nx?'s-next':'s-open'}" data-go="${i}"><span class="tile" data-pic="${s.pic}">${picHTML(s.pic)}</span><span class="row"><span class="nr">${s.bonus?'★':i+1}</span><span><small>${esc(s.s)}</small><b>${esc(s.t)}</b><span class="sterne">${SAVE[i]?starTxt(SAVE[i]):''}</span></span><span class="bd">${SAVE[i]?s.badge:''}</span></span></button>`).join('')}
+  <button class="st urk" data-go="u"><span class="tile"><span style="font-size:60px">🚀</span></span><span class="row"><span class="nr">★</span><span><small>Abschluss</small><b>Weltraum-Pass</b><small>${fin===MAIN?'Bereit zum Abholen!':`nach allen ${MAIN} Stationen`}</small></span></span></button></div>
+  <div class="total"><span><b>${fin} von ${MAIN} Stationen geschafft</b></span>${fin===MAIN?'<button class="btn go" data-go="u">Weltraum-Pass ansehen</button>':`<button class="btn go" data-go="${nx}">${fin?'Weiterfliegen':'Start!'}</button>`}</div>
+  <div class="reset"><button class="btn alt" data-reset="ask">Alles zurücksetzen und von vorne beginnen</button><div class="ask" hidden><span>Wirklich alle Sterne und Abzeichen löschen?</span><button class="btn" data-reset="yes">Ja, alles löschen</button><button class="btn alt" data-reset="no">Abbrechen</button></div></div>`;
+  shownFin=fin;
+  const rs=app.querySelector('.reset'),ask=rs.querySelector('.ask'),first=rs.querySelector('[data-reset=ask]');
+  rs.onclick=e=>{const b=e.target.closest('[data-reset]');if(!b)return;const v=b.dataset.reset;if(v==='ask'){ask.hidden=false;first.hidden=true}if(v==='no'){ask.hidden=true;first.hidden=false}if(v==='yes'){SAVE={};try{localStorage.removeItem(KEY)}catch(err){}shownFin=null;home()}};
+}
+function station(i){
+  const s=ST[i];hdr.classList.add('in');setStars();document.getElementById('ttl').textContent=s.bonus?s.t:`${i+1}. ${s.t}`;document.getElementById('sub').textContent=s.s;
+  app.innerHTML=`<div class="scene" data-pic="${s.pic}">${picHTML(s.pic)}</div>`+kompi(esc(s.story))+`<section class="info"><h3>Kompis Bordbuch</h3>${s.info()}</section>`;
+  const res=[];const earn=document.createElement('div');earn.className='earn';
+  s.tasks.forEach((mk,k)=>app.appendChild(mk(st=>{res[k]=st;if(s.tasks.some((_,j)=>!res[j]))return;const stars=Math.round(res.reduce((a,b)=>a+b,0)/res.length);SAVE[i]=Math.max(SAVE[i]||0,stars);store();setStars();
+    earn.innerHTML=`<div class="bd">${s.badge}</div><div><b>Abzeichen „${s.bname}“</b>${starTxt(stars)}</div><div class="bot hop" data-pic="kompi">${botHTML()}</div>`;earn.classList.add('show');earn.scrollIntoView({behavior:'smooth',block:'center'})})));
+  app.appendChild(earn);
+  const nav=document.createElement('div');nav.className='nav';
+  const nxt=i<MAIN-1?`<button class="btn" data-go="${i+1}">Weiter zu Station ${i+2}</button>`:i===MAIN-1?`<button class="btn go" data-go="u">Zum Weltraum-Pass</button>`:'';
+  nav.innerHTML=`<button class="btn alt" data-go="h">Zur Übersicht</button>${nxt}`;
+  app.appendChild(nav);if(window.QXenrich)window.QXenrich(app);scrollTo(0,0);
+}
+function pass(){
+  hdr.classList.add('in');setStars();document.getElementById('ttl').textContent='Weltraum-Pass';document.getElementById('sub').textContent='Kompis Reise durchs Sonnensystem';
+  const fin=ST.filter((s,i)=>!s.bonus&&SAVE[i]).length,got=ST.reduce((a,x,i)=>a+(x.bonus?0:(SAVE[i]||0)),0);
+  if(fin<MAIN){app.innerHTML=kompi(`Den Weltraum-Pass bekommst du, wenn du alle ${MAIN} Stationen geschafft hast. Dir fehlen noch ${MAIN-fin}.`)+`<div class="nav"><button class="btn" data-go="h">Zur Übersicht</button></div>`;return}
+  app.innerHTML=`<div class="ausweis"><div class="bot" data-pic="kompi">${botHTML()}</div><h2>Weltraum-Pass</h2><p>Hiermit bestätigt Kompi:</p><input id="nm" value="${esc(NAME)}" placeholder="Dein Name" aria-label="Dein Name" maxlength="40"><p>kennt das Sonnensystem, die acht Planeten und weiß, wie Tag und Nacht und die Jahreszeiten entstehen.</p><p style="font-size:26px;color:var(--acc)">${got} von ${MAIN*3} Sternen</p><p>${ST.map((s,i)=>SAVE[i]?`<span style="font-size:34px" title="${s.bname}">${s.badge}</span>`:'').join(' ')}</p></div><div class="nav"><button class="btn alt" data-go="h">Zur Übersicht</button></div>`;
+  app.querySelector('#nm').oninput=e=>{NAME=e.target.value;try{localStorage.setItem(NK,NAME)}catch(err){}};scrollTo(0,0);
+}
+function route(){if(window.closeGl)closeGl();const h=location.hash;const m=h.match(/^#station-(\d+)$/);if(m&&+m[1]>=1&&+m[1]<=ST.length)station(+m[1]-1);else if(h==='#pass')pass();else home()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const v=g.dataset.go;location.hash=v==='h'?'start':v==='u'?'pass':'station-'+(+v+1)});
+document.getElementById('homeBtn').onclick=()=>location.hash='start';
+addEventListener('hashchange',route);route();
+probe('kompi','img/kompi-koerper.png');Object.keys(PHOLD).forEach(k=>probe(k,`img/${k.replace('st','station')}.jpg`));
+let s2=3;document.getElementById('starsBg').innerHTML=stars(900,160,70,s2);
+}
+
+</script>
+</body>
+</html>
