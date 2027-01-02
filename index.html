@@ -198,12 +198,14 @@ header p{font-size:clamp(18px,4.4vw,22px);margin:4px 0 0;font-weight:700;color:v
 .tag.neu{position:absolute;top:12px;right:12px;background:var(--red);color:#fff8e6;transform:rotate(4deg);box-shadow:1px 2px 0 rgb(58 40 23/.2)}
 .stat{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-family:Kalam,cursive;font-weight:700;font-size:16px;color:var(--sea);border:2px dashed var(--sea);border-radius:999px;padding:0 10px;line-height:1.5}
 .stat.auf{color:var(--green);border-color:var(--green)}
-.ticket{display:flex;align-items:stretch;max-width:620px;margin:6px auto 22px;text-decoration:none;color:var(--ink);background:#fff8e6;border:2px solid var(--ink);border-radius:10px;box-shadow:4px 5px 0 rgb(58 40 23/.22);position:relative;transform:rotate(.6deg);transition:transform .15s}
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px 22px;max-width:1000px;margin:6px auto 24px}
+.ticket{display:flex;align-items:stretch;margin:0;text-decoration:none;color:var(--ink);background:#fff8e6;border:2px solid var(--ink);border-radius:10px;box-shadow:4px 5px 0 rgb(58 40 23/.22);position:relative;transform:rotate(.6deg);transition:transform .15s}
 .ticket:hover{transform:rotate(0) translateY(-2px)}
 .ticket::before,.ticket::after{content:"";position:absolute;left:104px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
 .ticket::before{top:-12px;clip-path:inset(50% 0 0 0)}.ticket::after{bottom:-12px;clip-path:inset(0 0 50% 0)}
 .tk-stub{flex:none;width:115px;display:grid;place-items:center;border-right:3px dashed var(--line);background:linear-gradient(135deg,#f6deae,#fbf3dc);border-radius:8px 0 0 8px}
 .tk-seal{width:78px;height:78px;border-radius:50%;border:3px dashed var(--red);color:var(--red);display:grid;place-content:center;text-align:center;transform:rotate(-10deg);font:700 12px Nunito,sans-serif;line-height:1}
+.tk-icon svg{width:34px;height:34px;display:block;margin:0 auto 2px}
 .tk-seal b{font:400 38px "Lilita One",sans-serif;line-height:.95}
 .tk-body{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .tk-kick{font-family:Kalam,cursive;font-weight:700;color:var(--red);font-size:16px;line-height:1.2}
@@ -308,7 +310,7 @@ const DATA = {
         {n:'Alpen-Expedition', d:'Entdecke die Alpen.', url:'geografie/alpen-expedition/'}
       ]}
     ]},
-    {k:'Klasse 7', tages:{n:'Geo-Fünf', url:'geografie/geo-fuenf-7/', key:'geo5_k7'}, topics:[
+    {k:'Klasse 7', tages:[{n:'Geo-Fünf', url:'geografie/geo-fuenf-7/', key:'geo5_k7'}, {n:'Rätselheft', art:'raetsel', url:'geografie/raetsel-7/', key:'raetsel_k7'}], topics:[
       {t:'Südeuropa', items:[
         {neu:'2026-12-26', n:'Südeuropa auf der Karte', d:'Zuordnungsspiel: Finde die Länder Südeuropas, ihre Hauptstädte, die Meere, Inseln, Gebirge und Vulkane auf der Karte.', url:'geografie/topographie-suedeuropa/'},
         {neu:'2026-12-26', n:'Mit Nikos ans Mittelmeer', d:'Lernquest mit Olivenbauer Nikos: Klima, Pflanzen und Landwirtschaft im Mittelmeerraum – mit Mittelmeer-Diplom.', url:'geografie/suedeuropa-mittelmeer/'},
@@ -486,7 +488,8 @@ const MIT_SYMBOL = {deutsch:1, geografie:1};
 // ---------- Fortschritt (nur auf diesem Gerät) ----------
 // Die Startseite liest die Speicher der Übungen nur, sie ändert sie nie.
 const SPEICHER = {
-  'geografie/geo-fuenf-7/': ['geo5_k7'],'deutsch/adventskalender-zeitformen/': ['adventskalender-zeitformen-v1'], 'deutsch/escape-room-rs/': ['escape-wortarten-klick-v1'], 'deutsch/escape-room-weihnachten/': ['escape-weihnachten-v3-'], 'deutsch/escape-room-zeitformen-hs/': ['escape-zeitformen-hs-v1'], 'deutsch/escape-room-zeitformen-rs/': ['escape-zeitformen-rs-v2'], 'deutsch/lernpfad-zeitformen-passiv/': ['lernpfad-zeitformen-passiv-v2'], 'deutsch/wortarten-tabelle/': ['wortarten-uebung-v1'], 'deutsch/wortarten-uebung/': ['wortarten-uebung-v4'], 'geografie/afrika-kueche/': ['kue_'], 'geografie/afrika-regionen/': ['reg_'], 'geografie/alpen-expedition/': ['alpenquest_v1'], 'geografie/amerika-laender-hauptstaedte/': ['amerikaLH'], 'geografie/atlas-expedition-weihnachten-klasse-8/': ['fridolin-expedition'], 'geografie/escape-room-gradnetz/': ['fridolin-escape'], 'geografie/flusslauf-quest/': ['flusslauf_kanu_v2'], 'geografie/gradnetz-trainer/': ['gradnetz'], 'geografie/italien-tourismus-wirtschaft/': ['ita_'], 'geografie/klima-afrika/': ['afk_'], 'geografie/kohle-quest/': ['kohlequest_v1'], 'geografie/kolonialismus-afrika/': ['kol_'], 'geografie/kulturerdteile/': ['ked_'], 'geografie/landwirtschaft/': ['agr_'], 'geografie/mittelgebirge-quest/': ['mittelgebirgequest_v1'], 'geografie/nationalparks-afrika/': ['saf_'], 'geografie/suedafrika-geschichte/': ['sag_'], 'geografie/nordamerika-landschaften-klima/': ['naLandKlima'], 'geografie/orientalische-stadt/': ['ors_'], 'geografie/regenwald/': ['rgw_'], 'geografie/sahelzone/': ['sah_'], 'geografie/savannen/': ['sav_'], 'geografie/sonnensystem/': ['sonnensystem5_name','sonnensystem5_v1'], 'geografie/suedeuropa-mittelmeer/': ['med_'], 'geografie/tiefland-quest/': ['tieflandquest_v2'], 'geografie/topographie-afrika/': ['topoAfrika_badges'], 'geografie/topographie-suedeuropa/': ['topoSued_badges'], 'geografie/unsere-erde/': ['unsereErde5_name','unsereErde5_rakete_v1'], 'geografie/usa-staedte/': ['usaStaedte'], 'geografie/usa-wirtschaft/': ['usaWirtschaft'], 'geografie/vulkane-italien/': ['vul_'], 'geografie/was-ist-geografie/': ['geoEinstieg5_name','geoEinstieg5_v1'], 'geografie/zonen-der-erde/': ['zonen5_name','zonen5_v1'], 'geografie/kontinente-ozeane/': ['kontinente5_name','kontinente5_v1'], 'geografie/wuesten-karawane/': ['wue_'], 'geografie/zeitzonen-reise/': ['zz-reise'], 'spiele/fridolins-weltreise/': ['fridolin-weltreise-1'], 'spiele/malstudio/': ['fridolins-malstudio-1'], 'spiele/plaetzchen-krimi/': ['plaetzchen-krimi-1'], 'spiele/quizduell/': ['fridolin-duell-1'], 'spiele/weihnachtspost/': ['weihnachtspost-1']};
+  'geografie/geo-fuenf-7/': ['geo5_k7'],
+  'geografie/raetsel-7/': ['raetsel_k7'],'deutsch/adventskalender-zeitformen/': ['adventskalender-zeitformen-v1'], 'deutsch/escape-room-rs/': ['escape-wortarten-klick-v1'], 'deutsch/escape-room-weihnachten/': ['escape-weihnachten-v3-'], 'deutsch/escape-room-zeitformen-hs/': ['escape-zeitformen-hs-v1'], 'deutsch/escape-room-zeitformen-rs/': ['escape-zeitformen-rs-v2'], 'deutsch/lernpfad-zeitformen-passiv/': ['lernpfad-zeitformen-passiv-v2'], 'deutsch/wortarten-tabelle/': ['wortarten-uebung-v1'], 'deutsch/wortarten-uebung/': ['wortarten-uebung-v4'], 'geografie/afrika-kueche/': ['kue_'], 'geografie/afrika-regionen/': ['reg_'], 'geografie/alpen-expedition/': ['alpenquest_v1'], 'geografie/amerika-laender-hauptstaedte/': ['amerikaLH'], 'geografie/atlas-expedition-weihnachten-klasse-8/': ['fridolin-expedition'], 'geografie/escape-room-gradnetz/': ['fridolin-escape'], 'geografie/flusslauf-quest/': ['flusslauf_kanu_v2'], 'geografie/gradnetz-trainer/': ['gradnetz'], 'geografie/italien-tourismus-wirtschaft/': ['ita_'], 'geografie/klima-afrika/': ['afk_'], 'geografie/kohle-quest/': ['kohlequest_v1'], 'geografie/kolonialismus-afrika/': ['kol_'], 'geografie/kulturerdteile/': ['ked_'], 'geografie/landwirtschaft/': ['agr_'], 'geografie/mittelgebirge-quest/': ['mittelgebirgequest_v1'], 'geografie/nationalparks-afrika/': ['saf_'], 'geografie/suedafrika-geschichte/': ['sag_'], 'geografie/nordamerika-landschaften-klima/': ['naLandKlima'], 'geografie/orientalische-stadt/': ['ors_'], 'geografie/regenwald/': ['rgw_'], 'geografie/sahelzone/': ['sah_'], 'geografie/savannen/': ['sav_'], 'geografie/sonnensystem/': ['sonnensystem5_name','sonnensystem5_v1'], 'geografie/suedeuropa-mittelmeer/': ['med_'], 'geografie/tiefland-quest/': ['tieflandquest_v2'], 'geografie/topographie-afrika/': ['topoAfrika_badges'], 'geografie/topographie-suedeuropa/': ['topoSued_badges'], 'geografie/unsere-erde/': ['unsereErde5_name','unsereErde5_rakete_v1'], 'geografie/usa-staedte/': ['usaStaedte'], 'geografie/usa-wirtschaft/': ['usaWirtschaft'], 'geografie/vulkane-italien/': ['vul_'], 'geografie/was-ist-geografie/': ['geoEinstieg5_name','geoEinstieg5_v1'], 'geografie/zonen-der-erde/': ['zonen5_name','zonen5_v1'], 'geografie/kontinente-ozeane/': ['kontinente5_name','kontinente5_v1'], 'geografie/wuesten-karawane/': ['wue_'], 'geografie/zeitzonen-reise/': ['zz-reise'], 'spiele/fridolins-weltreise/': ['fridolin-weltreise-1'], 'spiele/malstudio/': ['fridolins-malstudio-1'], 'spiele/plaetzchen-krimi/': ['plaetzchen-krimi-1'], 'spiele/quizduell/': ['fridolin-duell-1'], 'spiele/weihnachtspost/': ['weihnachtspost-1']};
 const ordner = u => (u||'').split('?')[0].replace(/[^/]*$/,'');
 const lsKeys = (()=>{try{return Object.keys(localStorage)}catch(e){return []}})();
 const GEOEFFNET = (()=>{try{return JSON.parse(localStorage.getItem('lw_geoeffnet')||'{}')||{}}catch(e){return {}}})();
@@ -522,11 +525,26 @@ const LOOK = {geografie:{kicker:'Der Kartenraum', fc:'var(--sea)'}, deutsch:{kic
 // ---------- Tägliche Fragen (Geo-Fünf) als Fahrkarte über den Themen ----------
 function tagesHTML(t){
   if(!t) return '';
+  const list = Array.isArray(t) ? t : [t];
+  return `<div class="tickets">${list.map(ticket).join('')}</div>`;
+}
+const PUZZLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg>';
+function ticket(t){
   let st = null; try{ st = JSON.parse(localStorage.getItem(t.key)||'null'); }catch(e){}
-  const d = new Date(), heute = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  const e = st && st.days && st.days[heute];
-  const info = e ? `<span class="tk-ok">✓ Heute geschafft: ${e.n} von 5</span>` : `<span class="tk-open">Heute noch offen</span>`;
-  return `<a class="ticket" href="${esc(t.url)}" target="_blank" rel="noopener"><span class="tk-stub" aria-hidden="true"><span class="tk-seal"><b>5</b>am Tag</span></span><span class="tk-body"><span class="tk-kick">Jeden Tag neu</span><span class="tk-title">${esc(t.n)}</span><span class="tk-sub">Fünf Fragen aus allen Themen der Klasse · Basis und Plus</span>${info}</span><span class="tk-go" aria-hidden="true">→</span></a>`;
+  let seal, kick, sub, info;
+  if(t.art === 'raetsel'){
+    const n = st && st.solved ? (st.solved.kreuz||0)+(st.solved.such||0)+(st.solved.salat||0) : 0;
+    seal = `<span class="tk-seal tk-icon">${PUZZLE}Rätsel</span>`; kick = 'Immer wieder neu gemischt';
+    sub = 'Kreuzworträtsel, Suchsel und Wortsalat mit den Fachbegriffen der Klasse';
+    info = n ? `<span class="tk-ok">✓ ${n} Rätsel gelöst</span>` : `<span class="tk-open">Noch kein Rätsel gelöst</span>`;
+  } else {
+    const d = new Date(), heute = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const e = st && st.days && st.days[heute];
+    seal = `<span class="tk-seal"><b>5</b>am Tag</span>`; kick = 'Jeden Tag neu';
+    sub = 'Fünf Fragen aus allen Themen der Klasse · Basis und Plus';
+    info = e ? `<span class="tk-ok">✓ Heute geschafft: ${e.n} von 5</span>` : `<span class="tk-open">Heute noch offen</span>`;
+  }
+  return `<a class="ticket" href="${esc(t.url)}" target="_blank" rel="noopener"><span class="tk-stub" aria-hidden="true">${seal}</span><span class="tk-body"><span class="tk-kick">${kick}</span><span class="tk-title">${esc(t.n)}</span><span class="tk-sub">${sub}</span>${info}</span><span class="tk-go" aria-hidden="true">→</span></a>`;
 }
 function showSubject(key){
   const s = DATA[key];

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rätselheft · Klasse 7</title>
+<link rel="stylesheet" href="../../schriften/schriften.css">
+<style>
+/* Rätselheft Klasse 7: Kreuzworträtsel, Suchsel und Wortsalat aus den Wörterbüchern der Quests.
+   Stil wie die Klasse-7-Quests (Savannengelb, Regenwaldgrün, Fredoka/Nunito). */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8ea,#16130e);--card:light-dark(#ffffff,#221d16);--ink:light-dark(#2a2118,#f6ecdb);--mut:light-dark(#6d5d47,#c2b298);
+--line:light-dark(#ecdcbc,#3a3226);--sand:light-dark(#f6deae,#3b2f1c);--sun:#d9822b;--green:light-dark(#3f7d3a,#86c76f);
+--ok:light-dark(#1f8a4c,#5fd08f);--bad:light-dark(#c8362c,#ff7b70);--chip:light-dark(#fff1d6,#2e271d);--stamp:light-dark(#b2372a,#ff8a7a);
+--cell:light-dark(#fffdf7,#2a241b);--sel:light-dark(#ffe1a8,#5a4420);--word:light-dark(#fff0cf,#3b3020)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px) 40px}
+a.back{display:inline-block;margin:14px 0 0;color:var(--mut);font-weight:800;text-decoration:none}
+.hero{background:linear-gradient(135deg,var(--sand),var(--chip));border:2px solid var(--line);border-radius:22px;padding:20px;margin:12px 0 16px;display:flex;gap:18px;align-items:center}
+.seal{flex:none;width:92px;height:92px;border-radius:50%;border:4px dashed var(--stamp);display:grid;place-items:center;color:var(--stamp);transform:rotate(-8deg)}
+.seal svg{width:50px;height:50px}
+.plak{display:inline-block;font-size:13px;font-weight:800;background:var(--green);color:light-dark(#fff,#16130e);border-radius:999px;padding:2px 12px;margin-bottom:6px}
+.hero h1{font-size:clamp(30px,7.5vw,44px)}
+.hero p{margin:4px 0 0;color:var(--mut)}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tabs button{hyphens:manual;line-height:1.2}
+.tabs button,.lv button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 8px;font-weight:800;text-align:center}
+.tabs button[aria-pressed=true],.lv button[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset}
+.tabs small{display:block;font-weight:700;color:var(--mut);font-size:12.5px}
+.opts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.lv{display:flex;gap:8px}
+.lv button{padding:7px 16px}
+select{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px;font-weight:700;max-width:100%}
+.count{margin-left:auto;font-weight:800;color:var(--green);font-size:15px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 16px}
+.card h2{font-size:24px;margin-bottom:4px}
+.hint{font-size:14.5px;color:var(--mut);margin:4px 0 0}
+.btn{display:inline-block;border:0;background:var(--green);color:light-dark(#fff,#16130e);border-radius:999px;padding:10px 20px;font-weight:800;font-size:16px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+/* Kreuzworträtsel */
+.kw{display:grid;gap:0;margin:14px auto 6px;width:fit-content;max-width:100%;touch-action:manipulation}
+.kc{position:relative;width:var(--cs);height:var(--cs);border:1px solid light-dark(#b9a27a,#6b5a40);margin:-.5px;background:var(--cell);display:grid;place-items:center;font:700 calc(var(--cs)*.55) Fredoka,sans-serif;text-transform:uppercase;user-select:none}
+.kc.x{background:transparent;border-color:transparent}
+.kc .n{position:absolute;top:1px;left:2px;font:800 calc(var(--cs)*.27) Nunito,sans-serif;color:var(--mut);line-height:1}
+.kc.word{background:var(--word)}.kc.cur{background:var(--sel)}
+.kc.good{color:var(--ok)}.kc.wrong{color:var(--bad)}
+.kc.given{color:var(--mut)}
+#kbd{position:fixed;opacity:0;pointer-events:none;left:0;top:0;width:1px;height:1px}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.clues h3{font-size:18px;margin-bottom:4px}
+.clues ol{list-style:none;margin:0;padding:0}
+.clues li{padding:5px 8px;border-radius:10px;font-size:15.5px;line-height:1.4;cursor:pointer}
+.clues li b{display:inline-block;min-width:24px}
+.clues li.on{background:var(--word)}
+.clues li.done{color:var(--ok)}
+.curclue{background:var(--chip);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15.5px;margin-top:12px;min-height:46px}
+/* Suchsel */
+.ss{display:grid;margin:14px auto 6px;width:fit-content;max-width:100%;border:2px solid var(--line);border-radius:10px;padding:4px;background:var(--cell);touch-action:manipulation}
+.sc{width:var(--cs);height:var(--cs);display:grid;place-items:center;font:600 calc(var(--cs)*.56) Fredoka,sans-serif;border-radius:50%;user-select:none;cursor:pointer}
+.sc.a{background:var(--sel)}
+.sc.f{background:color-mix(in srgb,var(--ok) 28%,transparent)}
+.wl{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:10px;padding:0;list-style:none}
+.wl li{border:2px solid var(--line);border-radius:999px;padding:2px 12px;font-weight:800;font-size:15px}
+.wl li.done{border-color:var(--ok);color:var(--ok);text-decoration:line-through}
+.dl{margin:10px 0 0;padding-left:22px}
+.dl li{font-size:15.5px;margin-bottom:4px}
+.dl li.done{color:var(--ok)}
+.dl li.done::marker{content:"✓ "}
+/* Wortsalat */
+.ws-clue{font-family:Fredoka,sans-serif;font-size:clamp(19px,4.6vw,23px);font-weight:500;line-height:1.3;margin:10px 0 14px}
+.slots,.tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.slot,.tile{width:42px;height:48px;border-radius:10px;display:grid;place-items:center;font:700 24px Fredoka,sans-serif}
+.slot{border:2px dashed var(--line);background:var(--cell)}
+.slot.fix{border-style:solid;color:var(--mut)}
+.slot.filled{border-style:solid;border-color:var(--sun)}
+.tiles{margin-top:16px}
+.tile{border:2px solid var(--sun);background:var(--chip);box-shadow:0 3px 0 var(--sun)}
+.tile:disabled{opacity:.25;box-shadow:none}
+.prog{display:flex;gap:6px;margin-bottom:6px}
+.prog i{flex:1;height:8px;border-radius:9px;background:var(--line)}.prog i.r{background:var(--ok)}.prog i.c{background:var(--sun)}
+.fb{margin-top:14px;border-radius:14px;padding:10px 14px;font-size:16px}
+.fb.ok{background:color-mix(in srgb,var(--ok) 13%,var(--card))}
+.fb.no{background:color-mix(in srgb,var(--bad) 11%,var(--card))}
+.solved{text-align:center;padding:10px 0}
+.bigstamp{width:130px;height:130px;margin:6px auto 10px;border-radius:50%;border:5px solid var(--stamp);color:var(--stamp);display:grid;place-items:center;transform:rotate(-10deg);font:700 20px Fredoka,sans-serif;line-height:1.05;text-align:center;animation:stamp .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{from{transform:rotate(-10deg) scale(2.2);opacity:0}to{transform:rotate(-10deg) scale(1);opacity:1}}
+@media (max-width:560px){.clues{grid-template-columns:1fr}.hero{padding:16px 14px;gap:12px}.seal{width:72px;height:72px}.seal svg{width:38px;height:38px}.tabs small{display:none}.slot,.tile{width:36px;height:42px;font-size:21px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../#geografie">← Zur Lernwelt</a>
+<header class="hero">
+  <div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg></div>
+  <div><span class="plak">Klasse 7 · Geografie</span><h1>Rätselheft</h1><p>Kreuzworträtsel, Suchsel und Wortsalat mit den Fachbegriffen aus deinen Forschungsreisen. Jedes Mal neu gemischt.</p></div>
+</header>
+<section class="panel">
+  <div class="tabs" role="group" aria-label="Rätselart">
+    <button data-art="kreuz">Kreuzwort&shy;rätsel<small>Begriffe erraten</small></button>
+    <button data-art="such">Suchsel<small>Wörter finden</small></button>
+    <button data-art="salat">Wortsalat<small>Buchstaben ordnen</small></button>
+  </div>
+  <div class="opts">
+    <div class="lv" role="group" aria-label="Niveau"><button data-lv="basis">Basis</button><button data-lv="plus">Plus</button></div>
+    <select id="thema" aria-label="Thema"></select>
+    <span class="count" id="count"></span>
+  </div>
+</section>
+<main id="app"></main>
+</div>
+<input id="kbd" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-hidden="true" tabindex="-1">
+<script src="woerter.js"></script>
+<script>
+(function(){
+const KEY='raetsel_k7';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(!S||typeof S!=='object')S={};S.solved=S.solved||{kreuz:0,such:0,salat:0};S.art=S.art||'kreuz';S.lv=S.lv||'basis';S.th=S.th||'';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const UP=w=>w.toUpperCase().replace(/ß/g,'SS');
+const ALL=(window.WOERTER||[]).map(x=>({...x,W:UP(x.w)})).filter(x=>/^[A-ZÄÖÜ]{3,15}$/.test(x.W));
+const THEMEN=[...new Set(ALL.map(x=>x.th))];
+const R=Math.random,shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// Erklärung ohne das gesuchte Wort
+function clue(x){const W=x.w.toLowerCase();
+  return x.t.replace(/[A-Za-zÄÖÜäöüß]+/g,tok=>{const t=tok.toLowerCase();if(t.length<4)return tok;
+    let share=false;for(let L=5;L<=Math.min(t.length,W.length);L++){for(let i=0;i+L<=W.length;i++){if(t.includes(W.slice(i,i+L))){share=true;break}}if(share)break}
+    if(share||W.includes(t))return '…';return tok}).replace(/…\./g,'…')}
+function pool(){return S.th?ALL.filter(x=>x.th===S.th):ALL}
+function count(){const n=S.solved.kreuz+S.solved.such+S.solved.salat;$('#count').textContent=n?`${n} ${n===1?'Rätsel':'Rätsel'} gelöst`:''}
+function won(art){S.solved[art]=(S.solved[art]||0)+1;save();count()}
+// ---------- Bedienleiste ----------
+function bar(){
+  $$('.tabs button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.art===S.art);b.onclick=()=>{S.art=b.dataset.art;save();bar();neu()}});
+  $$('.lv button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.lv===S.lv);b.onclick=()=>{S.lv=b.dataset.lv;save();bar();neu()}});
+  const sel=$('#thema');sel.innerHTML=`<option value="">Alle Themen gemischt</option>`+THEMEN.map(t=>`<option${t===S.th?' selected':''}>${esc(t)}</option>`).join('');
+  sel.onchange=()=>{S.th=sel.value;save();neu()};count();
+}
+function neu(){({kreuz:kreuz,such:such,salat:salat})[S.art]()}
+function solvedHTML(txt,stamp=true){return `<div class="solved">${stamp?'<div class="bigstamp" aria-hidden="true">GELÖST!</div>':''}<h2>${txt}</h2><div class="row" style="justify-content:center"><button class="btn" id="again">Neues Rätsel</button><a class="btn alt" href="../../#geografie">Zur Lernwelt</a></div></div>`}
+// ================= KREUZWORTRÄTSEL =================
+function buildCross(words,max){
+  let best=null;
+  for(let t=0;t<40;t++){
+    const order=[words[0],...shuffle(words.slice(1))].sort((a,b)=>b.W.length-a.W.length+ (R()-.5)*3);
+    const G=new Map(),placed=[];const k=(r,c)=>r+','+c;
+    const put=(x,r,c,d)=>{for(let i=0;i<x.W.length;i++){const rr=r+(d?i:0),cc=c+(d?0:i);G.set(k(rr,cc),x.W[i])}placed.push({x,r,c,d})};
+    const fits=(W,r,c,d)=>{let cross=0;
+      const br=r-(d?1:0),bc=c-(d?0:1),ar=r+(d?W.length:0),ac=c+(d?0:W.length);
+      if(G.has(k(br,bc))||G.has(k(ar,ac)))return -1;
+      for(let i=0;i<W.length;i++){const rr=r+(d?i:0),cc=c+(d?0:i),g=G.get(k(rr,cc));
+        if(g){if(g!==W[i])return -1;cross++;continue}
+        const n1=d?k(rr,cc-1):k(rr-1,cc),n2=d?k(rr,cc+1):k(rr+1,cc);if(G.has(n1)||G.has(n2))return -1}
+      return cross};
+    const bounds=()=>{let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const key of G.keys()){const [r,cc]=key.split(',').map(Number);a=Math.min(a,r);b=Math.max(b,r);c=Math.min(c,cc);e=Math.max(e,cc)}return{r0:a,r1:b,c0:c,c1:e}};
+    put(order[0],0,0,0);
+    for(const x of order.slice(1)){
+      if(placed.length>=max)break;
+      let opts=[];
+      for(const p of placed){for(let i=0;i<p.x.W.length;i++){const ch=p.x.W[i];const pr=p.r+(p.d?i:0),pc=p.c+(p.d?0:i);
+        for(let j=0;j<x.W.length;j++){if(x.W[j]!==ch)continue;const d=1-p.d,r=pr-(d?j:0),c=pc-(d?0:j);const cr=fits(x.W,r,c,d);if(cr>0){
+          const bb=bounds();const nr0=Math.min(bb.r0,r),nr1=Math.max(bb.r1,r+(d?x.W.length-1:0)),nc0=Math.min(bb.c0,c),nc1=Math.max(bb.c1,c+(d?0:x.W.length-1));
+          if(nr1-nr0>=15||nc1-nc0>=13)continue;opts.push({r,c,d,s:cr*10-((nr1-nr0)+(nc1-nc0))+R()})}}}}
+      if(opts.length){opts.sort((a,b)=>b.s-a.s);const o=opts[0];put(x,o.r,o.c,o.d)}
+    }
+    const bb=bounds(),score=placed.length*100-((bb.r1-bb.r0)*(bb.c1-bb.c0))/4;
+    if(!best||score>best.score)best={score,placed:placed.map(p=>({...p,r:p.r-bb.r0,c:p.c-bb.c0})),rows:bb.r1-bb.r0+1,cols:bb.c1-bb.c0+1};
+    if(best.placed.length>=max&&t>12)break;
+  }
+  // Nummern
+  const starts={};best.placed.forEach(p=>{const key=p.r+','+p.c;starts[key]=starts[key]||[];starts[key].push(p)});
+  const keys=Object.keys(starts).sort((a,b)=>{const [ar,ac]=a.split(',').map(Number),[br,bc]=b.split(',').map(Number);return ar-br||ac-bc});
+  keys.forEach((key,i)=>starts[key].forEach(p=>p.n=i+1));
+  return best;
+}
+let K=null;
+function kreuz(){
+  const max=S.lv==='plus'?10:7;
+  const cand=shuffle(pool()).filter(x=>x.W.length<=13);
+  const words=cand.slice(0,Math.min(cand.length,max+6));
+  const B=buildCross(words,max);
+  const cells={};B.placed.forEach((p,pi)=>{for(let i=0;i<p.x.W.length;i++){const r=p.r+(p.d?i:0),c=p.c+(p.d?0:i),key=r+','+c;cells[key]=cells[key]||{ch:p.x.W[i],v:'',w:[]};cells[key].w.push(pi)}});
+  if(S.lv==='basis')B.placed.forEach(p=>{const key=p.r+','+p.c;cells[key].v=p.x.W[0];cells[key].given=1});
+  K={B,cells,cur:null,dir:0,done:false};
+  const avail=($('#app').clientWidth||window.innerWidth)-40;const cs=Math.max(18,Math.min(40,Math.floor(avail/B.cols)));
+  const across=B.placed.filter(p=>!p.d).sort((a,b)=>a.n-b.n),down=B.placed.filter(p=>p.d).sort((a,b)=>a.n-b.n);
+  const li=p=>`<li data-p="${B.placed.indexOf(p)}"><b>${p.n}</b> ${esc(clue(p.x))} <span class="hint">(${p.x.W.length})</span></li>`;
+  let grid='';for(let r=0;r<B.rows;r++)for(let c=0;c<B.cols;c++){const key=r+','+c,e=cells[key];const st=B.placed.find(p=>p.r===r&&p.c===c);
+    grid+=e?`<div class="kc${e.given?' given':''}" data-k="${key}">${st?`<span class="n">${st.n}</span>`:''}<span class="v">${e.v}</span></div>`:`<div class="kc x"></div>`}
+  $('#app').innerHTML=`<div class="card"><h2>Kreuzworträtsel</h2><p class="hint">Tippe auf ein Kästchen und schreibe. Tippst du noch einmal darauf, wechselst du zwischen waagerecht und senkrecht.${S.lv==='basis'?' Der erste Buchstabe ist schon eingetragen.':''}</p>
+  <div class="curclue" id="cc">Tippe auf ein Kästchen oder eine Frage.</div>
+  <div class="kw" id="kw" style="--cs:${cs}px;grid-template-columns:repeat(${B.cols},${cs}px)">${grid}</div>
+  <div class="clues"><div><h3>Waagerecht →</h3><ol>${across.map(li).join('')}</ol></div><div><h3>Senkrecht ↓</h3><ol>${down.map(li).join('')}</ol></div></div>
+  <div class="row"><button class="btn" id="chk">Prüfen</button><button class="btn alt" id="tip">Buchstaben verraten</button><button class="btn alt" id="nw">Neues Rätsel</button></div><div id="kfb"></div></div>`;
+  $('#kw').onclick=e=>{const c=e.target.closest('.kc:not(.x)');if(!c)return;const key=c.dataset.k;
+    if(K.cur===key){const ws=cells[key].w;if(ws.length>1)K.dir=1-K.dir}else{K.cur=key;const ws=cells[key].w.map(i=>B.placed[i]);if(!ws.some(p=>p.d===K.dir))K.dir=ws[0].d}
+    focusK()};
+  $$('.clues li').forEach(l=>l.onclick=()=>{const p=B.placed[+l.dataset.p];K.dir=p.d;K.cur=p.r+','+p.c;let i=0;while(i<p.x.W.length-1){const kk=(p.r+(p.d?i:0))+','+(p.c+(p.d?0:i));if(!cells[kk].v||cells[kk].v!==cells[kk].ch&&!cells[kk].given)break;i++}K.cur=(p.r+(p.d?i:0))+','+(p.c+(p.d?0:i));focusK()});
+  $('#chk').onclick=()=>checkK(true);$('#tip').onclick=tipK;$('#nw').onclick=kreuz;
+  const kb=$('#kbd');kb.oninput=()=>{const v=UP(kb.value.replace(/[^A-Za-zÄÖÜäöüß]/g,'')).slice(-1);kb.value='';if(v)typeK(v)};
+  kb.onkeydown=e=>{if(e.key==='Backspace'){e.preventDefault();backK()}else if(e.key.startsWith('Arrow')){e.preventDefault();arrowK(e.key)}};
+}
+function curWord(){if(!K.cur)return null;const ws=K.cells[K.cur].w.map(i=>K.B.placed[i]);return ws.find(p=>p.d===K.dir)||ws[0]}
+function paintK(){
+  const p=curWord();const inW=new Set();if(p)for(let i=0;i<p.x.W.length;i++)inW.add((p.r+(p.d?i:0))+','+(p.c+(p.d?0:i)));
+  $$('.kc[data-k]').forEach(c=>{const key=c.dataset.k,e=K.cells[key];c.querySelector('.v').textContent=e.v;c.classList.toggle('word',inW.has(key));c.classList.toggle('cur',key===K.cur)});
+  $$('.clues li').forEach(l=>{const q=K.B.placed[+l.dataset.p];l.classList.toggle('on',q===p);l.classList.toggle('done',wordOk(q))});
+  $('#cc').innerHTML=p?`<b>${p.n} ${p.d?'senkrecht':'waagerecht'}:</b> ${esc(clue(p.x))} <span class="hint">(${p.x.W.length} Buchstaben)</span>`:'Tippe auf ein Kästchen oder eine Frage.';
+}
+function wordOk(p){for(let i=0;i<p.x.W.length;i++){const e=K.cells[(p.r+(p.d?i:0))+','+(p.c+(p.d?0:i))];if(e.v!==e.ch)return false}return true}
+function focusK(){$$('.kc').forEach(c=>c.classList.remove('good','wrong'));paintK();const kb=$('#kbd');kb.focus({preventScroll:true})}
+function stepK(n){const p=curWord();if(!p)return;const [r,c]=K.cur.split(',').map(Number);const i=(p.d?r-p.r:c-p.c)+n;if(i<0||i>=p.x.W.length)return;K.cur=(p.r+(p.d?i:0))+','+(p.c+(p.d?0:i))}
+function typeK(v){if(!K.cur||K.done)return;const e=K.cells[K.cur];if(!e.given)e.v=v;stepK(1);const p=curWord();while(p&&K.cells[K.cur].given){const before=K.cur;stepK(1);if(K.cur===before)break}$$('.kc').forEach(c=>c.classList.remove('good','wrong'));paintK();if(Object.values(K.cells).every(e=>e.v===e.ch))checkK(false)}
+function backK(){if(!K.cur)return;const e=K.cells[K.cur];if(e.v&&!e.given){e.v=''}else{stepK(-1);const f=K.cells[K.cur];if(!f.given)f.v=''}paintK()}
+function arrowK(key){if(!K.cur)return;const [r,c]=K.cur.split(',').map(Number);const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[key];const nk=(r+d[0])+','+(c+d[1]);if(K.cells[nk]){K.cur=nk;K.dir=d[0]?1:0;if(!K.cells[nk].w.map(i=>K.B.placed[i]).some(p=>p.d===K.dir))K.dir=1-K.dir;paintK()}}
+function tipK(){const p=curWord();const list=p?[p]:K.B.placed;for(const q of list)for(let i=0;i<q.x.W.length;i++){const e=K.cells[(q.r+(q.d?i:0))+','+(q.c+(q.d?0:i))];if(e.v!==e.ch){e.v=e.ch;e.given=1;paintK();$$('.kc[data-k]').forEach(c=>c.classList.toggle('given',!!K.cells[c.dataset.k].given));if(Object.values(K.cells).every(e=>e.v===e.ch))checkK(false);return}}}
+function checkK(show){
+  const all=Object.values(K.cells),full=all.every(e=>e.v),ok=all.every(e=>e.v===e.ch);
+  if(ok){K.done=true;won('kreuz');$('#kbd').blur();$('#kfb').innerHTML=solvedHTML('Alle Begriffe richtig!');$('#again').onclick=kreuz;$('#kfb').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(!show)return;
+  let wrong=0;$$('.kc[data-k]').forEach(c=>{const e=K.cells[c.dataset.k];c.classList.remove('good','wrong');if(e.v&&!e.given){if(e.v===e.ch)c.classList.add('good');else{c.classList.add('wrong');wrong++}}});
+  $('#kfb').innerHTML=`<div class="fb ${wrong?'no':'ok'}">${wrong?`${wrong} ${wrong===1?'Buchstabe ist':'Buchstaben sind'} noch falsch (rot).`:full?'':'Bisher alles richtig! Es fehlen noch Buchstaben.'}</div>`;
+}
+// ================= SUCHSEL =================
+let U=null;
+function such(){
+  const plus=S.lv==='plus',N=plus?12:10,nw=plus?9:7;
+  const dirs=plus?[[0,1],[1,0],[1,1],[-1,1]]:[[0,1],[1,0]];
+  let G,placed;
+  for(let t=0;t<60;t++){G=Array.from({length:N},()=>Array(N).fill(''));placed=[];
+    for(const x of shuffle(pool()).filter(x=>x.W.length<=N)){if(placed.length>=nw)break;
+      let ok=false;for(let a=0;a<80&&!ok;a++){const [dr,dc]=dirs[Math.floor(R()*dirs.length)],L=x.W.length;
+        const r0=dr===1?Math.floor(R()*(N-L+1)):dr===-1?L-1+Math.floor(R()*(N-L+1)):Math.floor(R()*N),c0=Math.floor(R()*(N-L+1));
+        let fit=true;for(let i=0;i<L;i++){const g=G[r0+dr*i][c0+dc*i];if(g&&g!==x.W[i]){fit=false;break}}
+        if(fit){for(let i=0;i<L;i++)G[r0+dr*i][c0+dc*i]=x.W[i];placed.push({x,r:r0,c:c0,dr,dc,found:false});ok=true}}}
+    if(placed.length>=Math.min(nw,pool().filter(x=>x.W.length<=N).length))break}
+  const FILL='EEEEENNNNIIIRRRSSSAAATTTDDHHUULLCGGMOOBWFKZPVÜÄÖ';
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!G[r][c])G[r][c]=FILL[Math.floor(R()*FILL.length)];
+  U={G,N,placed,a:null,done:false};
+  const avail=Math.min(620,($('#app').clientWidth||window.innerWidth)-48);const cs=Math.max(20,Math.min(44,Math.floor(avail/N)));
+  let grid='';for(let r=0;r<N;r++)for(let c=0;c<N;c++)grid+=`<div class="sc" data-r="${r}" data-c="${c}">${G[r][c]}</div>`;
+  const list=plus?`<p class="hint" style="margin-top:12px">Finde die Begriffe zu diesen Erklärungen:</p><ol class="dl">${placed.map((p,i)=>`<li data-i="${i}">${esc(clue(p.x))} <span class="hint">(${p.x.W.length})</span></li>`).join('')}</ol>`
+    :`<ul class="wl">${placed.map((p,i)=>`<li data-i="${i}">${esc(p.x.W)}</li>`).join('')}</ul>`;
+  $('#app').innerHTML=`<div class="card"><h2>Suchsel</h2><p class="hint">Tippe auf den ersten und dann auf den letzten Buchstaben eines Wortes. ${plus?'Die Wörter stehen waagerecht, senkrecht oder schräg.':'Die Wörter stehen waagerecht oder senkrecht.'}</p>
+  <div class="ss" id="ss" style="--cs:${cs}px;grid-template-columns:repeat(${N},${cs}px)">${grid}</div>${list}
+  <div class="row"><button class="btn alt" id="nw">Neues Rätsel</button><span class="hint" id="sfb"></span></div><div id="sdone"></div></div>`;
+  $('#ss').onclick=e=>{const c=e.target.closest('.sc');if(!c||U.done)return;const r=+c.dataset.r,cc=+c.dataset.c;
+    if(!U.a){U.a=[r,cc];c.classList.add('a');return}
+    const [r0,c0]=U.a;U.a=null;$$('.sc.a').forEach(x=>x.classList.remove('a'));
+    const hit=U.placed.find(p=>!p.found&&((p.r===r0&&p.c===c0&&p.r+p.dr*(p.x.W.length-1)===r&&p.c+p.dc*(p.x.W.length-1)===cc)||(p.r===r&&p.c===cc&&p.r+p.dr*(p.x.W.length-1)===r0&&p.c+p.dc*(p.x.W.length-1)===c0)));
+    if(r0===r&&c0===cc)return;
+    if(hit){hit.found=true;for(let i=0;i<hit.x.W.length;i++)$(`.sc[data-r="${hit.r+hit.dr*i}"][data-c="${hit.c+hit.dc*i}"]`).classList.add('f');
+      $(`[data-i="${U.placed.indexOf(hit)}"]`).classList.add('done');$('#sfb').textContent=`Gefunden: ${hit.x.W}`;
+      if(U.placed.every(p=>p.found)){U.done=true;won('such');$('#sdone').innerHTML=solvedHTML('Alle Wörter gefunden!');$('#again').onclick=such;$('#sdone').scrollIntoView({behavior:'smooth',block:'center'})}}
+    else $('#sfb').textContent='Das ist leider kein gesuchtes Wort. Versuch es noch einmal.'};
+  $('#nw').onclick=such;
+}
+// ================= WORTSALAT =================
+let Z=null;
+function salat(){
+  const n=6,list=shuffle(pool()).filter(x=>x.W.length<=(S.lv==='plus'?14:10)).slice(0,n);
+  Z={list,i:0,res:[]};salatAsk();
+}
+function salatAsk(){
+  const x=Z.list[Z.i],W=x.W,fix=S.lv==='basis'?1:0;
+  let mix;do{mix=shuffle(W.slice(fix).split(''))}while(mix.join('')===W.slice(fix)&&W.length-fix>2);
+  Z.cur={x,fix,mix,put:[]};
+  const prog=Z.list.map((_,i)=>`<i class="${i<Z.i?'r':i===Z.i?'c':''}"></i>`).join('');
+  $('#app').innerHTML=`<div class="card"><div class="prog">${prog}</div><h2>Wortsalat</h2><p class="hint">Begriff ${Z.i+1} von ${Z.list.length} · ${esc(x.th)}</p>
+  <p class="ws-clue">${esc(clue(x))}</p><div class="slots" id="slots"></div><div class="tiles" id="tiles">${mix.map((ch,i)=>`<button class="tile" data-i="${i}">${ch}</button>`).join('')}</div>
+  <div class="row" style="justify-content:center"><button class="btn alt" id="undo">Zurück</button><button class="btn alt" id="skip">Lösung zeigen</button></div><div id="zfb"></div></div>`;
+  drawSlots();
+  $('#tiles').onclick=e=>{const t=e.target.closest('.tile');if(!t||t.disabled||Z.cur.lock)return;t.disabled=true;Z.cur.put.push(+t.dataset.i);drawSlots();if(Z.cur.put.length===Z.cur.mix.length)checkZ()};
+  $('#undo').onclick=()=>{if(Z.cur.lock)return;const i=Z.cur.put.pop();if(i!=null){$(`.tile[data-i="${i}"]`).disabled=false;drawSlots();$('#zfb').innerHTML=''}};
+  $('#skip').onclick=()=>{if(Z.cur.lock)return;Z.cur.lock=1;Z.res.push(false);$('#zfb').innerHTML=`<div class="fb no">Die Lösung ist <b>${esc(x.w)}</b>.</div><div class="row" style="justify-content:center"><button class="btn" id="nx">Weiter →</button></div>`;$('#nx').onclick=nextZ};
+}
+function drawSlots(){const c=Z.cur,W=c.x.W;let h='';for(let i=0;i<W.length;i++){if(i<c.fix)h+=`<div class="slot fix">${W[i]}</div>`;else{const k=c.put[i-c.fix];h+=`<div class="slot${k!=null?' filled':''}">${k!=null?c.mix[k]:''}</div>`}}$('#slots').innerHTML=h}
+function checkZ(){const c=Z.cur,word=c.x.W.slice(0,c.fix)+c.put.map(i=>c.mix[i]).join('');
+  if(word===c.x.W){c.lock=1;Z.res.push(true);$('#zfb').innerHTML=`<div class="fb ok"><b>Richtig: ${esc(c.x.w)}</b></div><div class="row" style="justify-content:center"><button class="btn" id="nx">${Z.i>=Z.list.length-1?'Fertig →':'Weiter →'}</button></div>`;$('#nx').onclick=nextZ;$('#nx').focus()}
+  else $('#zfb').innerHTML=`<div class="fb no">Noch nicht richtig. Tippe auf „Zurück“ und ordne neu.</div>`}
+function nextZ(){if(Z.i<Z.list.length-1){Z.i++;salatAsk();return}
+  const n=Z.res.filter(Boolean).length,gut=n>=Math.ceil(Z.list.length/2);if(gut)won('salat');
+  $('#app').innerHTML=`<div class="card">${solvedHTML(`${n} von ${Z.list.length} Begriffen selbst gelöst`+(gut?'':' – probier gleich noch eine Runde!'),gut)}</div>`;$('#again').onclick=salat}
+bar();neu();
+})();
+</script>
+</body>
+</html>
