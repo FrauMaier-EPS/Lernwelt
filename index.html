@@ -203,6 +203,8 @@ header p{font-size:clamp(18px,4.4vw,22px);margin:4px 0 0;font-weight:700;color:v
 .tag.art svg{width:15px;height:15px}
 .tag.lv{background:transparent;color:var(--sea);border:2px dashed var(--sea);border-radius:999px;font-size:13.5px;padding:0 9px}
 .topic.jetzt h3{flex-wrap:wrap}
+.jetzt-btn{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:800 13.5px Nunito,sans-serif;color:var(--mute);background:rgb(255 248 230/.85);border:2px dashed var(--line);border-radius:999px;padding:3px 11px;cursor:pointer}
+.jetzt-btn svg{width:15px;height:15px}.jetzt-btn:hover{color:var(--red);border-color:var(--red)}.jetzt-btn.an{border-style:solid;font-size:12.5px}
 .jetzt-tag{font:700 17px Kalam,cursive;color:#fff8e6;background:var(--red);border-radius:4px;padding:2px 12px;transform:rotate(-3deg);box-shadow:2px 2px 0 rgb(58 40 23/.25)}
 .topic.jetzt .cards{outline:3px dashed var(--red);outline-offset:12px;border-radius:6px}
 .ueber{max-width:1000px;margin:0 auto 22px;background:rgb(251 243 220/.92);border:2px solid var(--ink);border-radius:8px;padding:12px 16px;box-shadow:3px 4px 0 rgb(58 40 23/.18)}
@@ -295,7 +297,7 @@ footer div:first-child{font-size:19px;margin-bottom:10px}footer .copy{font-famil
 // Saisonal (Tannenbaum + „Weihnachten“ auf dem Zettel): zusätzlich saison:'weihnachten'
 // Neu (Etikett „Neu“, verschwindet nach 14 Tagen von selbst): zusätzlich neu:'JJJJ-MM-TT' (Datum des Hochladens)
 // Art der Übung (Symbol auf dem Zettel): art:'quest' | 'lernpfad' | 'karte' | 'uebung' | 'escape' | 'raetsel' | 'schreiben' | 'spiel' | 'malen'; stufen:2 = zwei Niveaustufen in der Übung
-  // Gerade im Unterricht: beim Thema aktuell:true setzen, z. B. {t:'Sahelzone', aktuell:true, items:[…]}
+  // „Das machen wir gerade“: markieren die Kinder selbst am Thema (nur auf ihrem Gerät, Speicher lw_aktuell)
   // Fortschritt „geschafft“: meldet die Übung selbst über ../../lw-fertig.js und lwFertig() bei der Urkunde
   // Fortschritt „angefangen“: die Startseite liest nur die Speicher der Übungen (Liste SPEICHER weiter unten, bei neuer Übung ergänzen)
 // Spiele & Rätsel: ganz unten bei „spiele“. Neuer Reiter (z. B. Ostern & Frühling): weiterer {k:'…', topics:[…]}-Block
@@ -606,13 +608,16 @@ function ticket(t){
 
 // ---------- Überblick pro Klasse ----------
 const alleItems = c => { const m = new Map(); c.topics.forEach(t => t.items.forEach(it => { const k = it.url || (it.levels && it.levels[0].url); if(!m.has(k)) m.set(k, it); })); return [...m.values()]; };
+const AKT = (()=>{try{return JSON.parse(localStorage.getItem('lw_aktuell')||'{}')||{}}catch(e){return {}}})();
+const aktThema = (key, c) => AKT[key+'|'+c.k] || '';
+const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M8 3h8l-1 6 3 3v2H6v-2l3-3z"/></svg>';
 function ueberblick(key, c){
   const items = alleItems(c); if(!items.length) return '';
   const mit = MIT_SYMBOL[key];
   const pflicht = mit ? items.filter(i => !i.zusatz) : items, frei = mit ? items.filter(i => i.zusatz) : [];
   const zahl = list => { let f=0,a=0; list.forEach(i => { const s = status(i); if(s==='fertig') f++; else if(s==='auf') a++; }); return {f,a,n:list.length}; };
   const P = zahl(pflicht), Z = zahl(frei);
-  const akt = c.topics.find(t => t.aktuell);
+  const akt = c.topics.find(t => t.t === aktThema(key, c));
   const bar = `<div class="ub-bar" role="img" aria-label="${P.f} von ${P.n} geschafft, ${P.a} angefangen"><i class="f" style="width:${P.n?P.f/P.n*100:0}%"></i><i class="a" style="width:${P.n?P.a/P.n*100:0}%"></i></div>`;
   return `<div class="ueber"><div class="ub-kopf"><b>Dein Stand in ${esc(c.k)}</b><a href="#pass" class="ub-pass">${PASS_ICON}Forscherpass</a></div>${bar}
   <p class="ub-txt"><span><b>${P.f} von ${P.n}</b> ${mit?'Übungen zum Unterricht':'Übungen'} geschafft${P.a?` · ${P.a} angefangen`:''}</span>${frei.length?`<span>Freiwillig: <b>${Z.f} von ${Z.n}</b> geschafft</span>`:''}</p>
@@ -668,8 +673,9 @@ function showSubject(key){
   const c = s.classes[idx]; curKey = key;
   const leg = MIT_SYMBOL[key] ? `<p class="legende"><span>${BOOK.replace(' class="sym"','').replace('role="img" aria-label="Unterricht"','aria-hidden="true"')}zum Unterricht</span><span>${STAR.replace(' class="sym"','').replace('role="img" aria-label="Freiwillige Zusatz-Quest"','aria-hidden="true"')}freiwillig – Extra-Note möglich</span></p>` : '';
   $('#topics').innerHTML = c.topics.length
-    ? ueberblick(key, c) + tagesHTML(c.tages) + leg + `<div class="topics">${c.topics.map(t => `<section class="topic${t.items.length>1?' wide':''}${t.aktuell?' jetzt':''}"${t.aktuell?' id="jetzt"':''}><h3>${esc(t.t)}${t.aktuell?'<span class="jetzt-tag">Gerade im Unterricht</span>':''}</h3><div class="cards">${t.items.map(card).join('')}</div></section>`).join('')}</div>`
+    ? ueberblick(key, c) + tagesHTML(c.tages) + leg + `<div class="topics">${c.topics.map(t => { const on = t.t === aktThema(key, c); return `<section class="topic${t.items.length>1?' wide':''}${on?' jetzt':''}"${on?' id="jetzt"':''}><h3>${esc(t.t)}${on?'<span class="jetzt-tag">Gerade im Unterricht</span>':''}<button type="button" class="jetzt-btn${on?' an':''}" data-t="${esc(t.t)}" aria-pressed="${on}">${on?'Markierung entfernen':PIN+'Das machen wir gerade'}</button></h3><div class="cards">${t.items.map(card).join('')}</div></section>`; }).join('')}</div>`
     : `<p class="empty">${LOOK[key].leer || `Hier kommen bald Übungen für ${esc(c.k)} dazu.`}</p>`;
+  $('#topics').onclick = e => { const b = e.target.closest('.jetzt-btn'); if(!b) return; const k = key+'|'+c.k; if(AKT[k] === b.dataset.t) delete AKT[k]; else AKT[k] = b.dataset.t; try{ localStorage.setItem('lw_aktuell', JSON.stringify(AKT)); }catch(err){} const y = window.scrollY; showSubject(key); window.scrollTo(0, y); };
   $('#classes').onclick = e => { const b = e.target.closest('.cls'); if(!b) return; chosen[key] = s.classes[+b.dataset.i].k; saveChosen(); showSubject(key); };
 }
 // ---------- Suche über alle Bereiche ----------
