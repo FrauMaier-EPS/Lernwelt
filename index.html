@@ -147,7 +147,7 @@ header p{font-size:clamp(18px,4.4vw,22px);margin:4px 0 0;font-weight:700;color:v
 .card.unt,.card.zus{padding-top:44px}
 .legende{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin:-14px 0 30px;font-family:Kalam,cursive;font-size:19px;color:var(--mute)}
 .legende span{display:inline-flex;align-items:center;gap:8px}.legende svg{width:26px;height:26px}
-.tag.neu{background:var(--red);color:#fff8e6;transform:rotate(-2deg)}
+.tag.neu{position:absolute;top:12px;right:12px;background:var(--red);color:#fff8e6;transform:rotate(4deg);box-shadow:1px 2px 0 rgb(58 40 23/.2)}
 .stat{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-family:Kalam,cursive;font-weight:700;font-size:16px;color:var(--sea);border:2px dashed var(--sea);border-radius:999px;padding:0 10px;line-height:1.5}
 .stat.auf{color:var(--green);border-color:var(--green)} .stat.fertig{color:#fff8e6;background:var(--green);border:2px solid var(--green);transform:rotate(-2deg)}
 .stat svg{width:14px;height:14px}
@@ -437,14 +437,15 @@ function card(it, wo){
   const xmas = it.saison === 'weihnachten';
   const tags = (it.tag ? `<span class="tag">${esc(it.tag)}</span>` : (it.esc ? '<span class="tag">Rätsel</span>' : ''))
     + (xmas ? `<span class="tag xmas">${TREE}Weihnachten</span>` : '')
-    + (istNeu(it) ? '<span class="tag neu">Neu</span>' : '');
+   ;
+    const neu = istNeu(it) ? '<span class="tag neu">Neu</span>' : '';
   const st = status(it);
   const stat = st==='fertig' ? `<span class="stat fertig">★ geschafft</span>` : st==='auf' ? `<span class="stat auf">${PEN}angefangen</span>` : st==='geo' ? `<span class="stat">${EYE2}schon geöffnet</span>` : '';
   const tag = tags ? `<div class="tags">${tags}</div>` : '';
   const btns = it.levels
     ? it.levels.map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.l)}</a>`).join('')
     : `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${it.esc?'Code knacken →':'Los geht’s →'}</a>`;
-  return `<article class="card${it.esc?' esc':''}${sym?' '+sym:''}">${sym==='zus'?STAR:sym==='unt'?BOOK:''}${xmas ? `<span class="tree">${TREE}</span>` : ''}${tag}${wo ? `<p class="where">${esc(wo)}</p>` : ''}<h4>${esc(it.n)}</h4><p>${esc(it.d||'')}</p>${stat}<div class="btns">${btns}</div></article>`;
+  return `<article class="card${it.esc?' esc':''}${sym?' '+sym:''}">${sym==='zus'?STAR:sym==='unt'?BOOK:''}${xmas ? `<span class="tree">${TREE}</span>` : ''}${neu}${tag}${wo ? `<p class="where">${esc(wo)}</p>` : ''}<h4>${esc(it.n)}</h4><p>${esc(it.d||'')}</p>${stat}<div class="btns">${btns}</div></article>`;
 }
 const LOOK = {geografie:{kicker:'Der Kartenraum', fc:'var(--sea)'}, deutsch:{kicker:'Die Schreibstube', fc:'var(--red)'}, spiele:{kicker:'Die Schatztruhe', fc:'var(--green)', sub:'Such dir ein Abenteuer aus.', was:'Bereich wählen', leer:'Hier kommen bald neue Spiele dazu.'}};
 function showSubject(key){
