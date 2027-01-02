@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lernwelt von Frau Maier</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Kalam:wght@400;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="schriften/schriften.css">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f1e2bf">
+<meta name="apple-mobile-web-app-title" content="Lernwelt">
 <style>
 /* VOICE: Abenteuer, warm und freundlich, für Schüler der Klassen 5–9
    IDEA: eine alte Schatzkarte auf Pergament; jedes Fach ist eine Expedition
@@ -95,6 +99,7 @@ header p{font-size:clamp(18px,4.4vw,22px);margin:4px 0 0;font-weight:700;color:v
     <h1 id="title">Lernwelt</h1>
     <div class="byline" id="byline">von Frau Maier</div>
     <p id="sub">Wähle deine Expedition.</p>
+    <div class="suche" role="search"><input id="q" type="search" placeholder="Übung suchen, z. B. Vulkane" aria-label="Übung suchen" autocomplete="off"><button id="qx" type="button" aria-label="Suche löschen" hidden>×</button></div>
   </header>
 
   <section id="start" class="banners">
@@ -142,6 +147,19 @@ header p{font-size:clamp(18px,4.4vw,22px);margin:4px 0 0;font-weight:700;color:v
 .card.unt,.card.zus{padding-top:44px}
 .legende{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin:-14px 0 30px;font-family:Kalam,cursive;font-size:19px;color:var(--mute)}
 .legende span{display:inline-flex;align-items:center;gap:8px}.legende svg{width:26px;height:26px}
+.tag.neu{background:var(--red);color:#fff8e6;transform:rotate(-2deg)}
+.stat{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-family:Kalam,cursive;font-weight:700;font-size:16px;color:var(--sea);border:2px dashed var(--sea);border-radius:999px;padding:0 10px;line-height:1.5}
+.stat.auf{color:var(--green);border-color:var(--green)}
+.stat svg{width:14px;height:14px}
+.where{font-size:14px;font-weight:800;color:var(--mute);margin:-2px 0 0}
+.suche{position:relative;max-width:460px;margin:14px auto 0}
+.suche input{width:100%;font:700 17px Nunito,system-ui,sans-serif;padding:11px 46px 11px 44px;border-radius:999px;border:2px solid var(--ink);background:var(--paper2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233a2817' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") 14px 50%/20px no-repeat;color:var(--ink)}
+.suche input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.suche input::placeholder{color:var(--mute);font-weight:600}
+.suche input:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 3px rgb(44 106 138/.25)}
+.suche button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:transparent;font-size:22px;font-weight:800;color:var(--mute)}
+#results h3{font-size:clamp(26px,5vw,34px);color:var(--ink);margin:4px 0 18px;display:flex;align-items:center;gap:12px}
+#results h3::after{content:"";flex:1;border-top:3px dashed var(--line)}
 .card .tree{position:absolute;top:8px;right:10px;width:30px;height:38px;transform:rotate(6deg)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
 .btns .btn{flex:1 1 auto;min-height:46px;font-size:17px;padding:0 16px}
@@ -149,6 +167,7 @@ header p{font-size:clamp(18px,4.4vw,22px);margin:4px 0 0;font-weight:700;color:v
 footer{color:var(--mute);font-size:15px;text-align:center;padding:40px 16px 50px;font-family:Kalam,cursive}
 footer div:first-child{font-size:19px;margin-bottom:10px}footer .copy{font-family:Nunito,sans-serif;font-size:14px;max-width:520px;margin:2px auto 0}
 </style>
+  <section id="results" hidden></section>
   <section id="subject" hidden>
     <div class="classes" id="classes" role="group" aria-label="Klasse wählen"></div>
     <div id="topics"></div>
@@ -166,6 +185,8 @@ footer div:first-child{font-size:19px;margin-bottom:10px}footer .copy{font-famil
 // Freiwillige Zusatz-Quest (Stern + goldene Reißzwecke): zusätzlich zusatz:true
 // Alle anderen Übungen in Deutsch und Geografie bekommen automatisch Buch + rote Reißzwecke (Unterricht)
 // Saisonal (Tannenbaum + „Weihnachten“ auf dem Zettel): zusätzlich saison:'weihnachten'
+// Neu (Etikett „Neu“, verschwindet nach 14 Tagen von selbst): zusätzlich neu:'JJJJ-MM-TT' (Datum des Hochladens)
+// Fortschritt „angefangen“: die Startseite liest nur die Speicher der Übungen (Liste SPEICHER weiter unten, bei neuer Übung ergänzen)
 // Spiele & Rätsel: ganz unten bei „spiele“. Neuer Reiter (z. B. Ostern & Frühling): weiterer {k:'…', topics:[…]}-Block
 // Mit Niveaustufen: {n:'Name', d:'…', levels:[{l:'RS', url:'…'}, {l:'HS', url:'…'}]}
 const DATA = {
@@ -194,10 +215,10 @@ const DATA = {
   geografie: {name:'Geografie', kicker:'Der Kartenraum', sub:'Wähle deine Klasse.', color:'--geo', classes:[
     {k:'Klasse 5', topics:[
       {t:'Einführung: Was ist Geografie?', items:[
-        {n:'Kompis Weltreise', d:'Mit Roboter Kompi um die Erde: Fotos sortieren, Orte auf der Weltkarte finden und entdecken, was dich in Geografie bis Klasse 10 erwartet.', url:'geografie/was-ist-geografie/'}
+        {neu:'2027-01-02', n:'Kompis Weltreise', d:'Mit Roboter Kompi um die Erde: Fotos sortieren, Orte auf der Weltkarte finden und entdecken, was dich in Geografie bis Klasse 10 erwartet.', url:'geografie/was-ist-geografie/'}
       ]},
       {t:'Sonnensystem und Bewegungen der Erde', items:[
-        {n:'Kompis Reise durchs Sonnensystem', d:'Mit Kompi durchs All: Sonne, die acht Planeten, Sternbilder, Tag und Nacht und die Jahreszeiten. Bonus: Finsternisse.', url:'geografie/sonnensystem/'}
+        {neu:'2027-01-02', n:'Kompis Reise durchs Sonnensystem', d:'Mit Kompi durchs All: Sonne, die acht Planeten, Sternbilder, Tag und Nacht und die Jahreszeiten. Bonus: Finsternisse.', url:'geografie/sonnensystem/'}
       ]},
       {t:'Unsere Erde', items:[
         {n:'Himmelsrichtungen und Gradnetz', d:'Himmelsrichtungen, Kontinente, Globus und Gradnetz üben.', url:'geografie/unsere-erde/'}
@@ -205,12 +226,12 @@ const DATA = {
     ]},
     {k:'Klasse 6', topics:[
       {t:'Tiefland', items:[
-        {n:'Abenteuer Tiefland', d:'Unterwegs an der Mecklenburgischen Seenplatte: Merkmale und Entstehung des Tieflands, glaziale Serie, Landschaften und Seen.', url:'geografie/tiefland-quest/'},
-        {n:'Glück auf! Die Kohle-Quest', d:'Wie Kohle entstanden ist, wie sie im Tagebau und unter Tage abgebaut wird und was bei der Rekultivierung aus der Landschaft wird.', url:'geografie/kohle-quest/'}
+        {neu:'2026-12-29', n:'Abenteuer Tiefland', d:'Unterwegs an der Mecklenburgischen Seenplatte: Merkmale und Entstehung des Tieflands, glaziale Serie, Landschaften und Seen.', url:'geografie/tiefland-quest/'},
+        {neu:'2026-12-29', n:'Glück auf! Die Kohle-Quest', d:'Wie Kohle entstanden ist, wie sie im Tagebau und unter Tage abgebaut wird und was bei der Rekultivierung aus der Landschaft wird.', url:'geografie/kohle-quest/'}
       ]},
       {t:'Mittelgebirge', items:[
         {n:'Mittelgebirge Deutschlands', d:'Zuordnungsspiel zu den Mittelgebirgen.', url:'geografie/mittelgebirge/'},
-        {n:'Post aus den Mittelgebirgen', d:'Postkarten aus Harz und Schwarzwald: Merkmale und Entstehung der Mittelgebirge, unser Thüringer Wald.', url:'geografie/mittelgebirge-quest/'},
+        {neu:'2026-12-28', n:'Post aus den Mittelgebirgen', d:'Postkarten aus Harz und Schwarzwald: Merkmale und Entstehung der Mittelgebirge, unser Thüringer Wald.', url:'geografie/mittelgebirge-quest/'},
         {n:'Flusslauf-Quest', d:'Kanufahrt: Flüsse Deutschlands, Quelle und Mündung, Talformen und Flussabschnitte.', url:'geografie/flusslauf-quest/'}
       ]},
       {t:'Alpen', items:[
@@ -219,20 +240,20 @@ const DATA = {
     ]},
     {k:'Klasse 7', topics:[
       {t:'Südeuropa', items:[
-        {n:'Südeuropa auf der Karte', d:'Zuordnungsspiel: Finde die Länder Südeuropas, ihre Hauptstädte, die Meere, Inseln, Gebirge und Vulkane auf der Karte.', url:'geografie/topographie-suedeuropa/'},
-        {n:'Mit Nikos ans Mittelmeer', d:'Lernquest mit Olivenbauer Nikos: Klima, Pflanzen und Landwirtschaft im Mittelmeerraum – mit Mittelmeer-Diplom.', url:'geografie/suedeuropa-mittelmeer/'},
-        {n:'Feuerberge Italiens', d:'Lernquest mit Vulkanologin Giulia: Vulkane und Erdbeben in Italien – vom Ätna bis Pompeji, mit Feuerberg-Urkunde.', url:'geografie/vulkane-italien/'},
-        {n:'Bella Italia?', d:'Lernquest mit Reiseleiterin Sofia: Tourismus und Wirtschaft in Italien – von Rimini und Venedig bis zu den „zwei Italien“, mit Italien-Reisepass.', url:'geografie/italien-tourismus-wirtschaft/'}
+        {neu:'2026-12-26', n:'Südeuropa auf der Karte', d:'Zuordnungsspiel: Finde die Länder Südeuropas, ihre Hauptstädte, die Meere, Inseln, Gebirge und Vulkane auf der Karte.', url:'geografie/topographie-suedeuropa/'},
+        {neu:'2026-12-26', n:'Mit Nikos ans Mittelmeer', d:'Lernquest mit Olivenbauer Nikos: Klima, Pflanzen und Landwirtschaft im Mittelmeerraum – mit Mittelmeer-Diplom.', url:'geografie/suedeuropa-mittelmeer/'},
+        {neu:'2026-12-26', n:'Feuerberge Italiens', d:'Lernquest mit Vulkanologin Giulia: Vulkane und Erdbeben in Italien – vom Ätna bis Pompeji, mit Feuerberg-Urkunde.', url:'geografie/vulkane-italien/'},
+        {neu:'2026-12-27', n:'Bella Italia?', d:'Lernquest mit Reiseleiterin Sofia: Tourismus und Wirtschaft in Italien – von Rimini und Venedig bis zu den „zwei Italien“, mit Italien-Reisepass.', url:'geografie/italien-tourismus-wirtschaft/'}
       ]},
       {t:'Einführung Afrika', items:[
-        {n:'Die Welt in Kulturerdteilen', d:'Übung mit Pilotin Ayana: Was ist ein Kulturerdteil? Stumme Weltkarte mit allen zehn Kulturerdteilen beschriften und Orient und Subsahara-Afrika gegenüberstellen – mit Weltentdecker-Urkunde (Basis und Plus).', url:'geografie/kulturerdteile/'},
+        {neu:'2026-12-27', n:'Die Welt in Kulturerdteilen', d:'Übung mit Pilotin Ayana: Was ist ein Kulturerdteil? Stumme Weltkarte mit allen zehn Kulturerdteilen beschriften und Orient und Subsahara-Afrika gegenüberstellen – mit Weltentdecker-Urkunde (Basis und Plus).', url:'geografie/kulturerdteile/'},
         {n:'Afrika auf der Karte', d:'Zuordnungsspiel: Finde die Länder Afrikas, ihre Hauptstädte und die Meere rund um den Kontinent auf der Karte.', url:'geografie/topographie-afrika/'},
-        {n:'Mit Ayana über Afrika', zusatz:true, d:'Freiwillige Lern-Quest mit Pilotin Ayana: Afrikas fünf Regionen mit Ländern und Hauptstädten, Landschaften, Völkern, Sprachen und Reisezielen – mit Bonus Afrikas Rekorde und Afrika-Reisepass (Basis und Plus).', url:'geografie/afrika-regionen/'},
-        {n:'Imanis Afrika-Küche', zusatz:true, d:'Freiwillige Lern-Quest mit der Köchin Imani aus Nairobi: Kaffee, Baumwolle, Maniok, Rohstoffe im Handy, Entwicklung, Kunst, Musik, Sport und Küche – mit Bonus Einkaufskorb und Goldener Kaffeebohne (Basis und Plus).', url:'geografie/afrika-kueche/'}
+        {neu:'2026-12-27', n:'Mit Ayana über Afrika', zusatz:true, d:'Freiwillige Lern-Quest mit Pilotin Ayana: Afrikas fünf Regionen mit Ländern und Hauptstädten, Landschaften, Völkern, Sprachen und Reisezielen – mit Bonus Afrikas Rekorde und Afrika-Reisepass (Basis und Plus).', url:'geografie/afrika-regionen/'},
+        {neu:'2026-12-27', n:'Imanis Afrika-Küche', zusatz:true, d:'Freiwillige Lern-Quest mit der Köchin Imani aus Nairobi: Kaffee, Baumwolle, Maniok, Rohstoffe im Handy, Entwicklung, Kunst, Musik, Sport und Küche – mit Bonus Einkaufskorb und Goldener Kaffeebohne (Basis und Plus).', url:'geografie/afrika-kueche/'}
       ]},
       {t:'Kolonialismus in Afrika', items:[
-        {n:'Zeitreise mit Ama', d:'Lern-Quest mit Ama aus Accra: Was ist Kolonialismus, Sklavenhandel, Wettlauf um Afrika, Grenzen mit dem Lineal, Sprachen, Rohstoffe und Kakao – mit Bonus Fairtrade und Zeitreise-Pass (Basis und Plus).', url:'geografie/kolonialismus-afrika/'},
-        {n:'Der lange Weg zur Freiheit', zusatz:true, d:'Freiwillige Lern-Quest mit Thandi und ihrer Gogo aus Soweto: Buren, Apartheid, Widerstand, Nelson Mandela, Regenbogennation und Südafrika heute – mit Bonus Ubuntu und Mandela-Medaille (Basis und Plus).', url:'geografie/suedafrika-geschichte/'}
+        {neu:'2026-12-26', n:'Zeitreise mit Ama', d:'Lern-Quest mit Ama aus Accra: Was ist Kolonialismus, Sklavenhandel, Wettlauf um Afrika, Grenzen mit dem Lineal, Sprachen, Rohstoffe und Kakao – mit Bonus Fairtrade und Zeitreise-Pass (Basis und Plus).', url:'geografie/kolonialismus-afrika/'},
+        {neu:'2026-12-27', n:'Der lange Weg zur Freiheit', zusatz:true, d:'Freiwillige Lern-Quest mit Thandi und ihrer Gogo aus Soweto: Buren, Apartheid, Widerstand, Nelson Mandela, Regenbogennation und Südafrika heute – mit Bonus Ubuntu und Mandela-Medaille (Basis und Plus).', url:'geografie/suedafrika-geschichte/'}
       ]},
       {t:'Klima Afrikas', items:[
         {n:'Mit der Sonne durch Afrika', d:'Übungspfad mit bewegten Grafiken: Sonnenstand, Zenitalregen, Passatkreislauf, wandernde Regenzeit, Klimazonen, Klimadiagramme und Vegetation – mit Abschluss-Rätsel und Zusatz Monsun.', url:'geografie/klima-afrika/'}
@@ -244,19 +265,19 @@ const DATA = {
         {n:'Mit der Karawane durch die Sahara', d:'Lern-Quest mit Reisetagebuch: Wüstenarten, Passat, Dromedar, Tuareg, Oasen, Nil und Assuan-Staudamm – mit Bonusstationen und Karawanen-Diplom (Basis und Plus).', url:'geografie/wuesten-karawane/'}
       ]},
       {t:'Sahelzone', items:[
-        {n:'Am Ufer der Wüste', d:'Lern-Quest entlang der Grünen Mauer: Lage, Klima, Leben im Sahel, Desertifikation, Hilfe und was es Neues gibt – mit Uboro, Abedi, Farida und Tabita als Gastgebern, Bonusstation und Sahel-Diplom (Basis und Plus).', url:'geografie/sahelzone/'}
+        {neu:'2026-12-22', n:'Am Ufer der Wüste', d:'Lern-Quest entlang der Grünen Mauer: Lage, Klima, Leben im Sahel, Desertifikation, Hilfe und was es Neues gibt – mit Uboro, Abedi, Farida und Tabita als Gastgebern, Bonusstation und Sahel-Diplom (Basis und Plus).', url:'geografie/sahelzone/'}
       ]},
       {t:'Savannen', items:[
-        {n:'Auf Safari durch die Savannen', d:'Lern-Quest mit Rangerin Amara von Timbuktu bis in die Serengeti: Dornstrauch-, Trocken- und Feuchtsavanne, Klimadiagramme, Big Five und Savanne heute – mit Bonusstationen und Ranger-Diplom (Basis und Plus).', url:'geografie/savannen/'}
+        {neu:'2026-12-22', n:'Auf Safari durch die Savannen', d:'Lern-Quest mit Rangerin Amara von Timbuktu bis in die Serengeti: Dornstrauch-, Trocken- und Feuchtsavanne, Klimadiagramme, Big Five und Savanne heute – mit Bonusstationen und Ranger-Diplom (Basis und Plus).', url:'geografie/savannen/'}
       ]},
       {t:'Tropischer Regenwald', items:[
-        {n:'Abenteuer Regenwald', d:'Lern-Quest mit Tukan Tico durch drei Regenwälder: Lage, Stockwerkbau, Nährstoffkreislauf, Überlebenskünstler, Klima, Biodiversität, Schatzkiste, Zerstörung und Regenwald heute – mit Regenwald-Diplom (Basis und Plus).', url:'geografie/regenwald/'}
+        {neu:'2026-12-22', n:'Abenteuer Regenwald', d:'Lern-Quest mit Tukan Tico durch drei Regenwälder: Lage, Stockwerkbau, Nährstoffkreislauf, Überlebenskünstler, Klima, Biodiversität, Schatzkiste, Zerstörung und Regenwald heute – mit Regenwald-Diplom (Basis und Plus).', url:'geografie/regenwald/'}
       ]},
       {t:'Nationalparks in Afrika', items:[
-        {n:'Auf Safari durch Afrika', zusatz:true, d:'Freiwillige Lern-Quest mit Tierfotografin Jule: Serengeti, Kruger, Etosha, Berggorillas, Okavango, Kilimandscharo, Tourismus und Bienenzäune – mit Wimmelbild, Packliste, gefährdeten Tieren und eigenem Safari-Album (Basis und Plus).', url:'geografie/nationalparks-afrika/'}
+        {neu:'2026-12-23', n:'Auf Safari durch Afrika', zusatz:true, d:'Freiwillige Lern-Quest mit Tierfotografin Jule: Serengeti, Kruger, Etosha, Berggorillas, Okavango, Kilimandscharo, Tourismus und Bienenzäune – mit Wimmelbild, Packliste, gefährdeten Tieren und eigenem Safari-Album (Basis und Plus).', url:'geografie/nationalparks-afrika/'}
       ]},
       {t:'Landwirtschaft', items:[
-        {n:'Mit dem Traktor durch die Landwirtschaft', d:'Lern-Quest mit Hofhund Bodo vom Thüringer Becken um die Welt: Landwirtschaftszonen, Welternährung, Agrarregionen Deutschlands, Alm und Hallig, Schweinehaltung, intensiv oder öko, Umwelt – mit Bonusstationen und Traktor-Führerschein (Basis und Plus).', url:'geografie/landwirtschaft/'}
+        {neu:'2026-12-23', n:'Mit dem Traktor durch die Landwirtschaft', d:'Lern-Quest mit Hofhund Bodo vom Thüringer Becken um die Welt: Landwirtschaftszonen, Welternährung, Agrarregionen Deutschlands, Alm und Hallig, Schweinehaltung, intensiv oder öko, Umwelt – mit Bonusstationen und Traktor-Führerschein (Basis und Plus).', url:'geografie/landwirtschaft/'}
       ]}
     ]},
     {k:'Klasse 8', topics:[
@@ -392,17 +413,37 @@ const TREE = '<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1 L19 11 
 const BOOK = '<svg class="sym" viewBox="0 0 32 32" role="img" aria-label="Unterricht"><path d="M16 8 C12 5.5 7 5.5 3 7 V26 C7 24.5 12 24.5 16 27 C20 24.5 25 24.5 29 26 V7 C25 5.5 20 5.5 16 8Z" fill="#fff8e6" stroke="#2b5f7d" stroke-width="2" stroke-linejoin="round"/><path d="M16 8 V27" stroke="#2b5f7d" stroke-width="2"/><path d="M6.5 11.5 C9 11 11 11 13 12 M6.5 15.5 C9 15 11 15 13 16 M19 12 C21 11 23 11 25.5 11.5 M19 16 C21 15 23 15 25.5 15.5" stroke="#2b5f7d" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
 const STAR = '<svg class="sym" viewBox="0 0 32 32" role="img" aria-label="Freiwillige Zusatz-Quest"><path d="M16 2.5 L20.1 11 L29.4 12.3 L22.6 18.8 L24.3 28 L16 23.6 L7.7 28 L9.4 18.8 L2.6 12.3 L11.9 11Z" fill="#e8b33a" stroke="#7d5a1c" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const MIT_SYMBOL = {deutsch:1, geografie:1};
+// ---------- Fortschritt (nur auf diesem Gerät) ----------
+// Die Startseite liest die Speicher der Übungen nur, sie ändert sie nie.
+const SPEICHER = {'deutsch/adventskalender-zeitformen/': ['adventskalender-zeitformen-v1'], 'deutsch/escape-room-rs/': ['escape-wortarten-klick-v1'], 'deutsch/escape-room-weihnachten/': ['escape-weihnachten-v3-'], 'deutsch/escape-room-zeitformen-hs/': ['escape-zeitformen-hs-v1'], 'deutsch/escape-room-zeitformen-rs/': ['escape-zeitformen-rs-v2'], 'deutsch/lernpfad-zeitformen-passiv/': ['lernpfad-zeitformen-passiv-v2'], 'deutsch/wortarten-tabelle/': ['wortarten-uebung-v1'], 'deutsch/wortarten-uebung/': ['wortarten-uebung-v4'], 'geografie/afrika-kueche/': ['kue_'], 'geografie/afrika-regionen/': ['reg_'], 'geografie/alpen-expedition/': ['alpenquest_v1'], 'geografie/amerika-laender-hauptstaedte/': ['amerikaLH'], 'geografie/atlas-expedition-weihnachten-klasse-8/': ['fridolin-expedition'], 'geografie/escape-room-gradnetz/': ['fridolin-escape'], 'geografie/flusslauf-quest/': ['flusslauf_kanu_v2'], 'geografie/gradnetz-trainer/': ['gradnetz'], 'geografie/italien-tourismus-wirtschaft/': ['ita_'], 'geografie/klima-afrika/': ['afk_'], 'geografie/kohle-quest/': ['kohlequest_v1'], 'geografie/kolonialismus-afrika/': ['kol_'], 'geografie/kulturerdteile/': ['ked_'], 'geografie/landwirtschaft/': ['agr_'], 'geografie/mittelgebirge-quest/': ['mittelgebirgequest_v1'], 'geografie/nationalparks-afrika/': ['saf_'], 'geografie/suedafrika-geschichte/': ['sag_'], 'geografie/nordamerika-landschaften-klima/': ['naLandKlima'], 'geografie/orientalische-stadt/': ['ors_'], 'geografie/regenwald/': ['rgw_'], 'geografie/sahelzone/': ['sah_'], 'geografie/savannen/': ['sav_'], 'geografie/sonnensystem/': ['sonnensystem5_name','sonnensystem5_v1'], 'geografie/suedeuropa-mittelmeer/': ['med_'], 'geografie/tiefland-quest/': ['tieflandquest_v2'], 'geografie/topographie-afrika/': ['topoAfrika_badges'], 'geografie/topographie-suedeuropa/': ['topoSued_badges'], 'geografie/unsere-erde/': ['unsereErde5_name','unsereErde5_rakete_v1'], 'geografie/usa-staedte/': ['usaStaedte'], 'geografie/usa-wirtschaft/': ['usaWirtschaft'], 'geografie/vulkane-italien/': ['vul_'], 'geografie/was-ist-geografie/': ['geoEinstieg5_name','geoEinstieg5_v1'], 'geografie/wuesten-karawane/': ['wue_'], 'geografie/zeitzonen-reise/': ['zz-reise'], 'spiele/fridolins-weltreise/': ['fridolin-weltreise-1'], 'spiele/malstudio/': ['fridolins-malstudio-1'], 'spiele/plaetzchen-krimi/': ['plaetzchen-krimi-1'], 'spiele/quizduell/': ['fridolin-duell-1'], 'spiele/weihnachtspost/': ['weihnachtspost-1']};
+const ordner = u => (u||'').split('?')[0].replace(/[^/]*$/,'');
+const lsKeys = (()=>{try{return Object.keys(localStorage)}catch(e){return []}})();
+const GEOEFFNET = (()=>{try{return JSON.parse(localStorage.getItem('lw_geoeffnet')||'{}')||{}}catch(e){return {}}})();
+const leer = v => v==null || v==='' || v==='{}' || v==='[]' || v==='null';
+function status(it){
+  const us = it.levels ? it.levels.map(l=>ordner(l.url)) : [ordner(it.url)];
+  const an = us.some(u => (SPEICHER[u]||[]).some(p => lsKeys.some(k => k.startsWith(p) && !leer((()=>{try{return localStorage.getItem(k)}catch(e){return null}})()))));
+  if(an) return 'auf';
+  return us.some(u => GEOEFFNET[u]) ? 'geo' : '';
+}
+document.addEventListener('click', e => { const a = e.target.closest('.card a.btn'); if(!a) return; GEOEFFNET[ordner(a.getAttribute('href'))] = new Date().toISOString().slice(0,10); try{localStorage.setItem('lw_geoeffnet', JSON.stringify(GEOEFFNET))}catch(err){} });
+const istNeu = it => { if(!it.neu) return false; const t = new Date(it.neu+'T12:00:00'); return (Date.now()-t)/864e5 < 14; };
+const PEN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>';
+const EYE2 = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 let curKey = '';
-function card(it){
+function card(it, wo){
   const sym = MIT_SYMBOL[curKey] ? (it.zusatz ? 'zus' : 'unt') : '';
   const xmas = it.saison === 'weihnachten';
   const tags = (it.tag ? `<span class="tag">${esc(it.tag)}</span>` : (it.esc ? '<span class="tag">Rätsel</span>' : ''))
-    + (xmas ? `<span class="tag xmas">${TREE}Weihnachten</span>` : '');
+    + (xmas ? `<span class="tag xmas">${TREE}Weihnachten</span>` : '')
+    + (istNeu(it) ? '<span class="tag neu">Neu</span>' : '');
+  const st = status(it);
+  const stat = st==='auf' ? `<span class="stat auf">${PEN}angefangen</span>` : st==='geo' ? `<span class="stat">${EYE2}schon geöffnet</span>` : '';
   const tag = tags ? `<div class="tags">${tags}</div>` : '';
   const btns = it.levels
     ? it.levels.map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.l)}</a>`).join('')
     : `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${it.esc?'Code knacken →':'Los geht’s →'}</a>`;
-  return `<article class="card${it.esc?' esc':''}${sym?' '+sym:''}">${sym==='zus'?STAR:sym==='unt'?BOOK:''}${xmas ? `<span class="tree">${TREE}</span>` : ''}${tag}<h4>${esc(it.n)}</h4><p>${esc(it.d||'')}</p><div class="btns">${btns}</div></article>`;
+  return `<article class="card${it.esc?' esc':''}${sym?' '+sym:''}">${sym==='zus'?STAR:sym==='unt'?BOOK:''}${xmas ? `<span class="tree">${TREE}</span>` : ''}${tag}${wo ? `<p class="where">${esc(wo)}</p>` : ''}<h4>${esc(it.n)}</h4><p>${esc(it.d||'')}</p>${stat}<div class="btns">${btns}</div></article>`;
 }
 const LOOK = {geografie:{kicker:'Der Kartenraum', fc:'var(--sea)'}, deutsch:{kicker:'Die Schreibstube', fc:'var(--red)'}, spiele:{kicker:'Die Schatztruhe', fc:'var(--green)', sub:'Such dir ein Abenteuer aus.', was:'Bereich wählen', leer:'Hier kommen bald neue Spiele dazu.'}};
 function showSubject(key){
@@ -420,11 +461,28 @@ function showSubject(key){
     : `<p class="empty">${LOOK[key].leer || `Hier kommen bald Übungen für ${esc(c.k)} dazu.`}</p>`;
   $('#classes').onclick = e => { const b = e.target.closest('.cls'); if(!b) return; chosen[key] = s.classes[+b.dataset.i].k; saveChosen(); showSubject(key); };
 }
+// ---------- Suche über alle Bereiche ----------
+const norm = t => String(t||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9 ]/g,' ');
+function suche(){
+  const q = norm($('#q').value).trim(); $('#qx').hidden = !$('#q').value;
+  if(q.length < 2){ $('#results').hidden = true; $('#results').innerHTML = ''; route(true); return; }
+  const w = q.split(/\s+/), hits = [];
+  for(const key of Object.keys(DATA)) for(const c of DATA[key].classes) for(const t of c.topics) for(const it of t.items){
+    const txt = norm([DATA[key].name, c.k, t.t, it.n, it.d].join(' '));
+    if(w.every(x => txt.includes(x))) hits.push([key, c, t, it]);
+  }
+  $('#start').hidden = true; $('#subject').hidden = true; $('#results').hidden = false;
+  $('#results').innerHTML = hits.length
+    ? `<h3>${hits.length} ${hits.length===1?'Übung':'Übungen'} gefunden</h3><div class="cards">${hits.map(([key,c,t,it]) => { curKey = key; return card(it, DATA[key].name+' · '+c.k+' · '+t.t); }).join('')}</div>`
+    : `<p class="empty">Dazu habe ich nichts gefunden. Versuch ein anderes Wort.</p>`;
+}
+$('#q').addEventListener('input', suche);
+$('#qx').addEventListener('click', () => { $('#q').value = ''; suche(); $('#q').focus(); });
 function showStart(){
   $('#kicker').textContent = 'Willkommen in der'; $('#title').textContent = 'Lernwelt'; $('#byline').hidden = false; $('#sub').textContent = 'Wähle deine Expedition.';
   $('#start').hidden = false; $('#subject').hidden = true; $('#backWrap').hidden = true;
 }
-function route(){ const h = location.hash.slice(1); if(DATA[h]) showSubject(h); else showStart(); window.scrollTo(0,0); }
+function route(keep){ if(!keep && $('#q').value){ $('#q').value=''; } $('#results').hidden = true; $('#qx').hidden = !$('#q').value; const h = location.hash.slice(1); if(DATA[h]) showSubject(h); else showStart(); if(!keep) window.scrollTo(0,0); }
 
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.go; }));
 $('#homeBtn').addEventListener('click', () => { if(location.hash) location.hash = ''; else route(); });

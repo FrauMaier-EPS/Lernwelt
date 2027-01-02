@@ -3,8 +3,8 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('saf_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('saf_' + k, JSON.stringify(v)); } catch (e) {} }
+  get(k, d) { try { const v = localStorage.getItem('sag_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('sag_' + k, JSON.stringify(v)); } catch (e) {} }
 };
 let LV = store.get('lv', 'basis');
 let DONE = store.get('done', {});
