@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="../../lw-fertig.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kompis Reise durchs Sonnensystem</title>
 <link rel="stylesheet" href="../../schriften/schriften.css">
@@ -552,7 +552,7 @@ function pass(){
   hdr.classList.add('in');setStars();document.getElementById('ttl').textContent='Weltraum-Pass';document.getElementById('sub').textContent='Kompis Reise durchs Sonnensystem';
   const fin=ST.filter((s,i)=>!s.bonus&&SAVE[i]).length,got=ST.reduce((a,x,i)=>a+(x.bonus?0:(SAVE[i]||0)),0);
   if(fin<MAIN){app.innerHTML=kompi(`Den Weltraum-Pass bekommst du, wenn du alle ${MAIN} Stationen geschafft hast. Dir fehlen noch ${MAIN-fin}.`)+`<div class="nav"><button class="btn" data-go="h">Zur Übersicht</button></div>`;return}
-  app.innerHTML=`<div class="ausweis"><div class="bot" data-pic="kompi">${botHTML()}</div><h2>Weltraum-Pass</h2><p>Hiermit bestätigt Kompi:</p><input id="nm" value="${esc(NAME)}" placeholder="Dein Name" aria-label="Dein Name" maxlength="40"><p>kennt das Sonnensystem, die acht Planeten und weiß, wie Tag und Nacht und die Jahreszeiten entstehen.</p><p style="font-size:26px;color:var(--acc)">${got} von ${MAIN*3} Sternen</p><p>${ST.map((s,i)=>SAVE[i]?`<span style="font-size:34px" title="${s.bname}">${s.badge}</span>`:'').join(' ')}</p></div><div class="nav"><button class="btn alt" data-go="h">Zur Übersicht</button></div>`;
+  window.lwFertig&&lwFertig();app.innerHTML=`<div class="ausweis"><div class="bot" data-pic="kompi">${botHTML()}</div><h2>Weltraum-Pass</h2><p>Hiermit bestätigt Kompi:</p><input id="nm" value="${esc(NAME)}" placeholder="Dein Name" aria-label="Dein Name" maxlength="40"><p>kennt das Sonnensystem, die acht Planeten und weiß, wie Tag und Nacht und die Jahreszeiten entstehen.</p><p style="font-size:26px;color:var(--acc)">${got} von ${MAIN*3} Sternen</p><p>${ST.map((s,i)=>SAVE[i]?`<span style="font-size:34px" title="${s.bname}">${s.badge}</span>`:'').join(' ')}</p></div><div class="nav"><button class="btn alt" data-go="h">Zur Übersicht</button></div>`;
   app.querySelector('#nm').oninput=e=>{NAME=e.target.value;try{localStorage.setItem(NK,NAME)}catch(err){}};scrollTo(0,0);
 }
 function route(){if(window.closeGl)closeGl();const h=location.hash;const m=h.match(/^#station-(\d+)$/);if(m&&+m[1]>=1&&+m[1]<=ST.length)station(+m[1]-1);else if(h==='#pass')pass();else home()}

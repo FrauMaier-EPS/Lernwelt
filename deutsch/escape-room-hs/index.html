@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><script src="../../lw-fertig.js"></script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Wortarten-Escape-Room HS</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="../../schriften/schriften.css">
@@ -423,7 +423,7 @@ function openLock(){
     }else{errors++;const k=$("#card");k.classList.remove("shake");void k.offsetWidth;k.classList.add("shake");fb("no","Das war nicht das Codewort. Lies die Buchstaben oben in der richtigen Reihenfolge.")}};
   $("#open").onclick=run;c.addEventListener("keydown",e=>{if(e.key==="Enter")run()});
 }
-function finish(){
+function finish(){window.lwFertig&&lwFertig();
   clearInterval(tick);const ms=Date.now()-t0;
   $("#game").style.display="none";$("#end").style.display="block";
   $("#endtxt").textContent=(name?name+", du":"Du")+" hast alle drei Räume gelöst und die Truhe geöffnet. Der Schlüssel liegt drin, die Tür geht auf. Hervorragende Wortarten-Arbeit!";

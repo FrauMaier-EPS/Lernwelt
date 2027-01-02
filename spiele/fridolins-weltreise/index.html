@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head><meta charset="utf-8"><script src="../../lw-fertig.js"></script>
 <title>Fridolins Weltreise</title>
 <meta name="claude:search" content="Weihnachtliches Escape-Game für Schulklassen auf dem Tablet. Teams reisen mit Elf Fridolin und Rentier Rudi über eine Weltkarte, lösen in acht Ländern je ein Rätsel und sammeln Buchstaben für ein Lösungswort in Bethlehem. Zwei Schwierigkeitsstufen, Tipps, Plätzchenpunkte und digitale Ausmalbilder am Schluss. Winterliche Nachtfarben mit gemaltem Schlittenbild.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -277,7 +277,7 @@ $('chk').onclick=()=>{const r=api.check();if(r!==true){$('msg').textContent=r;re
   S.done[cur.id]=3-(S.tips[cur.id]||0);S.order.push(cur.id);$('msg').textContent='';if(cur.id==='wort')S.end=true;save();
   if(cur.id==='be')return open('wort');if(cur.id==='wort')return finale();$('ctl').hidden=true;tipsDraw();won()};
 function won(){$('body').inert=true;$('won').innerHTML=`<div class="won"><div class="big">${cur.L}</div><div><h3 style="margin:0 0 8px">Geschafft! ${S.done[cur.id]} Plätzchen für euch.</h3><p>${cur.fact}</p><button id="wk" style="color:var(--ink)">Weiter reisen</button></div></div>`;$('wk').onclick=home;$('won').scrollIntoView({block:'nearest'})}
-function finale(){home();const c=Object.values(S.done).reduce((a,b)=>a+b,0);say('Frohe Weihnachten, Team '+S.team+'!',`<p class="f" style="font-size:34px;color:var(--r)">IMMANUEL</p><p>„Gott mit uns“: So wird Jesus im Matthäusevangelium genannt. Ob in Island, Mexiko oder Japan, das ist die Botschaft hinter dem Fest.</p><p>Ihr habt <b>${c} von 30 Plätzchen</b> gesammelt. Zur Belohnung ist das Malstudio geöffnet.</p>`,[['Ins Malstudio',studio],['Zur Karte']])}
+function finale(){window.lwFertig&&lwFertig();home();const c=Object.values(S.done).reduce((a,b)=>a+b,0);say('Frohe Weihnachten, Team '+S.team+'!',`<p class="f" style="font-size:34px;color:var(--r)">IMMANUEL</p><p>„Gott mit uns“: So wird Jesus im Matthäusevangelium genannt. Ob in Island, Mexiko oder Japan, das ist die Botschaft hinter dem Fest.</p><p>Ihr habt <b>${c} von 30 Plätzchen</b> gesammelt. Zur Belohnung ist das Malstudio geöffnet.</p>`,[['Ins Malstudio',studio],['Zur Karte']])}
 
 /* ---------- Malstudio ---------- */
 const W=760,HH=1074,cv=$('cv'),cx=cv.getContext('2d',{willReadFrequently:true}),PAL=['#d8343f','#f08a2c','#ffd24a','#3f8a4f','#9ed08a','#1f7f86','#6cc3ff','#22466f','#7a4fa3','#f59ac0','#f6cfae','#b9834f','#6b4327','#b9c4d0','#3a3f4a','#ffffff'];

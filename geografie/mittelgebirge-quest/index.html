@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="../../lw-fertig.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Post aus den Mittelgebirgen</title>
 <link rel="stylesheet" href="../../schriften/schriften.css">
@@ -2434,7 +2434,7 @@ try {
   });
 } catch (e) {
 }
-function cert(kind) {
+function cert(kind) { if (kind !== "bf") window.lwFertig&&lwFertig();
   stopAudio();
   kind = kind || "gipfel";
   const BF = kind === "bf";

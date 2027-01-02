@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><script src="../../lw-fertig.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Übung Zeitformen</title>
 <style>
@@ -289,7 +289,7 @@ let endBox;
 function finish() { endBox = el("div", "end"); app.appendChild(endBox); updateEnd(); }
 function updateEnd() {
   const max = state.t1max + T2.length + T3.length * 2, got = state.t1 + state.t2 + state.t3;
-  const done = ["t1", "t2", "t3"].every(k => state.checks[k]);
+  const done = ["t1", "t2", "t3"].every(k => state.checks[k]); if (done) window.lwFertig&&lwFertig();
   if (!done) { endBox.innerHTML = "<b>Gesamtergebnis</b><br>Prüfe alle drei Aufgaben, dann siehst du hier dein Ergebnis."; return; }
   const p = got / max, s = p >= .8 ? "😀" : p >= .5 ? "😐" : "☹️";
   const msg = p >= .8 ? "Super! Du kannst die Zeitformen!" : p >= .5 ? "Gar nicht schlecht! Übe die roten Stellen noch einmal." : "Übe weiter! Schau dir die Hilfekarte oder den Lernpfad an.";

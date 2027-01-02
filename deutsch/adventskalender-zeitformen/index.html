@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><script src="../../lw-fertig.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adventskalender Zeitformen</title>
 <style>
@@ -151,7 +151,7 @@ function render() {
   const cnt = Object.keys(st.done).length, stars = Object.values(st.done).filter(v => v === 1).length;
   $("stat").textContent = `Geöffnet: ${cnt} von 24 · ⭐ beim ersten Versuch richtig: ${stars}`;
   const f = $("final");
-  if (cnt === 24) {
+  if (cnt === 24) {window.lwFertig&&lwFertig();
     f.style.display = "block";
     const msg = stars >= 20 ? "Unglaublich! Du bist ein echter Zeitheld!" : stars >= 14 ? "Stark! Die Zeitformen hast du richtig gut drauf." : "Geschafft! Schau dir die Türchen ohne Stern noch einmal an.";
     f.innerHTML = `<div class="big">🎁</div><b>Lösungssatz: ${SOLUTION.join(" ")}!</b><br>${msg}<br>⭐ ${stars} von 24 Sternen`;

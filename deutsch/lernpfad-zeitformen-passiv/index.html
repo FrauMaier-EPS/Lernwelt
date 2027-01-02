@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="../../lw-fertig.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lernpfad Zeitformen und Aktiv/Passiv</title>
 <style>
@@ -457,7 +457,7 @@ function renderTest(app){
     app.appendChild(card);
   });
   const row = el("div", "row");
-  if (!st.testDone) { const b = el("button", "btn blue", "Test auswerten"); b.onclick = () => { st.testDone = true; save(); render(); window.scrollTo(0, 0); }; row.appendChild(b); }
+  if (!st.testDone) { const b = el("button", "btn blue", "Test auswerten"); b.onclick = () => { st.testDone = true; save(); window.lwFertig&&lwFertig(); render(); window.scrollTo(0, 0); }; row.appendChild(b); }
   else { const b = el("button", "btn blue", "Test noch einmal machen"); b.onclick = () => { st.testAns = {}; st.testDone = false; save(); render(); window.scrollTo(0, 0); }; row.appendChild(b); }
   const h = el("button", "btn secondary", "Übersicht"); h.onclick = () => go("home"); row.appendChild(h);
   app.appendChild(row);

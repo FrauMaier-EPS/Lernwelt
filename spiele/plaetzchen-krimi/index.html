@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head><meta charset="utf-8"><script src="../../lw-fertig.js"></script>
 <title>Der Plätzchen-Krimi</title>
 <meta name="claude:search" content="Weihnachtlicher Logikkrimi für Schulklassen auf dem Tablet. Teams lesen Zeugenhinweise, kreuzen in einer Logiktabelle an, was nicht sein kann, und überführen den Plätzchendieb. Drei Fälle in zwei Schwierigkeitsstufen, mit Tipps und Sternen. Beerenrot und Lebkuchenbraun, gezeichnete Verdächtige, ein Elf unter der Lupe.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -202,7 +202,7 @@ $('an').onclick=e=>{const b=e.target.closest('button');if(b){ank[b.dataset.g]=b.
 $('ak').onclick=()=>{const c=C(),w=[c.th,...c.S[c.th]];if(w.some((_,i)=>!ank[i]))return $('am').textContent='Zu jeder Zeile gehört eine Angabe.';
  if(w.some((x,i)=>x!==ank[i])){S.abz[c.id]=(S.abz[c.id]||0)+1;save();head();$('am').textContent='Die Beweise reichen nicht: Mindestens eine Angabe ist falsch.';return}
  S.done[c.id]=sterne(c);save();ende()};
-function ende(){const c=C(),letzter=S.i===1,sum=list().reduce((a,x)=>a+(S.done[x.id]||0),0);
+function ende(){if(S.i===1)window.lwFertig&&lwFertig();const c=C(),letzter=S.i===1,sum=list().reduce((a,x)=>a+(S.done[x.id]||0),0);
  say(c.th+' ist überführt!',`<p>${c.end}</p><p><b>${S.done[c.id]} von 5 Sternen</b> für Team ${esc(S.team)}.</p>`+(letzter?`<p>Beide Fälle sind gelöst. Zusammen habt ihr <b>${sum} von 10 Sternen</b>. Fridolin und Rudi wünschen euch frohe Weihnachten!</p>`:'<p>Doch da klopft Rudi schon wieder ganz aufgeregt an die Tür …</p>'),
  letzter?[['Akte ansehen'],['Neu beginnen',reset]]:[['Zum nächsten Fall',()=>{S.i=1;save();akte()}]],pic(c.th))}
 function akte(){const c=C();undo=[];ank={};$('start').hidden=true;$('akte').hidden=false;$('ti').textContent=c.t;$('sy').textContent=c.story;$('sp').textContent=c.spur;$('msg').textContent=$('am').textContent='';

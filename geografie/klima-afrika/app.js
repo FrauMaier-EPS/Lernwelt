@@ -728,6 +728,7 @@ function startView() {
   <div class="pass"><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18" fill="var(--green)"/><path d="M-9 1 l6 6 l12 -13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${HAUPT.filter(s => stars(s).k === 3).length} von ${HAUPT.length} Stationen erforscht</div></div>
   <div class="trip">${ST.map((s, i) => { const k = stars(s); return `<a class="tc ${k.k === 3 ? 'full' : ''} ${s.zus ? 'zus' : ''}" href="#${s.id}"><img src="img/${TIMG[s.id]}.jpg" alt="" loading="lazy">${k.k === 3 ? '<span class="stamp">Erforscht</span>' : ''}<span class="nr">${s.zus ? '+' : i + 1}</span><span class="tx"><small>${s.ab}</small><span class="t">${s.title}</span><span class="st">${[1, 2, 3].map(n => STAR(n <= k.k)).join('')}</span></span></a>`; }).join('')}</div>
   ${HAUPT.every(s => stars(s).k === 3) ? '<div class="diplom"><h3>Afrika-Forscherin, Afrika-Forscher!</h3><p>Du hast alle Stationen mit drei Sternen erforscht. Super gemacht!</p></div>' : ''}`;
+  if (HAUPT.every(s => stars(s).k === 3)) window.lwFertig&&lwFertig();
   $$('.lvpick button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.lv === LV); b.onclick = () => setLV(b.dataset.lv); });
 }
 function stationView(s) {

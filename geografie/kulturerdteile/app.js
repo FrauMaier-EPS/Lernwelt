@@ -372,7 +372,7 @@ function showResult(s) {
   if (s.final) {
     const miss = ST.filter(x => !x.final && !x.bonus && !done(x)).map(x => NUM(x));
     if (miss.length) { box.className = 'result locked'; box.innerHTML = `<div><b>Fast geschafft!</b><span>Du hast die Prüfung bestanden. Für deine Weltentdecker-Urkunde fehlen dir noch die Stempel von Station ${miss.join(', ')}.</span></div>`; return; }
-    box.className = 'result open'; box.innerHTML = `<div class="finwrap">${diplomHTML()}</div>`; bindDiplom(); return;
+    box.className = 'result open'; window.lwFertig&&lwFertig(); box.innerHTML = `<div class="finwrap">${diplomHTML()}</div>`; bindDiplom(); return;
   }
   box.className = 'result open'; box.innerHTML = `<div class="rtext"><h3>Das hast du herausgefunden</h3>${s.result}</div>${albumPic(s)}${STAMP(true)}`;
 }

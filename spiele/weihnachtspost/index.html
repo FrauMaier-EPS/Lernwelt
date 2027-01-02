@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head><meta charset="utf-8"><script src="../../lw-fertig.js"></script>
 <title>Weihnachtspost aus aller Welt</title>
 <meta name="claude:search" content="Weihnachtliches Geografie-Rätsel für Schulklassen auf dem Tablet. Teams lesen zehn Briefe von Kindern aus verschiedenen Ländern und finden den Absender auf einer Weltkarte zum Antippen. Entfernung und Himmelsrichtung helfen nach Fehlversuchen. Dazu ein Schreibspiel mit verbotenen Wörtern. Postgelb mit Luftpoststreifen und Sammelbriefmarken.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -169,7 +169,7 @@ const punkte=()=>Object.values(S.done).reduce((a,b)=>a+b,0);
 function amt(){cur=null;show('amt');const n=Object.keys(S.done).length;$('tn').textContent='Postamt '+S.team;$('pk').innerHTML=`Zugestellt <b>${n} von 10</b> · Punkte <b>${punkte()}</b>`;
  $('al').textContent=n===10?'Alle Briefe sind zugeordnet. Seht euch eure Markensammlung an oder schreibt selbst Post!':'Welchen Brief öffnet ihr? Die Reihenfolge ist egal.';
  $('env').innerHTML=BR.map((b,i)=>{const d=b.id in S.done;return`<button data-i="${i}"><span><span class="n">${b.von}</span><small>${d?nm(b.id):'Absender verwischt'}</small>${d?`<small>${S.done[b.id]} ${S.done[b.id]===1?'Punkt':'Punkte'}</small>`:''}</span>${d?mark(b.id):'<span class="leer"></span>'}</button>`}).join('');
- if(n===10&&!S.end){S.end=true;save();say('Die Post ist zugestellt!',`<p>Alle zehn Kinder bekommen eine Antwort. Team ${esc(S.team)} hat <b>${punkte()} von 30 Punkten</b> und eine vollständige Markensammlung.</p><p>So verschieden die Bräuche sind: Gefeiert wird überall dieselbe Geburt.</p>`,[['Selbst Post schreiben',eigen],['Zur Sammlung']])}}
+ if(n===10&&!S.end){S.end=true;save();window.lwFertig&&lwFertig();say('Die Post ist zugestellt!',`<p>Alle zehn Kinder bekommen eine Antwort. Team ${esc(S.team)} hat <b>${punkte()} von 30 Punkten</b> und eine vollständige Markensammlung.</p><p>So verschieden die Bräuche sind: Gefeiert wird überall dieselbe Geburt.</p>`,[['Selbst Post schreiben',eigen],['Zur Sammlung']])}}
 $('env').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};
 
 /* Karte */

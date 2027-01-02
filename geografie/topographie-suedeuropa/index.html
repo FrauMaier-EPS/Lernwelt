@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head><meta charset="utf-8"><script src="../../lw-fertig.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Topographie Südeuropas – Kartenreise ans Mittelmeer</title>
 <link rel="stylesheet" href="../../schriften/schriften.css">
@@ -152,7 +152,7 @@ hint.textContent=cat=="cap"?(selN!==null?D.land[selN]+" (Nr. "+s.L[selN]+") – 
 if(practice&&r==n)msg.textContent="Alles richtig – sehr gut!"}
 document.getElementById("check").onclick=()=>{const C=CATS[cat],s=S[cat],n=C.names.length;checked=true;const k=Object.keys(s.A),r=k.filter(x=>s.A[x]==x).length;draw();
 msg.textContent=k.length<n?r+" von "+k.length+" gesetzten Zuordnungen stimmen. Es fehlen noch "+(n-k.length)+".":r==n?"Alles richtig – sehr gut!":r+" von "+n+" richtig. Rote Markierungen kannst du antippen und neu zuordnen.";
-if(r==n){GOT[cat]=1;saveGot();drawBadges();award.innerHTML=bsvg(cat,true)+`<div><b>Abzeichen „${BADGE[cat][0]}“</b>Etappe geschafft – alle richtig im Test!</div>`;award.classList.add("show");award.scrollIntoView({behavior:"smooth",block:"nearest"})}};
+if(r==n){GOT[cat]=1;saveGot();if(Object.keys(CATS).every(c=>GOT[c]))window.lwFertig&&lwFertig();drawBadges();award.innerHTML=bsvg(cat,true)+`<div><b>Abzeichen „${BADGE[cat][0]}“</b>Etappe geschafft – alle richtig im Test!</div>`;award.classList.add("show");award.scrollIntoView({behavior:"smooth",block:"nearest"})}};
 document.getElementById("reset").onclick=()=>{fresh(cat);selN=selM=null;checked=false;msg.textContent="";award.classList.remove("show");draw()};
 document.querySelectorAll("#cat button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;xb();selN=selM=null;checked=false;msg.textContent="";award.classList.remove("show");document.querySelectorAll("#cat button").forEach(x=>x.classList.toggle("on",x==b));buildTray();draw()});
 document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{practice=b.dataset.m=="practice";checked=false;msg.textContent="";award.classList.remove("show");document.getElementById("check").hidden=practice;document.querySelectorAll("#mode button").forEach(x=>x.classList.toggle("on",x==b));draw()});

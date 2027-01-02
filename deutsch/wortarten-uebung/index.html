@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="../../lw-fertig.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Übung Wortarten</title>
 <style>
@@ -349,7 +349,7 @@ function check(fromRender){
   if (!fromRender && open === 0 && st.score[i] == null) {          // erster vollständiger Versuch zählt
     st.score[i] = pct; if (pct >= PASS * 100) st.passed[i] = true;
   }
-  if (open === 0 && right === total) st.done[i] = true;
+  if (open === 0 && right === total) st.done[i] = true; if (Object.keys(st.done).filter(k => st.done[k]).length >= NL) window.lwFertig&&lwFertig();
   save();
   $("result").textContent = `${right} von ${total} richtig (${pct} %).` + (open ? ` ${open} Lücken fehlen noch.` : "");
   const r = $("reflect"); r.innerHTML = "";

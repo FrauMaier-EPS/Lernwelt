@@ -61,7 +61,7 @@ function pic(id){ const b = C.bilder[id]; if(!b) return "";
   return `<figure class="kpic" data-nolex><img src="${b.src}" alt="${b.alt || ""}" onerror="this.parentNode.remove()"><figcaption>${b.cap || "KI-Bild"}</figcaption></figure>`; }
 function kap(items, cur){ return `<nav class="kap" aria-label="Kapitel">${items.map(it => `<button type="button" class="${it.ok ? "ok" : ""}${it.id === cur ? " cur" : ""}" data-kap="${it.id}" ${it.id === cur ? 'aria-current="step"' : ""}><span class="c">${it.nr}</span>${it.t}</button>`).join("")}</nav>`; }
 const SEAL = `<svg class="seal" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="27" fill="none" stroke="#C8643B" stroke-width="2.5"/><g fill="none" stroke="#0F3B46" stroke-width="1.6"><circle r="18"/><ellipse rx="7.5" ry="18"/><line x1="-18" x2="18"/></g></svg>`;
-function cert(o){
+function cert(o){window.lwFertig&&lwFertig();
   const d = new Date().toLocaleDateString("de-DE", {day:"numeric", month:"long", year:"numeric"});
   return `<div class="cert"><div class="ck">Zertifikat</div><h3>${o.titel}</h3><input type="text" aria-label="Dein Name" placeholder="Dein Name" autocomplete="off"><p>${o.text}</p><p class="meta">${o.meta || ""} · ${d}</p>${SEAL}<div class="kbtns" style="justify-content:center"><button class="kbtn" type="button" onclick="window.print()">Zertifikat drucken</button></div></div>`;
 }

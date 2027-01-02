@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="../../lw-fertig.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fridolin hat verschlafen</title>
 <link rel="stylesheet" href="../../schriften/schriften.css">
@@ -249,7 +249,7 @@ function schloss(){
   if(c===CODE){st.offen=true;st.ende=Date.now();save();ende()}else{fb.className='fb bad';fb.textContent='Klack … das Schloss bleibt zu. Prüft eure Ziffern und die Reihenfolge!'}});
  window.scrollTo({top:0,behavior:'smooth'});
 }
-function ende(){
+function ende(){window.lwFertig&&lwFertig();
  const min=st.start&&st.ende?Math.max(1,Math.round((st.ende-st.start)/60000)):null;
  V.innerHTML=`<h1>Geschafft!</h1><div class="hero"><img src="bilder/flug.jpg" alt="Fridolin fliegt mit Rudi und dem Schlitten über das Winterdorf"></div>
  <div class="story"><p>Das Schloss springt auf! Fridolin spannt Rudi vor den Schlitten, und mit Rudis leuchtender Nase fliegen sie los – nach Osten zuerst, denn dort ist zuerst Mitternacht.</p>${min?`<p><b>Ihr habt ${min} Minuten gebraucht.</b> Zeigt diesen Bildschirm eurer Lehrerin!</p>`:''}</div>

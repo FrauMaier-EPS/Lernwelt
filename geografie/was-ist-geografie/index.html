@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="../../lw-fertig.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kompis Weltreise – Was ist Geografie?</title>
 <link rel="stylesheet" href="../../schriften/schriften.css">
@@ -452,7 +452,7 @@ function ausweis(){
   hdr.classList.add('in');setStars();document.getElementById('ttl').textContent='Forscherausweis';document.getElementById('sub').textContent='Kompis Weltreise';
   const fin=ST.filter((_,i)=>SAVE[i]).length,got=ST.reduce((s,_,i)=>s+(SAVE[i]||0),0);
   if(fin<ST.length){app.innerHTML=kompi(`Den Forscherausweis bekommst du, wenn du alle ${ST.length} Stationen geschafft hast. Dir fehlen noch ${ST.length-fin}.`)+`<div class="nav"><button class="btn" data-go="h">Zur Übersicht</button></div>`;return}
-  app.innerHTML=`<div class="ausweis"><div class="bot" data-pic="kompi">${botHTML()}</div><h2>Forscherausweis</h2><p>Hiermit bestätigt Kompi:</p><input id="nm" value="${esc(NAME)}" placeholder="Dein Name" aria-label="Dein Name" maxlength="40"><p>hat die Weltreise geschafft und weiß jetzt, was man im Fach <b>Geografie</b> alles lernt.</p><p style="font-size:26px;color:var(--acc)">${starTxt(Math.round(got/ST.length))} · ${got} von ${ST.length*3} Sternen</p><p>${ST.map(s=>`<span style="font-size:34px" title="${s.bname}">${s.badge}</span>`).join(' ')}</p></div><div class="nav"><button class="btn alt" data-go="h">Zur Übersicht</button></div>`;
+  window.lwFertig&&lwFertig();app.innerHTML=`<div class="ausweis"><div class="bot" data-pic="kompi">${botHTML()}</div><h2>Forscherausweis</h2><p>Hiermit bestätigt Kompi:</p><input id="nm" value="${esc(NAME)}" placeholder="Dein Name" aria-label="Dein Name" maxlength="40"><p>hat die Weltreise geschafft und weiß jetzt, was man im Fach <b>Geografie</b> alles lernt.</p><p style="font-size:26px;color:var(--acc)">${starTxt(Math.round(got/ST.length))} · ${got} von ${ST.length*3} Sternen</p><p>${ST.map(s=>`<span style="font-size:34px" title="${s.bname}">${s.badge}</span>`).join(' ')}</p></div><div class="nav"><button class="btn alt" data-go="h">Zur Übersicht</button></div>`;
   app.querySelector('#nm').oninput=e=>{NAME=e.target.value;try{localStorage.setItem(NK,NAME)}catch(err){}};scrollTo(0,0);
 }
 function route(){if(window.closeGl)closeGl();const h=location.hash;const m=h.match(/^#station-(\d+)$/);if(m&&+m[1]>=1&&+m[1]<=ST.length)station(+m[1]-1);else if(h==='#ausweis')ausweis();else home()}

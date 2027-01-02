@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="../../lw-fertig.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mission Blauer Planet – Unsere Erde</title>
 <link rel="stylesheet" href="../../schriften/schriften.css">
@@ -590,7 +590,7 @@ function cert(){
   hdr.classList.add('in');setStars();document.getElementById('ttl').textContent='Missionsurkunde';document.getElementById('sub').textContent='Mission Blauer Planet';
   const fin=ST.filter((_,i)=>SAVE[i]).length,got=ST.reduce((s,_,i)=>s+(SAVE[i]||0),0);
   if(fin<ST.length){app.innerHTML=`<div class="intro"><div class="bot" data-pic="kompi">${botHTML()}</div><div class="say"><b>Kompi</b>Die Urkunde gibt es, wenn du alle ${ST.length} Abzeichen hast. Dir fehlen noch ${ST.length-fin}.</div></div><div class="nav"><button class="btn go" data-go="h">Zur Flugkarte</button></div>`;return}
-  app.innerHTML=`<div class="cert"><h2>Mission erfüllt!</h2><div class="patch">${rocketPatch()}</div>
+  window.lwFertig&&lwFertig();app.innerHTML=`<div class="cert"><h2>Mission erfüllt!</h2><div class="patch">${rocketPatch()}</div>
   <p>Hiermit wird bestätigt, dass</p><input id="nm" maxlength="40" placeholder="Dein Name" aria-label="Dein Name" value="${esc(NAME)}">
   <p>die <b>Mission Blauer Planet</b> erfolgreich abgeschlossen hat<br>und jetzt Expertin oder Experte für <b>Unsere Erde</b> ist.</p>
   <div class="row">${ST.map((_,i)=>badge(i)).join('')}</div>

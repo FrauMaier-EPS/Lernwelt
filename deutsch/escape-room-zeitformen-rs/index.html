@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="../../lw-fertig.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escape Room Zeitformen</title>
 <style>
@@ -438,7 +438,7 @@ function openFinalLock(){
     row.append(i, b, x); d.append(row, msg);
   });
 }
-function finishScreen(d){
+function finishScreen(d){window.lwFertig&&lwFertig();
   const min = Math.max(1, Math.round((st.end - st.start) / 60000));
   d.appendChild(el("h2", null, "🎉 Geschafft! Ihr seid zurück in eurer Zeit!"));
   d.appendChild(html("div", "story center", "Die Zeitmaschine brummt, funkelt – und bringt euch sicher in eure Zeit zurück. Professor Tempus lächelt:<br><i>„Wer die Zeitformen kennt, verliert sich nie in der Zeit.“</i><br><br>Eure Zeit: <b>" + min + (min === 1 ? " Minute" : " Minuten") + "</b>"));

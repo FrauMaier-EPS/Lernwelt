@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="../../lw-fertig.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escape Room Wortarten RS</title>
 <style>
@@ -440,7 +440,7 @@ function openFinalLock(){
     row.append(i, b, x); d.append(row, msg);
   });
 }
-function finishScreen(d){
+function finishScreen(d){window.lwFertig&&lwFertig();
   const min = Math.max(1, Math.round((st.end - st.start) / 60000));
   d.appendChild(el("h2", null, "🎉 Geschafft! Ihr seid entkommen!"));
   d.appendChild(html("div", "story center", "Das große Tor schwingt auf, und draußen geht gerade die Sonne auf.<br><i>„Wer die Wortarten kennt, findet immer den Weg nach draußen.“</i><br><br>Eure Zeit: <b>" + min + (min === 1 ? " Minute" : " Minuten") + "</b>"));

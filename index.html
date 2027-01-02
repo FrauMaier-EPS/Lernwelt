@@ -149,7 +149,7 @@ header p{font-size:clamp(18px,4.4vw,22px);margin:4px 0 0;font-weight:700;color:v
 .legende span{display:inline-flex;align-items:center;gap:8px}.legende svg{width:26px;height:26px}
 .tag.neu{background:var(--red);color:#fff8e6;transform:rotate(-2deg)}
 .stat{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-family:Kalam,cursive;font-weight:700;font-size:16px;color:var(--sea);border:2px dashed var(--sea);border-radius:999px;padding:0 10px;line-height:1.5}
-.stat.auf{color:var(--green);border-color:var(--green)}
+.stat.auf{color:var(--green);border-color:var(--green)} .stat.fertig{color:#fff8e6;background:var(--green);border:2px solid var(--green);transform:rotate(-2deg)}
 .stat svg{width:14px;height:14px}
 .where{font-size:14px;font-weight:800;color:var(--mute);margin:-2px 0 0}
 .suche{position:relative;max-width:460px;margin:14px auto 0}
@@ -186,7 +186,8 @@ footer div:first-child{font-size:19px;margin-bottom:10px}footer .copy{font-famil
 // Alle anderen Übungen in Deutsch und Geografie bekommen automatisch Buch + rote Reißzwecke (Unterricht)
 // Saisonal (Tannenbaum + „Weihnachten“ auf dem Zettel): zusätzlich saison:'weihnachten'
 // Neu (Etikett „Neu“, verschwindet nach 14 Tagen von selbst): zusätzlich neu:'JJJJ-MM-TT' (Datum des Hochladens)
-// Fortschritt „angefangen“: die Startseite liest nur die Speicher der Übungen (Liste SPEICHER weiter unten, bei neuer Übung ergänzen)
+// Fortschritt „geschafft“: meldet die Übung selbst über ../../lw-fertig.js und lwFertig() bei der Urkunde
+  // Fortschritt „angefangen“: die Startseite liest nur die Speicher der Übungen (Liste SPEICHER weiter unten, bei neuer Übung ergänzen)
 // Spiele & Rätsel: ganz unten bei „spiele“. Neuer Reiter (z. B. Ostern & Frühling): weiterer {k:'…', topics:[…]}-Block
 // Mit Niveaustufen: {n:'Name', d:'…', levels:[{l:'RS', url:'…'}, {l:'HS', url:'…'}]}
 const DATA = {
@@ -419,10 +420,10 @@ const SPEICHER = {'deutsch/adventskalender-zeitformen/': ['adventskalender-zeitf
 const ordner = u => (u||'').split('?')[0].replace(/[^/]*$/,'');
 const lsKeys = (()=>{try{return Object.keys(localStorage)}catch(e){return []}})();
 const GEOEFFNET = (()=>{try{return JSON.parse(localStorage.getItem('lw_geoeffnet')||'{}')||{}}catch(e){return {}}})();
-const leer = v => v==null || v==='' || v==='{}' || v==='[]' || v==='null';
+const GESCHAFFT = (()=>{try{return JSON.parse(localStorage.getItem('lw_geschafft')||'{}')||{}}catch(e){return {}}})(); const leer = v => v==null || v==='' || v==='{}' || v==='[]' || v==='null';
 function status(it){
   const us = it.levels ? it.levels.map(l=>ordner(l.url)) : [ordner(it.url)];
-  const an = us.some(u => (SPEICHER[u]||[]).some(p => lsKeys.some(k => k.startsWith(p) && !leer((()=>{try{return localStorage.getItem(k)}catch(e){return null}})()))));
+  if(us.some(u => GESCHAFFT[u])) return 'fertig'; const an = us.some(u => (SPEICHER[u]||[]).some(p => lsKeys.some(k => k.startsWith(p) && !leer((()=>{try{return localStorage.getItem(k)}catch(e){return null}})()))));
   if(an) return 'auf';
   return us.some(u => GEOEFFNET[u]) ? 'geo' : '';
 }
@@ -438,7 +439,7 @@ function card(it, wo){
     + (xmas ? `<span class="tag xmas">${TREE}Weihnachten</span>` : '')
     + (istNeu(it) ? '<span class="tag neu">Neu</span>' : '');
   const st = status(it);
-  const stat = st==='auf' ? `<span class="stat auf">${PEN}angefangen</span>` : st==='geo' ? `<span class="stat">${EYE2}schon geöffnet</span>` : '';
+  const stat = st==='fertig' ? `<span class="stat fertig">★ geschafft</span>` : st==='auf' ? `<span class="stat auf">${PEN}angefangen</span>` : st==='geo' ? `<span class="stat">${EYE2}schon geöffnet</span>` : '';
   const tag = tags ? `<div class="tags">${tags}</div>` : '';
   const btns = it.levels
     ? it.levels.map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.l)}</a>`).join('')

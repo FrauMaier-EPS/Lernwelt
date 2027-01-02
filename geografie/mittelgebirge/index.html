@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head><meta charset="utf-8"><script src="../../lw-fertig.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mittelgebirge-Wanderung</title>
 <link rel="stylesheet" href="../../schriften/schriften.css">
@@ -134,7 +134,7 @@ G.forEach(([m])=>{const c=chips[m],n=Object.keys(A).find(k=>A[k]==m);c.className
 stamps()}
 document.getElementById("check").onclick=()=>{checked=true;const done=Object.keys(A).length,right=Object.keys(A).filter(k=>A[k]==k).length;draw();
 msg.textContent=done<14?right+" von "+done+" gesetzten Zuordnungen stimmen. Es fehlen noch "+(14-done)+".":right==14?"Alle 14 richtig – sehr gut!":right+" von 14 richtig. Rot markierte Zuordnungen kannst du durch Antippen lösen und neu setzen.";
-if(right==14)award.scrollIntoView({behavior:"smooth",block:"center"})};
+if(right==14)window.lwFertig&&lwFertig();if(right==14)award.scrollIntoView({behavior:"smooth",block:"center"})};
 document.getElementById("reset").onclick=()=>{A={};selN=selM=null;checked=false;msg.textContent="";L=newL();reorder();draw()};
 document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{practice=b.dataset.m=="practice";checked=false;msg.textContent="";document.getElementById("check").hidden=practice;
 document.getElementById("passNote").textContent=practice?"Im Übungsmodus siehst du die Stempel sofort. Die Wandernadel gibt es nur im Test.":"Jedes richtig zugeordnete Gebirge bekommt einen Stempel.";

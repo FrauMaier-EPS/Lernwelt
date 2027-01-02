@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><script src="../../lw-fertig.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escape Room: Das verhexte Weihnachtsdorf</title>
 <style>
@@ -449,7 +449,7 @@ function nextRoom() {
   b.onclick = () => { st.room = (st.room || 0) + 1; save(); close(); render(); window.scrollTo(0, 0); };
   row.appendChild(b); box.appendChild(row);
 }
-function finale() {
+function finale() {window.lwFertig&&lwFertig();
   const box = $("box"); box.innerHTML = "";
   const f = el("div", "fin");
   f.innerHTML = `<img src="bilder/finale.jpg" alt="Fridolin und Rudi fliegen mit dem Schlitten über das Dorf"><h2 style="text-align:center;margin-top:10px">🎉 STERN – das Schloss springt auf! 🎉</h2><p style="text-align:center">Du hast alle 5 Räume geschafft!</p>
