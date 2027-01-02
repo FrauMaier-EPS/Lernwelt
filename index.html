@@ -52,6 +52,53 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gbox .btn{margin-top:14px;width:100%}
 .err{color:var(--red);font-weight:800;min-height:1.5em;margin-top:10px}
 </style>
+<style>
+.elternlink{background:none;border:0;font:800 15px Nunito,system-ui,sans-serif;color:var(--sea);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 8px;margin-top:6px}
+footer .elternlink{margin-top:4px}
+#eltern{border:2px solid var(--ink);border-radius:6px;background:var(--paper2);color:var(--ink);padding:0;width:min(640px,calc(100% - 24px));max-height:calc(100vh - 40px);box-shadow:6px 6px 0 rgb(58 40 23/.25)}
+#eltern::backdrop{background:rgb(58 40 23/.45)}
+#eltern .ein{padding:26px 24px 22px;overflow:auto}
+#eltern h2{font-size:32px;margin:0 40px 6px 0}
+#eltern h3{font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:18px;margin:18px 0 4px;color:var(--sea)}
+#eltern p,#eltern li{font-size:16.5px;line-height:1.55;margin:0 0 6px}
+#eltern ul{margin:0 0 6px;padding-left:20px}
+#eltern .zu{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);font:800 20px Nunito,sans-serif;color:var(--ink);cursor:pointer}
+#eltern .klein{font-size:14px;color:var(--mute);margin-top:16px}
+</style>
+<dialog id="eltern" aria-labelledby="elternT">
+<button class="zu" type="button" aria-label="Schließen" onclick="this.closest('dialog').close()">✕</button>
+<div class="ein">
+<h2 id="elternT">Für Eltern</h2>
+<p>Die Lernwelt ist eine Sammlung von Übungen, Lernpfaden und Rätseln, die Frau Maier für ihren Deutsch- und Geografieunterricht an der Emil-Petri-Schule Arnstadt selbst erstellt hat.</p>
+<h3>Wofür ist sie gedacht?</h3>
+<ul>
+<li>zum Üben vor Lernzielkontrollen</li>
+<li>zum Wiederholen und zum Nacharbeiten, wenn Ihr Kind eine Stunde verpasst hat</li>
+<li>für freiwillige Zusatzaufgaben (mit Stern gekennzeichnet)</li>
+</ul>
+<p>Viele Übungen gibt es in zwei Schwierigkeitsstufen. Ihr Kind kann selbst wählen.</p>
+<h3>Wie funktioniert sie?</h3>
+<ul>
+<li>Das Passwort bekommt Ihr Kind im Unterricht.</li>
+<li>Es gibt keine Anmeldung und kein Konto. Ihr Kind muss keinen Namen und keine E-Mail-Adresse angeben.</li>
+<li>Die Seite läuft im Browser auf Handy, Tablet oder Computer. Eine App ist nicht nötig.</li>
+<li>Die Lernwelt ist kostenlos und ohne Werbung.</li>
+</ul>
+<h3>Datenschutz</h3>
+<ul>
+<li>Sterne, Fortschritt und ein Name, den Ihr Kind vielleicht auf eine Urkunde schreibt, werden nur im Browser auf dem eigenen Gerät gespeichert. Die Lehrerin und die Schule sehen diese Daten nicht.</li>
+<li>Wer diese Daten entfernen möchte, löscht im Browser die Websitedaten dieser Seite.</li>
+<li>Die Seite lädt keine Schriften, Videos oder Programme von fremden Anbietern nach.</li>
+<li>Die Lernwelt liegt bei GitHub Pages (einem Dienst von Microsoft). Wie bei jeder Internetseite verarbeitet der Anbieter dabei technische Zugriffsdaten, zum Beispiel die IP-Adresse.</li>
+<li>Suchmaschinen sollen die Seite nicht anzeigen.</li>
+</ul>
+<h3>Bilder</h3>
+<p>Viele Bilder wurden mit künstlicher Intelligenz (KI) erstellt. Andere sind eigene Fotos oder frei nutzbare Bilder mit Quellenangabe.</p>
+<h3>Fragen?</h3>
+<p>Schreiben Sie Frau Maier gern über Edupage.</p>
+<p class="klein">Nichtkommerzielle Lernseite · Stand: Januar 2027</p>
+</div>
+</dialog>
 <section id="gate">
   <form class="gbox" id="gform">
     <svg viewBox="0 0 120 120" aria-hidden="true" id="gateRose"></svg>
@@ -68,6 +115,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
     <button type="submit" class="btn">Expedition starten →</button>
     <div class="err" id="err" aria-live="polite"></div>
+    <button type="button" class="elternlink" onclick="document.getElementById('eltern').showModal()">Informationen für Eltern</button>
   </form>
 </section>
 
@@ -173,7 +221,7 @@ footer div:first-child{font-size:19px;margin-bottom:10px}footer .copy{font-famil
     <div id="topics"></div>
   </section>
 </div>
-<footer><div>Viel Erfolg auf deiner Expedition!</div><div class="copy">© Erstellt von Daniela Maier (Dezember 2026) für die Schülerinnen und Schüler der Emil-Petri-Schule Arnstadt</div><div class="copy">Nichtkommerzielle Lernseite</div></footer>
+<footer><div>Viel Erfolg auf deiner Expedition!</div><div class="copy">© Erstellt von Daniela Maier (Dezember 2026) für die Schülerinnen und Schüler der Emil-Petri-Schule Arnstadt</div><div class="copy">Nichtkommerzielle Lernseite</div><button type="button" class="elternlink" onclick="document.getElementById('eltern').showModal()">Informationen für Eltern</button></footer>
 </div>
 
 <script>
