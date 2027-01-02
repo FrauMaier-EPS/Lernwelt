@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geo-Fünf · Klasse 7</title>
+<link rel="stylesheet" href="../../schriften/schriften.css">
+<style>
+/* Geo-Fünf: jeden Tag fünf Fragen aus allen Übungen von Klasse 7.
+   Stil wie die Klasse-7-Quests (Savannengelb, Regenwaldgrün, Fredoka/Nunito), dazu Tagesstempel im Logbuch. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8ea,#16130e);--card:light-dark(#ffffff,#221d16);--ink:light-dark(#2a2118,#f6ecdb);--mut:light-dark(#6d5d47,#c2b298);
+--line:light-dark(#ecdcbc,#3a3226);--sand:light-dark(#f6deae,#3b2f1c);--sun:#d9822b;--green:light-dark(#3f7d3a,#86c76f);
+--ok:light-dark(#1f8a4c,#5fd08f);--bad:light-dark(#c8362c,#ff7b70);--chip:light-dark(#fff1d6,#2e271d);--stamp:light-dark(#b2372a,#ff8a7a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,14px) 40px}
+a.back{display:inline-block;margin:14px 0 0;color:var(--mut);font-weight:800;text-decoration:none}
+a.back:hover{color:var(--ink)}
+/* Kopf */
+.hero{background:linear-gradient(135deg,var(--sand),var(--chip));border:2px solid var(--line);border-radius:22px;padding:22px 20px;margin:12px 0 18px;display:flex;gap:18px;align-items:center}
+.seal{flex:none;width:96px;height:96px;border-radius:50%;border:4px dashed var(--stamp);display:grid;place-items:center;color:var(--stamp);transform:rotate(-8deg);font-family:Fredoka,sans-serif;text-align:center;line-height:1}
+.seal b{display:block;font-size:46px;font-weight:700}
+.seal small{display:block;font-size:10px;font-weight:600;letter-spacing:.06em;margin-top:2px}
+.plak{display:inline-block;font-size:13px;font-weight:800;background:var(--green);color:light-dark(#fff,#16130e);border-radius:999px;padding:2px 12px;margin-bottom:6px}
+.hero h1{font-size:clamp(32px,8vw,46px)}
+.hero p{margin:4px 0 0;color:var(--mut)}
+/* Logbuch */
+.log{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:16px}
+.log h2{font-size:20px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.log h2 span{font-family:Nunito,sans-serif;font-size:15px;font-weight:800;color:var(--green)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--mut);text-align:center;line-height:1.05}
+.day.we{opacity:.45}.day.we.on,.day.we.today{opacity:1}
+.day.on{border:3px solid var(--stamp);color:var(--stamp);transform:rotate(-6deg);background:color-mix(in srgb,var(--stamp) 8%,transparent)}
+.day.on b{display:block;font-size:15px}
+.day.today{box-shadow:0 0 0 3px var(--sun)}
+/* Stufe */
+.lvpick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 4px}
+.lvpick button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px;text-align:left}
+.lvpick button[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset}
+.lvpick strong{display:block;font-family:Fredoka,sans-serif;font-size:20px;font-weight:600}
+.lvpick span{font-size:14px;color:var(--mut)}
+/* Karte */
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 18px}
+.dots{display:flex;gap:8px;margin-bottom:14px}
+.dots i{flex:1;height:10px;border-radius:99px;background:var(--line)}
+.dots i.r{background:var(--ok)}.dots i.f{background:var(--bad)}.dots i.c{background:var(--sun)}
+.src{font-size:13px;font-weight:800;color:var(--mut);margin-bottom:6px}
+.ctx{font-size:15px;color:var(--mut);margin:0 0 4px}
+.q{font-family:Fredoka,sans-serif;font-weight:500;font-size:clamp(21px,5vw,26px);line-height:1.25;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{border:2px solid var(--line);background:var(--chip);border-radius:14px;padding:12px 14px;text-align:left;font-weight:700;font-size:17px;line-height:1.35}
+.opts.tf .opt{text-align:center;font-size:19px}
+.opt:hover:not(:disabled){border-color:var(--sun)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:16px}
+.fb.ok{background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.fb.no{background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.fb b{display:block;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;margin-bottom:2px}
+.btn{display:inline-block;border:0;background:var(--green);color:#fff;border-radius:999px;padding:12px 22px;font-weight:800;font-size:17px;margin-top:16px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* Ergebnis */
+.done{text-align:center}
+.bigstamp{width:150px;height:150px;margin:4px auto 10px;border-radius:50%;border:5px solid var(--stamp);color:var(--stamp);display:grid;place-items:center;transform:rotate(-10deg);font-family:Fredoka,sans-serif;line-height:1;animation:stamp .5s cubic-bezier(.3,1.6,.5,1)}
+.bigstamp b{display:block;font-size:52px;font-weight:700}
+.bigstamp small{display:block;font-size:14px;font-weight:600;letter-spacing:.05em}
+@keyframes stamp{from{transform:rotate(-10deg) scale(2.2);opacity:0}to{transform:rotate(-10deg) scale(1);opacity:1}}
+.done h2{font-size:28px}
+.done p{color:var(--mut);margin:6px 0 0}
+.review{text-align:left;margin-top:16px;display:grid;gap:8px}
+.review div{border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px}
+.review div.no{border-color:color-mix(in srgb,var(--bad) 50%,var(--line))}
+.review em{font-style:normal;font-weight:800}
+.hint{font-size:14px;color:var(--mut);margin:10px 0 0}
+@media (max-width:480px){.hero{padding:18px 14px;gap:12px}.seal{width:76px;height:76px}.seal b{font-size:36px}.opts.tf{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../#geografie">← Zur Lernwelt</a>
+<header class="hero">
+  <div class="seal" aria-hidden="true"><div><b>5</b><small>PRO TAG</small></div></div>
+  <div><span class="plak">Klasse 7 · Geografie</span><h1>Geo-Fünf</h1><p>Jeden Tag fünf Fragen aus allen Themen der 7. Klasse. Was du falsch hattest, kommt bald wieder.</p></div>
+</header>
+<section class="log" id="log"></section>
+<main id="app"></main>
+</div>
+<script src="fragen.js"></script>
+<script>
+(function(){
+const KEY='geo5_k7';
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const TODAY=dstr(new Date());
+const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return dstr(d)};
+let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(!S||typeof S!=='object')S={};S.days=S.days||{};S.box=S.box||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ALL=(window.FRAGEN||[]);
+const byId={};ALL.forEach(q=>byId[q.id]=q);
+const pool=lv=>ALL.filter(q=>lv==='plus'?q.lv!=='b':q.lv!=='p');
+// Zufall mit Startwert (gleiche Fragen, wenn man die Seite neu lädt)
+function rng(seed){let h=1779033703^seed.length;for(let i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// Fünf Fragen wählen: zuerst fällige Wiederholungen (höchstens 2), dann neue, möglichst aus verschiedenen Themen
+function pick(lv,seed,exclude){
+  const r=rng(seed),P=shuffle(pool(lv),r).filter(q=>!exclude.includes(q.id));
+  const due=P.filter(q=>S.box[q.id]&&S.box[q.id].due<=TODAY).sort((a,b)=>S.box[a.id].k-S.box[b.id].k);
+  const fresh=P.filter(q=>!S.box[q.id]);
+  const later=P.filter(q=>S.box[q.id]&&S.box[q.id].due>TODAY).sort((a,b)=>S.box[a.id].due<S.box[b.id].due?-1:1);
+  const out=[],th=new Set();
+  const take=(list,max,strict)=>{for(const q of list){if(out.length>=5||max<=0)break;if(out.some(x=>x.id===q.id))continue;if(strict&&th.has(q.th))continue;out.push(q);th.add(q.th);max--}};
+  take(due,2,true);take(fresh,5,true);take(later,5,true);take(fresh,5,false);take(due,5,false);take(later,5,false);
+  return shuffle(out,r).map(q=>q.id);
+}
+// Antworten einer Frage aufbauen
+function options(q,lv,seed){
+  const r=rng(seed+q.id);
+  if(q.t==='tf')return{tf:1,list:[['Richtig',true],['Falsch',false]],right:q.a};
+  if(q.t==='cap'){const wrong=shuffle(q.pool,r).slice(0,lv==='plus'?3:2);return{list:shuffle([q.a,...wrong],r).map(o=>[o,o]),right:q.a}}
+  let idx=q.o.map((_,i)=>i);if(lv!=='plus'&&q.o.length>3){const w=shuffle(idx.filter(i=>i!==q.a),r).slice(0,2);idx=[q.a,...w]}
+  return{list:shuffle(idx,r).map(i=>[q.o[i],i]),right:q.a};
+}
+function rightText(q){return q.t==='tf'?(q.a?'Richtig':'Falsch'):q.t==='cap'?q.a:q.o[q.a]}
+function learn(id,ok){const b=S.box[id]||{k:0};if(ok){b.k=Math.min((b.k||0)+1,4);b.due=addDays(TODAY,[1,3,7,14,30][b.k])}else{b.k=0;b.due=addDays(TODAY,1)}S.box[id]=b}
+// Tage in Folge (Wochenenden unterbrechen nicht)
+function streak(){let n=0,d=S.days[TODAY]?TODAY:addDays(TODAY,-1);for(let g=0;g<400;g++){const w=new Date(d+'T12:00:00').getDay();if(S.days[d])n++;else if(w!==0&&w!==6)break;d=addDays(d,-1)}return n}
+const WT=['So','Mo','Di','Mi','Do','Fr','Sa'];
+function drawLog(){
+  let cells='';const start=addDays(TODAY,-13);
+  for(let i=0;i<14;i++){const d=addDays(start,i),dt=new Date(d+'T12:00:00'),w=dt.getDay(),e=S.days[d];
+    cells+=`<div class="day${e?' on':''}${w===0||w===6?' we':''}${d===TODAY?' today':''}" title="${dt.getDate()}.${dt.getMonth()+1}.">${e?`<div><b>${e.n}/5</b>${WT[w]}</div>`:`<div>${WT[w]}<br>${dt.getDate()}.</div>`}</div>`}
+  const st=streak();
+  $('#log').innerHTML=`<h2>Dein Logbuch${st?`<span>${st} ${st===1?'Tag':'Tage'} in Folge</span>`:''}</h2><div class="days" aria-label="Die letzten 14 Tage">${cells}</div>`;
+}
+// ---------- Ansichten ----------
+let run=null; // {ids,i,res:[],extra,lv}
+function start(){
+  drawLog();
+  const lv=S.lv;
+  const lvHTML=`<div class="lvpick" role="group" aria-label="Niveau"><button data-lv="basis" aria-pressed="${lv==='basis'}"><strong>Basis</strong><span>drei Antworten zur Auswahl</span></button><button data-lv="plus" aria-pressed="${lv==='plus'}"><strong>Plus</strong><span>mehr Antworten, mehr Fragen</span></button></div>`;
+  const today=S.days[TODAY];
+  if(today&&!run){ $('#app').innerHTML=doneHTML(today)+`<div class="card" style="margin-top:14px"><h3 style="font-size:20px">Niveau</h3>${lvHTML}<p class="hint">Morgen gibt es fünf neue Fragen.</p></div>`; bindLv(); bindDone(); return; }
+  $('#app').innerHTML=`<div class="card"><h2 style="font-size:24px">Deine fünf Fragen für heute</h2><p class="hint" style="margin-top:6px">Wähle dein Niveau. Du kannst es jederzeit wechseln.</p>${lvHTML}<button class="btn" id="go" ${lv?'':'disabled style="opacity:.5"'}>Los geht’s →</button></div>`;
+  bindLv(); const g=$('#go'); if(g) g.onclick=()=>begin(false);
+}
+function bindLv(){document.querySelectorAll('.lvpick button').forEach(b=>b.onclick=()=>{S.lv=b.dataset.lv;if(S.cur&&S.cur.date===TODAY&&S.cur.lv!==S.lv&&!S.days[TODAY])S.cur=null;save();start()})}
+function begin(extra){
+  const lv=S.lv||'basis';
+  if(!extra&&S.cur&&S.cur.date===TODAY&&S.cur.lv===lv&&S.cur.ids.every(id=>byId[id])){run={...S.cur,extra:false}}
+  else{const seed=TODAY+lv+(extra?'x'+Date.now():'');const ex=extra&&S.cur?S.cur.ids:[];run={date:TODAY,lv,ids:pick(lv,seed,ex),i:0,res:[],extra};if(!extra){S.cur=run;save()}}
+  if(!run.ids.length){$('#app').innerHTML='<div class="card"><p>Für dieses Niveau sind gerade keine Fragen da.</p></div>';return}
+  run.i=run.res.length; if(run.i>=run.ids.length){finish();return}
+  ask();
+}
+function ask(){
+  const q=byId[run.ids[run.i]],O=options(q,run.lv,run.date);
+  const dots=run.ids.map((_,i)=>`<i class="${i<run.res.length?(run.res[i]?'r':'f'):i===run.i?'c':''}"></i>`).join('');
+  $('#app').innerHTML=`<div class="card"><div class="dots" aria-label="Frage ${run.i+1} von ${run.ids.length}">${dots}</div>
+  <div class="src">${run.extra?'Extra-Runde · ':''}Frage ${run.i+1} von ${run.ids.length} · ${esc(q.th)}</div>
+  ${q.t==='tf'?`<p class="ctx">${esc(q.c||'Richtig oder falsch?')}</p>`:''}
+  <p class="q">${esc(q.q)}</p>
+  <div class="opts${O.tf?' tf':''}">${O.list.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o[0])}</button>`).join('')}</div><div id="fb"></div></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const v=O.list[+b.dataset.k][1],ok=v===O.right;
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(O.list[+x.dataset.k][1]===O.right)x.classList.add('ok')});
+    if(!ok)b.classList.add('no');
+    learn(q.id,ok);run.res.push(ok);if(!run.extra){S.cur=run;}save();
+    const last=run.i>=run.ids.length-1;
+    $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}" aria-live="polite"><b>${ok?'Richtig!':'Leider falsch.'}</b>${ok?'':'Richtig ist: <strong>'+esc(rightText(q))+'</strong>. '}${q.w?esc(q.w)+' ':''}${ok?'':'<br>Diese Frage kommt bald noch einmal.'}<div class="hint" style="margin-top:6px">Aus: ${esc(q.th)} · ${esc(q.st)}</div></div><button class="btn" id="nx">${last?'Zum Ergebnis →':'Weiter →'}</button>`;
+    $('#nx').focus();
+    $('#nx').onclick=()=>{if(last)finish();else{run.i++;ask()}};
+  });
+}
+function finish(){
+  const n=run.res.filter(Boolean).length;
+  if(!run.extra){S.days[TODAY]={n,lv:run.lv};S.cur=run;save()}
+  const r=run;run=null;drawLog();
+  if(r.extra){$('#app').innerHTML=`<div class="card done"><h2>Extra-Runde: ${n} von 5</h2><p>Die Extra-Runde zählt nicht fürs Logbuch, aber falsche Fragen kommen wieder.</p>${reviewHTML(r)}<div class="row" style="justify-content:center"><button class="btn" id="again">Noch eine Extra-Runde</button><a class="btn alt" href="../../#geografie">Zur Lernwelt</a></div></div>`;bindDone();return}
+  start();
+}
+function reviewHTML(r){return `<div class="review">${r.ids.map((id,i)=>{const q=byId[id];return q?`<div class="${r.res[i]?'':'no'}">${r.res[i]?'✓':'✗'} ${esc(q.q)} <em>→ ${esc(rightText(q))}</em></div>`:''}).join('')}</div>`}
+function doneHTML(t){
+  const msg=t.n===5?'Alles richtig – stark!':t.n>=3?'Gut gemacht!':'Dranbleiben lohnt sich!';
+  const rv=S.cur&&S.cur.date===TODAY&&S.cur.res&&S.cur.res.length?reviewHTML(S.cur):'';
+  return `<div class="card done"><div class="bigstamp" aria-hidden="true"><div><b>${t.n}/5</b><small>ERFORSCHT</small></div></div><h2>${msg}</h2><p>Für heute bist du fertig. Morgen gibt es fünf neue Fragen.</p>${rv}<div class="row" style="justify-content:center"><button class="btn" id="again">Extra-Runde üben</button><a class="btn alt" href="../../#geografie">Zur Lernwelt</a></div></div>`;
+}
+function bindDone(){const a=$('#again');if(a)a.onclick=()=>{if(!S.lv)S.lv='basis';begin(true)}}
+start();
+})();
+</script>
+</body>
+</html>
