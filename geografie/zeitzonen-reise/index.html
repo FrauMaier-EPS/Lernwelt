@@ -470,7 +470,7 @@ S[6].profi=S[6].basis;
 
 let store={};try{store=JSON.parse(localStorage.getItem('zz-reise')||'{}')}catch(e){}
 store.lv=store.lv||'basis';store.res=store.res||{};
-const save=()=>{try{localStorage.setItem('zz-reise',JSON.stringify(store))}catch(e){}};
+const save=()=>{try{localStorage.setItem('zz-reise',JSON.stringify(store))}catch(e){}lwBonusSync()};const lwBonusSync=()=>{try{const B=S.filter(s=>s.bonus);if(window.lwBonus&&B.length)lwBonus(B.filter(s=>Object.keys(store.res).some(k=>k.endsWith(':'+s.id)&&store.res[k])).map(s=>s.id),B.length)}catch(e){}};setTimeout(lwBonusSync,0);
 let cur=null,qs=[],timer=null;
 const shuffle=a=>{const r=a.map((v,i)=>[Math.random(),v,i]).sort((x,y)=>x[0]-y[0]);return r};
 const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);

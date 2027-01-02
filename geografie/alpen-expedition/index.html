@@ -1780,7 +1780,16 @@ function save() {
     localStorage.setItem(KEY, JSON.stringify(S));
   } catch (e) {
   }
+  lwBonusSync();
 }
+function lwBonusSync() {
+  try {
+    const B = STATIONS.filter((s) => s.bonus);
+    if (window.lwBonus && B.length) lwBonus(B.filter((st) => Object.values(S.stars || {}).some((m) => m && etsFor(st).length && etsFor(st).every((e) => m[e.id] > 0))).map((s) => s.id), B.length);
+  } catch (e) {
+  }
+}
+setTimeout(lwBonusSync, 0);
 const app = document.getElementById("app");
 const shuffle = (a) => {
   a = a.slice();

@@ -311,7 +311,9 @@ const ST = [
 
 /* ================= Aufgaben-Engine ================= */
 const key = (sid, i) => sid + ':' + LV + ':' + i;
-function markDone(sid, i, card) { DONE[key(sid, i)] = 1; store.set('done', DONE); card.classList.add('done'); updateNav(); }
+function lwBonusSync() { try { const B = ST.filter(x => x.bonus || x.zus); if (window.lwBonus && B.length) lwBonus(B.filter(x => { const k = stars(x); return k.n > 0 && k.d === k.n; }).map(x => x.id), B.length); } catch (e) {} }
+setTimeout(lwBonusSync, 0);
+function markDone(sid, i, card) { DONE[key(sid, i)] = 1; store.set('done', DONE); lwBonusSync(); card.classList.add('done'); updateNav(); }
 function visTasks(s) { return s.tasks.map((t, i) => [t, i]).filter(([t]) => !t.lv || t.lv === LV[0]); }
 function stars(s) { const v = visTasks(s); const d = v.filter(([, i]) => DONE[key(s.id, i)]).length; return { d, n: v.length, k: v.length ? (d === v.length ? 3 : d >= v.length * 2 / 3 ? 2 : d >= v.length / 3 ? 1 : 0) : 0 }; }
 function actions(card, check, reveal) {

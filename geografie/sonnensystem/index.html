@@ -366,7 +366,7 @@ function probe(k,src){const im=new Image();im.onload=()=>{PIC[k]=src;document.qu
 /* ---------- Werkzeuge ---------- */
 const KEY='sonnensystem5_v1',NK='sonnensystem5_name';let SAVE={},NAME='';
 try{SAVE=JSON.parse(localStorage.getItem(KEY)||'{}');NAME=localStorage.getItem(NK)||''}catch(e){}
-const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}lwBonusSync()};const lwBonusSync=()=>{try{const B=ST.map((s,i)=>[s,i]).filter(([s])=>s.bonus);if(window.lwBonus&&B.length)lwBonus(B.filter(([s,i])=>SAVE[i]).map(([s,i])=>'st'+i),B.length)}catch(e){}};setTimeout(lwBonusSync,0);
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
